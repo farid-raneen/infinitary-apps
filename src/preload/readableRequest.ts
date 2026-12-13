@@ -207,6 +207,7 @@ export const REQUEST_COPY = {
   "inf:accounts:allowance-reader": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:allowance-reader-check": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:accounts:antigravity-enterprise": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:set-enabled": {
     fallback: "Could not pause or resume this account. Please try again.",

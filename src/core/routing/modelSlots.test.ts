@@ -601,6 +601,20 @@ describe("ModelSlots.routable - the fallback ladder", () => {
     ]);
   });
 
+  it("includes Antigravity starter and placed models in firstmateRoutable when Gemini Enterprise serves First Mate", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const agy = antigravity(["gemini-4-hydrogen"]);
+    const slots = new ModelSlots({
+      settings,
+      accounts: () => [agy],
+      quotaModels: () => undefined,
+      servesFirstmate: (providerId) => providerId === "google-antigravity",
+    });
+    expect(slots.firstmateRoutable(agy.models).models).toEqual([
+      { provider: "google-antigravity", id: "gemini-4-hydrogen", slot: "low" },
+    ]);
+  });
+
   it("falls back to the whole signed-in pool rather than routing nothing", () => {
     const { slots } = build([codex]);
     const orphan = [{ provider: "openrouter", id: "some/experimental-model" }];

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
+import { antigravityEnterpriseSchema } from "./antigravity";
 import { CUT_OFF_CLASSES } from "./authFailure";
 import { accountBudgetSchema } from "./budget";
 import { CLAUDE_ACCESS_SOURCES } from "./claudeAccess";
@@ -95,6 +96,12 @@ export const accountViewSchema = z.object({
    * (docs/antigravity-client.md). Absent for other accounts.
    */
   antigravityLogin: z.enum(["own-folder", "terminal"]).optional(),
+  /**
+   * Gemini Enterprise / Google Cloud settings saved on an Antigravity account
+   * (docs/antigravity-client.md, "Gemini Enterprise"). Absent for personal
+   * consumer Antigravity sign-ins and for other providers.
+   */
+  antigravityEnterprise: antigravityEnterpriseSchema.optional(),
   /**
    * Retired (`account-use-on`): a Claude subscription's plan kind, which a
    * side built before Use on may still send. Nothing reads it, and nothing

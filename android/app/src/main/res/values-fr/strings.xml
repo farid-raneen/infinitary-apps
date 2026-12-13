@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">fr</string>
     <string name="accountsAntigravityBusy">Cette conversation travaille encore sur son tour en cours.</string>
     <string name="accountsAntigravityEnded">Cette conversation Antigravity est terminée.</string>
+    <string name="accountsAntigravityEnterpriseOnly">Les comptes Antigravity personnels ne font tourner que les équipiers. Configurez Gemini Enterprise sur un projet Google Cloud pour faire tourner votre second sur Antigravity.</string>
     <string name="accountsAntigravityInstallFirst">installez d’abord Antigravity CLI</string>
     <string name="accountsAntigravityInstallLink">Installer Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">FAQ de Google</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">Pas maintenant</string>
     <string name="accountsAntigravityOrchestrator">%1$s ne fonctionne que dans Antigravity, Infinitary ne peut donc pas l’exécuter.</string>
     <string name="accountsAntigravityRepositorySkillsOff">Votre organisation a désactivé les compétences du projet, et Antigravity charge lui-même les compétences d’un projet : il ne lance donc aucun équipier sur %1$s. Les modèles Claude et ceux des autres fournisseurs fonctionnent toujours.</string>
+    <string name="accountsAntigravitySeatNotIsolated">L’Antigravity de %1$s a proposé à votre second des outils qu’Infinitary ne lui avait pas confiés, si bien qu’Infinitary a arrêté le tour. Mettez Antigravity à jour, puis réessayez.</string>
     <string name="accountsAntigravitySignInGo">Se connecter avec Google</string>
     <string name="accountsAntigravitySignedOut">Antigravity n’est pas connecté sur %1$s. Connectez-vous à Antigravity, puis relancez la tâche.</string>
     <string name="accountsAntigravitySpent">Google a mis fin au tour, car le quota de votre forfait pour Antigravity est épuisé.</string>
@@ -5365,6 +5367,22 @@
     <string name="settingsAddRepositoryNew">Nouveau dépôt</string>
     <string name="settingsAddRepositoryNext">Un dépôt ajouté ici rejoint %2$s, et ses tâches prennent la clé des tâches %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ajouter un dépôt</string>
+    <string name="settingsAntigravityEnterpriseCancel">Annuler</string>
+    <string name="settingsAntigravityEnterpriseCommand">Commande Antigravity</string>
+    <string name="settingsAntigravityEnterpriseCredentials">Fichier d’identifiants</string>
+    <string name="settingsAntigravityEnterpriseIntro">Reliez Antigravity CLI à votre projet Google Cloud pour faire tourner votre second ainsi que votre équipage. Les connexions Antigravity personnelles restent réservées aux équipiers.</string>
+    <string name="settingsAntigravityEnterpriseLocation">Région</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Saisissez un projet Google Cloud, un profil, un dossier de travail ou un fichier d’identifiants.</string>
+    <string name="settingsAntigravityEnterpriseProfile">Nom du profil (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">Dossier personnel du profil</string>
+    <string name="settingsAntigravityEnterpriseProject">Projet Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseRemove">Désactiver Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">Enregistrer</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise sur Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise sur Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">Dossier de travail (Mise)</string>
     <string name="settingsAppearanceCardFull">Pleine</string>
     <string name="settingsAppearanceCardMaximized">Agrandie</string>
     <string name="settingsAppearanceCardSize">Taille des cartes par défaut</string>
@@ -7539,6 +7557,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Votre second fonctionne avec ce compte</string>
     <string name="settingsSubscriptionsHeading">Abonnements d’IA</string>
     <string name="settingsSubscriptionsKindSubscription">abonnement</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Faire tourner votre second et l’équipage sur un projet Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Rechercher de nouveaux modèles</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">N’utilise pas l’allocation</string>
     <string name="settingsSubscriptionsMenuDisconnect">Déconnecter</string>

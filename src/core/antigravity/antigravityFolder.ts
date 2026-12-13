@@ -42,6 +42,7 @@ export const ANTIGRAVITY_TOKEN_FILE_NAME = "antigravity-oauth-token";
 
 /** Every agy launcher kind the app starts for a folder account. */
 export const AGY_LAUNCHER_KINDS = [
+  "seat",
   "crewmate",
   "login",
   "sign-in-check",
@@ -202,11 +203,11 @@ export function agyOwnTokenFile(
  * links to that file (a symlink, a hard link on Windows), never reading or
  * copying it; with the sign-in in the system keyring, agy finds it there.
  */
-export function linkAgyOwnSignIn(
-  geminiDir: string,
-  env: NodeJS.ProcessEnv,
-  platform: NodeJS.Platform = hostPlatform(),
-): void {
+/**
+ * Clears any stale token file or symlink inside `<geminiDir>/antigravity-cli`
+ * before a run on agy's own sign-in.
+ */
+export function cleanAntigravityOwnSignInSlot(geminiDir: string): void {
   const appDataDir = antigravityAppDataDir(geminiDir);
   try {
     if (lstatSync(appDataDir).isSymbolicLink()) unlinkSync(appDataDir);
@@ -214,6 +215,14 @@ export function linkAgyOwnSignIn(
     if (!isNotFound(error)) throw error;
   }
   rmSync(antigravityTokenFile(geminiDir), { force: true });
+}
+
+export function linkAgyOwnSignIn(
+  geminiDir: string,
+  env: NodeJS.ProcessEnv,
+  platform: NodeJS.Platform = hostPlatform(),
+): void {
+  cleanAntigravityOwnSignInSlot(geminiDir);
   const own = agyOwnTokenFile(env, platform);
   try {
     if (!statSync(own).isFile()) return;
@@ -369,6 +378,15 @@ export function unlinkAntigravityToken(
 
 export type AgyFolderLaunchInput =
   | {
+      kind: "seat";
+      baseArgs: readonly string[];
+      geminiDir: string;
+      seatHome: string;
+      seatAgent: string;
+      env: NodeJS.ProcessEnv;
+      platform?: NodeJS.Platform;
+    }
+  | {
       kind: "crewmate";
       baseArgs: readonly string[];
       geminiDir: string;
@@ -420,6 +438,15 @@ export function buildAgyFolderLaunch(input: AgyFolderLaunchInput): AgyFolderLaun
   };
 
   switch (input.kind) {
+    case "seat":
+      return {
+        args: [...input.baseArgs, "--gemini-dir", input.seatHome, "--agent", input.seatAgent],
+        env: baseEnv,
+        link: {
+          from: antigravityTokenFile(input.seatHome),
+          to: antigravityTokenFile(input.geminiDir),
+        },
+      };
     case "crewmate":
       return {
         args: [...input.baseArgs, "--gemini-dir", input.crewHome],

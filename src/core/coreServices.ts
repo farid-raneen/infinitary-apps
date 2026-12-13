@@ -1,3 +1,4 @@
+import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
@@ -435,6 +436,16 @@ export type CoreServices = {
    * registry row and read at once.
    */
   setBudget: (accountId: string, budget: AccountBudget | null) => Promise<void>;
+  /**
+   * Gemini Enterprise / Google Cloud settings on one of this computer's own
+   * Antigravity accounts, or null to turn Gemini Enterprise off
+   * (docs/antigravity-client.md): saved on its registry row and applied to
+   * sign-in checks, model offers, allowance reads and the First Mate seat.
+   */
+  setAntigravityEnterprise: (
+    accountId: string,
+    config: AntigravityEnterpriseConfig | null,
+  ) => Promise<void>;
   /**
    * A row's sign-in ended, done or not: a Claude account it left on the
    * Terminal's login is asked for its one sign-in again (`ClaudeAccountCards.signInEnded`).

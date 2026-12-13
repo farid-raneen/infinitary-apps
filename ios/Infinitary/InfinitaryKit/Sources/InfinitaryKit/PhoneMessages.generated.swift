@@ -6,6 +6,7 @@ import Foundation
 public enum PhoneMessages {
     public static func `accountsAntigravityBusy`() -> String { PhoneWords.format("accountsAntigravityBusy", []) }
     public static func `accountsAntigravityEnded`() -> String { PhoneWords.format("accountsAntigravityEnded", []) }
+    public static func `accountsAntigravityEnterpriseOnly`() -> String { PhoneWords.format("accountsAntigravityEnterpriseOnly", []) }
     public static func `accountsAntigravityInstallFirst`() -> String { PhoneWords.format("accountsAntigravityInstallFirst", []) }
     public static func `accountsAntigravityInstallLink`() -> String { PhoneWords.format("accountsAntigravityInstallLink", []) }
     public static func `accountsAntigravityLinkFaq`() -> String { PhoneWords.format("accountsAntigravityLinkFaq", []) }
@@ -33,6 +34,7 @@ public enum PhoneMessages {
     public static func `accountsAntigravityNotNow`() -> String { PhoneWords.format("accountsAntigravityNotNow", []) }
     public static func `accountsAntigravityOrchestrator`(`model`: String) -> String { PhoneWords.format("accountsAntigravityOrchestrator", [`model`]) }
     public static func `accountsAntigravityRepositorySkillsOff`(`here`: String) -> String { PhoneWords.format("accountsAntigravityRepositorySkillsOff", [`here`]) }
+    public static func `accountsAntigravitySeatNotIsolated`(`here`: String) -> String { PhoneWords.format("accountsAntigravitySeatNotIsolated", [`here`]) }
     public static func `accountsAntigravitySignInGo`() -> String { PhoneWords.format("accountsAntigravitySignInGo", []) }
     public static func `accountsAntigravitySignedOut`(`here`: String) -> String { PhoneWords.format("accountsAntigravitySignedOut", [`here`]) }
     public static func `accountsAntigravitySpent`() -> String { PhoneWords.format("accountsAntigravitySpent", []) }
@@ -4587,6 +4589,22 @@ public enum PhoneMessages {
     public static func `settingsAddRepositoryNew`() -> String { PhoneWords.format("settingsAddRepositoryNew", []) }
     public static func `settingsAddRepositoryNext`(`key`: String, `project`: String) -> String { PhoneWords.format("settingsAddRepositoryNext", [`key`, `project`]) }
     public static func `settingsAddRepositoryTitle`() -> String { PhoneWords.format("settingsAddRepositoryTitle", []) }
+    public static func `settingsAntigravityEnterpriseCancel`() -> String { PhoneWords.format("settingsAntigravityEnterpriseCancel", []) }
+    public static func `settingsAntigravityEnterpriseCommand`() -> String { PhoneWords.format("settingsAntigravityEnterpriseCommand", []) }
+    public static func `settingsAntigravityEnterpriseCredentials`() -> String { PhoneWords.format("settingsAntigravityEnterpriseCredentials", []) }
+    public static func `settingsAntigravityEnterpriseIntro`() -> String { PhoneWords.format("settingsAntigravityEnterpriseIntro", []) }
+    public static func `settingsAntigravityEnterpriseLocation`() -> String { PhoneWords.format("settingsAntigravityEnterpriseLocation", []) }
+    public static func `settingsAntigravityEnterpriseNeeded`() -> String { PhoneWords.format("settingsAntigravityEnterpriseNeeded", []) }
+    public static func `settingsAntigravityEnterpriseProfile`() -> String { PhoneWords.format("settingsAntigravityEnterpriseProfile", []) }
+    public static func `settingsAntigravityEnterpriseProfileHome`() -> String { PhoneWords.format("settingsAntigravityEnterpriseProfileHome", []) }
+    public static func `settingsAntigravityEnterpriseProject`() -> String { PhoneWords.format("settingsAntigravityEnterpriseProject", []) }
+    public static func `settingsAntigravityEnterpriseRemove`() -> String { PhoneWords.format("settingsAntigravityEnterpriseRemove", []) }
+    public static func `settingsAntigravityEnterpriseSave`() -> String { PhoneWords.format("settingsAntigravityEnterpriseSave", []) }
+    public static func `settingsAntigravityEnterpriseTag`() -> String { PhoneWords.format("settingsAntigravityEnterpriseTag", []) }
+    public static func `settingsAntigravityEnterpriseTagWords`(`project`: String) -> String { PhoneWords.format("settingsAntigravityEnterpriseTagWords", [`project`]) }
+    public static func `settingsAntigravityEnterpriseTagWordsNoProject`() -> String { PhoneWords.format("settingsAntigravityEnterpriseTagWordsNoProject", []) }
+    public static func `settingsAntigravityEnterpriseTitle`() -> String { PhoneWords.format("settingsAntigravityEnterpriseTitle", []) }
+    public static func `settingsAntigravityEnterpriseWorkDir`() -> String { PhoneWords.format("settingsAntigravityEnterpriseWorkDir", []) }
     public static func `settingsAppearanceCardFull`() -> String { PhoneWords.format("settingsAppearanceCardFull", []) }
     public static func `settingsAppearanceCardMaximized`() -> String { PhoneWords.format("settingsAppearanceCardMaximized", []) }
     public static func `settingsAppearanceCardSize`() -> String { PhoneWords.format("settingsAppearanceCardSize", []) }
@@ -6593,6 +6611,8 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsFirstmateAccountTagTitle`() -> String { PhoneWords.format("settingsSubscriptionsFirstmateAccountTagTitle", []) }
     public static func `settingsSubscriptionsHeading`() -> String { PhoneWords.format("settingsSubscriptionsHeading", []) }
     public static func `settingsSubscriptionsKindSubscription`() -> String { PhoneWords.format("settingsSubscriptionsKindSubscription", []) }
+    public static func `settingsSubscriptionsMenuAntigravityEnterprise`() -> String { PhoneWords.format("settingsSubscriptionsMenuAntigravityEnterprise", []) }
+    public static func `settingsSubscriptionsMenuAntigravityEnterpriseDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuAntigravityEnterpriseDetail", []) }
     public static func `settingsSubscriptionsMenuCheckModels`() -> String { PhoneWords.format("settingsSubscriptionsMenuCheckModels", []) }
     public static func `settingsSubscriptionsMenuCheckModelsDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuCheckModelsDetail", []) }
     public static func `settingsSubscriptionsMenuDisconnect`() -> String { PhoneWords.format("settingsSubscriptionsMenuDisconnect", []) }
@@ -7724,6 +7744,7 @@ extension PhoneWords {
     static let fills: [String: [String]] = [
         "accountsAntigravityBusy": [],
         "accountsAntigravityEnded": [],
+        "accountsAntigravityEnterpriseOnly": [],
         "accountsAntigravityInstallFirst": [],
         "accountsAntigravityInstallLink": [],
         "accountsAntigravityLinkFaq": [],
@@ -7751,6 +7772,7 @@ extension PhoneWords {
         "accountsAntigravityNotNow": [],
         "accountsAntigravityOrchestrator": ["model"],
         "accountsAntigravityRepositorySkillsOff": ["here"],
+        "accountsAntigravitySeatNotIsolated": ["here"],
         "accountsAntigravitySignInGo": [],
         "accountsAntigravitySignedOut": ["here"],
         "accountsAntigravitySpent": [],
@@ -12305,6 +12327,22 @@ extension PhoneWords {
         "settingsAddRepositoryNew": [],
         "settingsAddRepositoryNext": ["key", "project"],
         "settingsAddRepositoryTitle": [],
+        "settingsAntigravityEnterpriseCancel": [],
+        "settingsAntigravityEnterpriseCommand": [],
+        "settingsAntigravityEnterpriseCredentials": [],
+        "settingsAntigravityEnterpriseIntro": [],
+        "settingsAntigravityEnterpriseLocation": [],
+        "settingsAntigravityEnterpriseNeeded": [],
+        "settingsAntigravityEnterpriseProfile": [],
+        "settingsAntigravityEnterpriseProfileHome": [],
+        "settingsAntigravityEnterpriseProject": [],
+        "settingsAntigravityEnterpriseRemove": [],
+        "settingsAntigravityEnterpriseSave": [],
+        "settingsAntigravityEnterpriseTag": [],
+        "settingsAntigravityEnterpriseTagWords": ["project"],
+        "settingsAntigravityEnterpriseTagWordsNoProject": [],
+        "settingsAntigravityEnterpriseTitle": [],
+        "settingsAntigravityEnterpriseWorkDir": [],
         "settingsAppearanceCardFull": [],
         "settingsAppearanceCardMaximized": [],
         "settingsAppearanceCardSize": [],
@@ -14311,6 +14349,8 @@ extension PhoneWords {
         "settingsSubscriptionsFirstmateAccountTagTitle": [],
         "settingsSubscriptionsHeading": [],
         "settingsSubscriptionsKindSubscription": [],
+        "settingsSubscriptionsMenuAntigravityEnterprise": [],
+        "settingsSubscriptionsMenuAntigravityEnterpriseDetail": [],
         "settingsSubscriptionsMenuCheckModels": [],
         "settingsSubscriptionsMenuCheckModelsDetail": [],
         "settingsSubscriptionsMenuDisconnect": [],

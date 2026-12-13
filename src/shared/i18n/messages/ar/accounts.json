@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "لا تزال هذه المحادثة تعمل على دورها الحالي.",
   "accountsAntigravityEnded": "انتهت محادثة Antigravity هذه.",
+  "accountsAntigravityEnterpriseOnly": "حسابات Antigravity الشخصية تشغّل أفراد الطاقم فقط. أعدّ Gemini Enterprise على مشروع Google Cloud لتشغيل نائب القبطان على Antigravity.",
   "accountsAntigravityInstallFirst": "ثبّت Antigravity CLI أولًا",
   "accountsAntigravityInstallLink": "ثبّت Antigravity CLI",
   "accountsAntigravityLinkFaq": "الأسئلة الشائعة من Google",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "ليس الآن",
   "accountsAntigravityOrchestrator": "يعمل {model} داخل Antigravity فقط، لذا لا يستطيع Infinitary تشغيله.",
   "accountsAntigravityRepositorySkillsOff": "أوقفت مؤسستك مهارات المشروع، وAntigravity يحمّل مهارات المشروع بنفسه، لذا لا يشغّل أي فرد طاقم على {here}. ما زالت نماذج Claude ونماذج المزوّدين الآخرين تعمل.",
+  "accountsAntigravitySeatNotIsolated": "قدّم Antigravity على {here} لنائب القبطان أدوات لم يمنحها له Infinitary، لذا أوقف Infinitary الدور. حدّث Antigravity ثم حاول مجددًا.",
   "accountsAntigravitySignInGo": "سجّل الدخول باستخدام Google",
   "accountsAntigravitySignedOut": "لم يُسجَّل الدخول إلى Antigravity على {here}. سجّل الدخول إلى Antigravity، ثم ابدأ المهمة من جديد.",
   "accountsAntigravitySpent": "أنهت Google الدور لأن حصة خطتك في Antigravity قد نفدت.",

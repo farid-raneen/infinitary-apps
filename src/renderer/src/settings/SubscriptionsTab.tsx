@@ -1,5 +1,6 @@
 import type { AccountView } from "@shared/accounts";
 import { readerSheetAccount } from "@shared/allowanceReader";
+import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers";
 import { catalogEntry, isOneActiveProvider } from "@shared/providers";
@@ -144,7 +145,11 @@ export function firstmateAccountChoices(
     .filter((account) => account.providerId === providerId && (!oneActive || account.pinned))
     .map((account): FirstmateAccountChoice => {
       const view = rowView(account, quotaRowFor(account), now);
+      const nonEnterpriseAntigravity =
+        account.providerId === ANTIGRAVITY_PROVIDER_ID &&
+        !antigravityAccountServesFirstmate(account);
       const blocked =
+        nonEnterpriseAntigravity ||
         view.kind === "paused" ||
         view.kind === "auth" ||
         view.kind === "disconnected" ||
@@ -152,7 +157,13 @@ export function firstmateAccountChoices(
       return {
         id: account.id,
         label: account.label,
-        ...(blocked ? { unavailable: view.dotLabel } : {}),
+        ...(blocked
+          ? {
+              unavailable: nonEnterpriseAntigravity
+                ? m.accountsAntigravityEnterpriseOnly()
+                : view.dotLabel,
+            }
+          : {}),
       };
     });
   return choices.filter((choice) => choice.unavailable === undefined).length < 2 ? [] : choices;
@@ -665,6 +676,10 @@ export function SubscriptionsTab() {
         .then(() => accountsSave.refresh()),
     saveBudget: (account, budget) =>
       window.infinitary.accounts.setBudget(account.id, budget).then(() => accountsSave.refresh()),
+    saveAntigravityEnterprise: (account, config) =>
+      window.infinitary.accounts
+        .setAntigravityEnterprise(account.id, config)
+        .then(() => accountsSave.refresh()),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;
@@ -713,6 +728,15 @@ export function SubscriptionsTab() {
     quotaRowFor,
     Date.now(),
   );
+  const extraFirstmateProviders = accounts.some(
+    (account) =>
+      account.providerId === ANTIGRAVITY_PROVIDER_ID &&
+      account.enabled &&
+      account.connected &&
+      antigravityAccountServesFirstmate(account),
+  )
+    ? new Set([ANTIGRAVITY_PROVIDER_ID])
+    : undefined;
   const hasModels = (providerId: string) =>
     slots?.models.some((model) => model.provider === providerId) ?? false;
 
@@ -795,6 +819,7 @@ export function SubscriptionsTab() {
         <IntelligenceBoard
           firstmateModel={
             <FirstmateModelRow
+              {...(extraFirstmateProviders ? { extraProviders: extraFirstmateProviders } : {})}
               {...(seatProvider && firstmateChoices.length > 0
                 ? {
                     account: {

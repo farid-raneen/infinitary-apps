@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">de</string>
     <string name="accountsAntigravityBusy">Diese Unterhaltung arbeitet noch an ihrem aktuellen Durchgang.</string>
     <string name="accountsAntigravityEnded">Diese Antigravity-Unterhaltung ist beendet.</string>
+    <string name="accountsAntigravityEnterpriseOnly">Persönliche Antigravity-Konten führen nur Crewmitglieder aus. Richte Gemini Enterprise mit einem Google-Cloud-Projekt ein, um deinen ersten Offizier über Antigravity auszuführen.</string>
     <string name="accountsAntigravityInstallFirst">zuerst Antigravity CLI installieren</string>
     <string name="accountsAntigravityInstallLink">Antigravity CLI installieren</string>
     <string name="accountsAntigravityLinkFaq">Googles FAQ</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">Nicht jetzt</string>
     <string name="accountsAntigravityOrchestrator">%1$s funktioniert nur in Antigravity, daher kann Infinitary es nicht ausführen.</string>
     <string name="accountsAntigravityRepositorySkillsOff">Deine Organisation hat Projekt-Skills ausgeschaltet, und Antigravity lädt die Skills eines Projekts selbst, deshalb startet es auf %1$s kein Crewmitglied. Claude-Modelle und die Modelle der anderen Anbieter laufen weiter.</string>
+    <string name="accountsAntigravitySeatNotIsolated">Antigravity auf %1$s hat deinem ersten Offizier Werkzeuge angeboten, die Infinitary nicht freigegeben hat, daher hat Infinitary den Zug gestoppt. Aktualisiere Antigravity und versuche es erneut.</string>
     <string name="accountsAntigravitySignInGo">Mit Google anmelden</string>
     <string name="accountsAntigravitySignedOut">Antigravity ist auf %1$s nicht angemeldet. Melde dich bei Antigravity an und starte die Aufgabe dann neu.</string>
     <string name="accountsAntigravitySpent">Google hat den Durchgang beendet, weil das Kontingent deines Tarifs für Antigravity aufgebraucht ist.</string>
@@ -5170,6 +5172,22 @@
     <string name="settingsAddRepositoryNew">Neues Repository</string>
     <string name="settingsAddRepositoryNext">Ein hier hinzugefügtes Repository gehört zu %2$s, und seine Aufgaben tragen das Aufgabenkürzel %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ein Repository hinzufügen</string>
+    <string name="settingsAntigravityEnterpriseCancel">Abbrechen</string>
+    <string name="settingsAntigravityEnterpriseCommand">Antigravity-Befehl</string>
+    <string name="settingsAntigravityEnterpriseCredentials">Anmeldedatei</string>
+    <string name="settingsAntigravityEnterpriseIntro">Verbinde Antigravity CLI mit deinem Google-Cloud-Projekt, damit es sowohl deinen ersten Offizier als auch deine Crew ausführen kann. Persönliche Antigravity-Anmeldungen bleiben nur für Crewmitglieder.</string>
+    <string name="settingsAntigravityEnterpriseLocation">Standort</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Gib ein Google-Cloud-Projekt, ein Profil, einen Arbeitsordner oder eine Anmeldedatei ein.</string>
+    <string name="settingsAntigravityEnterpriseProfile">Profilname (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">Profil-Home-Ordner</string>
+    <string name="settingsAntigravityEnterpriseProject">Google-Cloud-Projekt</string>
+    <string name="settingsAntigravityEnterpriseRemove">Gemini Enterprise ausschalten</string>
+    <string name="settingsAntigravityEnterpriseSave">Speichern</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise auf Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise auf Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">Arbeitsordner (Mise)</string>
     <string name="settingsAppearanceCardFull">Voll</string>
     <string name="settingsAppearanceCardMaximized">Maximiert</string>
     <string name="settingsAppearanceCardSize">Standardgröße der Karten</string>
@@ -7302,6 +7320,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Dein erster Offizier läuft mit diesem Konto</string>
     <string name="settingsSubscriptionsHeading">KI-Abos</string>
     <string name="settingsSubscriptionsKindSubscription">Abo</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Ersten Offizier und Crew über ein Google-Cloud-Projekt ausführen</string>
     <string name="settingsSubscriptionsMenuCheckModels">Nach neuen Modellen suchen</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Verbraucht kein Kontingent</string>
     <string name="settingsSubscriptionsMenuDisconnect">Trennen</string>

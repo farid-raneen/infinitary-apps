@@ -1,5 +1,6 @@
 import type { AccountView } from "./accounts";
 import type { AllowanceReaderCheck } from "./allowanceReader";
+import type { AntigravityEnterpriseConfig } from "./antigravity";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
 import type { ChosenFile, DroppedPath, SentPictureOwner, SentPictureRead } from "./attachments";
 import type {
@@ -1360,6 +1361,15 @@ export type FirstmateApi = {
      * spending budget").
      */
     setBudget: (accountId: string, budget: AccountBudget | null) => Promise<{ ok: true }>;
+    /**
+     * Saves (a config) or removes (null) Gemini Enterprise / Google Cloud
+     * settings on one of the first mate's computer's own Antigravity accounts
+     * (docs/antigravity-client.md).
+     */
+    setAntigravityEnterprise: (
+      accountId: string,
+      config: AntigravityEnterpriseConfig | null,
+    ) => Promise<{ ok: true }>;
     /** Check now: runs a reader once on the computer the account is on, saving nothing. */
     checkAllowanceReader: (command: string, deviceId?: string) => Promise<AllowanceReaderCheck>;
     /**

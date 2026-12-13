@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "Этот разговор ещё не закончил текущий ход.",
   "accountsAntigravityEnded": "Этот разговор в Antigravity завершён.",
+  "accountsAntigravityEnterpriseOnly": "Личные аккаунты Antigravity запускают только членов экипажа. Настройте Gemini Enterprise в проекте Google Cloud, чтобы запускать старпома через Antigravity.",
   "accountsAntigravityInstallFirst": "сначала установите Antigravity CLI",
   "accountsAntigravityInstallLink": "Установить Antigravity CLI",
   "accountsAntigravityLinkFaq": "FAQ Google",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "Не сейчас",
   "accountsAntigravityOrchestrator": "Модель {model} работает только внутри Antigravity, поэтому Infinitary не может её запустить.",
   "accountsAntigravityRepositorySkillsOff": "Ваша организация отключила навыки проекта, а Antigravity сам загружает навыки проекта, поэтому на {here} он не запускает членов экипажа. Модели Claude и модели других провайдеров по-прежнему работают.",
+  "accountsAntigravitySeatNotIsolated": "Antigravity на {here} предложил старпому инструменты, которые Infinitary ему не передавал, поэтому Infinitary остановил ход. Обновите Antigravity и попробуйте снова.",
   "accountsAntigravitySignInGo": "Войти через Google",
   "accountsAntigravitySignedOut": "В Antigravity на {here} не выполнен вход. Войдите в Antigravity, затем снова запустите задачу.",
   "accountsAntigravitySpent": "Google прервал ход, потому что лимит вашего тарифа для Antigravity исчерпан.",

@@ -12,6 +12,15 @@ import { hostPlatform } from "../platform";
 export type AgyExecutableOptions = {
   readonly platform?: NodeJS.Platform;
   readonly isExecutable?: (path: string) => boolean;
+  /** Explicit executable path configured for an account or environment; never falls back if missing. */
+  readonly command?: string;
+  /**
+   * Extra folders resolved for a workspace's Mise setup (`mise env` / `mise which`),
+   * checked after the user's `~/.local/bin` wrapper folder and before system folders.
+   */
+  readonly extraPathDirs?: readonly string[];
+  /** User's home folder when `env.HOME` was overridden to an isolated profile home. */
+  readonly userHome?: string;
 };
 
 /**
@@ -20,17 +29,28 @@ export type AgyExecutableOptions = {
  * on macOS and Linux, `install.sh` puts `agy` in `~/.local/bin`, beside
  * Homebrew and `/usr/local/bin`.
  */
-function knownHomes(env: NodeJS.ProcessEnv, isWindows: boolean): string[] {
+function knownHomes(
+  env: NodeJS.ProcessEnv,
+  isWindows: boolean,
+  userHome?: string,
+): { userDirs: string[]; systemDirs: string[] } {
   if (isWindows) {
     const localAppData = env.LOCALAPPDATA?.trim();
-    return localAppData ? [win32.join(localAppData, "agy", "bin")] : [];
+    return {
+      userDirs: localAppData ? [win32.join(localAppData, "agy", "bin")] : [],
+      systemDirs: [],
+    };
   }
-  const home = env.HOME;
-  return [
-    ...(home ? [posix.join(home, ".local", "bin")] : []),
-    "/opt/homebrew/bin",
-    "/usr/local/bin",
-  ];
+  const home = userHome ?? env.HOME;
+  return {
+    userDirs: home ? [posix.join(home, ".local", "bin")] : [],
+    systemDirs: ["/opt/homebrew/bin", "/usr/local/bin"],
+  };
+}
+
+function isMiseDir(dir: string): boolean {
+  const normalized = dir.replaceAll("\\", "/").toLowerCase();
+  return normalized.includes("/mise/shims") || normalized.includes("/mise/installs/");
 }
 
 export function resolveAgyExecutable(
@@ -41,12 +61,26 @@ export function resolveAgyExecutable(
   const pathMod = isWindows ? win32 : posix;
   const program = isWindows ? "agy.exe" : "agy";
   const check = options.isExecutable ?? isExecutable;
-  for (const dir of knownHomes(env, isWindows)) {
-    const candidate = pathMod.join(dir, program);
-    if (check(candidate) && !candidate.includes(".asar")) return candidate;
+  if (options.command) {
+    const trimmed = options.command.trim();
+    if (!trimmed || trimmed.includes(".asar")) return undefined;
+    return check(trimmed) ? trimmed : undefined;
   }
-  for (const dir of (env.PATH ?? "").split(pathMod.delimiter)) {
-    if (!dir) continue;
+  const { userDirs, systemDirs } = knownHomes(env, isWindows, options.userHome);
+  const pathEntries = (env.PATH ?? "").split(pathMod.delimiter).filter(Boolean);
+  const miseEntries = isWindows ? [] : pathEntries.filter(isMiseDir);
+  const orderedDirs = [
+    ...userDirs,
+    ...(options.extraPathDirs ?? []),
+    ...miseEntries,
+    ...systemDirs,
+    ...pathEntries,
+  ];
+  const seen = new Set<string>();
+  for (const dir of orderedDirs) {
+    const key = isWindows ? dir.toLowerCase() : dir;
+    if (seen.has(key)) continue;
+    seen.add(key);
     const candidate = pathMod.join(dir, program);
     if (check(candidate) && !candidate.includes(".asar")) return candidate;
   }

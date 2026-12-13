@@ -84,6 +84,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",
     ),
   },
+  "src/shared/antigravity.ts": {
+    ANTIGRAVITY_ENTERPRISE_NAME_MAX: outside(
+      "Google Cloud project IDs (at most 30 characters) and profile names fit well within 128 characters; a longer entry is refused in Settings",
+    ),
+    ANTIGRAVITY_ENTERPRISE_PATH_MAX: physical(
+      "POSIX PATH_MAX (4,096 bytes) on a local working folder, credentials file, profile home or Antigravity executable path; move a deeper path to a shorter symlink",
+    ),
+  },
   // One computer's policy report crosses the connection and the window whole
   // (docs/managed-policy.md, "The strictest value wins"); the effective policy
   // is worked out before any cut, so no cut loosens it.

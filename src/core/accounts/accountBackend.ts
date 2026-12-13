@@ -1,4 +1,5 @@
 import type { MachineLoginOutcome } from "@shared/accounts";
+import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
 import { REFRESH_TOKEN_LAPSED } from "@shared/credentialHealth";
 import type { BackendId, ProviderUnavailable } from "@shared/providers";
@@ -99,6 +100,8 @@ export type AccountLoginRequest = AccountRef & {
    * before (INF-838). Other providers ignore it.
    */
   enterpriseHost?: string;
+  /** Optional Gemini Enterprise / Mise settings passed when connecting an Antigravity account. */
+  antigravityEnterprise?: AntigravityEnterpriseConfig;
   /**
    * The account already exists and signs in again (`AccountVault.signIn`):
    * the login its store holds is the one the provider refused or that went

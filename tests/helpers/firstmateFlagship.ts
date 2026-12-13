@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { Card } from "@shared/cards";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
@@ -62,6 +63,10 @@ export type FlagshipAccount = {
   savedResets?: QuotaSavedResetsView;
   /** Its Use on, as the vault reads it (`limitedToSync`); absent is All projects. */
   useOn?: string[];
+  /** Gemini Enterprise / Google Cloud settings on an Antigravity account. */
+  antigravityEnterprise?: AntigravityEnterpriseConfig;
+  /** Plan tier reported by the backend (`planSync`). */
+  plan?: string;
 };
 
 /** Which runtime a Pi-bound spec was served on (the test runtimes carry a kind). */
@@ -87,6 +92,8 @@ export function setupWithFlagship(options: {
   }[];
   /** Serve Claude bindings on a fake Claude seat factory. */
   claudeSeat?: boolean;
+  /** Serve Gemini Enterprise Antigravity bindings on a fake Antigravity seat factory. */
+  antigravitySeat?: boolean;
   /** The fake Claude seat opens in a new session in place of this one, as for changed instructions. */
   claudeRenewedFrom?: string;
   /** A previous run's database: this setup is that app, restarted. */
@@ -192,6 +199,10 @@ export function setupWithFlagship(options: {
     cutOff: (accountId) => find(accountId)?.cutOff,
     accessSync: (accountId) => find(accountId)?.access,
     limitedToSync: (accountId) => find(accountId)?.useOn,
+    pinnedAccount: (providerId) =>
+      options.accounts.find((account) => account.providerId === providerId && account.enabled)?.id,
+    antigravityEnterprise: (accountId) => find(accountId)?.antigravityEnterprise,
+    planSync: (accountId) => find(accountId)?.plan,
     tryAgain: (accountId) => {
       tryAgains.push(accountId);
       const account = find(accountId);
@@ -201,7 +212,12 @@ export function setupWithFlagship(options: {
     },
     runtimeFor: async (accountId) => ({ kind: `runtime-${accountId}` }) as unknown as ModelRuntime,
     binding: (accountId) => ({
-      via: find(accountId)?.providerId === "anthropic-claude" ? "default-login" : "pi-runtime",
+      via:
+        find(accountId)?.providerId === "anthropic-claude"
+          ? "default-login"
+          : find(accountId)?.providerId === "google-antigravity"
+            ? "antigravity-login"
+            : "pi-runtime",
     }),
   };
   const flagshipOptions: FlagshipOptions = {
@@ -273,6 +289,21 @@ export function setupWithFlagship(options: {
                 session.sessionId = "claude-renewed";
                 session.renewal = { from: options.claudeRenewedFrom, changed: ["instructions"] };
               }
+              session.detach = vi.fn(async () => {});
+              sessions.push(session);
+              return session;
+            }),
+          }
+        : {}),
+      ...(options.antigravitySeat
+        ? {
+            antigravity: seatFactory("antigravity", async (spec) => {
+              specs.push(spec);
+              const session = fakeSession(
+                spec.model ?? { provider: "google-antigravity", id: "gemini-3-pro" },
+                "antigravity",
+              );
+              session.sessionId = "agy-enterprise-session";
               session.detach = vi.fn(async () => {});
               sessions.push(session);
               return session;

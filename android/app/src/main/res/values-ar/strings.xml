@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">ar</string>
     <string name="accountsAntigravityBusy">لا تزال هذه المحادثة تعمل على دورها الحالي.</string>
     <string name="accountsAntigravityEnded">انتهت محادثة Antigravity هذه.</string>
+    <string name="accountsAntigravityEnterpriseOnly">حسابات Antigravity الشخصية تشغّل أفراد الطاقم فقط. أعدّ Gemini Enterprise على مشروع Google Cloud لتشغيل نائب القبطان على Antigravity.</string>
     <string name="accountsAntigravityInstallFirst">ثبّت Antigravity CLI أولًا</string>
     <string name="accountsAntigravityInstallLink">ثبّت Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">الأسئلة الشائعة من Google</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">ليس الآن</string>
     <string name="accountsAntigravityOrchestrator">يعمل %1$s داخل Antigravity فقط، لذا لا يستطيع Infinitary تشغيله.</string>
     <string name="accountsAntigravityRepositorySkillsOff">أوقفت مؤسستك مهارات المشروع، وAntigravity يحمّل مهارات المشروع بنفسه، لذا لا يشغّل أي فرد طاقم على %1$s. ما زالت نماذج Claude ونماذج المزوّدين الآخرين تعمل.</string>
+    <string name="accountsAntigravitySeatNotIsolated">قدّم Antigravity على %1$s لنائب القبطان أدوات لم يمنحها له Infinitary، لذا أوقف Infinitary الدور. حدّث Antigravity ثم حاول مجددًا.</string>
     <string name="accountsAntigravitySignInGo">سجّل الدخول باستخدام Google</string>
     <string name="accountsAntigravitySignedOut">لم يُسجَّل الدخول إلى Antigravity على %1$s. سجّل الدخول إلى Antigravity، ثم ابدأ المهمة من جديد.</string>
     <string name="accountsAntigravitySpent">أنهت Google الدور لأن حصة خطتك في Antigravity قد نفدت.</string>
@@ -5950,6 +5952,22 @@
     <string name="settingsAddRepositoryNew">مستودع جديد</string>
     <string name="settingsAddRepositoryNext">ينضم المستودع الذي تضيفه هنا إلى %2$s، وتأخذ مهامه رمز المهام %1$s.</string>
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
+    <string name="settingsAntigravityEnterpriseCancel">إلغاء</string>
+    <string name="settingsAntigravityEnterpriseCommand">أمر Antigravity</string>
+    <string name="settingsAntigravityEnterpriseCredentials">ملف بيانات الاعتماد</string>
+    <string name="settingsAntigravityEnterpriseIntro">اربط Antigravity CLI بمشروع Google Cloud الخاص بك حتى يتمكّن من تشغيل نائب القبطان وأفراد الطاقم معًا. تبقى عمليات تسجيل الدخول الشخصية في Antigravity لأفراد الطاقم فقط.</string>
+    <string name="settingsAntigravityEnterpriseLocation">الموقع</string>
+    <string name="settingsAntigravityEnterpriseNeeded">أدخل مشروع Google Cloud أو اسم ملف تعريف أو مجلد عمل أو ملف بيانات اعتماد.</string>
+    <string name="settingsAntigravityEnterpriseProfile">اسم ملف التعريف (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">المجلد الرئيسي لملف التعريف</string>
+    <string name="settingsAntigravityEnterpriseProject">مشروع Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseRemove">إيقاف Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">حفظ</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise على Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise على Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">مجلد العمل (Mise)</string>
     <string name="settingsAppearanceCardFull">كامل</string>
     <string name="settingsAppearanceCardMaximized">مكبّر</string>
     <string name="settingsAppearanceCardSize">حجم البطاقة الافتراضي</string>
@@ -8250,6 +8268,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">يعمل نائب القبطان على هذا الحساب</string>
     <string name="settingsSubscriptionsHeading">اشتراكات الذكاء الاصطناعي</string>
     <string name="settingsSubscriptionsKindSubscription">اشتراك</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">شغّل نائب القبطان والطاقم على مشروع Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">التحقق من نماذج جديدة</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">لا يستهلك من الرصيد</string>
     <string name="settingsSubscriptionsMenuDisconnect">قطع الاتصال</string>

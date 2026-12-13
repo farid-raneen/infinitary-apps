@@ -20896,6 +20896,17 @@ ${events}` : prompt;
     one: "computer"
   };
   const ANTIGRAVITY_PROVIDER_ID = "google-antigravity";
+  const ANTIGRAVITY_ENTERPRISE_NAME_MAX = 128;
+  const ANTIGRAVITY_ENTERPRISE_PATH_MAX = 4096;
+  const antigravityEnterpriseSchema = strictObject({
+    project: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
+    location: string().trim().min(1).max(64).optional(),
+    credentialsPath: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+    profileHome: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+    profile: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
+    workDir: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+    command: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional()
+  });
   const ANTIGRAVITY_TERMS_URL = "https://antigravity.google/terms";
   const ANTIGRAVITY_FAQ_URL = "https://antigravity.google/docs/faq";
   const ANTIGRAVITY_TERMS_REPLY_URL = "https://github.com/google-antigravity/antigravity-cli/issues/2065";
@@ -24425,6 +24436,12 @@ ${events}` : prompt;
      * (docs/antigravity-client.md). Absent for other accounts.
      */
     antigravityLogin: _enum(["own-folder", "terminal"]).optional(),
+    /**
+     * Gemini Enterprise / Google Cloud settings saved on an Antigravity account
+     * (docs/antigravity-client.md, "Gemini Enterprise"). Absent for personal
+     * consumer Antigravity sign-ins and for other providers.
+     */
+    antigravityEnterprise: antigravityEnterpriseSchema.optional(),
     /**
      * Retired (`account-use-on`): a Claude subscription's plan kind, which a
      * side built before Use on may still send. Nothing reads it, and nothing

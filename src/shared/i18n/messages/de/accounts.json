@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "Diese Unterhaltung arbeitet noch an ihrem aktuellen Durchgang.",
   "accountsAntigravityEnded": "Diese Antigravity-Unterhaltung ist beendet.",
+  "accountsAntigravityEnterpriseOnly": "Persönliche Antigravity-Konten führen nur Crewmitglieder aus. Richte Gemini Enterprise mit einem Google-Cloud-Projekt ein, um deinen ersten Offizier über Antigravity auszuführen.",
   "accountsAntigravityInstallFirst": "zuerst Antigravity CLI installieren",
   "accountsAntigravityInstallLink": "Antigravity CLI installieren",
   "accountsAntigravityLinkFaq": "Googles FAQ",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "Nicht jetzt",
   "accountsAntigravityOrchestrator": "{model} funktioniert nur in Antigravity, daher kann Infinitary es nicht ausführen.",
   "accountsAntigravityRepositorySkillsOff": "Deine Organisation hat Projekt-Skills ausgeschaltet, und Antigravity lädt die Skills eines Projekts selbst, deshalb startet es auf {here} kein Crewmitglied. Claude-Modelle und die Modelle der anderen Anbieter laufen weiter.",
+  "accountsAntigravitySeatNotIsolated": "Antigravity auf {here} hat deinem ersten Offizier Werkzeuge angeboten, die Infinitary nicht freigegeben hat, daher hat Infinitary den Zug gestoppt. Aktualisiere Antigravity und versuche es erneut.",
   "accountsAntigravitySignInGo": "Mit Google anmelden",
   "accountsAntigravitySignedOut": "Antigravity ist auf {here} nicht angemeldet. Melde dich bei Antigravity an und starte die Aufgabe dann neu.",
   "accountsAntigravitySpent": "Google hat den Durchgang beendet, weil das Kontingent deines Tarifs für Antigravity aufgebraucht ist.",

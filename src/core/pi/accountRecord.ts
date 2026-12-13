@@ -1,4 +1,5 @@
 import type { CredentialKind } from "@shared/accounts";
+import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import { CUT_OFF_CLASSES, type CutOffClass } from "@shared/authFailure";
 import type { AccountBudget } from "@shared/budget";
 import type { CredentialStamp } from "../accounts/credentialHealth";
@@ -85,6 +86,12 @@ export type AccountRecord = {
    * parse is none. Absent is none, as on an older row.
    */
   budget?: AccountBudget;
+  /**
+   * Gemini Enterprise / Google Cloud settings saved for an Antigravity account
+   * (docs/antigravity-client.md, "Gemini Enterprise"). Non-secret metadata only;
+   * absent on a personal consumer Antigravity account and on older rows.
+   */
+  antigravityEnterprise?: AntigravityEnterpriseConfig;
 };
 
 /** A saved allowance wait (`AccountRecord.quotaWait`). */

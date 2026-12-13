@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-gemini-enterprise",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Gemini Enterprise accounts on Antigravity can run your first mate",
+      "body": "When your Antigravity CLI is signed in to a Gemini Enterprise project, open the Antigravity row's menu in Settings → Intelligence and choose Gemini Enterprise to connect your project, profile or working folder. Once saved, your first mate can run on Antigravity's Gemini models alongside your crewmates, while personal Antigravity sign-ins remain for crewmates only.",
+      "noPicture": "Settings draws the Antigravity row and the first mate model picker as before; Gemini Enterprise opens a settings sheet under the row from its menu.",
+      "noDocsSite": "The subscriptions page continues to describe personal Antigravity sign-ins, which remain crewmates only by default; Gemini Enterprise project fields are explained directly in the row's Gemini Enterprise sheet.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

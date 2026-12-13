@@ -1,3 +1,4 @@
+import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import type { ModelRuntime } from "../pi/types";
@@ -20,6 +21,8 @@ type FakeAccount = {
   /** Simulates a non-Pi store (the Claude backend, phase 7). */
   via?: string;
   keepGoingOnCredits?: boolean;
+  antigravityEnterprise?: AntigravityEnterpriseConfig;
+  plan?: string;
 };
 
 const baseRuntime = { kind: "base" } as unknown as ModelRuntime;
@@ -40,6 +43,9 @@ function vaultOf(accounts: FakeAccount[]): FlagshipVaultView & { runtimes: strin
     withheldDetail: () => undefined,
     keepsGoingOnCredits: (accountId) =>
       accounts.find((entry) => entry.id === accountId)?.keepGoingOnCredits === true,
+    antigravityEnterprise: (accountId) =>
+      accounts.find((entry) => entry.id === accountId)?.antigravityEnterprise,
+    planSync: (accountId) => accounts.find((entry) => entry.id === accountId)?.plan,
     cutOff: (accountId) => accounts.find((entry) => entry.id === accountId)?.cutOff,
     tryAgain: () => false,
     runtimeFor: async (accountId) => {
@@ -684,6 +690,40 @@ describe("an Antigravity account never seats the Firstmate", () => {
         "Antigravity accounts cannot run your first mate.",
       );
     }
+  });
+
+  it("seats a Gemini Enterprise / Google Cloud-backed Antigravity account and vetoes a live consumer tier", async () => {
+    for (const via of ["antigravity-login", "antigravity-folder"] as const) {
+      const enterprise = flagshipOver([
+        antigravity({
+          via,
+          label: "Work Enterprise",
+          antigravityEnterprise: {
+            project: "gemini-enterprise-subscription",
+            profile: "raneen",
+          },
+        }),
+      ]);
+      expect(enterprise.isEligible("acct_google")).toBe(true);
+      expect(enterprise.servesFirstmate("google-antigravity")).toBe(true);
+      expect(enterprise.ineligibilityReason("acct_google")).toBeUndefined();
+      await expect(enterprise.resolveBinding("google-antigravity")).resolves.toEqual({
+        backend: "antigravity",
+        accountId: "acct_google",
+      });
+    }
+
+    const vetoed = flagshipOver([
+      antigravity({
+        antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+        plan: "Google AI Pro",
+      }),
+    ]);
+    expect(vetoed.isEligible("acct_google")).toBe(false);
+    expect(vetoed.servesFirstmate("google-antigravity")).toBe(false);
+    expect(vetoed.ineligibilityReason("acct_google")).toBe(
+      "Antigravity accounts cannot run your first mate.",
+    );
   });
 });
 

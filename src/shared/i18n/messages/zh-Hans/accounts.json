@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "这个对话仍在处理当前这一轮。",
   "accountsAntigravityEnded": "这个 Antigravity 对话已结束。",
+  "accountsAntigravityEnterpriseOnly": "个人 Antigravity 账号仅运行船员。请在 Google Cloud 项目上配置 Gemini Enterprise，以便在 Antigravity 上运行大副。",
   "accountsAntigravityInstallFirst": "请先安装 Antigravity CLI",
   "accountsAntigravityInstallLink": "安装 Antigravity CLI",
   "accountsAntigravityLinkFaq": "Google 常见问题",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "暂不",
   "accountsAntigravityOrchestrator": "{model} 只能在 Antigravity 内使用，因此 Infinitary 无法运行它。",
   "accountsAntigravityRepositorySkillsOff": "你的组织关闭了项目技能，而 Antigravity 会自行加载项目的技能，所以它不会在 {here} 上启动船员。Claude 模型和其他提供商的模型仍会运行。",
+  "accountsAntigravitySeatNotIsolated": "{here} 上的 Antigravity 向大副提供了并非由 Infinitary 授予的工具，因此 Infinitary 已停止本轮运行。请更新 Antigravity 后重试。",
   "accountsAntigravitySignInGo": "使用 Google 登录",
   "accountsAntigravitySignedOut": "{here} 上未登录 Antigravity。请登录 Antigravity，然后重新开始任务。",
   "accountsAntigravitySpent": "你的套餐中 Antigravity 的额度已用完，Google 结束了本轮。",

@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "Esta conversa ainda está trabalhando no turno atual.",
   "accountsAntigravityEnded": "Esta conversa do Antigravity terminou.",
+  "accountsAntigravityEnterpriseOnly": "Contas pessoais do Antigravity executam só os tripulantes. Configure o Gemini Enterprise em um projeto do Google Cloud para executar seu imediato no Antigravity.",
   "accountsAntigravityInstallFirst": "instale o Antigravity CLI primeiro",
   "accountsAntigravityInstallLink": "Instalar o Antigravity CLI",
   "accountsAntigravityLinkFaq": "Perguntas frequentes do Google",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "Agora não",
   "accountsAntigravityOrchestrator": "O {model} funciona só dentro do Antigravity, então o Infinitary não pode executá-lo.",
   "accountsAntigravityRepositorySkillsOff": "Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então ele não inicia nenhum tripulante em {here}. Os modelos do Claude e os dos outros provedores continuam funcionando.",
+  "accountsAntigravitySeatNotIsolated": "O Antigravity em {here} ofereceu ao seu imediato ferramentas que o Infinitary não concedeu, então o Infinitary interrompeu a vez. Atualize o Antigravity e tente novamente.",
   "accountsAntigravitySignInGo": "Fazer login com o Google",
   "accountsAntigravitySignedOut": "O Antigravity não tem login feito em {here}. Faça login no Antigravity e inicie a tarefa de novo.",
   "accountsAntigravitySpent": "O Google encerrou o turno porque a cota do seu plano para o Antigravity acabou.",

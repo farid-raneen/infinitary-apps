@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">es</string>
     <string name="accountsAntigravityBusy">Esta conversación todavía está trabajando en su turno actual.</string>
     <string name="accountsAntigravityEnded">Esta conversación de Antigravity terminó.</string>
+    <string name="accountsAntigravityEnterpriseOnly">Las cuentas personales de Antigravity solo ejecutan a los tripulantes. Configura Gemini Enterprise en un proyecto de Google Cloud para ejecutar a tu primer oficial en Antigravity.</string>
     <string name="accountsAntigravityInstallFirst">primero instala Antigravity CLI</string>
     <string name="accountsAntigravityInstallLink">Instalar Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">Preguntas frecuentes de Google</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">Ahora no</string>
     <string name="accountsAntigravityOrchestrator">%1$s solo funciona dentro de Antigravity, así que Infinitary no puede ejecutarlo.</string>
     <string name="accountsAntigravityRepositorySkillsOff">Tu organización desactivó las habilidades del proyecto, y Antigravity carga por sí mismo las habilidades de un proyecto, así que no inicia ningún tripulante en %1$s. Los modelos de Claude y los de los demás proveedores siguen funcionando.</string>
+    <string name="accountsAntigravitySeatNotIsolated">El Antigravity de %1$s ofreció a tu primer oficial herramientas que Infinitary no le dio, así que Infinitary detuvo el turno. Actualiza Antigravity y vuelve a intentarlo.</string>
     <string name="accountsAntigravitySignInGo">Iniciar sesión con Google</string>
     <string name="accountsAntigravitySignedOut">Antigravity no tiene la sesión iniciada en %1$s. Inicia sesión en Antigravity y vuelve a iniciar la tarea.</string>
     <string name="accountsAntigravitySpent">Google terminó el turno porque se agotó la cuota de tu plan para Antigravity.</string>
@@ -5365,6 +5367,22 @@
     <string name="settingsAddRepositoryNew">Nuevo repositorio</string>
     <string name="settingsAddRepositoryNext">Un repositorio agregado aquí se une a %2$s, y sus tareas llevan la clave de tareas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Agregar un repositorio</string>
+    <string name="settingsAntigravityEnterpriseCancel">Cancelar</string>
+    <string name="settingsAntigravityEnterpriseCommand">Comando de Antigravity</string>
+    <string name="settingsAntigravityEnterpriseCredentials">Archivo de credenciales</string>
+    <string name="settingsAntigravityEnterpriseIntro">Conecta Antigravity CLI con tu proyecto de Google Cloud para que pueda ejecutar tanto a tu primer oficial como a tu tripulación. Los inicios de sesión personales de Antigravity siguen siendo solo para tripulantes.</string>
+    <string name="settingsAntigravityEnterpriseLocation">Ubicación</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Introduce un proyecto de Google Cloud, un perfil, una carpeta de trabajo o un archivo de credenciales.</string>
+    <string name="settingsAntigravityEnterpriseProfile">Nombre del perfil (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">Carpeta de inicio del perfil</string>
+    <string name="settingsAntigravityEnterpriseProject">Proyecto de Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseRemove">Desactivar Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">Guardar</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise en Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise en Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">Carpeta de trabajo (Mise)</string>
     <string name="settingsAppearanceCardFull">Completa</string>
     <string name="settingsAppearanceCardMaximized">Maximizada</string>
     <string name="settingsAppearanceCardSize">Tamaño predeterminado de las tarjetas</string>
@@ -7539,6 +7557,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Tu primer oficial funciona con esta cuenta</string>
     <string name="settingsSubscriptionsHeading">Suscripciones de IA</string>
     <string name="settingsSubscriptionsKindSubscription">suscripción</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Ejecuta a tu primer oficial y a la tripulación en un proyecto de Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Buscar modelos nuevos</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">No usa asignación</string>
     <string name="settingsSubscriptionsMenuDisconnect">Desconectar</string>

@@ -126,6 +126,12 @@ export type ModelSlotsOptions = {
    * account may announce.
    */
   canAnnounce?: (accountId: string) => boolean;
+  /**
+   * Whether a provider currently answers the First Mate: defaults to
+   * `providerServesRole(providerId, "firstmate")`, and widens to include
+   * Antigravity when an enabled Gemini Enterprise account is signed in.
+   */
+  servesFirstmate?: (providerId: string) => boolean;
   /** The clock an arrival's "new" mark is stamped and aged on. */
   now?: () => number;
 };
@@ -204,9 +210,10 @@ export class ModelSlots {
    * subscription from the first mate, such as an OpenRouter key with none.
    */
   firstmateRoutable(available: PiModelRef[]): ReturnType<ModelSlots["routable"]> {
-    return this.routable(
-      available.filter((model) => providerServesRole(model.provider, "firstmate")),
-    );
+    const serves =
+      this.options.servesFirstmate ??
+      ((providerId: string) => providerServesRole(providerId, "firstmate"));
+    return this.routable(available.filter((model) => serves(model.provider)));
   }
 
   /**

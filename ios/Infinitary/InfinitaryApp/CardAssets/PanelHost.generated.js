@@ -6805,6 +6805,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This Antigravity conversation has ended.`;
   }
+  function accountsAntigravityEnterpriseOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حسابات Antigravity الشخصية تشغّل أفراد الطاقم فقط. أعدّ Gemini Enterprise على مشروع Google Cloud لتشغيل نائب القبطان على Antigravity.`;
+      case "de":
+        return `Persönliche Antigravity-Konten führen nur Crewmitglieder aus. Richte Gemini Enterprise mit einem Google-Cloud-Projekt ein, um deinen ersten Offizier über Antigravity auszuführen.`;
+      case "es":
+        return `Las cuentas personales de Antigravity solo ejecutan a los tripulantes. Configura Gemini Enterprise en un proyecto de Google Cloud para ejecutar a tu primer oficial en Antigravity.`;
+      case "fr":
+        return `Les comptes Antigravity personnels ne font tourner que les équipiers. Configurez Gemini Enterprise sur un projet Google Cloud pour faire tourner votre second sur Antigravity.`;
+      case "ja":
+        return `個人用の Antigravity アカウントは乗組員だけを動かします。Antigravity で一等航海士を動かすには Google Cloud プロジェクトの Gemini Enterprise を設定してください。`;
+      case "ko":
+        return `개인 Antigravity 계정은 선원만 실행해요. Antigravity에서 일등항해사를 실행하려면 Google Cloud 프로젝트의 Gemini Enterprise를 설정하세요.`;
+      case "pt-BR":
+        return `Contas pessoais do Antigravity executam só os tripulantes. Configure o Gemini Enterprise em um projeto do Google Cloud para executar seu imediato no Antigravity.`;
+      case "ru":
+        return `Личные аккаунты Antigravity запускают только членов экипажа. Настройте Gemini Enterprise в проекте Google Cloud, чтобы запускать старпома через Antigravity.`;
+      case "vi":
+        return `Tài khoản Antigravity cá nhân chỉ chạy các thủy thủ. Hãy thiết lập Gemini Enterprise trên dự án Google Cloud để chạy thuyền phó trên Antigravity.`;
+      case "zh-Hans":
+        return `个人 Antigravity 账号仅运行船员。请在 Google Cloud 项目上配置 Gemini Enterprise，以便在 Antigravity 上运行大副。`;
+      case "zh-Hant":
+        return `個人 Antigravity 帳號僅執行船員。請在 Google Cloud 專案上設定 Gemini Enterprise，以便在 Antigravity 上執行大副。`;
+      case "en-XA":
+        return `[Þéŕšöñáļ Åñţîĝŕáṽîţý áççöûñţš ŕûñ çŕéŵɱáţéš öñļý. Šéţ ûþ Ĝéɱîñî Éñţéŕþŕîšé öñ á Ĝööĝļé Çļöûð þŕöĵéçţ ţö ŕûñ ýöûŕ ƒîŕšţ ɱáţé öñ Åñţîĝŕáṽîţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Personal Antigravity accounts run crewmates only. Set up Gemini Enterprise on a Google Cloud project to run your first mate on Antigravity.‬`;
+    }
+    return `Personal Antigravity accounts run crewmates only. Set up Gemini Enterprise on a Google Cloud project to run your first mate on Antigravity.`;
+  }
   function accountsAntigravityInstallFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -7648,6 +7679,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on ‬${here}‮. Claude models and the other providers' models still run.‬`;
     }
     return `Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on ${here}. Claude models and the other providers' models still run.`;
+  }
+  function accountsAntigravitySeatNotIsolated(input2) {
+    const here = input2.here;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قدّم Antigravity على ${here} لنائب القبطان أدوات لم يمنحها له Infinitary، لذا أوقف Infinitary الدور. حدّث Antigravity ثم حاول مجددًا.`;
+      case "de":
+        return `Antigravity auf ${here} hat deinem ersten Offizier Werkzeuge angeboten, die Infinitary nicht freigegeben hat, daher hat Infinitary den Zug gestoppt. Aktualisiere Antigravity und versuche es erneut.`;
+      case "es":
+        return `El Antigravity de ${here} ofreció a tu primer oficial herramientas que Infinitary no le dio, así que Infinitary detuvo el turno. Actualiza Antigravity y vuelve a intentarlo.`;
+      case "fr":
+        return `L’Antigravity de ${here} a proposé à votre second des outils qu’Infinitary ne lui avait pas confiés, si bien qu’Infinitary a arrêté le tour. Mettez Antigravity à jour, puis réessayez.`;
+      case "ja":
+        return `${here} の Antigravity が Infinitary の渡していないツールを一等航海士に提供したため、Infinitary はターンを止めました。Antigravity を更新してからやり直してください。`;
+      case "ko":
+        return `${here}의 Antigravity가 Infinitary가 주지 않은 도구를 일등항해사에게 제공해서 Infinitary가 차례를 멈췄어요. Antigravity를 업데이트한 뒤 다시 시도하세요.`;
+      case "pt-BR":
+        return `O Antigravity em ${here} ofereceu ao seu imediato ferramentas que o Infinitary não concedeu, então o Infinitary interrompeu a vez. Atualize o Antigravity e tente novamente.`;
+      case "ru":
+        return `Antigravity на ${here} предложил старпому инструменты, которые Infinitary ему не передавал, поэтому Infinitary остановил ход. Обновите Antigravity и попробуйте снова.`;
+      case "vi":
+        return `Antigravity trên ${here} đã cung cấp cho thuyền phó các công cụ mà Infinitary không cấp, nên Infinitary đã dừng lượt này. Hãy cập nhật Antigravity rồi thử lại.`;
+      case "zh-Hans":
+        return `${here} 上的 Antigravity 向大副提供了并非由 Infinitary 授予的工具，因此 Infinitary 已停止本轮运行。请更新 Antigravity 后重试。`;
+      case "zh-Hant":
+        return `${here} 上的 Antigravity 向大副提供了並非由 Infinitary 授予的工具，因此 Infinitary 已停止本輪執行。請更新 Antigravity 後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé Åñţîĝŕáṽîţý öñ ${here} öƒƒéŕéð ýöûŕ ƒîŕšţ ɱáţé ţööļš Îñƒîñîţáŕý ðîð ñöţ ĝîṽé îţ, šö Îñƒîñîţáŕý šţöþþéð ţĥé ţûŕñ. Ûþðáţé Åñţîĝŕáṽîţý, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Antigravity on ‬${here}‮ offered your first mate tools Infinitary did not give it, so Infinitary stopped the turn. Update Antigravity, then try again.‬`;
+    }
+    return `The Antigravity on ${here} offered your first mate tools Infinitary did not give it, so Infinitary stopped the turn. Update Antigravity, then try again.`;
   }
   function accountsAntigravitySignInGo() {
     switch (currentLanguage()) {
@@ -118833,6 +118896,503 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a repository`;
   }
+  function settingsAntigravityEnterpriseCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отмена`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function settingsAntigravityEnterpriseCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أمر Antigravity`;
+      case "de":
+        return `Antigravity-Befehl`;
+      case "es":
+        return `Comando de Antigravity`;
+      case "fr":
+        return `Commande Antigravity`;
+      case "ja":
+        return `Antigravity コマンド`;
+      case "ko":
+        return `Antigravity 명령어`;
+      case "pt-BR":
+        return `Comando do Antigravity`;
+      case "ru":
+        return `Команда Antigravity`;
+      case "vi":
+        return `Lệnh Antigravity`;
+      case "zh-Hans":
+        return `Antigravity 命令`;
+      case "zh-Hant":
+        return `Antigravity 指令`;
+      case "en-XA":
+        return `[Åñţîĝŕáṽîţý çöɱɱáñð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Antigravity command‬`;
+    }
+    return `Antigravity command`;
+  }
+  function settingsAntigravityEnterpriseCredentials() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف بيانات الاعتماد`;
+      case "de":
+        return `Anmeldedatei`;
+      case "es":
+        return `Archivo de credenciales`;
+      case "fr":
+        return `Fichier d’identifiants`;
+      case "ja":
+        return `認証情報ファイル`;
+      case "ko":
+        return `자격 증명 파일`;
+      case "pt-BR":
+        return `Arquivo de credenciais`;
+      case "ru":
+        return `Файл учётных данных`;
+      case "vi":
+        return `Tệp thông tin xác thực`;
+      case "zh-Hans":
+        return `凭据文件`;
+      case "zh-Hant":
+        return `憑證檔案`;
+      case "en-XA":
+        return `[Çŕéðéñţîáļš ƒîļé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Credentials file‬`;
+    }
+    return `Credentials file`;
+  }
+  function settingsAntigravityEnterpriseIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اربط Antigravity CLI بمشروع Google Cloud الخاص بك حتى يتمكّن من تشغيل نائب القبطان وأفراد الطاقم معًا. تبقى عمليات تسجيل الدخول الشخصية في Antigravity لأفراد الطاقم فقط.`;
+      case "de":
+        return `Verbinde Antigravity CLI mit deinem Google-Cloud-Projekt, damit es sowohl deinen ersten Offizier als auch deine Crew ausführen kann. Persönliche Antigravity-Anmeldungen bleiben nur für Crewmitglieder.`;
+      case "es":
+        return `Conecta Antigravity CLI con tu proyecto de Google Cloud para que pueda ejecutar tanto a tu primer oficial como a tu tripulación. Los inicios de sesión personales de Antigravity siguen siendo solo para tripulantes.`;
+      case "fr":
+        return `Reliez Antigravity CLI à votre projet Google Cloud pour faire tourner votre second ainsi que votre équipage. Les connexions Antigravity personnelles restent réservées aux équipiers.`;
+      case "ja":
+        return `Antigravity CLI を Google Cloud プロジェクトに接続すると、乗組員だけでなく一等航海士も動かせるようになります。個人用の Antigravity サインインは引き続き乗組員専用です。`;
+      case "ko":
+        return `Antigravity CLI를 Google Cloud 프로젝트에 연결하면 선원뿐 아니라 일등항해사도 함께 실행할 수 있어요. 개인 Antigravity 로그인은 계속 선원 전용으로 유지돼요.`;
+      case "pt-BR":
+        return `Conecte o Antigravity CLI ao seu projeto do Google Cloud para executar seu imediato além da tripulação. Contas pessoais do Antigravity continuam exclusivas para tripulantes.`;
+      case "ru":
+        return `Подключите Antigravity CLI к проекту Google Cloud, чтобы он мог запускать и старпома, и экипаж. Личный вход в Antigravity остаётся только для членов экипажа.`;
+      case "vi":
+        return `Kết nối Antigravity CLI với dự án Google Cloud của bạn để chạy cả thuyền phó lẫn đội ngũ thủy thủ. Tài khoản Antigravity cá nhân vẫn chỉ dành cho thủy thủ.`;
+      case "zh-Hans":
+        return `将 Antigravity CLI 连接到你的 Google Cloud 项目，使其既能运行船员也能运行大副。个人 Antigravity 登录仍仅用于船员。`;
+      case "zh-Hant":
+        return `將 Antigravity CLI 連接到你的 Google Cloud 專案，使其既能執行船員也能執行大副。個人 Antigravity 登入仍僅供船員使用。`;
+      case "en-XA":
+        return `[Çöññéçţ Åñţîĝŕáṽîţý ÇĻÎ ţö ýöûŕ Ĝööĝļé Çļöûð þŕöĵéçţ šö îţ çáñ ŕûñ ýöûŕ ƒîŕšţ ɱáţé áš ŵéļļ áš ýöûŕ çŕéŵ. Þéŕšöñáļ Åñţîĝŕáṽîţý šîĝñ-îñš šţáý ƒöŕ çŕéŵɱáţéš öñļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Connect Antigravity CLI to your Google Cloud project so it can run your first mate as well as your crew. Personal Antigravity sign-ins stay for crewmates only.‬`;
+    }
+    return `Connect Antigravity CLI to your Google Cloud project so it can run your first mate as well as your crew. Personal Antigravity sign-ins stay for crewmates only.`;
+  }
+  function settingsAntigravityEnterpriseLocation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموقع`;
+      case "de":
+        return `Standort`;
+      case "es":
+        return `Ubicación`;
+      case "fr":
+        return `Région`;
+      case "ja":
+        return `ロケーション`;
+      case "ko":
+        return `위치`;
+      case "pt-BR":
+        return `Localização`;
+      case "ru":
+        return `Регион`;
+      case "vi":
+        return `Vị trí`;
+      case "zh-Hans":
+        return `区域`;
+      case "zh-Hant":
+        return `區域`;
+      case "en-XA":
+        return `[Ļöçáţîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Location‬`;
+    }
+    return `Location`;
+  }
+  function settingsAntigravityEnterpriseNeeded() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل مشروع Google Cloud أو اسم ملف تعريف أو مجلد عمل أو ملف بيانات اعتماد.`;
+      case "de":
+        return `Gib ein Google-Cloud-Projekt, ein Profil, einen Arbeitsordner oder eine Anmeldedatei ein.`;
+      case "es":
+        return `Introduce un proyecto de Google Cloud, un perfil, una carpeta de trabajo o un archivo de credenciales.`;
+      case "fr":
+        return `Saisissez un projet Google Cloud, un profil, un dossier de travail ou un fichier d’identifiants.`;
+      case "ja":
+        return `Google Cloud プロジェクト、プロファイル、作業フォルダ、または認証情報ファイルを入力してください。`;
+      case "ko":
+        return `Google Cloud 프로젝트, 프로필, 작업 폴더 또는 자격 증명 파일을 입력하세요.`;
+      case "pt-BR":
+        return `Informe um projeto do Google Cloud, perfil, pasta de trabalho ou arquivo de credenciais.`;
+      case "ru":
+        return `Укажите проект Google Cloud, профиль, рабочую папку или файл учётных данных.`;
+      case "vi":
+        return `Hãy nhập dự án Google Cloud, hồ sơ, thư mục làm việc hoặc tệp thông tin xác thực.`;
+      case "zh-Hans":
+        return `请输入 Google Cloud 项目、配置文件名称、工作目录或凭据文件。`;
+      case "zh-Hant":
+        return `請輸入 Google Cloud 專案、設定檔名稱、工作資料夾或憑證檔案。`;
+      case "en-XA":
+        return `[Éñţéŕ á Ĝööĝļé Çļöûð þŕöĵéçţ, þŕöƒîļé, ŵöŕķîñĝ ƒöļðéŕ öŕ çŕéðéñţîáļš ƒîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter a Google Cloud project, profile, working folder or credentials file.‬`;
+    }
+    return `Enter a Google Cloud project, profile, working folder or credentials file.`;
+  }
+  function settingsAntigravityEnterpriseProfile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم ملف التعريف (AGY_PROFILE)`;
+      case "de":
+        return `Profilname (AGY_PROFILE)`;
+      case "es":
+        return `Nombre del perfil (AGY_PROFILE)`;
+      case "fr":
+        return `Nom du profil (AGY_PROFILE)`;
+      case "ja":
+        return `プロファイル名 (AGY_PROFILE)`;
+      case "ko":
+        return `프로필 이름 (AGY_PROFILE)`;
+      case "pt-BR":
+        return `Nome do perfil (AGY_PROFILE)`;
+      case "ru":
+        return `Имя профиля (AGY_PROFILE)`;
+      case "vi":
+        return `Tên hồ sơ (AGY_PROFILE)`;
+      case "zh-Hans":
+        return `配置文件名称 (AGY_PROFILE)`;
+      case "zh-Hant":
+        return `設定檔名稱 (AGY_PROFILE)`;
+      case "en-XA":
+        return `[Þŕöƒîļé ñáɱé (ÅĜÝ_ÞŔÖƑÎĻÉ) ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Profile name (AGY_PROFILE)‬`;
+    }
+    return `Profile name (AGY_PROFILE)`;
+  }
+  function settingsAntigravityEnterpriseProfileHome() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المجلد الرئيسي لملف التعريف`;
+      case "de":
+        return `Profil-Home-Ordner`;
+      case "es":
+        return `Carpeta de inicio del perfil`;
+      case "fr":
+        return `Dossier personnel du profil`;
+      case "ja":
+        return `プロファイルのホームフォルダ`;
+      case "ko":
+        return `프로필 홈 폴더`;
+      case "pt-BR":
+        return `Pasta inicial do perfil`;
+      case "ru":
+        return `Домашняя папка профиля`;
+      case "vi":
+        return `Thư mục gốc của hồ sơ`;
+      case "zh-Hans":
+        return `配置文件主目录`;
+      case "zh-Hant":
+        return `設定檔主資料夾`;
+      case "en-XA":
+        return `[Þŕöƒîļé ĥöɱé ƒöļðéŕ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Profile home folder‬`;
+    }
+    return `Profile home folder`;
+  }
+  function settingsAntigravityEnterpriseProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشروع Google Cloud`;
+      case "de":
+        return `Google-Cloud-Projekt`;
+      case "es":
+        return `Proyecto de Google Cloud`;
+      case "fr":
+        return `Projet Google Cloud`;
+      case "ja":
+        return `Google Cloud プロジェクト`;
+      case "ko":
+        return `Google Cloud 프로젝트`;
+      case "pt-BR":
+        return `Projeto do Google Cloud`;
+      case "ru":
+        return `Проект Google Cloud`;
+      case "vi":
+        return `Dự án Google Cloud`;
+      case "zh-Hans":
+        return `Google Cloud 项目`;
+      case "zh-Hant":
+        return `Google Cloud 專案`;
+      case "en-XA":
+        return `[Ĝööĝļé Çļöûð þŕöĵéçţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google Cloud project‬`;
+    }
+    return `Google Cloud project`;
+  }
+  function settingsAntigravityEnterpriseRemove() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف Gemini Enterprise`;
+      case "de":
+        return `Gemini Enterprise ausschalten`;
+      case "es":
+        return `Desactivar Gemini Enterprise`;
+      case "fr":
+        return `Désactiver Gemini Enterprise`;
+      case "ja":
+        return `Gemini Enterprise をオフにする`;
+      case "ko":
+        return `Gemini Enterprise 끄기`;
+      case "pt-BR":
+        return `Desativar Gemini Enterprise`;
+      case "ru":
+        return `Отключить Gemini Enterprise`;
+      case "vi":
+        return `Tắt Gemini Enterprise`;
+      case "zh-Hans":
+        return `关闭 Gemini Enterprise`;
+      case "zh-Hant":
+        return `關閉 Gemini Enterprise`;
+      case "en-XA":
+        return `[Ţûŕñ öƒƒ Ĝéɱîñî Éñţéŕþŕîšé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn off Gemini Enterprise‬`;
+    }
+    return `Turn off Gemini Enterprise`;
+  }
+  function settingsAntigravityEnterpriseSave() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حفظ`;
+      case "de":
+        return `Speichern`;
+      case "es":
+        return `Guardar`;
+      case "fr":
+        return `Enregistrer`;
+      case "ja":
+        return `保存`;
+      case "ko":
+        return `저장`;
+      case "pt-BR":
+        return `Salvar`;
+      case "ru":
+        return `Сохранить`;
+      case "vi":
+        return `Lưu`;
+      case "zh-Hans":
+        return `保存`;
+      case "zh-Hant":
+        return `儲存`;
+      case "en-XA":
+        return `[Šáṽé ~~]`;
+      case "ar-XB":
+        return `‮Save‬`;
+    }
+    return `Save`;
+  }
+  function settingsAntigravityEnterpriseTag() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `GEMINI ENTERPRISE`;
+      case "de":
+        return `GEMINI ENTERPRISE`;
+      case "es":
+        return `GEMINI ENTERPRISE`;
+      case "fr":
+        return `GEMINI ENTERPRISE`;
+      case "ja":
+        return `GEMINI ENTERPRISE`;
+      case "ko":
+        return `GEMINI ENTERPRISE`;
+      case "pt-BR":
+        return `GEMINI ENTERPRISE`;
+      case "ru":
+        return `GEMINI ENTERPRISE`;
+      case "vi":
+        return `GEMINI ENTERPRISE`;
+      case "zh-Hans":
+        return `GEMINI ENTERPRISE`;
+      case "zh-Hant":
+        return `GEMINI ENTERPRISE`;
+      case "en-XA":
+        return `[ĜÉṀÎÑÎ ÉÑŢÉŔÞŔÎŠÉ ~~~~~~]`;
+      case "ar-XB":
+        return `‮GEMINI ENTERPRISE‬`;
+    }
+    return `GEMINI ENTERPRISE`;
+  }
+  function settingsAntigravityEnterpriseTagWords(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `Gemini Enterprise على Google Cloud (${project})`;
+      case "de":
+        return `Gemini Enterprise auf Google Cloud (${project})`;
+      case "es":
+        return `Gemini Enterprise en Google Cloud (${project})`;
+      case "fr":
+        return `Gemini Enterprise sur Google Cloud (${project})`;
+      case "ja":
+        return `Google Cloud の Gemini Enterprise (${project})`;
+      case "ko":
+        return `Google Cloud의 Gemini Enterprise (${project})`;
+      case "pt-BR":
+        return `Gemini Enterprise no Google Cloud (${project})`;
+      case "ru":
+        return `Gemini Enterprise в Google Cloud (${project})`;
+      case "vi":
+        return `Gemini Enterprise trên Google Cloud (${project})`;
+      case "zh-Hans":
+        return `Google Cloud 上的 Gemini Enterprise (${project})`;
+      case "zh-Hant":
+        return `Google Cloud 上的 Gemini Enterprise (${project})`;
+      case "en-XA":
+        return `[Ĝéɱîñî Éñţéŕþŕîšé öñ Ĝööĝļé Çļöûð (${project}) ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Gemini Enterprise on Google Cloud (‬${project}‮)‬`;
+    }
+    return `Gemini Enterprise on Google Cloud (${project})`;
+  }
+  function settingsAntigravityEnterpriseTagWordsNoProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Gemini Enterprise على Google Cloud`;
+      case "de":
+        return `Gemini Enterprise auf Google Cloud`;
+      case "es":
+        return `Gemini Enterprise en Google Cloud`;
+      case "fr":
+        return `Gemini Enterprise sur Google Cloud`;
+      case "ja":
+        return `Google Cloud の Gemini Enterprise`;
+      case "ko":
+        return `Google Cloud의 Gemini Enterprise`;
+      case "pt-BR":
+        return `Gemini Enterprise no Google Cloud`;
+      case "ru":
+        return `Gemini Enterprise в Google Cloud`;
+      case "vi":
+        return `Gemini Enterprise trên Google Cloud`;
+      case "zh-Hans":
+        return `Google Cloud 上的 Gemini Enterprise`;
+      case "zh-Hant":
+        return `Google Cloud 上的 Gemini Enterprise`;
+      case "en-XA":
+        return `[Ĝéɱîñî Éñţéŕþŕîšé öñ Ĝööĝļé Çļöûð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Gemini Enterprise on Google Cloud‬`;
+    }
+    return `Gemini Enterprise on Google Cloud`;
+  }
+  function settingsAntigravityEnterpriseTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Gemini Enterprise`;
+      case "de":
+        return `Gemini Enterprise`;
+      case "es":
+        return `Gemini Enterprise`;
+      case "fr":
+        return `Gemini Enterprise`;
+      case "ja":
+        return `Gemini Enterprise`;
+      case "ko":
+        return `Gemini Enterprise`;
+      case "pt-BR":
+        return `Gemini Enterprise`;
+      case "ru":
+        return `Gemini Enterprise`;
+      case "vi":
+        return `Gemini Enterprise`;
+      case "zh-Hans":
+        return `Gemini Enterprise`;
+      case "zh-Hant":
+        return `Gemini Enterprise`;
+      case "en-XA":
+        return `[Ĝéɱîñî Éñţéŕþŕîšé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Gemini Enterprise‬`;
+    }
+    return `Gemini Enterprise`;
+  }
+  function settingsAntigravityEnterpriseWorkDir() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مجلد العمل (Mise)`;
+      case "de":
+        return `Arbeitsordner (Mise)`;
+      case "es":
+        return `Carpeta de trabajo (Mise)`;
+      case "fr":
+        return `Dossier de travail (Mise)`;
+      case "ja":
+        return `作業フォルダ (Mise)`;
+      case "ko":
+        return `작업 폴더 (Mise)`;
+      case "pt-BR":
+        return `Pasta de trabalho (Mise)`;
+      case "ru":
+        return `Рабочая папка (Mise)`;
+      case "vi":
+        return `Thư mục làm việc (Mise)`;
+      case "zh-Hans":
+        return `工作目录 (Mise)`;
+      case "zh-Hant":
+        return `工作資料夾 (Mise)`;
+      case "en-XA":
+        return `[Ŵöŕķîñĝ ƒöļðéŕ (Ṁîšé) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Working folder (Mise)‬`;
+    }
+    return `Working folder (Mise)`;
+  }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {
       case "ar":
@@ -185014,6 +185574,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `subscription`;
   }
+  function settingsSubscriptionsMenuAntigravityEnterprise() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Gemini Enterprise`;
+      case "de":
+        return `Gemini Enterprise`;
+      case "es":
+        return `Gemini Enterprise`;
+      case "fr":
+        return `Gemini Enterprise`;
+      case "ja":
+        return `Gemini Enterprise`;
+      case "ko":
+        return `Gemini Enterprise`;
+      case "pt-BR":
+        return `Gemini Enterprise`;
+      case "ru":
+        return `Gemini Enterprise`;
+      case "vi":
+        return `Gemini Enterprise`;
+      case "zh-Hans":
+        return `Gemini Enterprise`;
+      case "zh-Hant":
+        return `Gemini Enterprise`;
+      case "en-XA":
+        return `[Ĝéɱîñî Éñţéŕþŕîšé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Gemini Enterprise‬`;
+    }
+    return `Gemini Enterprise`;
+  }
+  function settingsSubscriptionsMenuAntigravityEnterpriseDetail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شغّل نائب القبطان والطاقم على مشروع Google Cloud`;
+      case "de":
+        return `Ersten Offizier und Crew über ein Google-Cloud-Projekt ausführen`;
+      case "es":
+        return `Ejecuta a tu primer oficial y a la tripulación en un proyecto de Google Cloud`;
+      case "fr":
+        return `Faire tourner votre second et l’équipage sur un projet Google Cloud`;
+      case "ja":
+        return `Google Cloud プロジェクトで一等航海士と乗組員を動かす`;
+      case "ko":
+        return `Google Cloud 프로젝트에서 일등항해사와 선원을 실행합니다`;
+      case "pt-BR":
+        return `Executar o imediato e a tripulação em um projeto do Google Cloud`;
+      case "ru":
+        return `Запускать старпома и экипаж через проект Google Cloud`;
+      case "vi":
+        return `Chạy thuyền phó và thủy thủ trên dự án Google Cloud`;
+      case "zh-Hans":
+        return `在 Google Cloud 项目上运行大副和船员`;
+      case "zh-Hant":
+        return `在 Google Cloud 專案上執行大副與船員`;
+      case "en-XA":
+        return `[Ŕûñ ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ öñ á Ĝööĝļé Çļöûð þŕöĵéçţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Run your first mate and crew on a Google Cloud project‬`;
+    }
+    return `Run your first mate and crew on a Google Cloud project`;
+  }
   function settingsSubscriptionsMenuCheckModels() {
     switch (currentLanguage()) {
       case "ar":
@@ -222332,6 +222954,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const MESSAGES = {
     accountsAntigravityBusy,
     accountsAntigravityEnded,
+    accountsAntigravityEnterpriseOnly,
     accountsAntigravityInstallFirst,
     accountsAntigravityInstallLink,
     accountsAntigravityLinkFaq,
@@ -222359,6 +222982,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsAntigravityNotNow,
     accountsAntigravityOrchestrator,
     accountsAntigravityRepositorySkillsOff,
+    accountsAntigravitySeatNotIsolated,
     accountsAntigravitySignInGo,
     accountsAntigravitySignedOut,
     accountsAntigravitySpent,
@@ -225590,6 +226214,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAntigravityEnterpriseCancel,
+    settingsAntigravityEnterpriseCommand,
+    settingsAntigravityEnterpriseCredentials,
+    settingsAntigravityEnterpriseIntro,
+    settingsAntigravityEnterpriseLocation,
+    settingsAntigravityEnterpriseNeeded,
+    settingsAntigravityEnterpriseProfile,
+    settingsAntigravityEnterpriseProfileHome,
+    settingsAntigravityEnterpriseProject,
+    settingsAntigravityEnterpriseRemove,
+    settingsAntigravityEnterpriseSave,
+    settingsAntigravityEnterpriseTag,
+    settingsAntigravityEnterpriseTagWords,
+    settingsAntigravityEnterpriseTagWordsNoProject,
+    settingsAntigravityEnterpriseTitle,
+    settingsAntigravityEnterpriseWorkDir,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,
@@ -227596,6 +228236,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsFirstmateAccountTagTitle,
     settingsSubscriptionsHeading,
     settingsSubscriptionsKindSubscription,
+    settingsSubscriptionsMenuAntigravityEnterprise,
+    settingsSubscriptionsMenuAntigravityEnterpriseDetail,
     settingsSubscriptionsMenuCheckModels,
     settingsSubscriptionsMenuCheckModelsDetail,
     settingsSubscriptionsMenuDisconnect,
@@ -228724,6 +229366,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const MESSAGE_FILLS = {
     "accountsAntigravityBusy": [],
     "accountsAntigravityEnded": [],
+    "accountsAntigravityEnterpriseOnly": [],
     "accountsAntigravityInstallFirst": [],
     "accountsAntigravityInstallLink": [],
     "accountsAntigravityLinkFaq": [],
@@ -228751,6 +229394,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsAntigravityNotNow": [],
     "accountsAntigravityOrchestrator": ["model"],
     "accountsAntigravityRepositorySkillsOff": ["here"],
+    "accountsAntigravitySeatNotIsolated": ["here"],
     "accountsAntigravitySignInGo": [],
     "accountsAntigravitySignedOut": ["here"],
     "accountsAntigravitySpent": [],
@@ -231982,6 +232626,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAntigravityEnterpriseCancel": [],
+    "settingsAntigravityEnterpriseCommand": [],
+    "settingsAntigravityEnterpriseCredentials": [],
+    "settingsAntigravityEnterpriseIntro": [],
+    "settingsAntigravityEnterpriseLocation": [],
+    "settingsAntigravityEnterpriseNeeded": [],
+    "settingsAntigravityEnterpriseProfile": [],
+    "settingsAntigravityEnterpriseProfileHome": [],
+    "settingsAntigravityEnterpriseProject": [],
+    "settingsAntigravityEnterpriseRemove": [],
+    "settingsAntigravityEnterpriseSave": [],
+    "settingsAntigravityEnterpriseTag": [],
+    "settingsAntigravityEnterpriseTagWords": ["project"],
+    "settingsAntigravityEnterpriseTagWordsNoProject": [],
+    "settingsAntigravityEnterpriseTitle": [],
+    "settingsAntigravityEnterpriseWorkDir": [],
     "settingsAppearanceCardFull": [],
     "settingsAppearanceCardMaximized": [],
     "settingsAppearanceCardSize": [],
@@ -233988,6 +234648,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsFirstmateAccountTagTitle": [],
     "settingsSubscriptionsHeading": [],
     "settingsSubscriptionsKindSubscription": [],
+    "settingsSubscriptionsMenuAntigravityEnterprise": [],
+    "settingsSubscriptionsMenuAntigravityEnterpriseDetail": [],
     "settingsSubscriptionsMenuCheckModels": [],
     "settingsSubscriptionsMenuCheckModelsDetail": [],
     "settingsSubscriptionsMenuDisconnect": [],
@@ -244438,6 +245100,17 @@ ${FRAME_KEYBOARD_SCRIPT}
   const HERE = {
     this: "this computer"
   };
+  const ANTIGRAVITY_ENTERPRISE_NAME_MAX = 128;
+  const ANTIGRAVITY_ENTERPRISE_PATH_MAX = 4096;
+  const antigravityEnterpriseSchema = strictObject({
+    project: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
+    location: string().trim().min(1).max(64).optional(),
+    credentialsPath: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+    profileHome: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+    profile: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
+    workDir: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+    command: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional()
+  });
   const crewSpeedSchema = _enum(["standard", "fast", "ultrafast"]);
   object({
     requested: crewSpeedSchema,
@@ -244636,6 +245309,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * (docs/antigravity-client.md). Absent for other accounts.
      */
     antigravityLogin: _enum(["own-folder", "terminal"]).optional(),
+    /**
+     * Gemini Enterprise / Google Cloud settings saved on an Antigravity account
+     * (docs/antigravity-client.md, "Gemini Enterprise"). Absent for personal
+     * consumer Antigravity sign-ins and for other providers.
+     */
+    antigravityEnterprise: antigravityEnterpriseSchema.optional(),
     /**
      * Retired (`account-use-on`): a Claude subscription's plan kind, which a
      * side built before Use on may still send. Nothing reads it, and nothing

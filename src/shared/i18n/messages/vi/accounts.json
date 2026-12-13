@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "Cuộc trò chuyện này vẫn đang xử lý lượt hiện tại.",
   "accountsAntigravityEnded": "Cuộc trò chuyện Antigravity này đã kết thúc.",
+  "accountsAntigravityEnterpriseOnly": "Tài khoản Antigravity cá nhân chỉ chạy các thủy thủ. Hãy thiết lập Gemini Enterprise trên dự án Google Cloud để chạy thuyền phó trên Antigravity.",
   "accountsAntigravityInstallFirst": "hãy cài đặt Antigravity CLI trước",
   "accountsAntigravityInstallLink": "Cài đặt Antigravity CLI",
   "accountsAntigravityLinkFaq": "Câu hỏi thường gặp của Google",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "Để sau",
   "accountsAntigravityOrchestrator": "{model} chỉ hoạt động bên trong Antigravity, nên Infinitary không thể chạy mô hình này.",
   "accountsAntigravityRepositorySkillsOff": "Tổ chức của bạn đã tắt kỹ năng của dự án, và Antigravity tự nạp kỹ năng của dự án, nên nó không khởi động thủy thủ nào trên {here}. Các mô hình Claude và mô hình của nhà cung cấp khác vẫn chạy.",
+  "accountsAntigravitySeatNotIsolated": "Antigravity trên {here} đã cung cấp cho thuyền phó các công cụ mà Infinitary không cấp, nên Infinitary đã dừng lượt này. Hãy cập nhật Antigravity rồi thử lại.",
   "accountsAntigravitySignInGo": "Đăng nhập bằng Google",
   "accountsAntigravitySignedOut": "Antigravity chưa đăng nhập trên {here}. Hãy đăng nhập vào Antigravity, rồi khởi chạy lại tác vụ.",
   "accountsAntigravitySpent": "Google đã kết thúc lượt chạy vì hạn mức gói của bạn cho Antigravity đã hết.",

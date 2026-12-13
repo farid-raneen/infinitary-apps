@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">vi</string>
     <string name="accountsAntigravityBusy">Cuộc trò chuyện này vẫn đang xử lý lượt hiện tại.</string>
     <string name="accountsAntigravityEnded">Cuộc trò chuyện Antigravity này đã kết thúc.</string>
+    <string name="accountsAntigravityEnterpriseOnly">Tài khoản Antigravity cá nhân chỉ chạy các thủy thủ. Hãy thiết lập Gemini Enterprise trên dự án Google Cloud để chạy thuyền phó trên Antigravity.</string>
     <string name="accountsAntigravityInstallFirst">hãy cài đặt Antigravity CLI trước</string>
     <string name="accountsAntigravityInstallLink">Cài đặt Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">Câu hỏi thường gặp của Google</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">Để sau</string>
     <string name="accountsAntigravityOrchestrator">%1$s chỉ hoạt động bên trong Antigravity, nên Infinitary không thể chạy mô hình này.</string>
     <string name="accountsAntigravityRepositorySkillsOff">Tổ chức của bạn đã tắt kỹ năng của dự án, và Antigravity tự nạp kỹ năng của dự án, nên nó không khởi động thủy thủ nào trên %1$s. Các mô hình Claude và mô hình của nhà cung cấp khác vẫn chạy.</string>
+    <string name="accountsAntigravitySeatNotIsolated">Antigravity trên %1$s đã cung cấp cho thuyền phó các công cụ mà Infinitary không cấp, nên Infinitary đã dừng lượt này. Hãy cập nhật Antigravity rồi thử lại.</string>
     <string name="accountsAntigravitySignInGo">Đăng nhập bằng Google</string>
     <string name="accountsAntigravitySignedOut">Antigravity chưa đăng nhập trên %1$s. Hãy đăng nhập vào Antigravity, rồi khởi chạy lại tác vụ.</string>
     <string name="accountsAntigravitySpent">Google đã kết thúc lượt chạy vì hạn mức gói của bạn cho Antigravity đã hết.</string>
@@ -4975,6 +4977,22 @@
     <string name="settingsAddRepositoryNew">Kho lưu trữ mới</string>
     <string name="settingsAddRepositoryNext">Kho lưu trữ được thêm ở đây sẽ thuộc về %2$s, và các tác vụ của nó dùng mã tác vụ %1$s.</string>
     <string name="settingsAddRepositoryTitle">Thêm kho lưu trữ</string>
+    <string name="settingsAntigravityEnterpriseCancel">Hủy</string>
+    <string name="settingsAntigravityEnterpriseCommand">Lệnh Antigravity</string>
+    <string name="settingsAntigravityEnterpriseCredentials">Tệp thông tin xác thực</string>
+    <string name="settingsAntigravityEnterpriseIntro">Kết nối Antigravity CLI với dự án Google Cloud của bạn để chạy cả thuyền phó lẫn đội ngũ thủy thủ. Tài khoản Antigravity cá nhân vẫn chỉ dành cho thủy thủ.</string>
+    <string name="settingsAntigravityEnterpriseLocation">Vị trí</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Hãy nhập dự án Google Cloud, hồ sơ, thư mục làm việc hoặc tệp thông tin xác thực.</string>
+    <string name="settingsAntigravityEnterpriseProfile">Tên hồ sơ (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">Thư mục gốc của hồ sơ</string>
+    <string name="settingsAntigravityEnterpriseProject">Dự án Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseRemove">Tắt Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">Lưu</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise trên Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise trên Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">Thư mục làm việc (Mise)</string>
     <string name="settingsAppearanceCardFull">Đầy đủ</string>
     <string name="settingsAppearanceCardMaximized">Phóng to hết cỡ</string>
     <string name="settingsAppearanceCardSize">Kích thước thẻ mặc định</string>
@@ -7065,6 +7083,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Thuyền phó của bạn chạy trên tài khoản này</string>
     <string name="settingsSubscriptionsHeading">Gói đăng ký AI</string>
     <string name="settingsSubscriptionsKindSubscription">gói đăng ký</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Chạy thuyền phó và thủy thủ trên dự án Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Kiểm tra mô hình mới</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Không tốn hạn mức</string>
     <string name="settingsSubscriptionsMenuDisconnect">Ngắt kết nối</string>

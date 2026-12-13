@@ -1482,6 +1482,16 @@ export async function createServices(
     vault,
     setKeepGoingOnCredits: (...args) => setKeepGoingOnCredits(...args),
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
+    setAntigravityEnterprise: async (accountId, config) => {
+      vault.setAntigravityEnterprise(accountId, config ?? undefined);
+      await vault.status(accountId, { refresh: true }).catch(() => undefined);
+      await served.refresh(accountId).catch(() => undefined);
+      void antigravity.checkAccount(accountId);
+      void antigravity.press();
+      await firstmate.applyAccountSetting();
+      firstLaunch.reconcile();
+      emit("inf:models:changed", { ok: true });
+    },
     claudeSignInEnded: claudeCards.signInEnded,
     ...lateSavedResetCalls(() => savedResets),
     codexSignedIn: (accountId) => vault.codexSignedIn(accountId),

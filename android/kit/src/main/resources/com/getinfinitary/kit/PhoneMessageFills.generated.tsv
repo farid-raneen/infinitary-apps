@@ -1,5 +1,6 @@
 accountsAntigravityBusy		
 accountsAntigravityEnded		
+accountsAntigravityEnterpriseOnly		
 accountsAntigravityInstallFirst		
 accountsAntigravityInstallLink		
 accountsAntigravityLinkFaq		
@@ -27,6 +28,7 @@ accountsAntigravityNotGemini	model
 accountsAntigravityNotNow		
 accountsAntigravityOrchestrator	model	
 accountsAntigravityRepositorySkillsOff	here	
+accountsAntigravitySeatNotIsolated	here	
 accountsAntigravitySignInGo		
 accountsAntigravitySignedOut	here	
 accountsAntigravitySpent		
@@ -4581,6 +4583,22 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
+settingsAntigravityEnterpriseCancel		
+settingsAntigravityEnterpriseCommand		
+settingsAntigravityEnterpriseCredentials		
+settingsAntigravityEnterpriseIntro		
+settingsAntigravityEnterpriseLocation		
+settingsAntigravityEnterpriseNeeded		
+settingsAntigravityEnterpriseProfile		
+settingsAntigravityEnterpriseProfileHome		
+settingsAntigravityEnterpriseProject		
+settingsAntigravityEnterpriseRemove		
+settingsAntigravityEnterpriseSave		
+settingsAntigravityEnterpriseTag		
+settingsAntigravityEnterpriseTagWords	project	
+settingsAntigravityEnterpriseTagWordsNoProject		
+settingsAntigravityEnterpriseTitle		
+settingsAntigravityEnterpriseWorkDir		
 settingsAppearanceCardFull		
 settingsAppearanceCardMaximized		
 settingsAppearanceCardSize		
@@ -6587,6 +6605,8 @@ settingsSubscriptionsFirstmateAccountTag
 settingsSubscriptionsFirstmateAccountTagTitle		
 settingsSubscriptionsHeading		
 settingsSubscriptionsKindSubscription		
+settingsSubscriptionsMenuAntigravityEnterprise		
+settingsSubscriptionsMenuAntigravityEnterpriseDetail		
 settingsSubscriptionsMenuCheckModels		
 settingsSubscriptionsMenuCheckModelsDetail		
 settingsSubscriptionsMenuDisconnect		

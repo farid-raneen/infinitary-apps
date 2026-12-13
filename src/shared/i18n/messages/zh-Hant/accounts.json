@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "這個對話仍在處理目前這一輪。",
   "accountsAntigravityEnded": "這個 Antigravity 對話已結束。",
+  "accountsAntigravityEnterpriseOnly": "個人 Antigravity 帳號僅執行船員。請在 Google Cloud 專案上設定 Gemini Enterprise，以便在 Antigravity 上執行大副。",
   "accountsAntigravityInstallFirst": "請先安裝 Antigravity CLI",
   "accountsAntigravityInstallLink": "安裝 Antigravity CLI",
   "accountsAntigravityLinkFaq": "Google 常見問題",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "暫不",
   "accountsAntigravityOrchestrator": "{model} 只能在 Antigravity 內使用，因此 Infinitary 無法執行它。",
   "accountsAntigravityRepositorySkillsOff": "你的組織關閉了專案技能，而 Antigravity 會自行載入專案的技能，所以它不會在 {here} 上啟動船員。Claude 模型和其他供應商的模型仍會執行。",
+  "accountsAntigravitySeatNotIsolated": "{here} 上的 Antigravity 向大副提供了並非由 Infinitary 授予的工具，因此 Infinitary 已停止本輪執行。請更新 Antigravity 後再試一次。",
   "accountsAntigravitySignInGo": "使用 Google 登入",
   "accountsAntigravitySignedOut": "{here} 上尚未登入 Antigravity。請登入 Antigravity，然後重新開始任務。",
   "accountsAntigravitySpent": "你的方案中 Antigravity 的額度已用完，Google 結束了這一輪。",

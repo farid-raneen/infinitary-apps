@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">zh-Hans</string>
     <string name="accountsAntigravityBusy">这个对话仍在处理当前这一轮。</string>
     <string name="accountsAntigravityEnded">这个 Antigravity 对话已结束。</string>
+    <string name="accountsAntigravityEnterpriseOnly">个人 Antigravity 账号仅运行船员。请在 Google Cloud 项目上配置 Gemini Enterprise，以便在 Antigravity 上运行大副。</string>
     <string name="accountsAntigravityInstallFirst">请先安装 Antigravity CLI</string>
     <string name="accountsAntigravityInstallLink">安装 Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">Google 常见问题</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">暂不</string>
     <string name="accountsAntigravityOrchestrator">%1$s 只能在 Antigravity 内使用，因此 Infinitary 无法运行它。</string>
     <string name="accountsAntigravityRepositorySkillsOff">你的组织关闭了项目技能，而 Antigravity 会自行加载项目的技能，所以它不会在 %1$s 上启动船员。Claude 模型和其他提供商的模型仍会运行。</string>
+    <string name="accountsAntigravitySeatNotIsolated">%1$s 上的 Antigravity 向大副提供了并非由 Infinitary 授予的工具，因此 Infinitary 已停止本轮运行。请更新 Antigravity 后重试。</string>
     <string name="accountsAntigravitySignInGo">使用 Google 登录</string>
     <string name="accountsAntigravitySignedOut">%1$s 上未登录 Antigravity。请登录 Antigravity，然后重新开始任务。</string>
     <string name="accountsAntigravitySpent">你的套餐中 Antigravity 的额度已用完，Google 结束了本轮。</string>
@@ -4975,6 +4977,22 @@
     <string name="settingsAddRepositoryNew">新建仓库</string>
     <string name="settingsAddRepositoryNext">在这里添加的仓库会加入 %2$s，它的任务使用任务编号前缀 %1$s。</string>
     <string name="settingsAddRepositoryTitle">添加仓库</string>
+    <string name="settingsAntigravityEnterpriseCancel">取消</string>
+    <string name="settingsAntigravityEnterpriseCommand">Antigravity 命令</string>
+    <string name="settingsAntigravityEnterpriseCredentials">凭据文件</string>
+    <string name="settingsAntigravityEnterpriseIntro">将 Antigravity CLI 连接到你的 Google Cloud 项目，使其既能运行船员也能运行大副。个人 Antigravity 登录仍仅用于船员。</string>
+    <string name="settingsAntigravityEnterpriseLocation">区域</string>
+    <string name="settingsAntigravityEnterpriseNeeded">请输入 Google Cloud 项目、配置文件名称、工作目录或凭据文件。</string>
+    <string name="settingsAntigravityEnterpriseProfile">配置文件名称 (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">配置文件主目录</string>
+    <string name="settingsAntigravityEnterpriseProject">Google Cloud 项目</string>
+    <string name="settingsAntigravityEnterpriseRemove">关闭 Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">保存</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Google Cloud 上的 Gemini Enterprise (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Google Cloud 上的 Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">工作目录 (Mise)</string>
     <string name="settingsAppearanceCardFull">全宽</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">默认卡片大小</string>
@@ -7065,6 +7083,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">你的大副在这个账户上运行</string>
     <string name="settingsSubscriptionsHeading">AI 订阅</string>
     <string name="settingsSubscriptionsKindSubscription">订阅</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">在 Google Cloud 项目上运行大副和船员</string>
     <string name="settingsSubscriptionsMenuCheckModels">检查新模型</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">不占用额度</string>
     <string name="settingsSubscriptionsMenuDisconnect">断开连接</string>

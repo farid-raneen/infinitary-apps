@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">ja</string>
     <string name="accountsAntigravityBusy">この会話はまだ現在のターンを処理中です。</string>
     <string name="accountsAntigravityEnded">この Antigravity の会話は終了しました。</string>
+    <string name="accountsAntigravityEnterpriseOnly">個人用の Antigravity アカウントは乗組員だけを動かします。Antigravity で一等航海士を動かすには Google Cloud プロジェクトの Gemini Enterprise を設定してください。</string>
     <string name="accountsAntigravityInstallFirst">先に Antigravity CLI をインストールしてください</string>
     <string name="accountsAntigravityInstallLink">Antigravity CLI をインストール</string>
     <string name="accountsAntigravityLinkFaq">Google の FAQ</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">今はしない</string>
     <string name="accountsAntigravityOrchestrator">%1$s は Antigravity 内でのみ動作するため、Infinitary では実行できません。</string>
     <string name="accountsAntigravityRepositorySkillsOff">組織がプロジェクトのスキルをオフにしており、Antigravity はプロジェクトのスキルを自分で読み込むため、%1$s では乗組員を起動しません。Claude のモデルとほかのプロバイダーのモデルは引き続き動きます。</string>
+    <string name="accountsAntigravitySeatNotIsolated">%1$s の Antigravity が Infinitary の渡していないツールを一等航海士に提供したため、Infinitary はターンを止めました。Antigravity を更新してからやり直してください。</string>
     <string name="accountsAntigravitySignInGo">Google でサインイン</string>
     <string name="accountsAntigravitySignedOut">%1$s で Antigravity にサインインしていません。Antigravity にサインインしてから、タスクをもう一度開始してください。</string>
     <string name="accountsAntigravitySpent">プランの Antigravity の利用枠を使い切ったため、Google がこのターンを終了しました。</string>
@@ -4975,6 +4977,22 @@
     <string name="settingsAddRepositoryNew">新しいリポジトリ</string>
     <string name="settingsAddRepositoryNext">ここで追加したリポジトリは %2$s に加わり、そのタスクはタスクキー %1$s を使います。</string>
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
+    <string name="settingsAntigravityEnterpriseCancel">キャンセル</string>
+    <string name="settingsAntigravityEnterpriseCommand">Antigravity コマンド</string>
+    <string name="settingsAntigravityEnterpriseCredentials">認証情報ファイル</string>
+    <string name="settingsAntigravityEnterpriseIntro">Antigravity CLI を Google Cloud プロジェクトに接続すると、乗組員だけでなく一等航海士も動かせるようになります。個人用の Antigravity サインインは引き続き乗組員専用です。</string>
+    <string name="settingsAntigravityEnterpriseLocation">ロケーション</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Google Cloud プロジェクト、プロファイル、作業フォルダ、または認証情報ファイルを入力してください。</string>
+    <string name="settingsAntigravityEnterpriseProfile">プロファイル名 (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">プロファイルのホームフォルダ</string>
+    <string name="settingsAntigravityEnterpriseProject">Google Cloud プロジェクト</string>
+    <string name="settingsAntigravityEnterpriseRemove">Gemini Enterprise をオフにする</string>
+    <string name="settingsAntigravityEnterpriseSave">保存</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Google Cloud の Gemini Enterprise (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Google Cloud の Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">作業フォルダ (Mise)</string>
     <string name="settingsAppearanceCardFull">フル</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">カードの標準サイズ</string>
@@ -7065,6 +7083,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">一等航海士はこのアカウントで動いています</string>
     <string name="settingsSubscriptionsHeading">AI サブスクリプション</string>
     <string name="settingsSubscriptionsKindSubscription">サブスクリプション</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Google Cloud プロジェクトで一等航海士と乗組員を動かす</string>
     <string name="settingsSubscriptionsMenuCheckModels">新しいモデルを確認</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">利用枠を使いません</string>
     <string name="settingsSubscriptionsMenuDisconnect">接続を解除</string>

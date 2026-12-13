@@ -12,6 +12,7 @@ import type { SessionSpec } from "../session/session";
 
 /** What the instructions read from the session they head. */
 export type InstructionsContext = {
+  seat?: boolean;
   spec: SessionSpec;
   instructions: ServedInstructions | undefined;
   fieldGuide: string;
@@ -38,6 +39,16 @@ export const ANTIGRAVITY_WINDOWS_SHELL =
  * skills none of them names (FI3-789, as Pi and Claude serve them).
  */
 export function antigravityInstructionsText(c: InstructionsContext): string | undefined {
+  if (c.seat) {
+    // The seat's base prompt is its custom agent's system prompt (`writeAntigravitySeatHome`),
+    // and the seat never receives crewmate project instructions, personal resources or runbook skills.
+    const parts = [c.instructions?.text, c.fieldGuide].filter((part): part is string =>
+      Boolean(part),
+    );
+    if (parts.length === 0) return undefined;
+    // i18n-exempt: served to the first mate's model, never shown
+    return `Infinitary's instructions for this conversation follow. They hold for every turn until new ones arrive.\n<instructions>\n${parts.join("\n\n")}\n</instructions>`;
+  }
   const parts = [c.spec.instructions.base];
   if (c.instructions?.text) parts.push(c.instructions.text);
   if (c.fieldGuide) parts.push(c.fieldGuide);

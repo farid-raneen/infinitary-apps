@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "이 대화는 아직 지금 차례를 처리하고 있어요.",
   "accountsAntigravityEnded": "이 Antigravity 대화는 끝났어요.",
+  "accountsAntigravityEnterpriseOnly": "개인 Antigravity 계정은 선원만 실행해요. Antigravity에서 일등항해사를 실행하려면 Google Cloud 프로젝트의 Gemini Enterprise를 설정하세요.",
   "accountsAntigravityInstallFirst": "먼저 Antigravity CLI 설치 필요",
   "accountsAntigravityInstallLink": "Antigravity CLI 설치",
   "accountsAntigravityLinkFaq": "Google FAQ",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "나중에",
   "accountsAntigravityOrchestrator": "{model}은(는) Antigravity 안에서만 작동해서 Infinitary에서 실행할 수 없어요.",
   "accountsAntigravityRepositorySkillsOff": "조직이 프로젝트 스킬을 껐는데 Antigravity는 프로젝트 스킬을 스스로 불러오기 때문에, {here}에서는 선원을 시작하지 않아요. Claude 모델과 다른 제공자의 모델은 계속 실행돼요.",
+  "accountsAntigravitySeatNotIsolated": "{here}의 Antigravity가 Infinitary가 주지 않은 도구를 일등항해사에게 제공해서 Infinitary가 차례를 멈췄어요. Antigravity를 업데이트한 뒤 다시 시도하세요.",
   "accountsAntigravitySignInGo": "Google로 로그인",
   "accountsAntigravitySignedOut": "{here}에서 Antigravity에 로그인하지 않았어요. Antigravity에 로그인한 뒤 작업을 다시 시작하세요.",
   "accountsAntigravitySpent": "요금제의 Antigravity 사용 한도를 다 써서 Google이 이번 차례를 끝냈어요.",

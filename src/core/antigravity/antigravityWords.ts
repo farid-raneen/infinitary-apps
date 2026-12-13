@@ -9,6 +9,12 @@ import * as m from "@shared/i18n/messages.generated";
  */
 export const AGY_OLDEST_SERVED = [1, 5, 1] as const;
 
+/**
+ * The oldest program the first mate's seat runs on: 1.5.20 is the version
+ * its custom agent, its tool config and its steer were checked on, signed in.
+ */
+export const AGY_SEAT_OLDEST = [1, 5, 20] as const;
+
 /** What a failed or refused session says, read when said so it speaks the current language. */
 export const ANTIGRAVITY_WORDS = {
   get missing() {
@@ -16,6 +22,15 @@ export const ANTIGRAVITY_WORDS = {
   },
   get old() {
     return m.accountsAntigravityTooOld({ here: HERE.this, version: AGY_OLDEST_SERVED.join(".") });
+  },
+  get oldSeat() {
+    return m.accountsAntigravityTooOld({ here: HERE.this, version: AGY_SEAT_OLDEST.join(".") });
+  },
+  get notIsolated() {
+    return m.accountsAntigravitySeatNotIsolated({ here: HERE.this });
+  },
+  get enterpriseOnly() {
+    return m.accountsAntigravityEnterpriseOnly();
   },
   get noTools() {
     return m.accountsAntigravityNoTools({ here: HERE.this });

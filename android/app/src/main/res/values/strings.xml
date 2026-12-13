@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">en</string>
     <string name="accountsAntigravityBusy">This conversation is still working on its current turn.</string>
     <string name="accountsAntigravityEnded">This Antigravity conversation has ended.</string>
+    <string name="accountsAntigravityEnterpriseOnly">Personal Antigravity accounts run crewmates only. Set up Gemini Enterprise on a Google Cloud project to run your first mate on Antigravity.</string>
     <string name="accountsAntigravityInstallFirst">install Antigravity CLI first</string>
     <string name="accountsAntigravityInstallLink">Install Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">Google\'s FAQ</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">Not now</string>
     <string name="accountsAntigravityOrchestrator">%1$s works only inside Antigravity, so Infinitary cannot run it.</string>
     <string name="accountsAntigravityRepositorySkillsOff">Your organization turned off project skills, and Antigravity loads a project\'s own skills itself, so it starts no crewmate on %1$s. Claude models and the other providers\' models still run.</string>
+    <string name="accountsAntigravitySeatNotIsolated">The Antigravity on %1$s offered your first mate tools Infinitary did not give it, so Infinitary stopped the turn. Update Antigravity, then try again.</string>
     <string name="accountsAntigravitySignInGo">Sign in with Google</string>
     <string name="accountsAntigravitySignedOut">Antigravity is not signed in on %1$s. Sign in to Antigravity, then start the task again.</string>
     <string name="accountsAntigravitySpent">Google ended the turn because your plan\'s allowance for Antigravity is spent.</string>
@@ -5170,6 +5172,22 @@
     <string name="settingsAddRepositoryNew">New repository</string>
     <string name="settingsAddRepositoryNext">A repository added here joins %2$s, and its tasks take the task key %1$s.</string>
     <string name="settingsAddRepositoryTitle">Add a repository</string>
+    <string name="settingsAntigravityEnterpriseCancel">Cancel</string>
+    <string name="settingsAntigravityEnterpriseCommand">Antigravity command</string>
+    <string name="settingsAntigravityEnterpriseCredentials">Credentials file</string>
+    <string name="settingsAntigravityEnterpriseIntro">Connect Antigravity CLI to your Google Cloud project so it can run your first mate as well as your crew. Personal Antigravity sign-ins stay for crewmates only.</string>
+    <string name="settingsAntigravityEnterpriseLocation">Location</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Enter a Google Cloud project, profile, working folder or credentials file.</string>
+    <string name="settingsAntigravityEnterpriseProfile">Profile name (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">Profile home folder</string>
+    <string name="settingsAntigravityEnterpriseProject">Google Cloud project</string>
+    <string name="settingsAntigravityEnterpriseRemove">Turn off Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">Save</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise on Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise on Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">Working folder (Mise)</string>
     <string name="settingsAppearanceCardFull">Full</string>
     <string name="settingsAppearanceCardMaximized">Maximized</string>
     <string name="settingsAppearanceCardSize">Default card size</string>
@@ -7302,6 +7320,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Your first mate runs on this account</string>
     <string name="settingsSubscriptionsHeading">AI subscriptions</string>
     <string name="settingsSubscriptionsKindSubscription">subscription</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Run your first mate and crew on a Google Cloud project</string>
     <string name="settingsSubscriptionsMenuCheckModels">Check for new models</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Uses no allowance</string>
     <string name="settingsSubscriptionsMenuDisconnect">Disconnect</string>

@@ -121,8 +121,15 @@ export function firstmateModelOptionLabel(model: PiModelRefView): string {
  * The Firstmate picker uses the catalog's role gate; custom providers pass
  * it. A provider off for now lists no models, since the core runs none.
  */
-export function firstmateModelChoices(models: readonly PiModelRefView[]): PiModelRefView[] {
-  return models.filter((model) => catalogServesRole(model.provider, "firstmate"));
+export function firstmateModelChoices(
+  models: readonly PiModelRefView[],
+  extraProviders?: ReadonlySet<string>,
+): PiModelRefView[] {
+  return models.filter(
+    (model) =>
+      catalogServesRole(model.provider, "firstmate") ||
+      extraProviders?.has(model.provider) === true,
+  );
 }
 
 export function firstmatePinIsOffered(
@@ -182,6 +189,7 @@ export function FirstmateModelSelect({
   chosen,
   available,
   byName = [],
+  extraProviders,
   disabled = false,
   onChange,
 }: {
@@ -193,14 +201,20 @@ export function FirstmateModelSelect({
    * .md): reachable by name, never an option of its own.
    */
   byName?: readonly ByNameModel[];
+  /** Providers outside the default catalog role that currently seat the Firstmate (Gemini Enterprise Antigravity). */
+  extraProviders?: ReadonlySet<string>;
   /** While the saved choice is unread or a change is still being saved. */
   disabled?: boolean;
   onChange: (model: PiModelRefView | null) => void;
 }) {
   const [naming, setNaming] = useState(false);
   const [draft, setDraft] = useState("");
-  const choices = firstmateModelChoices(available ?? []);
-  const nameable = byName.filter((model) => catalogServesRole(model.provider, "firstmate"));
+  const choices = firstmateModelChoices(available ?? [], extraProviders);
+  const nameable = byName.filter(
+    (model) =>
+      catalogServesRole(model.provider, "firstmate") ||
+      extraProviders?.has(model.provider) === true,
+  );
   // "Cannot run Firstmate" is a verdict, not a loading state: until the
   // list arrives the pin renders plainly rather than flashing the label.
   const stranded = available !== null && chosen !== null && !firstmatePinIsOffered(chosen, choices);
@@ -320,7 +334,13 @@ export function firstmateSeatDescription(providerName?: string): string {
  * dynamic routing for the orchestrator's own turns. When there is an
  * account to choose, its picker is a second dropdown beside the model.
  */
-export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot } = {}) {
+export function FirstmateModelRow({
+  account,
+  extraProviders,
+}: {
+  account?: FirstmateAccountSlot;
+  extraProviders?: ReadonlySet<string>;
+} = {}) {
   const [available, setAvailable] = useState<PiModelRefView[] | null>(null);
   const [byName, setByName] = useState<ByNameModel[]>([]);
   // Auto is a saved choice too, so the saved value is boxed: null is "not read yet".
@@ -367,6 +387,7 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
       chosen={chosen}
       available={available}
       byName={byName}
+      {...(extraProviders ? { extraProviders } : {})}
       disabled={!save.value || save.saving}
       onChange={choose}
     />

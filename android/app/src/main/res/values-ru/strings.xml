@@ -4,6 +4,7 @@
     <string name="catalog_language" translatable="false">ru</string>
     <string name="accountsAntigravityBusy">Этот разговор ещё не закончил текущий ход.</string>
     <string name="accountsAntigravityEnded">Этот разговор в Antigravity завершён.</string>
+    <string name="accountsAntigravityEnterpriseOnly">Личные аккаунты Antigravity запускают только членов экипажа. Настройте Gemini Enterprise в проекте Google Cloud, чтобы запускать старпома через Antigravity.</string>
     <string name="accountsAntigravityInstallFirst">сначала установите Antigravity CLI</string>
     <string name="accountsAntigravityInstallLink">Установить Antigravity CLI</string>
     <string name="accountsAntigravityLinkFaq">FAQ Google</string>
@@ -31,6 +32,7 @@
     <string name="accountsAntigravityNotNow">Не сейчас</string>
     <string name="accountsAntigravityOrchestrator">Модель %1$s работает только внутри Antigravity, поэтому Infinitary не может её запустить.</string>
     <string name="accountsAntigravityRepositorySkillsOff">Ваша организация отключила навыки проекта, а Antigravity сам загружает навыки проекта, поэтому на %1$s он не запускает членов экипажа. Модели Claude и модели других провайдеров по-прежнему работают.</string>
+    <string name="accountsAntigravitySeatNotIsolated">Antigravity на %1$s предложил старпому инструменты, которые Infinitary ему не передавал, поэтому Infinitary остановил ход. Обновите Antigravity и попробуйте снова.</string>
     <string name="accountsAntigravitySignInGo">Войти через Google</string>
     <string name="accountsAntigravitySignedOut">В Antigravity на %1$s не выполнен вход. Войдите в Antigravity, затем снова запустите задачу.</string>
     <string name="accountsAntigravitySpent">Google прервал ход, потому что лимит вашего тарифа для Antigravity исчерпан.</string>
@@ -5560,6 +5562,22 @@
     <string name="settingsAddRepositoryNew">Новый репозиторий</string>
     <string name="settingsAddRepositoryNext">Репозиторий, добавленный здесь, войдёт в проект %2$s, а его задачи получат префикс %1$s.</string>
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
+    <string name="settingsAntigravityEnterpriseCancel">Отмена</string>
+    <string name="settingsAntigravityEnterpriseCommand">Команда Antigravity</string>
+    <string name="settingsAntigravityEnterpriseCredentials">Файл учётных данных</string>
+    <string name="settingsAntigravityEnterpriseIntro">Подключите Antigravity CLI к проекту Google Cloud, чтобы он мог запускать и старпома, и экипаж. Личный вход в Antigravity остаётся только для членов экипажа.</string>
+    <string name="settingsAntigravityEnterpriseLocation">Регион</string>
+    <string name="settingsAntigravityEnterpriseNeeded">Укажите проект Google Cloud, профиль, рабочую папку или файл учётных данных.</string>
+    <string name="settingsAntigravityEnterpriseProfile">Имя профиля (AGY_PROFILE)</string>
+    <string name="settingsAntigravityEnterpriseProfileHome">Домашняя папка профиля</string>
+    <string name="settingsAntigravityEnterpriseProject">Проект Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseRemove">Отключить Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseSave">Сохранить</string>
+    <string name="settingsAntigravityEnterpriseTag">GEMINI ENTERPRISE</string>
+    <string name="settingsAntigravityEnterpriseTagWords">Gemini Enterprise в Google Cloud (%1$s)</string>
+    <string name="settingsAntigravityEnterpriseTagWordsNoProject">Gemini Enterprise в Google Cloud</string>
+    <string name="settingsAntigravityEnterpriseTitle">Gemini Enterprise</string>
+    <string name="settingsAntigravityEnterpriseWorkDir">Рабочая папка (Mise)</string>
     <string name="settingsAppearanceCardFull">Полный</string>
     <string name="settingsAppearanceCardMaximized">Развёрнутый</string>
     <string name="settingsAppearanceCardSize">Размер карточек по умолчанию</string>
@@ -7776,6 +7794,8 @@
     <string name="settingsSubscriptionsFirstmateAccountTagTitle">Ваш старпом работает на этом аккаунте</string>
     <string name="settingsSubscriptionsHeading">Подписки на ИИ</string>
     <string name="settingsSubscriptionsKindSubscription">подписка</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterprise">Gemini Enterprise</string>
+    <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Запускать старпома и экипаж через проект Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Проверить новые модели</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Не расходует лимит</string>
     <string name="settingsSubscriptionsMenuDisconnect">Отключить</string>

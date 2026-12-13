@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   ANTIGRAVITY_PROVIDER_ID,
+  type AntigravityEnterpriseConfig,
   antigravityChipInstallNote,
   antigravityInstallLink,
   antigravityMissingText,
@@ -30,6 +31,12 @@ import {
   versionOf,
 } from "./acpReading";
 import { antigravityAppFound, resolveAgyExecutable } from "./agyExecutable";
+import {
+  type AntigravityLaunchContext,
+  type MiseResolver,
+  resolveAntigravityLaunchContext,
+  resolveAntigravityLaunchContextAsync,
+} from "./antigravityEnterprise";
 import {
   ANTIGRAVITY_TIER_FILE,
   buildAgyFolderLaunch,
@@ -149,6 +156,10 @@ export type AntigravityAuthBackendOptions = {
   program?: AgyProgram;
   /** The environment the program runs in; the host's by default. */
   env?: () => NodeJS.ProcessEnv;
+  /** Gemini Enterprise / Mise settings for an account (or default when unnamed). */
+  enterprise?: (accountId?: string) => AntigravityEnterpriseConfig | undefined;
+  /** Optional Mise directory resolver override for tests. */
+  mise?: MiseResolver;
   loginTimeoutMs?: number;
   /** How long the sign-in check may take (`SIGN_IN_CHECK_MS` by default). */
   checkTimeoutMs?: number;
@@ -170,22 +181,75 @@ type SignInFolder = Pick<
 
 export class AntigravityAuthBackend implements AccountBackend {
   readonly id = "antigravity" as const;
-  private readonly program: AgyProgram;
+  private readonly customProgram: AgyProgram | undefined;
   private readonly env: () => NodeJS.ProcessEnv;
   private readonly loginTimeoutMs: number;
   private readonly appFound: (env: NodeJS.ProcessEnv) => boolean;
+  private enterpriseGetter:
+    | ((accountId?: string) => AntigravityEnterpriseConfig | undefined)
+    | undefined;
   /** Sign-ins running now: a background check waits for none and starts during none. */
   private signingIn = 0;
 
   constructor(private readonly options: AntigravityAuthBackendOptions = {}) {
-    this.program = options.program ?? defaultAgyProgram;
+    this.customProgram = options.program;
     this.env = options.env ?? (() => hostEnv());
     this.loginTimeoutMs = options.loginTimeoutMs ?? LOGIN_TIMEOUT_MS;
     this.appFound = options.appFound ?? ((env) => antigravityAppFound(env));
+    this.enterpriseGetter = options.enterprise;
   }
 
-  private installed(): boolean {
-    return this.program(this.env()) !== undefined;
+  /** Attaches the vault's per-account Gemini Enterprise settings lookup once the vault exists. */
+  setEnterpriseLookup(
+    lookup: (accountId?: string) => AntigravityEnterpriseConfig | undefined,
+  ): void {
+    this.enterpriseGetter = lookup;
+  }
+
+  private resolveLaunchSync(
+    accountId?: string,
+    override?: AntigravityEnterpriseConfig,
+  ): AntigravityLaunchContext & {
+    program: { command: string; args: string[] } | undefined;
+  } {
+    const baseEnv = this.env();
+    const resolved = resolveAntigravityLaunchContext(
+      baseEnv,
+      override ?? this.enterpriseGetter?.(accountId),
+      this.options.mise ? { mise: this.options.mise } : {},
+    );
+    const program = this.customProgram
+      ? this.customProgram(resolved.env)
+      : resolved.executable
+        ? { command: resolved.executable, args: [] }
+        : undefined;
+    return { ...resolved, program };
+  }
+
+  private async resolveLaunch(
+    accountId?: string,
+    override?: AntigravityEnterpriseConfig,
+  ): Promise<
+    AntigravityLaunchContext & {
+      program: { command: string; args: string[] } | undefined;
+    }
+  > {
+    const baseEnv = this.env();
+    const resolved = await resolveAntigravityLaunchContextAsync(
+      baseEnv,
+      override ?? this.enterpriseGetter?.(accountId),
+      this.options.mise ? { mise: this.options.mise } : {},
+    );
+    const program = this.customProgram
+      ? this.customProgram(resolved.env)
+      : resolved.executable
+        ? { command: resolved.executable, args: [] }
+        : undefined;
+    return { ...resolved, program };
+  }
+
+  private installed(accountId?: string): boolean {
+    return this.resolveLaunchSync(accountId).program !== undefined;
   }
 
   /** A Google AI plan signs in through the program; there is no key to paste here. */
@@ -218,13 +282,13 @@ export class AntigravityAuthBackend implements AccountBackend {
    */
   async login(request: AccountLoginRequest): Promise<void> {
     if (request.type !== "oauth") throw new Error(ANTIGRAVITY_LOGIN_WORDS.keyRefused);
-    const env = this.env();
-    const program = this.program(env);
+    const launch = await this.resolveLaunch(request.accountId, request.antigravityEnterprise);
+    const { program } = launch;
     if (!program) throw new Error(antigravityMissingText());
     this.signingIn += 1;
     try {
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) await this.loginOnAgy(request, env, program);
-      else await this.loginInFolder(request, env, program);
+      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) await this.loginOnAgy(request, launch, program);
+      else await this.loginInFolder(request, launch, program);
       // Inside the sign-in, so a background check that the sign-in skipped is forgotten too.
       this.options.onSignedIn?.(request.accountId);
     } finally {
@@ -242,9 +306,10 @@ export class AntigravityAuthBackend implements AccountBackend {
    */
   private async loginInFolder(
     request: AccountLoginRequest,
-    env: NodeJS.ProcessEnv,
+    launch: AntigravityLaunchContext,
     program: { command: string; args: string[] },
   ): Promise<void> {
+    const { env } = launch;
     const geminiDir = ensureAntigravityFolder(request.dir);
     const where: SignInFolder = {
       folder: geminiDir,
@@ -256,7 +321,7 @@ export class AntigravityAuthBackend implements AccountBackend {
       !request.another &&
       readAntigravityFolder(request.dir) !== undefined &&
       hasAntigravityTokenFile(geminiDir) &&
-      (await this.signedInAlready(request, env, program, where))
+      (await this.signedInAlready(request, launch, program, where))
     ) {
       return;
     }
@@ -268,19 +333,21 @@ export class AntigravityAuthBackend implements AccountBackend {
       geminiDir,
       env,
     });
-    if (!(await this.served(program, served, geminiDir))) throw new Error(ANTIGRAVITY_WORDS.old);
+    if (!(await this.served(program, served, launch.processCwd ?? geminiDir)))
+      throw new Error(ANTIGRAVITY_WORDS.old);
     // A tier the check read before names an earlier sign-in, perhaps another account's.
     rmSync(join(request.dir, ANTIGRAVITY_TIER_FILE), { force: true });
     await this.programLogin(
       request,
       program,
       buildAgyFolderLaunch({ kind: "login", baseArgs: program.args, geminiDir, env }),
+      launch.processCwd,
     );
     if (!hasAntigravityTokenFile(geminiDir)) {
       throw new Error(ANTIGRAVITY_LOGIN_WORDS.noToken);
     }
     writeAntigravityFolder(request.dir);
-    await this.readOffers(request, env, program, where);
+    await this.readOffers(request, launch, program, where);
   }
 
   /**
@@ -296,29 +363,35 @@ export class AntigravityAuthBackend implements AccountBackend {
    */
   private async loginOnAgy(
     request: AccountLoginRequest,
-    env: NodeJS.ProcessEnv,
+    launch: AntigravityLaunchContext,
     program: { command: string; args: string[] },
   ): Promise<void> {
     const scratch = join(request.dir, SIGN_IN_CHECK_FOLDER);
     const where: SignInFolder = { folder: scratch, agyOwnSignIn: true };
-    if (await this.signedInAlready(request, env, program, where)) return;
+    if (await this.signedInAlready(request, launch, program, where)) return;
     ensureScratch(scratch);
     try {
       const served = {
         args: [...program.args, "acp", "--gemini-dir", scratch],
-        env: usageEnv(env),
+        env: usageEnv(launch.env),
       };
-      if (!(await this.served(program, served, scratch))) throw new Error(ANTIGRAVITY_WORDS.old);
+      if (!(await this.served(program, served, launch.processCwd ?? scratch)))
+        throw new Error(ANTIGRAVITY_WORDS.old);
     } finally {
       rmSync(scratch, { recursive: true, force: true });
     }
     // A tier the check read before names an earlier sign-in, perhaps another account's.
     rmSync(join(request.dir, ANTIGRAVITY_TIER_FILE), { force: true });
-    await this.programLogin(request, program, {
-      args: [...program.args, "acp", "--login"],
-      env,
-    });
-    await this.readOffers(request, env, program, where);
+    await this.programLogin(
+      request,
+      program,
+      {
+        args: [...program.args, "acp", "--login"],
+        env: launch.env,
+      },
+      launch.processCwd,
+    );
+    await this.readOffers(request, launch, program, where);
   }
 
   /**
@@ -327,7 +400,7 @@ export class AntigravityAuthBackend implements AccountBackend {
    */
   private async signedInAlready(
     request: AccountLoginRequest,
-    env: NodeJS.ProcessEnv,
+    launch: AntigravityLaunchContext,
     program: { command: string; args: string[] },
     where: SignInFolder,
   ): Promise<boolean> {
@@ -338,7 +411,7 @@ export class AntigravityAuthBackend implements AccountBackend {
       kind: "progress",
       message: ANTIGRAVITY_LOGIN_WORDS.checking,
     });
-    const checked = await this.ask(request, env, program, where);
+    const checked = await this.ask(request, launch, program, where);
     if (bridge.signal?.aborted) throw new Error("The sign-in was stopped.");
     if (!checked.signedIn) return false;
     writeTier(request.dir, checked.tier ?? null);
@@ -355,11 +428,11 @@ export class AntigravityAuthBackend implements AccountBackend {
    */
   private async readOffers(
     request: AccountLoginRequest,
-    env: NodeJS.ProcessEnv,
+    launch: AntigravityLaunchContext,
     program: { command: string; args: string[] },
     where: SignInFolder,
   ): Promise<void> {
-    const checked = await this.ask(request, env, program, where);
+    const checked = await this.ask(request, launch, program, where);
     if (!checked.signedIn) return;
     this.options.onOffered?.(request.accountId, checked.offered);
     try {
@@ -372,13 +445,16 @@ export class AntigravityAuthBackend implements AccountBackend {
   /** Asks the program, in the folder `where` names, whether this sign-in opens a session. */
   private ask(
     request: AccountLoginRequest,
-    env: NodeJS.ProcessEnv,
+    launch: AntigravityLaunchContext,
     program: { command: string; args: string[] },
     where: SignInFolder,
   ): Promise<SignInCheck> {
     return checkSignIn({
       program,
-      env: usageEnv(env),
+      env: usageEnv(launch.env),
+      tokenEnv: usageEnv(launch.tokenEnv),
+      ...(launch.skipDefaultTokenLink ? { skipOwnSignInLink: true } : {}),
+      ...(launch.processCwd ? { cwd: launch.processCwd } : {}),
       ...where,
       clientVersion: this.options.clientVersion ?? "0.0.0",
       ...(this.options.checkTimeoutMs !== undefined ? { waitMs: this.options.checkTimeoutMs } : {}),
@@ -421,14 +497,17 @@ export class AntigravityAuthBackend implements AccountBackend {
    * `AntigravityHome.checkOffers`, runs one check at a time.
    */
   async checkOffers(account: AccountRef): Promise<OfferCheck> {
-    const env = this.env();
-    const program = this.program(env);
+    const launch = await this.resolveLaunch(account.accountId);
+    const { program } = launch;
     if (!program) return { outcome: "skipped", why: "missing" };
     if (this.signingIn > 0) return { outcome: "skipped", why: "signing-in" };
     const ownGeminiDir = this.ownFolder(account.dir);
     const checked = await checkSignIn({
       program,
-      env: usageEnv(env),
+      env: usageEnv(launch.env),
+      tokenEnv: usageEnv(launch.tokenEnv),
+      ...(launch.skipDefaultTokenLink ? { skipOwnSignInLink: true } : {}),
+      ...(launch.processCwd ? { cwd: launch.processCwd } : {}),
       folder: ownGeminiDir ?? join(account.dir, OFFER_CHECK_FOLDER),
       ...(ownGeminiDir
         ? { ownFolder: true, keepFolder: true, launcherKind: "offer-check" as const }
@@ -455,6 +534,7 @@ export class AntigravityAuthBackend implements AccountBackend {
     return { outcome: "opened", offered: checked.offered, tierChanged };
   }
 
+
   /**
    * Runs the program's own sign-in with the launch the caller built: into
    * an account's folder with file-token storage forced (`buildAgyFolderLaunch`),
@@ -466,12 +546,14 @@ export class AntigravityAuthBackend implements AccountBackend {
     request: AccountLoginRequest,
     program: { command: string },
     launch: { args: string[]; env: NodeJS.ProcessEnv },
+    cwd?: string,
   ): Promise<void> {
     const { bridge } = request;
     const where = { providerId: request.providerId, accountId: request.accountId };
     bridge.notify({ ...where, kind: "progress", message: ANTIGRAVITY_LOGIN_WORDS.opening });
     const child = spawn(program.command, launch.args, {
       env: launch.env,
+      ...(cwd ? { cwd } : {}),
       stdio: ["pipe", "pipe", "pipe"],
       windowsHide: true,
     });
@@ -563,8 +645,7 @@ export class AntigravityAuthBackend implements AccountBackend {
     }
     const geminiDir = readAntigravityFolder(account.dir);
     if (!geminiDir) return { login: "kept" };
-    const env = this.env();
-    const program = this.program(env);
+    const { env, program } = await this.resolveLaunch(account.accountId);
     // One more hard link held across ACP logout, so the wipe empties it even
     // if logout fails or unlinks the account's own token path.
     const wipe = holdAntigravityTokenForWipe(account.dir);
@@ -592,7 +673,8 @@ export class AntigravityAuthBackend implements AccountBackend {
     const login = keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)
       ? {}
       : { antigravityLogin: geminiDir ? ("own-folder" as const) : ("terminal" as const) };
-    if (!this.installed()) {
+    const { program } = await this.resolveLaunch(account.accountId);
+    if (!program) {
       return {
         state: "degraded",
         reason: CLIENT_MISSING,
@@ -702,7 +784,7 @@ async function acpLogoutFolder(
 }
 
 /** The plan tier the check last read into an account's folder: the program's name for it, never a Google address. */
-function readTier(dir: string): string | undefined {
+export function readAntigravityTier(dir: string): string | undefined {
   try {
     const saved: unknown = JSON.parse(readFileSync(join(dir, ANTIGRAVITY_TIER_FILE), "utf8"));
     const tier = (saved as { tier?: unknown } | null)?.tier;
@@ -712,9 +794,17 @@ function readTier(dir: string): string | undefined {
   }
 }
 
+function readTier(dir: string): string | undefined {
+  return readAntigravityTier(dir);
+}
+
 /** Saves the plan tier a check read into an account's folder, for the row (`health`). */
-function writeTier(dir: string, tier: string | null): void {
+export function writeAntigravityTier(dir: string, tier: string | null): void {
   writeFileSync(join(dir, ANTIGRAVITY_TIER_FILE), JSON.stringify({ tier }), { mode: 0o600 });
+}
+
+function writeTier(dir: string, tier: string | null): void {
+  writeAntigravityTier(dir, tier);
 }
 
 /**

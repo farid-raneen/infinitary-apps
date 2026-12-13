@@ -1,6 +1,7 @@
 {
   "accountsAntigravityBusy": "This conversation is still working on its current turn.",
   "accountsAntigravityEnded": "This Antigravity conversation has ended.",
+  "accountsAntigravityEnterpriseOnly": "Personal Antigravity accounts run crewmates only. Set up Gemini Enterprise on a Google Cloud project to run your first mate on Antigravity.",
   "accountsAntigravityInstallFirst": "install Antigravity CLI first",
   "accountsAntigravityInstallLink": "Install Antigravity CLI",
   "accountsAntigravityLinkFaq": "Google's FAQ",
@@ -28,6 +29,7 @@
   "accountsAntigravityNotNow": "Not now",
   "accountsAntigravityOrchestrator": "{model} works only inside Antigravity, so Infinitary cannot run it.",
   "accountsAntigravityRepositorySkillsOff": "Your organization turned off project skills, and Antigravity loads a project's own skills itself, so it starts no crewmate on {here}. Claude models and the other providers' models still run.",
+  "accountsAntigravitySeatNotIsolated": "The Antigravity on {here} offered your first mate tools Infinitary did not give it, so Infinitary stopped the turn. Update Antigravity, then try again.",
   "accountsAntigravitySignInGo": "Sign in with Google",
   "accountsAntigravitySignedOut": "Antigravity is not signed in on {here}. Sign in to Antigravity, then start the task again.",
   "accountsAntigravitySpent": "Google ended the turn because your plan's allowance for Antigravity is spent.",
