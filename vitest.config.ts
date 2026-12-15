@@ -163,6 +163,7 @@ const isolatedUnit = [
   "src/core/pi/customApiRefusedProfileOwner.test.ts",
   "src/core/pi/customApiThinkingReplaySession.test.ts",
   "src/core/pi/customApiCompactedThinking.test.ts",
+  "src/core/pi/customApiGoogleThoughtSignatureSession.test.ts",
   "src/core/pi/customApiPolicy.test.ts",
   "src/core/pi/customApiProtocol.test.ts",
   "src/core/pi/customApiTransport.pin.test.ts",

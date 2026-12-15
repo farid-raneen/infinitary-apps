@@ -15,6 +15,11 @@ import { streamSimple as streamCompletions } from "@earendil-works/pi-ai/api/ope
 import { streamSimple as streamResponses } from "@earendil-works/pi-ai/api/openai-responses";
 import { calculateContextTokens } from "@earendil-works/pi-ai/utils/estimate";
 import { CUSTOM_REMOVED_REQUEST_KEYS, customDefaultCacheRetention } from "@shared/customApi";
+import {
+  attachGoogleThoughtSignatures,
+  createGoogleThoughtSignatureCollector,
+  isGoogleOpenAICompatHost,
+} from "./customApiGoogleThoughtSignature";
 import { CUSTOM_PI_BASE, CUSTOM_PI_MESSAGES_BASE, customPiModel } from "./customApiModels";
 import { CustomApiError } from "./customApiPolicy";
 import {
@@ -64,6 +69,8 @@ export async function readCustomApiWithPi(
   };
   const counts = reportedCounts();
   const presence = new Set<UsageCount>();
+  const googleThoughtSignatures =
+    input.protocol === "openai-completions" ? createGoogleThoughtSignatureCollector() : undefined;
   const model = customPiModel(input);
   if (
     input.capabilities?.reasoning &&
@@ -86,6 +93,12 @@ export async function readCustomApiWithPi(
     onPayload: (payload) => {
       const body = enforcePolicy(input, payload);
       sentEffort = wireEffort(body);
+      if (input.protocol === "openai-completions") {
+        attachGoogleThoughtSignatures(body, input.context.messages, model, {
+          fallbackMissing:
+            transport.hostname !== undefined && isGoogleOpenAICompatHost(transport.hostname),
+        });
+      }
       onSent?.({ reasoning: sendsReasoning(body, model) });
       const field = ["max_tokens", "max_completion_tokens", "max_output_tokens"].find(
         (key) => typeof body[key] === "number",
@@ -96,6 +109,7 @@ export async function readCustomApiWithPi(
     onProviderStreamEvent: (event) => {
       observeUsagePresence(event, presence);
       readReportedCounts(input.protocol, event, counts);
+      googleThoughtSignatures?.observe(event);
     },
     fetch: async (request, init) => {
       try {
@@ -143,6 +157,7 @@ export async function readCustomApiWithPi(
   // that fails the same way is the refusal the person sees (INF-202).
   if (isRecoverableLength(message, output) && sentMax < output)
     throw new CustomApiError("context-limit");
+  googleThoughtSignatures?.applyToMessage(message);
   validateReply(message, input);
   // Signatures, thinking, tool arguments and all other retained fields are checked too.
   transport.assertSafeOutput([message]);
