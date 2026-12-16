@@ -278,7 +278,7 @@ function failedReadStatesOf(
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [];
   return Object.entries(raw as Record<string, unknown>).map(([index, error]) => {
     const i = Number(index);
-    const id = Number.isInteger(i) && i >= 0 && ids && i < ids.length ? ids[i] : index;
+    const id = (Number.isInteger(i) && i >= 0 ? ids?.[i] : undefined) ?? index;
     return { id, error: typeof error === "string" ? error : String(error) };
   });
 }
