@@ -172,11 +172,6 @@ export const CHAT_ACTIONS: readonly IntegrationActionSpec[] = [
       .refine((v) => !v.from || !v.to || Date.parse(v.to) > Date.parse(v.from), {
         // i18n-exempt: served to the crew, which stays English
         message: "to must be after from",
-      })
-      .refine((v) => !v.thread || v.thread.startsWith(`${v.conversation}/threads/`), {
-        path: ["thread"],
-        // i18n-exempt: served to the crew, which stays English
-        message: "thread must belong to conversation",
       }),
   },
   {
