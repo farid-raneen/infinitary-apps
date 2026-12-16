@@ -1,6 +1,9 @@
 import type { Core } from "@core/index";
 import { keepPlanShown, planCritiqueOf, withPlanCritique } from "@core/orchestrator/planCritiques";
 import { seedTask } from "@core/tasks/seedTask";
+import { textOf } from "@shared/cardHeadings";
+import { CRITIQUE_LINE } from "@shared/quietRevision";
+import { parseDocument } from "htmlparser2";
 import { clearPhoneCards } from "./phoneCrewCards";
 
 const seededCardIds = new WeakMap<Core, Map<string, string>>();
@@ -331,9 +334,21 @@ export async function seedSwipePlanFixture(core: Core): Promise<Record<string, s
   return { plan: planner.title, behind: planner.behind.title };
 }
 
-/** The planner's critique as the computer recorded it: its state once a Critique press arrived, else none. */
-function swipePlanCritique(core: Core): { critique: string | null } {
-  return { critique: planCritiqueOf(core.services.tasks.get(planner.id))?.run?.state ?? null };
+/**
+ * The planner's critique as the computer recorded it: its state once a Critique press arrived, else none, and the
+ * words of the Critique line the plan card's body holds now, which the phone shows in the body once it draws that
+ * version.
+ */
+function swipePlanCritique(core: Core): { critique: string | null; line: string | null } {
+  const id = seededCardIds.get(core)?.get(planner.cardId);
+  const body = id ? core.services.supervisor.cards.get(id)?.body : undefined;
+  const element = body ? CRITIQUE_LINE.exec(body)?.[0] : undefined;
+  return {
+    critique: planCritiqueOf(core.services.tasks.get(planner.id))?.run?.state ?? null,
+    line: element
+      ? parseDocument(element, { decodeEntities: true }).children.map(textOf).join("")
+      : null,
+  };
 }
 
 /**

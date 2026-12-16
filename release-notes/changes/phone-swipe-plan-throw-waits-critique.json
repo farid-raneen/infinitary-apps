@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-swipe-plan-throw-waits-critique",
+      "reason": "The iPhone swipe journey now waits for the plan card's last redraw after Critique before throwing it, so the throw no longer meets a body still being drawn; it changes only how the app is tested."
+    }
+  ]
+}

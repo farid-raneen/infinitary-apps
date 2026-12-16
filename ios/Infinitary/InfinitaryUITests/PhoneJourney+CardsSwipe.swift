@@ -343,10 +343,32 @@ extension PhoneJourney {
         XCTAssertTrue(afterTap.openIds.contains("swipe-plan"), "A Critique tap must leave the card open on the computer")
         picture("swipe-plan-critique-sent")
 
-        // 17. A throw right presses the plan's default, never Critique.
-        waitForShownBodyRevealed()
+        // 17. A throw right presses the plan's default, never Critique. The throw waits for the last of the press's
+        //     redraws: each is a new body, which gives a throw no answers until it is drawn, and one landing while the
+        //     throw is held drops the send as a changed card.
+        try await waitForCritiqueEnded()
         throwCard(right: true, from: cardHeading(plan))
         try await waitForHomeAction("swipe-plan", expectedActionID: "approve")
+    }
+
+    /// Waits until the plan's critique has ended on the computer, which then draws the card no more, and the phone shows
+    /// that last version: its revealed body reads the Critique line the computer ended on. A press draws the card again as
+    /// the critique starts and again as it runs or fails to start (`src/core/orchestrator/planCritiques.ts`).
+    private func waitForCritiqueEnded() async throws {
+        var reading: [String: Any] = [:]
+        let deadline = Date().addingTimeInterval(20)
+        repeat {
+            reading = try await home("swipe-plan-critique", method: "GET")
+            if let state = reading["critique"] as? String, state != "running" { break }
+            try await Task.sleep(for: .milliseconds(300))
+        } while Date() < deadline
+        guard let state = reading["critique"] as? String, state != "running", let line = reading["line"] as? String else {
+            XCTFail("The plan's critique must end on the computer before the throw: \(reading)")
+            return
+        }
+        let body = app.webViews.matching(identifier: "card-body").firstMatch
+        XCTAssertTrue(body.staticTexts[line].waitForPresence(timeout: 10),
+                      "The phone must show the plan card's last version, whose Critique line reads \"\(line)\": \(app.debugDescription)")
     }
 
     /// Waits until the computer records the plan's critique, which only a Critique press starts.
