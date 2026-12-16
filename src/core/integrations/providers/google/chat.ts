@@ -150,7 +150,11 @@ export const CHAT_ACTIONS: readonly IntegrationActionSpec[] = [
         keywords: z.array(z.string().min(1).max(256)).min(1).max(20).optional(),
         sender: z.string().min(1).max(256).optional(),
         spaces: z.array(z.string().min(1).max(256)).min(1).max(10).optional(),
-        types: z.array(z.enum(["space", "group", "dm"])).min(1).max(3).optional(),
+        types: z
+          .array(z.enum(["space", "group", "dm"]))
+          .min(1)
+          .max(3)
+          .optional(),
         from: instantSchema.optional(),
         to: instantSchema.optional(),
         unread: z.boolean().optional(),

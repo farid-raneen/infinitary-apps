@@ -25,11 +25,7 @@ import { Readable } from "node:stream";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 
 import { calendarStandIn } from "./calendarStandIn";
-import {
-  chatMcpServer,
-  type StandInChatMessage,
-  type StandInChatSpace,
-} from "./chatMcpStandIn";
+import { chatMcpServer, type StandInChatMessage, type StandInChatSpace } from "./chatMcpStandIn";
 import { docsMcpServer, sheetsMcpServer } from "./docsSheetsMcpStandIn";
 import { driveMcpServer, type StandInDriveFile } from "./driveMcpStandIn";
 import {

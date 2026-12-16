@@ -78145,6 +78145,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Calendar`;
   }
+  function integrationsGoogleServiceChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Chat`;
+      case "de":
+        return `Chat`;
+      case "es":
+        return `Chat`;
+      case "fr":
+        return `Chat`;
+      case "ja":
+        return `Chat`;
+      case "ko":
+        return `Chat`;
+      case "pt-BR":
+        return `Chat`;
+      case "ru":
+        return `Chat`;
+      case "vi":
+        return `Chat`;
+      case "zh-Hans":
+        return `Chat`;
+      case "zh-Hant":
+        return `Chat`;
+      case "en-XA":
+        return `[Çĥáţ ~~]`;
+      case "ar-XB":
+        return `‮Chat‬`;
+    }
+    return `Chat`;
+  }
   function integrationsGoogleServiceDocs() {
     switch (currentLanguage()) {
       case "ar":
@@ -79473,6 +79504,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Press Turn on in Google Cloud, then Next and Enable on Google's page. Infinitary checks again when you come back.‬`;
     }
     return `Press Turn on in Google Cloud, then Next and Enable on Google's page. Infinitary checks again when you come back.`;
+  }
+  function integrationsGoogleWithoutChat() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تتم إضافة Google Chat`;
+      case "de":
+        return `Google Chat nicht hinzugefügt`;
+      case "es":
+        return `Google Chat no añadido`;
+      case "fr":
+        return `Google Chat non ajouté`;
+      case "ja":
+        return `Google Chat は未追加です`;
+      case "ko":
+        return `Google Chat이 추가되지 않음`;
+      case "pt-BR":
+        return `Google Chat não adicionado`;
+      case "ru":
+        return `Google Chat не добавлен`;
+      case "vi":
+        return `Chưa thêm Google Chat`;
+      case "zh-Hans":
+        return `未添加 Google Chat`;
+      case "zh-Hant":
+        return `未加入 Google Chat`;
+      case "en-XA":
+        return `[Ĝööĝļé Çĥáţ ñöţ áððéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google Chat not added‬`;
+    }
+    return `Google Chat not added`;
+  }
+  function integrationsGoogleWithoutChatDetail() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يشمل تسجيل الدخول إلى Google خدمة Google Chat. يستمر عمل Gmail وCalendar. لإضافتها، سجّل الدخول مجددًا واضغط على تحديد الكل في صفحة Google.`;
+      case "de":
+        return `Deine Google-Anmeldung schließt Google Chat aus. Gmail und Kalender funktionieren weiter. Melde dich erneut an und wähle auf der Seite von Google „Alle auswählen“, um es hinzuzufügen.`;
+      case "es":
+        return `Tu inicio de sesión de Google no incluye Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Seleccionar todo en la página de Google.`;
+      case "fr":
+        return `Votre connexion Google n’inclut pas Google Chat. Gmail et Agenda continuent de fonctionner. Pour l’ajouter, reconnectez-vous et sélectionnez Tout sélectionner sur la page de Google.`;
+      case "ja":
+        return `Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するにはもう一度サインインして、Google のページで「すべて選択」を押してください。`;
+      case "ko":
+        return `Google 로그인에 Google Chat이 포함되어 있지 않습니다. Gmail과 캘린더는 계속 작동합니다. 추가하려면 다시 로그인하고 Google 페이지에서 모두 선택을 누르세요.`;
+      case "pt-BR":
+        return `Seu login do Google não inclui o Google Chat. O Gmail e o Agenda continuam funcionando. Para adicioná-lo, entre novamente e clique em Selecionar tudo na página do Google.`;
+      case "ru":
+        return `Вход в Google не включает Google Chat. Gmail и Календарь продолжают работать. Чтобы добавить его, войдите снова и нажмите «Выбрать всё» на странице Google.`;
+      case "vi":
+        return `Lần đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.`;
+      case "zh-Hans":
+        return `你的 Google 登录未包含 Google Chat。Gmail 和日历仍可正常使用。如需添加，请重新登录并在 Google 页面上点击全选。`;
+      case "zh-Hant":
+        return `你的 Google 登入未包含 Google Chat。Gmail 與日曆仍可正常使用。若要加入，請重新登入並在 Google 頁面上點選全選。`;
+      case "en-XA":
+        return `[Ýöûŕ Ĝööĝļé šîĝñ-îñ ļéáṽéš öûţ Ĝööĝļé Çĥáţ. Ĝɱáîļ áñð Çáļéñðáŕ ķééþ ŵöŕķîñĝ. Ţö áðð îţ, šîĝñ îñ áĝáîñ áñð þŕéšš Šéļéçţ áļļ öñ Ĝööĝļé’š þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google’s page.‬`;
+    }
+    return `Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google’s page.`;
   }
   function integrationsGoogleWithoutDrive() {
     switch (currentLanguage()) {
@@ -224106,6 +224199,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsGoogleNotOnYet,
     integrationsGoogleOpenCloud,
     integrationsGoogleServiceCalendar,
+    integrationsGoogleServiceChat,
     integrationsGoogleServiceDocs,
     integrationsGoogleServiceDrive,
     integrationsGoogleServiceGmail,
@@ -224141,6 +224235,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsGoogleTurnOnAll,
     integrationsGoogleTurnOnCloud,
     integrationsGoogleTurnOnSteps,
+    integrationsGoogleWithoutChat,
+    integrationsGoogleWithoutChatDetail,
     integrationsGoogleWithoutDrive,
     integrationsGoogleWithoutDriveDetail,
     integrationsMcpAdd,
@@ -230495,6 +230591,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsGoogleNotOnYet": ["count"],
     "integrationsGoogleOpenCloud": [],
     "integrationsGoogleServiceCalendar": [],
+    "integrationsGoogleServiceChat": [],
     "integrationsGoogleServiceDocs": [],
     "integrationsGoogleServiceDrive": [],
     "integrationsGoogleServiceGmail": [],
@@ -230530,6 +230627,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsGoogleTurnOnAll": [],
     "integrationsGoogleTurnOnCloud": [],
     "integrationsGoogleTurnOnSteps": [],
+    "integrationsGoogleWithoutChat": [],
+    "integrationsGoogleWithoutChatDetail": [],
     "integrationsGoogleWithoutDrive": [],
     "integrationsGoogleWithoutDriveDetail": [],
     "integrationsMcpAdd": ["name"],

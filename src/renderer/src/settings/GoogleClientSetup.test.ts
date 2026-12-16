@@ -116,10 +116,7 @@ describe("the Google row's client state", () => {
   it("names Google Chat when chatmcp is off or when the sign-in leaves Chat out", () => {
     const link = "https://console.cloud.google.com/flows/enableapi?apiid=chatmcp.googleapis.com";
     expect(
-      googleClientState(
-        { kept: true, mcp: { refused: "service", allOff: ["chat"], link } },
-        "ok",
-      ),
+      googleClientState({ kept: true, mcp: { refused: "service", allOff: ["chat"], link } }, "ok"),
     ).toEqual({
       words: "Turn on Chat",
       tone: "warn",

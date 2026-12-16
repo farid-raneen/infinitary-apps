@@ -106,9 +106,10 @@ function seedChat(world: GoogleWorld) {
 }
 
 function unfence(text: string): Record<string, unknown> {
-  const match = /\[\[google-data fence=[a-f0-9]+ read=[^\]]+\]\]\n([\s\S]*?)\n\[\[\/google-data fence=[a-f0-9]+\]\]/.exec(
-    text,
-  );
+  const match =
+    /\[\[google-data fence=[a-f0-9]+ read=[^\]]+\]\]\n([\s\S]*?)\n\[\[\/google-data fence=[a-f0-9]+\]\]/.exec(
+      text,
+    );
   if (!match?.[1]) throw new Error(`Expected google-data fence in: ${text}`);
   return JSON.parse(match[1]) as Record<string, unknown>;
 }
@@ -281,7 +282,7 @@ describe("Google Chat on the Google row (SCR-84)", () => {
     expect(askId).toBeTruthy();
 
     // Captain clicks Allow for this task -> sends to spaces/eng and keeps space-scoped allowance.
-    const approved = await world.integrations.sendAsk("task-1", askId!, "task");
+    const approved = await world.integrations.sendAsk("task-1", askId ?? "", "task");
     expect(approved.outcome).toEqual({ kind: "ran" });
     expect(world.google.chat.sent).toEqual([
       { conversationId: "spaces/eng", messageText: "Deploying now." },
@@ -329,7 +330,7 @@ describe("Google Chat on the Google row (SCR-84)", () => {
 
     const confirmed = await world.integrations.sendAsk(
       "task-1",
-      confirmAsk!.id,
+      confirmAsk?.id ?? "",
       "once",
       "ALLOW_ONCE",
     );

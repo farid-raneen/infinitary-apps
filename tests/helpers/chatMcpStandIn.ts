@@ -24,7 +24,11 @@ export type StandInChatSpace = {
   displayName: string;
   conversationType: "NAMED_SPACE" | "GROUP_CHAT" | "DIRECT_MESSAGE";
   lastActiveTimestamp: string;
-  members: { member: StandInChatUser; role: "MEMBER" | "MANAGER" | "ASSISTANT_MANAGER"; state: "JOINED" | "INVITED" }[];
+  members: {
+    member: StandInChatUser;
+    role: "MEMBER" | "MANAGER" | "ASSISTANT_MANAGER";
+    state: "JOINED" | "INVITED";
+  }[];
 };
 
 export type StandInChatMessage = {
@@ -220,9 +224,10 @@ export function chatMcpServer(world: ChatWorld): McpServer {
       };
       let list = [...world.messages];
       if (p.conversationId) list = list.filter((m) => m.conversationId === p.conversationId);
-      if (p.keywords && p.keywords.length > 0) {
+      const keywords = p.keywords;
+      if (keywords && keywords.length > 0) {
         list = list.filter((m) =>
-          p.keywords!.every((kw) => m.plaintextBody.toLowerCase().includes(kw.toLowerCase())),
+          keywords.every((kw) => m.plaintextBody.toLowerCase().includes(kw.toLowerCase())),
         );
       }
       if (p.sender) {
