@@ -4,10 +4,9 @@ import { ANDROID_SHAPES, type AndroidShape, type AndroidTier, BASE_SHAPE } from 
 /**
  * The Android check's emulator journeys (docs/testing.md, "The Android check on request"): each part is one
  * instrumented test class under `android/app/src/androidTest/`, run alone on an emulator, or one kit test class run
- * beside a test home of its own (`kit`). A part that checks what an iPhone part checks names it in `iphone`, and the
- * parity ledger's row for that part then names the Android test (docs/android.md, "The parity ledger";
- * tests/android-parity.test.ts). `owns` lists the path prefixes only that part reads, so a change to them reaches it
- * alone; any other change to the app reaches every part.
+ * beside a test home of its own (`kit`). `iphone` maps an Android check to its iPhone counterpart; every iPhone part
+ * needs that mapping (docs/android.md, "The parity ledger"; tests/android-parity.test.ts). A path in `owns` reaches
+ * that part; a path in no part’s owner list reaches every part.
  *
  * Every part runs on the base emulator, `compact` (scripts/android-devices.ts); `devices` names the emulator shapes beyond
  * it that the part runs on, each only because the part checks something that shape alone shows, said in `why`, as

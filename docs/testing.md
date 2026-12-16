@@ -29,9 +29,8 @@ The PR's Linux check owns typecheck, lint and build; the adherence lint runs in 
 A small local diagnostic run is allowed, not an additional mandatory gate.
 Passing checks never grants merge permission.
 
-If a new journey, including a phone journey, needs a feature another task has not built, record the scenario as a pending row in the relevant parity ledger and name the task that owns the feature.
-Do not land a failing or skipped test for it.
-The owning task adds the passing journey with the feature and updates the row.
+If a new journey needs a feature another task has not built, give its scenario to the task that owns the feature.
+That task adds the passing journey with the feature, not a failing or skipped test or a pending phone parity row.
 
 Edited test files that stay in the change require three total successful runs: ordinary coverage plus two more, never an ordinary run plus three repetitions.
 For a pending journey, the feature's task supplies those runs when it adds the test.
@@ -950,6 +949,8 @@ The `startup` job runs the Linux automatic startup fixtures, `linux-startup.yml`
 The `notes` job runs the release notes check, `node scripts/release-notes.ts batch`, and the phone contract flag on the same version on GitHub's hosted Ubuntu, measured from the main version the batch left: each change's commit must add its note or exclusion as the alpha counts it (`docs/release-notes.md`, "The release check"), so a held batch's fix, whose own check skipped both ("A pushed branch"), has its note read before it merges.
 The `windows` job builds the Windows installer and checks it on a fresh Windows 11 virtual machine, `windows.yml`, when `scripts/windows-paths.ts` finds the batch touches Windows-relevant files (the captain's pick on the Windows plan; `docs/windows.md`, "The checks").
 The `android-paths` job reads whether the batch changes `android/`, a phone generator or the Android check's own files (`node scripts/affected-android.ts --batch`), and when it does the `android` job runs `android.yml`'s build, JVM tests and pictures on the batch's version on hosted Ubuntu, with no emulator journey ("The Android check on request").
+For a change that edits only `android/`, the batch runs that Android job; for one that edits only `ios/`, it skips it unless regeneration or another change in the batch selects it.
+Neither starts simulator or emulator journeys in the batch. The branch requests the affected checks, and the batch sweep runs the native phrase and part parity tests either way.
 The last job, `Merge batch · Batch passed (tree T; base B)`, passes once the sweep, the critical path and the startup fixtures passed, or once every failed job's test files passed their confirm, and in either case the release notes check passed, the Windows check passed or skipped, and the Android check passed or skipped; it names the tree T of the batch's version and the main version B its branch left `main` at.
 Its `Read the batch` job reads T and B with git from the commits alone, fetched without their trees or files, and never asks GitHub's compare answer, which builds the batch's whole diff first and can refuse it under heavy load, holding the batch on one reading (INF-4683).
 The batch stops at its first code-check failure (the captain's pick on INF-3925), and stops its Mac and Windows jobs once a confirm fails again on the test files it named, letting the Linux lanes finish (the captain's pick on INF-5113, revised on INF-9435, "Let the Linux lanes finish").
@@ -1336,7 +1337,7 @@ The `journeys` jobs write no Gradle cache and restore the `checks` job's from `m
 With no cache, each job downloads its plugins and libraries from Google, Maven Central and the Gradle Plugin Portal, any of which can refuse a burst of downloads with 429 Too Many Requests or miss a file for a moment and fail the job.
 A failed run keeps the JVM test reports as `android-test-reports` and each failed journey job's reports as `android-journeys-job-<n>`, for three days.
 So the job's log outlasts them, `scripts/android-journeys.ts` ends a failed job's log with each failed test's words from its JUnit report, its assertion message and the frames naming the journey's line, cutting a test's words past 12,000 characters at a line's end and saying how many lines it left out (`failureLines`).
-`tests/affected-android.test.ts` holds the chooser's reach, its dealing and the batch's reading, and `tests/android-parity.test.ts` holds that every part of the iPhone's check has an Android journey or a row in the parity ledger (`docs/android.md`, "The parity ledger").
+`tests/affected-android.test.ts` holds the chooser's reach, its dealing and the batch's reading, and `tests/android-parity.test.ts` requires an Android journey or kit test for every iPhone part, with no pending rows (`docs/android.md`, "The parity ledger").
 
 ## The installed browser policy check on request
 

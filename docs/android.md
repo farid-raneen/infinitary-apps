@@ -3,7 +3,7 @@
 The Android app is the second phone app beside the iPhone and iPad app (`docs/ios.md`), built from INF-10335's approved plan.
 Like the iPhone app, it is a view of a computer, not a separate first mate or a place that runs work: it reads a computer through the published connection contract (`docs/contract.md`, `docs/connection.md`).
 Its code lives in `android/`, which Phase 0 adds, and it reaches parity with the iPhone app in four phases, each ending at a gate the crew checks before the next phase starts.
-The parity ledger at the end of this page names, for every part of the iPhone's check, its Android journey or kit test, or the phase that builds it.
+Each iPhone check has an Android counterpart in `ANDROID_PARTS`.
 
 Each piece of this work is either an app change, which every Infinitary user meets, or a repo rule, which changes only how this project is built, checked and released.
 The Android app, the desktop's knowledge of an Android phone and the phone generators' Android outputs are app changes.
@@ -16,7 +16,7 @@ The captain's phone principles hold on both phone apps (`docs/principles.md`):
 - The phone apps add no feature the desktop app lacks unless the captain approves it first; the approved exceptions below hold on both.
 - The center crew animation changes on the desktop app, the iOS app and the Android app in the same change.
 - VoiceOver, TalkBack and other accessibility work waits until the captain asks for it.
-- From the Phase 3 gate, every phone change edits both phone apps in the same change ("The two phone apps stay equal").
+- A phone change edits both apps together, or its story explains why one needs no edit ([The two phone apps stay equal](principles.md#the-two-phone-apps-stay-equal-captain-2026-12-07)).
 
 ### Approved exceptions
 
@@ -34,9 +34,9 @@ Each feature the captain approved for the iPhone beyond the desktop has an Andro
 | Phase | What it builds | Where people get it | Gate |
 | --- | --- | --- | --- |
 | 0 · Foundations | The desktop recognises an Android phone; the phone generators write the Android app's files; the Android lane in CI; these rules; an answer on issue #201 | Nowhere yet | A bare app builds, runs its logic tests and takes its pictures in CI |
-| 1 · MVP | Joining by camera code, pasted link, `infinitary://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every ledger part Phase 1 owns has a passing emulator journey, the emulator tiers' five shapes run their parts and the crew scene within their frame budgets ("The emulator tiers"), Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
+| 1 · MVP | Joining by camera code, pasted link, `infinitary://join` and nearby computers; Home cards with answers, replies, threads and drafts; Tasks, Activity, Stop, Steer and Continue, and the project filter; the message box with photos; the crew scene; 11 languages, themes, color themes and text size; Settings basics; compact and wide layouts and a hardware keyboard; the sample | Google Play's internal track, then a closed test | Every Phase 1 journey passes, the emulator tiers' five shapes run their parts and the crew scene within their frame budgets ("The emulator tiers"), Play's pre-launch report shows no crash or ANR, and an install from the internal track joins a computer |
 | 2 · Away from the computer | Card alerts through Firebase Cloud Messaging, sealed end to end; several computers; joining by address over SSH; Tailscale inside the app; panels, files on cards, take over and secrets approvals; Google in Settings; updating the computer | The closed test | Alerts arrive on an emulator held idle in Doze, and the relay sees only sealed bytes |
-| 3 · Parity | The widget and app shortcuts; every Settings page; tablets, foldables and stylus; the Play listing in 11 languages | Google Play production, on the captain's ask | Every part in `PHONE_PARTS` has an Android journey and the parity ledger is empty; "The two phone apps stay equal" takes effect |
+| 3 · Parity | The widget and app shortcuts; every Settings page; tablets, foldables and stylus; the Play listing in 11 languages | Google Play production, on the captain's ask | Every Android part passes on its assigned shapes at one version, the parity ledger is empty, and the phrase check passes |
 
 Phase 2 and Phase 3 each start with a plan of their own, which the captain approves before its building starts.
 The crew builds Phase 0 and Phase 1; outside contributors take later parts the crew lists as open for them (the captain's community answer on INF-10335).
@@ -465,7 +465,7 @@ When the app's own socket to the test home is refused while idle, the shell user
 A debuggable build writes each message FCM hands `CardAlertService` to `fcm-raw.jsonl` in the no-backup folder (`RawFcm`; a release build writes nothing), and the journey fails unless every message holds only `sealed` or `grant` beside `v` set to `1`, and none holds the card's words.
 Its `@After` runs `dumpsys deviceidle unforce` and `dumpsys battery reset`.
 The part is marked `live` in `scripts/android-test-plan.ts`: no request that names no part, and no affected request, deals it, so it runs only when a request names it (`parts: push-doze` on the Android check, a manual request that never runs on a pull request), because it sends through the live relay and Firebase on a Google APIs image.
-The gate passes once three such runs pass with no retries and every Phase 2 row of the ledger names a passing journey.
+The gate passes once three such runs pass with no retries and the Phase 2 journeys pass.
 
 ### The home screen widget
 
@@ -780,77 +780,11 @@ Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePa
 
 ## The parity ledger
 
-Every part of the iPhone's check (`PHONE_PARTS` in `scripts/phone-test-plan.ts`) has a row here.
-The Android column names the part's Android journey once it exists, or the phase that builds it until then; `weak-link` drives no screen on either phone, so its row names a kit test (`kit` in `ANDROID_PARTS`).
-A part the iPhone gains adds a row in the same change, and a part the Android app gains replaces its phase with its journey or kit test.
-If the journey needs a feature another task has not built, keep the phase first in the Android cell, then write `pending` and the owning task's key.
-That task adds the passing emulator journey with its feature and replaces the pending entry with the journey's class name.
-The ledger is empty when every row names a journey or kit test, which is the Phase 3 gate.
-A row marked pending names the feature tasks that build what its journey checks; the journey's test class waits on the branch `inf/android-journeys-pending-features` and returns with its feature, in the same change that replaces the row's pending mark with its name.
-A journey back without some of its iPhone part's cards names them here with the task that owns them, which brings them back from that branch.
+The ledger is empty. Every part in `PHONE_PARTS` names its Android counterpart through `ANDROID_PARTS`'s `iphone` field; `weak-link` uses a kit test instead of driving a screen.
+A new iPhone part adds its Android check in the same change. The parity test refuses a phase-only row or a missing counterpart.
 
-| iPhone part | iPhone test | Android |
-| --- | --- | --- |
-| `join-read` | `testJoinAndRead` | `JoinAndReadJourney` |
-| `join-activity` | `testActivityAndCatchUp` | `JoinActivityJourney` |
-| `join-away` | `testAwayLeaveAndRemoved` | `JoinAwayJourney` |
-| `task-updates-bottom` | `testTaskListStartAtBottom` | `TaskListStartAtBottomJourney` |
-| `task-updates-middle` | `testTaskListStartInMiddle` | `TaskListStartInMiddleJourney` |
-| `task-updates-finish` | `testTaskListFamilyFinishes` | `TaskListFamilyFinishesJourney` |
-| `task-updates-start` | `testTaskListFamilyStarts` | `TaskListFamilyStartsJourney` |
-| `task-updates-finish-middle` | `testTaskListFamilyFinishesInMiddle` | `TaskListFamilyFinishesInMiddleJourney` |
-| `task-updates-open-done` | `testTaskListOpensDoneAtBottom` | `TaskListOpensDoneAtBottomJourney` |
-| `task-updates-short` | `testTaskListShortListKeepsPosition` | `TaskListShortListKeepsPositionJourney` |
-| `task-updates-finish-short` | `testTaskListFamilyFinishesToFit` | `TaskListFamilyFinishesToFitJourney` |
-| `talk-drafts` | `testDraftsAcrossHomes` | `TalkDraftsJourney` |
-| `cards-merge` | `testMergeCard` | `CardsMergeJourney` |
-| `cards-files` | `testCardFiles` | `CardsFilesJourney` |
-| `task-files` | `testTaskFiles` | `TaskFilesJourney` |
-| `cards-form` | `testCardForm` | `CardsFormJourney` |
-| `cards-media` | `testCardMediaAndBody` | `CardsMediaJourney` |
-| `address` | `testJoinByAddress` | `AddressJourney` |
-| `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | `PickJourney` |
-| `cards-revise` | `testRevisionKeepsTheThreadShowing` | `CardsReviseJourney` |
-| `cards-top-bar` | `testCardTopBar` | `CardsTopBarJourney` |
-| `cards-revised-scroll` | `testRevisedCardScrollsToItsChoices` | `CardsRevisedScrollJourney` |
-| `project-filter` | `testProjectFilter` | `ProjectFilterJourney` |
-| `project-filter-cards` | `testProjectFilterCards` | `ProjectFilterCardsJourney` |
-| `tasks-rest` | `testTasksRestAtWorkingsEnd` | `TasksRestJourney` |
-| `scene-drift` | `testFirstMateStaysWhereDraggedAfterCards` | `SceneDriftJourney` |
-| `cards-new` | `testNewCardsWalk` | `CardsNewJourney` |
-| `cards-reader` | `testReaderCardUnsafeLine` | `CardsReaderJourney` |
-| `cards-edges` | `testCardRowEdges` | `CardsEdgesJourney` |
-| `cards-swipe` | `testCardsSwipeToDecide` | `CardsSwipeJourney` |
-| `cards-place` | `testThreadKeepsItsPlace` | `CardsPlaceJourney` |
-| `cards-notes` | `testCardNotes` | `CardsNotesJourney` |
-| `cards-diagram` | `testCardDiagramCover` | `CardsDiagramJourney` |
-| `cards-secret` | `testSecretAskKeptFromPhone` | `CardsSecretJourney` |
-| `cards-secret-bring` | `testSecretBringFromPhone` | `CardsSecretBringJourney` |
-| `cards-drafts` | `testCardDrafts` | `CardsDraftsJourney` |
-| `cards-run` | `testRunCard` | `CardsRunJourney` |
-| `cards-reads` | `testCardLiveReads` | `CardsReadsJourney` |
-| `keyboard-pinned` | `testKeyboardOverPinnedCard` | `KeyboardPinnedJourney` |
-| `keyboard-scrolling` | `testKeyboardOverScrollingCard` | `KeyboardScrollingJourney` |
-| `keyboard-ways-out` | `testKeyboardWaysOut` | `KeyboardWaysOutJourney` |
-| `body-field` | `testCardBodyFieldKeyboard` | `BodyFieldJourney` |
-| `card-questions` | `testCardQuestionSteps` | `CardQuestionsJourney` |
-| `google` | `testGoogleSignInAndOut` | `GoogleJourney` |
-| `settings-pages` | `testSettingsPages` | `SettingsPagesJourney` |
-| `languages` | `testLanguages` | `LanguagesJourney` |
-| `sample` | `testSample` | `SampleJourney` |
-| `panels-files` | `testPanelFiles` | `PanelFilesJourney` |
-| `panels` | `testPanelsTab` | `PanelsTabJourney` |
-| `fold` | `testLayoutFollowsTheFold` | `FoldJourney` |
-| `take-over` | `testTakeOverFromThePhone` | `TakeOverJourney` |
-| `move-reach` | `testMoveReachFromThePhone` | `MoveReachJourney` |
-| `push` | `testCardPushes` | `PushJourney` |
-| `homes` | `testSeveralComputers` | `HomesJourney` |
-| `weak-link` | `PhoneWeakLinkTests` (kit tests) | `PhoneWeakLinkTest` |
-| `sent-rows` | `testSentPicturesAndFiles` | `SentRowsJourney` |
-| `tailscale` | `testTailscaleInApp` | `TailscaleJourney` |
-| `talk-tasks` | `testTasksAndSteer` | `TalkTasksJourney` |
-| `cards-carried` | `testCardChoiceCarries` | `CardsCarriedJourney` |
-| `talk-compose` | `testComposeAndSend` | `TalkComposeJourney` |
-| `rest` | `testCharacterAndPastChoices` | `CharacterAndPastChoicesJourney` |
+The native phrase check compares generated catalog IDs used by production Swift and Kotlin and native metadata, not the full catalog bundled by both.
+Each one-sided ID has a reason in `tests/fixtures/phone-phrase-exceptions.json`. Platform-specific words name the difference; outstanding shared work names its owner.
+The check refuses unlisted differences and stale exceptions. It does not measure feature or runtime translation parity.
 
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`, each with its journey: the widget and app shortcuts are checked by their own tests, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone; on Android the widget has `PhoneGlanceTest` and the `widget` part ("The home screen widget"), and the app shortcuts have `PhoneShortcutTest`, `PhoneShortcutSendRulesTest` and the `shortcuts` part ("App shortcuts").

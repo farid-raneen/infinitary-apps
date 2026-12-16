@@ -208,14 +208,13 @@ Agents do not file, start or reopen this work until the captain asks for accessi
 ## The center crew animation stays the same across platforms (captain)
 
 Any change to the center crew animation updates the desktop app, the iOS app and the Android app the same way, in the same change.
-The Android app joins the rule once its crew scene exists ([The crew scene](android.md#the-crew-scene)); until then a change to the animation adds a line to the parity ledger ([The parity ledger](android.md#the-parity-ledger)).
 
 ## The two phone apps stay equal (captain, 2026-12-07)
 
 The captain's answer on INF-10335's Android plan: "Every phone change edits both phone apps in one change".
-It takes effect at the Phase 3 gate, when every part of the iPhone's check has an Android journey and the parity ledger is empty ([Phases](android.md#phases)).
-From then on, a change to what either phone app does edits the iOS app and the Android app in the same change, with each app's own checks.
-Until then, a phone change that the Android app does not yet carry adds or keeps its line in the parity ledger, and the phase that owns it builds it.
+A phone change edits both apps together and runs each app's own affected checks.
+If one app needs no edit, the change story names which app and why; an unnecessary edit does not count.
+A new iPhone check adds its Android counterpart in the same change.
 
 ## The home computer updates first (captain, 2026-12-11)
 

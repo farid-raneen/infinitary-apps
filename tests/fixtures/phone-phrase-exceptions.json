@@ -1,0 +1,155 @@
+{
+  "ios": [
+    {
+      "reason": "Apple’s Local Network permission and iOS system permission prompts; Android has its own system prompts.",
+      "phrases": [
+        "phoneAddressLookingNotAllowed",
+        "phonePromptCamera",
+        "phonePromptFaceId",
+        "phonePromptLocalNetwork",
+        "phonePromptPhotosAdd"
+      ]
+    },
+    {
+      "reason": "Apple LocalAuthentication methods and passcode requirements differ from Android’s BiometricPrompt and screen lock.",
+      "phrases": [
+        "phoneApprovalConfirmFaceId",
+        "phoneApprovalConfirmOpticId",
+        "phoneApprovalConfirmPasscode",
+        "phoneApprovalConfirmTouchId",
+        "phoneApprovalUnsupported"
+      ]
+    },
+    {
+      "reason": "Apple Push Notification service delivery, rather than Firebase Cloud Messaging.",
+      "phrases": ["phonePushAskLine"]
+    },
+    {
+      "reason": "iOS and iPadOS name Apple Pencil, iPad, Control Center and the App Store in their own settings and help.",
+      "phrases": [
+        "phoneSettingsAppStore",
+        "phoneSettingsFoldSplitScope",
+        "phoneSettingsPencilTop",
+        "phoneSettingsPencilTopScope",
+        "phoneSettingsTextSizeScope",
+        "phoneSettingsThisIpad",
+        "phoneSettingsThisIpadInline"
+      ]
+    },
+    {
+      "reason": "Apple App Intents and Siri expose native action descriptions, parameters, return types and spoken phrases. Android launcher shortcuts do not expose those APIs.",
+      "phrases": [
+        "phoneShortcutCardType",
+        "phoneShortcutCheckDescription",
+        "phoneShortcutGlanceCards",
+        "phoneShortcutGlanceType",
+        "phoneShortcutGlanceWaiting",
+        "phoneShortcutGlanceWorking",
+        "phoneShortcutMessageDescription",
+        "phoneShortcutOpenCard",
+        "phoneShortcutOpenDescription",
+        "phoneShortcutPhraseCheck",
+        "phoneShortcutPhraseMessage",
+        "phoneShortcutPhraseMyCard",
+        "phoneShortcutPhraseOpen",
+        "phoneShortcutPhraseWaiting"
+      ]
+    },
+    {
+      "reason": "Tracked shared behavior (INF-14143): card actions, pending sends and pager navigation.",
+      "phrases": [
+        "phoneCardWebChoiceInProgress",
+        "phoneCardWebMacOnly",
+        "phoneCardWebNoAnswer",
+        "phoneCardsPagerPast",
+        "phoneCardsSwipeUndo",
+        "phoneCommonSending",
+        "uiCardStackNext",
+        "uiCardStackPrevious",
+        "uiCardStackShowNew"
+      ]
+    },
+    {
+      "reason": "Tracked shared behavior (INF-14143): joining, identity recovery, reaching and removing a computer.",
+      "phrases": [
+        "phoneAppYourComputer",
+        "phoneComputerForgetButton",
+        "phoneComputerLeaveButton",
+        "phoneIdentityNotKept",
+        "phoneIdentityUnreadable",
+        "phoneJoinCameraFailed",
+        "phoneJoinConfirm",
+        "phoneJoinConfirmTitle",
+        "phoneJoinNearbyScanLabel",
+        "phoneJoinNoCamera",
+        "phoneModelForgetRetry",
+        "phoneModelForgetTryLeave",
+        "phoneModelForgetUnlock",
+        "phoneModelForgotDamaged",
+        "phoneModelKeepAddressFailed",
+        "phoneModelReadSavedRetry",
+        "phoneModelReadSavedUnlock",
+        "phoneReachChangesOff",
+        "phoneReachSince"
+      ]
+    },
+    {
+      "reason": "Tracked shared wording (INF-14143): notices and navigation, their affordances and labels.",
+      "phrases": [
+        "commandProjectFocusOpen",
+        "nowPanelTags",
+        "phoneAppHideKeyboard",
+        "phoneComposerConversationHint",
+        "phoneNoticeDismiss",
+        "phoneNoticeDismissHint",
+        "phoneNoticeLabel",
+        "phoneNoticeOpenHint",
+        "phoneSceneBrowse",
+        "phoneSceneHint",
+        "phoneSettingsBackTo",
+        "phoneWorkspaceShow",
+        "shellConversationShow",
+        "shellProjectPillWords",
+        "shellTopBarBack"
+      ]
+    }
+  ],
+  "android": [
+    {
+      "reason": "Android’s native biometric and device-credential prompt supplies a title and names Android’s authentication options.",
+      "phrases": [
+        "phoneApprovalConfirmAndroid",
+        "phoneApprovalConfirmScreenLock",
+        "phoneApprovalPromptTitle",
+        "phoneApprovalUnsupportedAndroid"
+      ]
+    },
+    {
+      "reason": "Android’s Firebase delivery, notification channel and Google Play Services availability differ from APNs.",
+      "phrases": [
+        "phonePushAskLineGoogle",
+        "phonePushCardReady",
+        "phonePushChannel",
+        "phoneSettingsNotificationsNeedPlay"
+      ]
+    },
+    {
+      "reason": "Android names its own language and font settings and uses tablet rather than iPad in fold help.",
+      "phrases": [
+        "phoneSettingsFoldSplitScopeAndroid",
+        "phoneSettingsLanguageFollowsAndroid",
+        "phoneSettingsTextSizeScopeAndroid"
+      ]
+    },
+    {
+      "reason": "Tracked shared behavior (INF-14143): reply and decline wording, and errors when opening a card file, using the camera or reading a log.",
+      "phrases": [
+        "cardDecline",
+        "cardFileOpenFailed",
+        "cardReplyHint",
+        "phoneCardsCameraNotAllowed",
+        "uiLogReaderUnreadable"
+      ]
+    }
+  ]
+}

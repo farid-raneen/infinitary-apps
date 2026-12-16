@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-parity-gate",
+      "reason": "Changes only repository rules and checks for keeping the phone apps in parity."
+    }
+  ]
+}

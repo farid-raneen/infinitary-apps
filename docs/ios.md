@@ -1425,7 +1425,7 @@ An edited part runs three times on the iPhone and once on each other device that
 A device's list is also its short pass: a branch request whose change edits a hand-written Swift file in the app's own folder runs every part on the iPad's and the Duo's lists, once, beside the parts the change reaches on the iPhone (INF-4241 piece 9; `docs/testing.md`, "The phone check on request").
 
 A journey for a feature another task has not built follows the [pending journey rule](testing.md#this-projects-rulings-on-tests); it does not enter `PHONE_PARTS` until the feature and journey land together.
-When a new iPhone part lacks its Android counterpart, record the Android work in the [parity ledger](android.md#the-parity-ledger).
+A new iPhone part adds its Android counterpart in the same change ([The parity ledger](android.md#the-parity-ledger)). For other phone changes, the story names why either app needs no edit.
 
 ### The Duo's hinge
 
