@@ -49,6 +49,10 @@ export type StandInChatMessage = {
     source: "DRIVE_FILE" | "UPLOADED_CONTENT";
     driveFileId?: string;
   }[];
+  reactionSummaries?: {
+    emoji: string;
+    count: number;
+  }[];
 };
 
 export type ChatWorld = {
@@ -306,24 +310,27 @@ export function chatMcpServer(world: ChatWorld): McpServer {
     async (args) => {
       if (!hasScope(world, SCOPE_READSTATE))
         return refused("Request had insufficient authentication scopes.");
-      if (world.failMarkRead?.()) {
-        return ok({
-          failedConversationReadStates: (args.conversationIds ?? []).map((id) => ({
-            conversationId: id,
-            error: "NOT_FOUND",
-          })),
-          failedThreadReadStates: (args.threadIds ?? []).map((id) => ({
-            threadId: id,
-            error: "NOT_FOUND",
-          })),
-        });
-      }
-      world.markedRead.push({
-        conversationIds: args.conversationIds ?? [],
-        threadIds: args.threadIds ?? [],
+      const convIds = args.conversationIds ?? [];
+      const threadIds = args.threadIds ?? [];
+      const failAll = Boolean(world.failMarkRead?.());
+      const failedConversationReadStates: Record<string, string> = {};
+      const failedThreadReadStates: Record<string, string> = {};
+      convIds.forEach((id, index) => {
+        if (failAll || id.includes("missing")) failedConversationReadStates[String(index)] = "NOT_FOUND";
       });
-      world.took();
-      return ok({ failedConversationReadStates: [], failedThreadReadStates: [] });
+      threadIds.forEach((id, index) => {
+        if (failAll || id.includes("missing")) failedThreadReadStates[String(index)] = "NOT_FOUND";
+      });
+      const succeededConvs = convIds.filter((_, index) => !(String(index) in failedConversationReadStates));
+      const succeededThreads = threadIds.filter((_, index) => !(String(index) in failedThreadReadStates));
+      if (succeededConvs.length > 0 || succeededThreads.length > 0) {
+        world.markedRead.push({
+          conversationIds: succeededConvs,
+          threadIds: succeededThreads,
+        });
+        world.took();
+      }
+      return ok({ failedConversationReadStates, failedThreadReadStates });
     },
   );
 

@@ -88,6 +88,7 @@ function seedChat(world: GoogleWorld) {
       },
       unread: true,
       mentionsMe: true,
+      reactionSummaries: [{ emoji: "👍", count: 2 }],
     },
     {
       messageId: "spaces/eng/messages/m2",
@@ -212,6 +213,7 @@ describe("Google Chat on the Google row (SCR-84)", () => {
           },
           text: "Deploy checklist ready for review.",
           threaded_reply: false,
+          reactions: [{ emoji: "👍", count: 2 }],
         },
       ],
     });
@@ -429,18 +431,34 @@ describe("Google Chat on the Google row (SCR-84)", () => {
     expect(tooMany.refused).toBe("invalid");
     expect(tooMany.text).toContain("at most 10");
 
+    // Partial failure against live 0-based index map: one succeeds, one fails -> marked: true.
+    const partial = await caller.call(
+      "Google",
+      "mark_chat_read",
+      { conversations: ["spaces/eng", "spaces/missing"] },
+      undefined,
+      "Mark two spaces read, one missing.",
+    );
+    expect(partial.refused).toBeUndefined();
+    expect(unfence(partial.text)).toEqual({
+      marked: true,
+      failed_conversations: [{ id: "spaces/missing", error: "NOT_FOUND" }],
+    });
+
+    // Total failure against live 0-based index maps: every conversation and thread fails -> marked: false.
     world.google.knobs.failChatMarkRead = true;
     const failed = await caller.call(
       "Google",
       "mark_chat_read",
-      { conversations: ["spaces/missing"] },
+      { conversations: ["spaces/missing"], threads: ["spaces/missing/threads/t9"] },
       undefined,
-      "Mark missing space read.",
+      "Mark missing space and thread read.",
     );
     expect(failed.refused).toBeUndefined();
-    expect(unfence(failed.text)).toMatchObject({
+    expect(unfence(failed.text)).toEqual({
       marked: false,
-      failed_conversations: [{ conversationId: "spaces/missing", error: "NOT_FOUND" }],
+      failed_conversations: [{ id: "spaces/missing", error: "NOT_FOUND" }],
+      failed_threads: [{ id: "spaces/missing/threads/t9", error: "NOT_FOUND" }],
     });
   });
 

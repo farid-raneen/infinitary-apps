@@ -44,8 +44,8 @@ type ChatAttachment = {
 };
 
 type ChatReaction = {
-  emoji?: { unicode?: string; customEmoji?: { customEmojiId?: string; emojiName?: string } };
-  reactionCount?: number;
+  emoji?: string;
+  count?: number;
 };
 
 type ChatMessage = {
@@ -239,8 +239,8 @@ function messageOf(message: ChatMessage) {
     ...(item.driveFileId ? { drive_file_id: item.driveFileId } : {}),
   }));
   const reactions = (message.reactionSummaries ?? []).map((item) => ({
-    emoji: item.emoji?.unicode ?? item.emoji?.customEmoji?.emojiName ?? "",
-    count: item.reactionCount ?? 0,
+    emoji: item.emoji ?? "",
+    count: item.count ?? 0,
   }));
   return {
     ...(message.messageId ? { id: message.messageId } : {}),
@@ -269,6 +269,18 @@ function membershipOf(membership: ChatMembership) {
     ...(membership.role ? { role: membership.role } : {}),
     ...(membership.state ? { state: membership.state } : {}),
   };
+}
+
+function failedReadStatesOf(
+  raw: unknown,
+  ids: readonly string[] | undefined,
+): { id: string; error: string }[] {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [];
+  return Object.entries(raw as Record<string, unknown>).map(([index, error]) => {
+    const i = Number(index);
+    const id = Number.isInteger(i) && i >= 0 && ids && i < ids.length ? ids[i] : index;
+    return { id, error: typeof error === "string" ? error : String(error) };
+  });
 }
 
 /** Run one Google Chat action whose input already passed its schema. */
@@ -417,14 +429,17 @@ export async function runChatAction(
         },
         true,
       );
-      const failedConversations = body.failedConversationReadStates as unknown[] | undefined;
-      const failedThreads = body.failedThreadReadStates as unknown[] | undefined;
+      const failedConversations = failedReadStatesOf(
+        body.failedConversationReadStates,
+        v.conversations,
+      );
+      const failedThreads = failedReadStatesOf(body.failedThreadReadStates, v.threads);
       const total = (v.conversations?.length ?? 0) + (v.threads?.length ?? 0);
-      const failed = (failedConversations?.length ?? 0) + (failedThreads?.length ?? 0);
+      const failed = failedConversations.length + failedThreads.length;
       return answer({
         marked: failed < total,
-        ...(failedConversations?.length ? { failed_conversations: failedConversations } : {}),
-        ...(failedThreads?.length ? { failed_threads: failedThreads } : {}),
+        ...(failedConversations.length > 0 ? { failed_conversations: failedConversations } : {}),
+        ...(failedThreads.length > 0 ? { failed_threads: failedThreads } : {}),
       });
     }
     default:
