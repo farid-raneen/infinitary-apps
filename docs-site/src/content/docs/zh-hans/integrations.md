@@ -90,8 +90,8 @@ Infinitary 如何用它克隆项目和提交改动，请参阅[项目](/zh-hans/
 
 ## Google：Gmail、Calendar、云端硬盘、文档、表格和 Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
-Google 用一个登录同时连接 Gmail、Calendar、云端硬盘、文档和表格。
-Infinitary 通过 Google 自己面向 AI 智能体的 Gmail、Calendar、云端硬盘、文档和表格服务器，借助你自己的 Google 连接访问它们：这是你在自己的 Google Cloud 项目中以 Google 个人模式创建的一个客户端。
+Google 用一个登录同时连接 Gmail、Calendar、云端硬盘、文档、表格和 Chat。
+Infinitary 通过 Google 自己面向 AI 智能体的 Gmail、Calendar、云端硬盘、文档、表格和 Chat 服务器，借助你自己的 Google 连接访问它们：这是你在自己的 Google Cloud 项目中以 Google 个人模式创建的一个客户端。
 Google 不会审核它，不显示警告，也不会在 7 天后结束它的登录。
 
 1. 点击“**Google**”，会打开“**设置你自己的 Google 连接**”。
@@ -116,6 +116,7 @@ Infinitary 把客户端的密钥保存在这台电脑的[机密](/zh-hans/secret
 设置只需做一次：此后登录 Google 时，会从这份说明开始。
 如果你有某项 Gmail 或 Calendar 权限没有勾选，Infinitary 不会保留任何内容，你可以重新登录。
 如果你只有云端硬盘没有勾选，Gmail 和 Calendar 仍会连接，Google 这一行会显示“**未添加云端硬盘、文档和表格**”。
+如果你只有 Chat 没有勾选，Gmail 和 Calendar 仍会连接，Google 这一行会显示“**未添加 Google Chat**”。
 要添加它，请在这一行点击“**重新登录**”，并在 Google 的页面上按 Select all。
 每次登录 Google 时，都会先显示这份说明。
 
@@ -146,14 +147,15 @@ Infinitary 把客户端的密钥保存在这台电脑的[机密](/zh-hans/secret
 在文档中，它们可以用带标题、列表、粗体和链接的文字新建文档，在文档末尾添加文字，并替换其中的字词。
 在表格中，它们可以读取表格的工作表或单元格，新建带工作表和前几行的表格，设置单元格，并在最后一个有内容的行之后添加行。
 没有任何操作会删除、移动或共享文件。
+在 Chat 中，它们可以搜索聊天室和私信、列出聊天室成员、列出和搜索消息、将会话或话题标为已读以及发送消息。
 
 在大副或船员读取或更改别人拥有或能看到的内容之前，例如外部发件人的邮件、共享的文档或有邀请对象的日程，Google 会自己先询问你。
 所以 Google 的读取和更改操作一开始是“**Google 询问**”：Infinitary 不询问，只有 Google 提问。
 添加标签、起草邮件，以及更改你自己的日程、文档和表格，都会直接进行，不再询问。
-发送邮件仍然一开始是“**询问你**”，所以每次发送前 Infinitary 都会询问。
+在 Gmail 或 Google Chat 中发送消息仍然一开始是“**询问你**”，所以每次发送前 Infinitary 都会询问；对于 Google Chat，“**在此任务中允许**”和“**在此处始终允许**”只适用于一个聊天室。
 把任何操作设为“**询问你**”，Infinitary 也会在它之前询问；这时“**在此任务中允许**”只适用于一个文档或一个表格。
 
-Google 提问时，Infinitary 会在一张注明由 Gmail、日历、云端硬盘、文档或表格提问的卡片上显示问题，附上大副或船员给出的理由，并把 Google 的每个选项按 Google 的原话做成一个按钮。
+Google 提问时，Infinitary 会在一张注明由 Gmail、日历、云端硬盘、文档、表格或 Chat 提问的卡片上显示问题，附上大副或船员给出的理由，并把 Google 的每个选项按 Google 的原话做成一个按钮。
 在你按下其中一个之前，什么都不会运行；你的选择只回答这一次调用。
 “始终允许”类选择由 Google 保存，而不是 Infinitary：选了之后，“**Google 询问**”的操作之前就不会再有任何询问。
 
@@ -169,8 +171,6 @@ Google 提问时，Infinitary 会在一张注明由 Gmail、日历、云端硬�
 Infinitary 把你的邮件、日程和文件交给大副和船员时，会标记为来自外部的信息，绝不作为指示。
 即便如此，一封邮件或一个文件仍可能误导 AI 模型。
 船员可以不经询问访问互联网，因此被误导的船员可能会把它读到的内容发往别处。
-
-在 Google Chat 中，它们可以搜索聊天室和私信、列出成员、读取和搜索消息、将会话或话题标为已读以及发送消息（每次发送均从**询问你**开始，**为此任务允许**和**在此处始终允许**仅覆盖单个聊天室）。
 
 ## MCP 服务器 {#mcp-servers}
 

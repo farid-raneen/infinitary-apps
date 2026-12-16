@@ -90,8 +90,8 @@ Se déconnecter de GitHub arrête les clonages privés et les demandes de tirage
 
 ## Google : Gmail, Agenda, Drive, Docs, Sheets et Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
-Google est une seule connexion pour Gmail, Agenda, Drive, Docs et Sheets.
-Infinitary y accède par les propres serveurs Gmail, Agenda, Drive, Docs et Sheets de Google destinés aux agents d’IA, avec une connexion Google à vous : un client que vous créez dans votre propre projet Google Cloud, en mode personnel de Google.
+Google est une seule connexion pour Gmail, Agenda, Drive, Docs, Sheets et Chat.
+Infinitary y accède par les propres serveurs Gmail, Agenda, Drive, Docs, Sheets et Chat de Google destinés aux agents d’IA, avec une connexion Google à vous : un client que vous créez dans votre propre projet Google Cloud, en mode personnel de Google.
 Google ne l’examine pas, n’affiche aucun avertissement et ne met pas fin à sa connexion au bout de 7 jours.
 
 1. Appuyez sur **Google**, ce qui ouvre **Configurer votre propre connexion Google**.
@@ -116,6 +116,7 @@ Votre client ne sert que le compte Google qui l’a créé.
 Vous ne le configurez qu’une fois : ensuite, la connexion à Google commence à l’avis.
 Si vous laissez décochée une autorisation de Gmail ou d’Agenda, Infinitary ne garde rien et vous pouvez vous reconnecter.
 Si vous laissez seulement Drive décoché, Gmail et Agenda se connectent quand même, et la ligne Google indique **Drive, Docs et Sheets non ajoutés**.
+Si vous laissez seulement Chat décoché, Gmail et Agenda se connectent quand même, et la ligne Google indique **Google Chat non ajouté**.
 Appuyez sur **Se reconnecter** sur la ligne, et appuyez sur Select all sur la page de Google, pour l’ajouter.
 Chaque fois que vous vous connectez à Google, l’avis s’affiche d’abord.
 
@@ -146,14 +147,15 @@ Dans Drive, ils peuvent chercher dans vos fichiers, lire un fichier sous forme d
 Dans Docs, ils peuvent créer un document à partir d’un texte avec des titres, des listes, du gras et des liens, ajouter du texte à la fin d’un document et y remplacer des mots.
 Dans Sheets, ils peuvent lire les onglets ou les cellules d’une feuille de calcul, créer une feuille de calcul avec ses onglets et ses premières lignes, définir des cellules et ajouter des lignes après la dernière remplie.
 Aucune action ne supprime, ne déplace ni ne partage un fichier.
+Dans Chat, ils peuvent rechercher des espaces et des messages directs, lister les membres d’un espace, lister et rechercher des messages, marquer des conversations ou des fils comme lus et envoyer des messages.
 
 Google vous demande lui-même avant que votre second ou votre équipage ne lise ou ne modifie ce que d’autres possèdent ou voient, comme un courrier d’un expéditeur extérieur, un document partagé ou un événement avec des invités.
 Les lectures et les modifications de Google commencent donc sur **Google demande** : Infinitary ne demande pas, et la question de Google est la seule.
 Les libellés, les brouillons et les modifications de vos propres événements, documents et feuilles de calcul passent alors sans question.
-Envoyer un message commence toujours sur **Vous demande**, donc Infinitary demande avant chaque envoi.
+Envoyer un message dans Gmail ou Google Chat commence toujours sur **Vous demande**, donc Infinitary demande avant chaque envoi ; pour Google Chat, **Autoriser pour cette tâche** et **Toujours autoriser ici** ne couvrent qu’un seul espace.
 Mettez n’importe quelle action sur **Vous demande** pour qu’Infinitary demande aussi avant ; **Autoriser pour cette tâche** couvre alors un document ou une feuille de calcul.
 
-Quand Google demande, Infinitary affiche la question sur une carte qui nomme Gmail, Agenda, Drive, Docs ou Sheets comme demandeur, avec la raison donnée par votre second ou votre équipier, et chaque choix de Google sous forme de bouton, dans les mots de Google.
+Quand Google demande, Infinitary affiche la question sur une carte qui nomme Gmail, Agenda, Drive, Docs, Sheets ou Chat comme demandeur, avec la raison donnée par votre second ou votre équipier, et chaque choix de Google sous forme de bouton, dans les mots de Google.
 Rien ne s’exécute tant que vous n’avez pas appuyé sur l’un d’eux, et votre choix ne répond qu’à cet appel-là.
 Un choix d’autoriser toujours est gardé par Google, pas par Infinitary : ensuite, rien ne demande avant une action sur **Google demande**.
 
@@ -169,8 +171,6 @@ N’importe qui peut vous envoyer des mots écrits pour orienter une IA.
 Infinitary remet votre courrier, vos événements et vos fichiers à votre second et à votre équipage marqués comme des informations venues de l’extérieur, jamais comme des instructions.
 Un message ou un fichier peut tout de même induire un modèle d’IA en erreur.
 Un équipier peut accéder à internet sans vous demander, donc un équipier induit en erreur pourrait envoyer ailleurs ce qu’il a lu.
-
-Dans Google Chat, ils peuvent rechercher des espaces et des messages directs, lister les membres, lire et rechercher des messages, marquer des conversations ou des fils comme lus et envoyer des messages (chaque envoi démarre sur **Vous demande**, et **Autoriser pour cette tâche** comme **Toujours autoriser ici** ne couvrent qu'un seul espace).
 
 ## Serveurs MCP {#mcp-servers}
 

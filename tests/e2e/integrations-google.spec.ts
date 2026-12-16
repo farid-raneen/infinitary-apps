@@ -539,13 +539,22 @@ test("one Google sign-in from Settings by keys, and a message arriving fires a r
     await expect(tab.locator('[data-integration-asker-line="google"]')).toHaveText(
       m.settingsIntegrationsAskerLine({ asker: "Google" }),
     );
-    for (const name of ["search_mail", "label_message"])
+    for (const name of [
+      "search_mail",
+      "label_message",
+      "search_chat_conversations",
+      "list_chat_memberships",
+      "list_chat_messages",
+      "search_chat_messages",
+      "mark_chat_read",
+    ])
       await expect(
         actions.locator(`[data-integration-action="${name}"] [data-integration-rule]`),
       ).toHaveText(m.settingsIntegrationsRuleAsker({ asker: "Google" }));
-    await expect(
-      actions.locator('[data-integration-action="send_message"] [data-integration-rule]'),
-    ).toHaveText(INTEGRATION_RULE_WORDS.ask);
+    for (const name of ["send_message", "send_chat_message"])
+      await expect(
+        actions.locator(`[data-integration-action="${name}"] [data-integration-rule]`),
+      ).toHaveText(INTEGRATION_RULE_WORDS.ask);
     await expect(
       actions.locator(`[data-integration-event="${GMAIL_MESSAGE_EVENT.name}"]`),
     ).toContainText(GMAIL_MESSAGE_EVENT.label);

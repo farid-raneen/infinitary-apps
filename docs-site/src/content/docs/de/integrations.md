@@ -90,8 +90,8 @@ Wenn du dich bei GitHub abmeldest, funktionieren private Klone und Pull Requests
 
 ## Google: Gmail, Kalender, Drive, Docs, Tabellen und Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
-Google ist eine Anmeldung für Gmail, Kalender, Drive, Docs und Tabellen.
-Infinitary erreicht sie über Googles eigene Gmail-, Kalender-, Drive-, Docs- und Tabellen-Server für KI-Agenten, mit deiner eigenen Google-Verbindung: einem Client, den du in deinem eigenen Google-Cloud-Projekt im persönlichen Modus von Google erstellst.
+Google ist eine Anmeldung für Gmail, Kalender, Drive, Docs, Tabellen und Chat.
+Infinitary erreicht sie über Googles eigene Gmail-, Kalender-, Drive-, Docs-, Tabellen- und Chat-Server für KI-Agenten, mit deiner eigenen Google-Verbindung: einem Client, den du in deinem eigenen Google-Cloud-Projekt im persönlichen Modus von Google erstellst.
 Google prüft ihn nicht, zeigt keine Warnung und beendet seine Anmeldung nicht nach 7 Tagen.
 
 1. Drück **Google**, dann öffnet sich **Deine eigene Google-Verbindung einrichten**.
@@ -116,6 +116,7 @@ Dein Client dient nur dem Google-Konto, das ihn erstellt hat.
 Du richtest ihn einmal ein: Danach beginnt die Anmeldung bei Google mit dem Hinweis.
 Wenn du eine Berechtigung für Gmail oder Kalender nicht ankreuzt, behält Infinitary nichts, und du kannst dich erneut anmelden.
 Wenn du nur Drive nicht ankreuzt, werden Gmail und Kalender trotzdem verbunden, und die Google-Zeile zeigt **Drive, Docs und Tabellen nicht hinzugefügt**.
+Wenn du nur Chat nicht ankreuzt, werden Gmail und Kalender trotzdem verbunden, und die Google-Zeile zeigt **Google Chat nicht hinzugefügt**.
 Drück **Erneut anmelden** in der Zeile und drück auf der Seite von Google Select all, um es hinzuzufügen.
 Bei jeder Anmeldung bei Google erscheint zuerst der Hinweis.
 
@@ -146,14 +147,15 @@ In Drive können sie deine Dateien durchsuchen, eine Datei als Text lesen und ei
 In Docs können sie ein Dokument aus Text mit Überschriften, Listen, Fettdruck und Links erstellen, Text am Ende eines Dokuments anfügen und Wörter darin ersetzen.
 In Tabellen können sie die Tabellenblätter oder Zellen einer Tabelle lesen, eine Tabelle mit ihren Tabellenblättern und ersten Zeilen erstellen, Zellen setzen und Zeilen nach der letzten gefüllten anfügen.
 Keine Aktion löscht, verschiebt oder teilt eine Datei.
+In Chat können sie Bereiche und Direktnachrichten durchsuchen, Mitglieder eines Bereichs auflisten, Nachrichten auflisten und durchsuchen, Unterhaltungen oder Threads als gelesen markieren und Nachrichten senden.
 
 Google fragt dich selbst, bevor dein erster Offizier oder deine Crew liest oder ändert, was anderen gehört oder was andere sehen, etwa eine Mail von einem externen Absender, ein geteiltes Dokument oder einen Termin mit Gästen.
 Deshalb beginnen die Lese- und Änderungsaktionen von Google bei **Google fragt**: Infinitary fragt nicht, und die Frage von Google ist die einzige.
 Labels, Entwürfe und Änderungen an deinen eigenen Terminen, Dokumenten und Tabellen laufen dann ohne Rückfrage.
-Eine Nachricht zu senden beginnt weiterhin bei **Fragt dich**, also fragt Infinitary vor jedem Senden.
+Eine Nachricht in Gmail oder Google Chat zu senden beginnt weiterhin bei **Fragt dich**, also fragt Infinitary vor jedem Senden; für Google Chat gelten **Für diese Aufgabe erlauben** und **Hier immer erlauben** nur für einen Bereich.
 Stell eine Aktion auf **Fragt dich**, damit auch Infinitary vorher fragt; **Für diese Aufgabe erlauben** gilt dann für ein Dokument oder eine Tabelle.
 
-Wenn Google fragt, zeigt Infinitary die Frage auf einer Karte, die Gmail, Kalender, Drive, Docs oder Tabellen als Fragenden nennt, mit dem Grund, den dein erster Offizier oder dein Crewmitglied angegeben hat, und mit jeder von Googles Antwortmöglichkeiten als eigener Schaltfläche, in Googles Worten.
+Wenn Google fragt, zeigt Infinitary die Frage auf einer Karte, die Gmail, Kalender, Drive, Docs, Tabellen oder Chat als Fragenden nennt, mit dem Grund, den dein erster Offizier oder dein Crewmitglied angegeben hat, und mit jeder von Googles Antwortmöglichkeiten als eigener Schaltfläche, in Googles Worten.
 Nichts läuft, bis du eine drückst, und deine Auswahl beantwortet nur diesen einen Aufruf.
 Eine Auswahl, immer zu erlauben, speichert Google, nicht Infinitary: Danach fragt niemand mehr vor einer Aktion bei **Google fragt**.
 
@@ -169,8 +171,6 @@ Jeder kann dir Worte schicken, die geschrieben sind, um eine KI zu lenken.
 Infinitary übergibt deine Mails, Termine und Dateien an deinen ersten Offizier und deine Crew als Informationen von außen gekennzeichnet, nie als Anweisungen.
 Eine Nachricht oder eine Datei kann ein KI-Modell trotzdem in die Irre führen.
 Ein Crewmitglied kann ohne Rückfrage ins Internet, deshalb könnte ein in die Irre geführtes Crewmitglied weitergeben, was es gelesen hat.
-
-In Google Chat können sie Gruppenbereiche und Direktnachrichten suchen, Mitglieder auflisten, Nachrichten lesen und durchsuchen, Unterhaltungen oder Threads als gelesen markieren und Nachrichten senden (jede gesendete Nachricht startet bei **Fragt dich**, und **Für diese Aufgabe erlauben** sowie **Hier immer erlauben** gelten jeweils nur für einen Bereich).
 
 ## MCP-Server {#mcp-servers}
 

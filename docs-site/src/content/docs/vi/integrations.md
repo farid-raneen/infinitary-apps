@@ -90,8 +90,8 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Google: Gmail, Lịch, Drive, Tài liệu, Trang tính và Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
-Google là một đăng nhập duy nhất cho Gmail, Lịch, Drive, Tài liệu và Trang tính.
-Infinitary truy cập chúng qua các máy chủ Gmail, Lịch, Drive, Tài liệu và Trang tính dành cho tác nhân AI của chính Google, với một kết nối Google của riêng bạn: một ứng dụng khách bạn tạo trong dự án Google Cloud của riêng bạn, ở chế độ Personal của Google.
+Google là một đăng nhập duy nhất cho Gmail, Lịch, Drive, Tài liệu, Trang tính và Chat.
+Infinitary truy cập chúng qua các máy chủ Gmail, Lịch, Drive, Tài liệu, Trang tính và Chat dành cho tác nhân AI của chính Google, với một kết nối Google của riêng bạn: một ứng dụng khách bạn tạo trong dự án Google Cloud của riêng bạn, ở chế độ Personal của Google.
 Google không xét duyệt nó, không hiển thị cảnh báo, và không kết thúc đăng nhập của nó sau 7 ngày.
 
 1. Nhấn **Google**, thao tác này mở **Thiết lập kết nối Google của riêng bạn**.
@@ -116,6 +116,7 @@ Infinitary giữ khóa bí mật của ứng dụng khách trong [Bí mật](/vi
 Bạn chỉ thiết lập một lần: sau đó, việc đăng nhập Google bắt đầu từ phần thông báo.
 Nếu bạn bỏ chọn một quyền của Gmail hoặc Lịch, Infinitary không giữ lại gì và bạn có thể đăng nhập lại.
 Nếu bạn chỉ bỏ chọn Drive, Gmail và Lịch vẫn kết nối, và hàng Google hiển thị **Chưa thêm Drive, Tài liệu và Trang tính**.
+Nếu bạn chỉ bỏ chọn Chat, Gmail và Lịch vẫn kết nối, và hàng Google hiển thị **Chưa thêm Google Chat**.
 Nhấn **Đăng nhập lại** trên hàng, rồi nhấn Select all trên trang của Google, để thêm nó.
 Mỗi lần bạn đăng nhập Google, phần thông báo sẽ hiện trước.
 
@@ -146,14 +147,15 @@ Trong Drive, họ có thể tìm kiếm tệp của bạn, đọc một tệp d�
 Trong Tài liệu, họ có thể tạo một tài liệu từ văn bản có tiêu đề, danh sách, chữ đậm và liên kết, thêm văn bản vào cuối tài liệu, và thay thế từ ngữ trong đó.
 Trong Trang tính, họ có thể đọc các thẻ mục hoặc ô của một trang tính, tạo một trang tính với các thẻ mục và các hàng đầu tiên, đặt giá trị ô, và thêm hàng sau hàng cuối cùng đã có dữ liệu.
 Không thao tác nào xóa, di chuyển hoặc chia sẻ tệp.
+Trong Chat, họ có thể tìm không gian và tin nhắn trực tiếp, liệt kê thành viên của một không gian, liệt kê và tìm tin nhắn, đánh dấu cuộc trò chuyện hoặc chuỗi tin nhắn là đã đọc và gửi tin nhắn.
 
 Google tự hỏi bạn trước khi thuyền phó hoặc thủy thủ đoàn của bạn đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy, chẳng hạn thư từ người gửi bên ngoài, một tài liệu được chia sẻ, hoặc một sự kiện có khách mời.
 Vì vậy các thao tác đọc và thay đổi của Google bắt đầu ở **Google hỏi**: Infinitary không hỏi, và câu hỏi của Google là câu hỏi duy nhất.
 Khi đó, nhãn, thư nháp và thay đổi trên sự kiện, tài liệu và trang tính của riêng bạn được thực hiện mà không hỏi.
-Gửi thư vẫn bắt đầu ở **Hỏi bạn**, nên Infinitary hỏi trước mỗi lần gửi.
+Gửi tin nhắn trong Gmail hoặc Google Chat vẫn bắt đầu ở **Hỏi bạn**, nên Infinitary hỏi trước mỗi lần gửi; với Google Chat, **Cho phép trong tác vụ này** và **Luôn cho phép tại đây** chỉ áp dụng cho một không gian.
 Đặt bất kỳ thao tác nào về **Hỏi bạn** để Infinitary cũng hỏi trước; khi đó **Cho phép trong tác vụ này** áp dụng cho một tài liệu hoặc một trang tính.
 
-Khi Google hỏi, Infinitary hiển thị câu hỏi trên một thẻ ghi Gmail, Lịch, Drive, Tài liệu hoặc Trang tính là bên đang hỏi, kèm lý do thuyền phó hoặc thủy thủ của bạn đưa ra, mỗi lựa chọn của Google là một nút riêng, bằng lời của Google.
+Khi Google hỏi, Infinitary hiển thị câu hỏi trên một thẻ ghi Gmail, Lịch, Drive, Tài liệu, Trang tính hoặc Chat là bên đang hỏi, kèm lý do thuyền phó hoặc thủy thủ của bạn đưa ra, mỗi lựa chọn của Google là một nút riêng, bằng lời của Google.
 Không gì chạy cho đến khi bạn nhấn một nút, và lựa chọn của bạn chỉ trả lời cho lệnh gọi đó.
 Google, chứ không phải Infinitary, giữ lựa chọn luôn cho phép: sau đó, không gì hỏi trước một thao tác ở **Google hỏi** nữa.
 
@@ -169,8 +171,6 @@ Bất kỳ ai cũng có thể gửi cho bạn những lời được viết ra �
 Infinitary chuyển thư, sự kiện và tệp của bạn đến thuyền phó và thủy thủ đoàn, được đánh dấu là thông tin từ bên ngoài, không bao giờ là chỉ dẫn.
 Một thư hay một tệp vẫn có thể đánh lừa một mô hình AI.
 Một thủy thủ có thể truy cập internet mà không hỏi bạn, nên một thủy thủ bị đánh lừa có thể gửi những gì nó đã đọc đến nơi khác.
-
-Trong Google Chat, họ có thể tìm không gian và tin nhắn trực tiếp, liệt kê thành viên, đọc và tìm tin nhắn, đánh dấu cuộc trò chuyện hoặc chuỗi tin nhắn là đã đọc và gửi tin nhắn (mỗi lần gửi bắt đầu ở **Hỏi bạn**, và **Cho phép cho tác vụ này** cùng **Luôn cho phép tại đây** chỉ áp dụng cho một không gian).
 
 ## Máy chủ MCP {#mcp-servers}
 

@@ -90,8 +90,8 @@ Cerrar sesión en GitHub detiene los clones privados y las solicitudes de incorp
 
 ## Google: Gmail, Calendar, Drive, Documentos, Hojas de cálculo y Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
-Google es un solo inicio de sesión para Gmail, Calendar, Drive, Documentos y Hojas de cálculo.
-Infinitary los alcanza mediante los propios servidores de Gmail, Calendar, Drive, Documentos y Hojas de cálculo de Google para agentes de IA, con tu propia conexión con Google: un cliente que creas en tu propio proyecto de Google Cloud, en el modo personal de Google.
+Google es un solo inicio de sesión para Gmail, Calendar, Drive, Documentos, Hojas de cálculo y Chat.
+Infinitary los alcanza mediante los propios servidores de Gmail, Calendar, Drive, Documentos, Hojas de cálculo y Chat de Google para agentes de IA, con tu propia conexión con Google: un cliente que creas en tu propio proyecto de Google Cloud, en el modo personal de Google.
 Google no lo revisa, no muestra ninguna advertencia y no cierra su sesión a los 7 días.
 
 1. Presiona **Google**, que abre **Configura tu propia conexión con Google**.
@@ -116,6 +116,7 @@ Tu cliente solo sirve para la cuenta de Google que lo creó.
 Lo configuras una sola vez: después, iniciar sesión en Google empieza en el aviso.
 Si dejas sin marcar un permiso de Gmail o de Calendar, Infinitary no guarda nada y puedes volver a iniciar sesión.
 Si dejas sin marcar solo Drive, Gmail y Calendar se conectan igualmente, y la fila de Google dice **Drive, Documentos y Hojas de cálculo sin añadir**.
+Si dejas sin marcar solo Chat, Gmail y Calendar se conectan igualmente, y la fila de Google dice **Google Chat no añadido**.
 Presiona **Volver a iniciar sesión** en la fila, y presiona Select all en la página de Google, para añadirlo.
 Cada vez que inicias sesión en Google, el aviso aparece primero.
 
@@ -146,14 +147,15 @@ En Drive pueden buscar tus archivos, leer un archivo como texto y guardar un arc
 En Documentos pueden crear un documento a partir de texto con títulos, listas, negrita y enlaces, agregar texto al final de un documento y reemplazar palabras en él.
 En Hojas de cálculo pueden leer las pestañas o las celdas de una hoja, crear una hoja con sus pestañas y primeras filas, establecer celdas y agregar filas después de la última con datos.
 Ninguna acción elimina, mueve ni comparte un archivo.
+En Chat pueden buscar espacios y mensajes directos, enumerar los miembros de un espacio, enumerar y buscar mensajes, marcar conversaciones o hilos como leídos y enviar mensajes.
 
 Google te pregunta por su cuenta antes de que tu primer oficial o tu tripulación lean o cambien lo que otros poseen o ven, como un correo de un remitente externo, un documento compartido o un evento con invitados.
 Por eso las lecturas y los cambios de Google empiezan en **Pregunta Google**: Infinitary no pregunta, y la pregunta de Google es la única.
 Las etiquetas, los borradores y los cambios en tus propios eventos, documentos y hojas se hacen entonces sin preguntar.
-Enviar un mensaje sigue empezando en **Te pregunta**, así que Infinitary pregunta antes de cada envío.
+Enviar un mensaje en Gmail o Google Chat sigue empezando en **Te pregunta**, así que Infinitary pregunta antes de cada envío; en Google Chat, **Permitir para esta tarea** y **Permitir siempre aquí** abarcan solo un espacio.
 Pon cualquier acción en **Te pregunta** para que Infinitary también pregunte antes; entonces **Permitir para esta tarea** abarca un documento o una hoja.
 
-Cuando Google pregunta, Infinitary muestra la pregunta en una tarjeta que nombra a Gmail, Calendar, Drive, Documentos u Hojas de cálculo como quien pregunta, con el motivo que dio tu primer oficial o tu tripulante, y con cada opción de Google como un botón propio, en las palabras de Google.
+Cuando Google pregunta, Infinitary muestra la pregunta en una tarjeta que nombra a Gmail, Calendar, Drive, Documentos, Hojas de cálculo o Chat como quien pregunta, con el motivo que dio tu primer oficial o tu tripulante, y con cada opción de Google como un botón propio, en las palabras de Google.
 No se ejecuta nada hasta que presionas uno, y lo que elijas responde solo a esa llamada.
 Una opción de permitir siempre la guarda Google, no Infinitary: después de ella, nada pregunta antes de una acción en **Pregunta Google**.
 
@@ -169,8 +171,6 @@ Cualquiera puede enviarte palabras escritas para manipular a una IA.
 Infinitary entrega tu correo, tus eventos y tus archivos a tu primer oficial y a tu tripulación marcados como información de fuera, nunca como instrucciones.
 Aun así, un mensaje o un archivo puede engañar a un modelo de IA.
 Un tripulante puede llegar a internet sin preguntarte, así que un tripulante engañado podría enviar a otro lugar lo que leyó.
-
-En Google Chat pueden buscar espacios y mensajes directos, listar miembros, leer y buscar mensajes, marcar conversaciones o hilos como leídos y enviar mensajes (cada envío empieza en **Te pregunta**, y **Permitir para esta tarea** y **Permitir siempre aquí** cubren solo un espacio).
 
 ## Servidores MCP {#mcp-servers}
 

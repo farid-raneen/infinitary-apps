@@ -90,8 +90,8 @@ Sair do GitHub interrompe clones privados e solicitações de pull até você fa
 
 ## Google: Gmail, Agenda, Drive, Documentos, Planilhas e Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
-O Google é um único login para o Gmail, a Agenda, o Drive, o Documentos e o Planilhas.
-O Infinitary os alcança pelos próprios servidores do Gmail, da Agenda, do Drive, do Documentos e do Planilhas do Google para agentes de IA, com uma conexão com o Google que é sua: um cliente que você cria no seu próprio projeto do Google Cloud, no modo pessoal do Google.
+O Google é um único login para o Gmail, a Agenda, o Drive, o Documentos, o Planilhas e o Chat.
+O Infinitary os alcança pelos próprios servidores do Gmail, da Agenda, do Drive, do Documentos, do Planilhas e do Chat do Google para agentes de IA, com uma conexão com o Google que é sua: um cliente que você cria no seu próprio projeto do Google Cloud, no modo pessoal do Google.
 O Google não o revisa, não mostra nenhum alerta e não encerra o login dele depois de 7 dias.
 
 1. Aperte **Google**, que abre **Configure sua própria conexão com o Google**.
@@ -116,6 +116,7 @@ Seu cliente só atende a conta do Google que o criou.
 Você o configura uma única vez: depois disso, fazer login no Google começa pelo aviso.
 Se você deixar desmarcada uma permissão do Gmail ou da Agenda, o Infinitary não guarda nada e você pode fazer login de novo.
 Se você deixar só o Drive desmarcado, o Gmail e a Agenda se conectam mesmo assim, e a linha do Google diz **Drive, Documentos e Planilhas não adicionados**.
+Se você deixar só o Chat desmarcado, o Gmail e a Agenda se conectam mesmo assim, e a linha do Google diz **Google Chat não adicionado**.
 Aperte **Fazer login de novo** na linha e aperte Select all na página do Google para adicioná-lo.
 Toda vez que você faz login no Google, o aviso aparece primeiro.
 
@@ -146,14 +147,15 @@ No Drive, eles podem buscar seus arquivos, ler um arquivo como texto e salvar um
 No Documentos, eles podem criar um documento a partir de um texto com títulos, listas, negrito e links, adicionar texto no fim de um documento e substituir palavras nele.
 No Planilhas, eles podem ler as abas ou as células de uma planilha, criar uma planilha com suas abas e primeiras linhas, definir células e adicionar linhas depois da última preenchida.
 Nenhuma ação exclui, move ou compartilha um arquivo.
+No Chat, eles podem pesquisar espaços e mensagens diretas, listar membros de um espaço, listar e pesquisar mensagens, marcar conversas ou tópicos como lidos e enviar mensagens.
 
 O próprio Google pergunta a você antes que seu imediato ou sua tripulação leiam ou alterem o que outras pessoas possuem ou veem, como um e-mail de um remetente externo, um documento compartilhado ou um evento com convidados.
 Por isso as leituras e alterações do Google começam em **Google pergunta**: o Infinitary não pergunta, e a pergunta do Google é a única.
 Marcadores, rascunhos e alterações nos seus próprios eventos, documentos e planilhas então seguem sem pergunta.
-Enviar uma mensagem continua começando em **Pergunta a você**, então o Infinitary pergunta antes de cada envio.
+Enviar uma mensagem no Gmail ou no Google Chat continua começando em **Pergunta a você**, então o Infinitary pergunta antes de cada envio; no Google Chat, **Permitir nesta tarefa** e **Sempre permitir aqui** cobrem apenas um espaço.
 Coloque qualquer ação em **Pergunta a você** para o Infinitary perguntar antes também; aí **Permitir nesta tarefa** vale para um documento ou uma planilha.
 
-Quando o Google pergunta, o Infinitary mostra a pergunta em um cartão que diz que é o Gmail, a Agenda, o Drive, o Documentos ou o Planilhas que pergunta, com o motivo que seu imediato ou tripulante deu, e com cada opção do Google como um botão próprio, nas palavras do Google.
+Quando o Google pergunta, o Infinitary mostra a pergunta em um cartão que diz que é o Gmail, a Agenda, o Drive, o Documentos, o Planilhas ou o Chat que pergunta, com o motivo que seu imediato ou tripulante deu, e com cada opção do Google como um botão próprio, nas palavras do Google.
 Nada é executado até você apertar um deles, e sua escolha responde só a essa chamada.
 Uma escolha de sempre permitir fica guardada pelo Google, não pelo Infinitary: depois dela, nada pergunta antes de uma ação em **Google pergunta**.
 
@@ -169,8 +171,6 @@ Qualquer pessoa pode enviar a você palavras escritas para manipular uma IA.
 O Infinitary entrega seus e-mails, eventos e arquivos ao seu imediato e à sua tripulação marcados como informação de fora, nunca como instruções.
 Mesmo assim, uma mensagem ou um arquivo pode enganar um modelo de IA.
 Um tripulante pode acessar a internet sem perguntar a você, então um tripulante enganado poderia enviar para outro lugar o que leu.
-
-No Google Chat eles podem pesquisar espaços e mensagens diretas, listar membros, ler e pesquisar mensagens, marcar conversas ou tópicos como lidos e enviar mensagens (cada envio começa em **Pergunta a você**, e **Permitir para esta tarefa** e **Sempre permitir aqui** cobrem apenas um espaço).
 
 ## Servidores MCP {#mcp-servers}
 
