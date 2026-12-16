@@ -78,7 +78,7 @@ export class SpeechGate {
   }
 
   hear(frame: Float32Array): void {
-    if (!this.open) {
+    if (!this.open && this.tail < 0) {
       if (this.tail <= 0) return;
       this.tail -= frame.length;
       this.keep(new Float32Array(frame.length));
