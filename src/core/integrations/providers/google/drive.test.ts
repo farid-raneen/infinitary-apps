@@ -312,6 +312,7 @@ describe("Drive on the Google row", () => {
     expect(mcp).toEqual({
       refused: "service",
       off: ["drive"],
+      allOff: ["drive"],
       link: `https://console.cloud.google.com/flows/enableapi?apiid=drivemcp.googleapis.com&project=${STAND_IN_PROJECT}&authuser=ada.park%40gmail.com`,
     });
     expect(mcp).not.toHaveProperty("services");

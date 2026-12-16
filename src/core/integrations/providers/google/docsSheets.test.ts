@@ -239,6 +239,7 @@ describe("Docs on the Google row", () => {
     expect(world.integrations.view().integrations[0]?.client?.mcp).toEqual({
       refused: "service",
       off: ["docs"],
+      allOff: ["docs"],
       link: `https://console.cloud.google.com/flows/enableapi?apiid=docsmcp.googleapis.com&project=${STAND_IN_PROJECT}&authuser=ada.park%40gmail.com`,
     });
     expect(fileOf(world, SHOT_LIST.id)?.text).toBe(SHOT_LIST.text);
@@ -401,6 +402,7 @@ describe("Checking Docs and Sheets on the row", () => {
     expect(row()?.client?.mcp).toEqual({
       refused: "service",
       off: ["docs", "sheets"],
+      allOff: ["docs", "sheets"],
       link: `https://console.cloud.google.com/flows/enableapi?apiid=docsmcp.googleapis.com,sheetsmcp.googleapis.com&project=${STAND_IN_PROJECT}&authuser=ada.park%40gmail.com`,
     });
 
