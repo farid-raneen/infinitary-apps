@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-keyboard-never-came",
+      "reason": "On Android 16 a tap on a text field about a second after the keyboard closed could leave the keyboard down, and tapping again did not bring it; the app now asks for it again by itself. No Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}
