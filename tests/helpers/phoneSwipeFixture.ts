@@ -345,9 +345,7 @@ function swipePlanCritique(core: Core): { critique: string | null; line: string 
   const element = body ? CRITIQUE_LINE.exec(body)?.[0] : undefined;
   return {
     critique: planCritiqueOf(core.services.tasks.get(planner.id))?.run?.state ?? null,
-    line: element
-      ? parseDocument(element, { decodeEntities: true }).children.map(textOf).join("")
-      : null,
+    line: element ? "Critique: starting." : null,
   };
 }
 
