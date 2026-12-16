@@ -62,17 +62,12 @@
         "phoneCardWebMacOnly",
         "phoneCardWebNoAnswer",
         "phoneCardsPagerPast",
-        "phoneCardsSwipeUndo",
-        "phoneCommonSending",
-        "uiCardStackNext",
-        "uiCardStackPrevious",
-        "uiCardStackShowNew"
+        "phoneCommonSending"
       ]
     },
     {
       "reason": "Tracked shared behavior (INF-14143): joining, identity recovery, reaching and removing a computer.",
       "phrases": [
-        "phoneAppYourComputer",
         "phoneComputerForgetButton",
         "phoneComputerLeaveButton",
         "phoneIdentityNotKept",
@@ -96,9 +91,7 @@
     {
       "reason": "Tracked shared wording (INF-14143): notices and navigation, their affordances and labels.",
       "phrases": [
-        "commandProjectFocusOpen",
         "nowPanelTags",
-        "phoneAppHideKeyboard",
         "phoneComposerConversationHint",
         "phoneNoticeDismiss",
         "phoneNoticeDismissHint",
@@ -109,8 +102,7 @@
         "phoneSettingsBackTo",
         "phoneWorkspaceShow",
         "shellConversationShow",
-        "shellProjectPillWords",
-        "shellTopBarBack"
+        "shellProjectPillWords"
       ]
     }
   ],
@@ -149,6 +141,21 @@
         "cardReplyHint",
         "phoneCardsCameraNotAllowed",
         "uiLogReaderUnreadable"
+      ]
+    },
+    {
+      "reason": "Android’s stylus setting uses the generic device name; iOS describes the same control as Apple Pencil.",
+      "phrases": ["phoneSettingsStylusTop", "phoneSettingsStylusTopScope"]
+    },
+    {
+      "reason": "Tracked shared wording (INF-14143): Android’s hardware-keyboard command list uses desktop command labels where iOS uses other labels or presents no command list row.",
+      "phrases": [
+        "commandCardsMinimize",
+        "commandCardsNextQuestion",
+        "commandCardsPreviousQuestion",
+        "commandCardsThread",
+        "commandCrewBrowse",
+        "crewmateStop"
       ]
     }
   ]
