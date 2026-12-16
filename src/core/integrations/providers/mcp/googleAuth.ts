@@ -47,9 +47,6 @@ export const OIDC_TOKEN_TTL_MS = 45 * 60_000;
 /** How long one `gcloud auth print-identity-token` invocation may take. */
 const GCLOUD_TIMEOUT_MS = 15_000;
 
-/** Maximum recently minted OIDC tokens retained in memory solely for redaction. */
-const REDACT_HISTORY_MAX = 32;
-
 export const mcpGoogleAuthInputSchema = z.discriminatedUnion("mode", [
   z
     .object({
@@ -143,7 +140,7 @@ export function mintGcloudIdToken(options: {
 export class GcloudIdTokenCache {
   private readonly cached = new Map<string, { token: string; expiresAt: number }>();
   private readonly pending = new Map<string, Promise<string>>();
-  private readonly seen: string[] = [];
+  private readonly seen = new Map<string, Set<string>>();
   private readonly ttlMs: number;
   private readonly mint: GcloudIdTokenMinter;
   private readonly env: () => NodeJS.ProcessEnv;
@@ -169,7 +166,12 @@ export class GcloudIdTokenCache {
     const made = (async () => {
       const minted = await this.mint({ ...(audience ? { audience } : {}), env: this.env() });
       this.cached.set(id, { token: minted, expiresAt: this.now() + this.ttlMs });
-      this.remember(minted);
+      let history = this.seen.get(id);
+      if (!history) {
+        history = new Set<string>();
+        this.seen.set(id, history);
+      }
+      history.add(minted);
       return minted;
     })().finally(() => {
       if (this.pending.get(id) === made) this.pending.delete(id);
@@ -185,19 +187,14 @@ export class GcloudIdTokenCache {
   forget(id: string): void {
     this.cached.delete(id);
     this.pending.delete(id);
+    this.seen.delete(id);
   }
 
   tokens(): Iterable<string> {
-    const all = new Set<string>(this.seen);
+    const all = new Set<string>();
+    for (const history of this.seen.values()) for (const token of history) all.add(token);
     for (const entry of this.cached.values()) all.add(entry.token);
     return all;
-  }
-
-  private remember(token: string): void {
-    const existing = this.seen.indexOf(token);
-    if (existing !== -1) this.seen.splice(existing, 1);
-    this.seen.push(token);
-    if (this.seen.length > REDACT_HISTORY_MAX) this.seen.shift();
   }
 }
 
