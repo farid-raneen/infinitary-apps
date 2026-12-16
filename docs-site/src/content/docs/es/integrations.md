@@ -17,7 +17,7 @@ source:
   "#slack":
     "ac4e0d07820e5b76"
   "#a-server-that-needs-an-app-of-your-own":
-    "6c3a81ca5eb21447"
+    "d7754be9d532a4cb"
   "#what-each-action-may-do-without-asking-you":
     "505f8c1832278ac2"
   "#a-crewmate-that-reads-words-anyone-can-write":

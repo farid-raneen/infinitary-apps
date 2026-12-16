@@ -163,7 +163,8 @@ export class GcloudIdTokenCache {
     if (held && held.expiresAt > this.now()) return held.token;
     const running = this.pending.get(id);
     if (running) return running;
-    const made = (async () => {
+    let made: Promise<string> | undefined;
+    made = (async () => {
       const minted = await this.mint({ ...(audience ? { audience } : {}), env: this.env() });
       let history = this.seen.get(id);
       if (!history) {
