@@ -6,20 +6,24 @@ import { PHONE_PARTS } from "../scripts/phone-test-plan.ts";
 // INF-10381 part 12 ends INF-10335’s phase-only exceptions: a new iPhone part needs its Android check.
 
 type LedgerRow = { part: string; iphoneTest: string; android: string };
+type IphonePart = { name: string; test?: string; suite?: string };
+const iphoneParts: readonly IphonePart[] = PHONE_PARTS;
+const androidParts: readonly AndroidPartRow[] = ANDROID_PARTS;
 
 function ledger(text: string): LedgerRow[] {
   const section = text.split("## The parity ledger")[1]?.split(/\n## /)[0] ?? "";
-  return [...section.matchAll(/^\| `([^`]+)` \| `([^`]+)`[^|]*\| ([^|]+?) \|$/gm)].map((row) => ({
-    part: row[1]!,
-    iphoneTest: row[2]!,
-    android: row[3]!,
-  }));
+  return Array.from(
+    section.matchAll(/^\| `([^`]+)` \| `([^`]+)`[^|]*\| ([^|]+?) \|$/gm),
+    ([, part, iphoneTest, android]) => {
+      if (!part || !iphoneTest || !android) throw new Error("Unreadable Android parity ledger row");
+      return { part, iphoneTest, android };
+    },
+  );
 }
 
-/** The parts the ledger and the Android plan leave without a journey or a row, and the rows that disagree. */
 function parityGaps(
   rows: readonly LedgerRow[],
-  iphone: readonly { name: string; test?: string; suite?: string }[],
+  iphone: readonly IphonePart[],
   android: readonly AndroidPartRow[],
 ): string[] {
   const gaps: string[] = [];
@@ -49,37 +53,37 @@ const rows = ledger(readFileSync("docs/android.md", "utf8"));
 
 describe("the Android app's parity with the iPhone's check", () => {
   it("maps every iPhone part to an Android check with no pending rows", () => {
-    expect(parityGaps(rows, PHONE_PARTS, ANDROID_PARTS)).toEqual([]);
+    expect(parityGaps(rows, iphoneParts, androidParts)).toEqual([]);
     expect(rows).toEqual([]);
   });
 
   it("names a part the iPhone gains without an Android check", () => {
-    for (const part of PHONE_PARTS) {
-      const waiting = ANDROID_PARTS.filter((each) => each.iphone !== part.name);
-      expect(parityGaps(rows, PHONE_PARTS, waiting)).toEqual([`${part.name} has no Android check`]);
+    for (const part of iphoneParts) {
+      const waiting = androidParts.filter((each) => each.iphone !== part.name);
+      expect(parityGaps(rows, iphoneParts, waiting)).toEqual([`${part.name} has no Android check`]);
     }
   });
 
   it("refuses a phase-only entry whether or not its part already has a check", () => {
-    for (const part of PHONE_PARTS) {
+    for (const part of iphoneParts) {
       const iphoneTest = part.test ?? part.suite?.split("/")[0];
-      const journey = ANDROID_PARTS.find((each) => each.iphone === part.name);
+      const journey = androidParts.find((each) => each.iphone === part.name);
       if (!iphoneTest || !journey) throw new Error(`No test mapping for ${part.name}`);
-      const waiting = ANDROID_PARTS.filter((each) => each.iphone !== part.name);
+      const waiting = androidParts.filter((each) => each.iphone !== part.name);
       for (const phase of ["Phase 1", "Phase 2", "Phase 3"]) {
         const pending = [{ part: part.name, iphoneTest, android: phase }];
-        expect(parityGaps(pending, PHONE_PARTS, waiting)).toEqual([
+        expect(parityGaps(pending, iphoneParts, waiting)).toEqual([
           `${part.name} has no Android check`,
           `${part.name}'s row names ${phase}, which no Android part checks`,
         ]);
-        expect(parityGaps(pending, PHONE_PARTS, ANDROID_PARTS)).toEqual([
+        expect(parityGaps(pending, iphoneParts, androidParts)).toEqual([
           `${part.name}'s row says ${phase}, not its journey ${journey.name}`,
         ]);
       }
       const test = journey.test.split(".").at(-1);
       const named = [{ part: part.name, iphoneTest, android: `\`${test}\`` }];
-      expect(parityGaps(named, PHONE_PARTS, ANDROID_PARTS)).toEqual([]);
-      expect(parityGaps(named, PHONE_PARTS, waiting)).toEqual([
+      expect(parityGaps(named, iphoneParts, androidParts)).toEqual([]);
+      expect(parityGaps(named, iphoneParts, waiting)).toEqual([
         `${part.name} has no Android check`,
         `${part.name}'s row names \`${test}\`, which no Android part checks`,
       ]);

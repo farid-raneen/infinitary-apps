@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import {
@@ -29,33 +29,31 @@ function nativeUsage(
   language: "swift" | "kt",
 ): Set<string> {
   // Both generators ship the whole catalog. Match calls to their original catalog IDs, not to each other’s symbols.
-  const ids = new Map(
-    Array.from(
-      generated.matchAll(
-        /^\s*(?:public static )?(?:func|fun) `?(\w+)`?\([^\n]*?PhoneWords\.format\("(\w+)"/gm,
-      ),
-      ([, name, id]) => [name!, id!],
-    ),
-  );
+  const ids = new Map<string, string>();
+  for (const [, name, id] of generated.matchAll(
+    /^\s*(?:public static )?(?:func|fun) `?(\w+)`?\([^\n]*?PhoneWords\.format\("(\w+)"/gm,
+  )) {
+    if (name && id) ids.set(name, id);
+  }
   const catalog = new Set(ids.values());
   const used = new Set<string>();
   for (const path of paths) {
     if (path.endsWith(`.${language}`)) {
       const code = source(path);
       for (const [, name] of code.matchAll(/\bPhoneMessages\s*(?:\.|::)\s*`?(\w+)/g)) {
-        const id = ids.get(name!);
+        const id = name && ids.get(name);
         if (id) used.add(id);
       }
       if (language === "kt")
         for (const [, id] of code.matchAll(/(?<!android\.)\bR\.(?:string|plurals)\.(\w+)/g))
-          if (catalog.has(id!)) used.add(id!);
+          if (id && catalog.has(id)) used.add(id);
     } else if (
       language === "kt" &&
       path.endsWith(".xml") &&
       !/\/res\/(?:values[^/]*\/strings\.xml|raw\/keep\.xml)$/.test(path)
     ) {
       for (const [, id] of source(path).matchAll(/@(?:string|plurals)\/(\w+)/g))
-        if (catalog.has(id!)) used.add(id!);
+        if (id && catalog.has(id)) used.add(id);
     }
   }
   return used;

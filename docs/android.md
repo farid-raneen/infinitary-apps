@@ -780,11 +780,15 @@ Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePa
 
 ## The parity ledger
 
-The ledger is empty. Every part in `PHONE_PARTS` names its Android counterpart through `ANDROID_PARTS`'s `iphone` field; `weak-link` uses a kit test instead of driving a screen.
-A new iPhone part adds its Android check in the same change. The parity test refuses a phase-only row or a missing counterpart.
+The ledger is empty.
+Every part in `PHONE_PARTS` names its Android counterpart through `ANDROID_PARTS`'s `iphone` field; `weak-link` uses a kit test instead of driving a screen.
+A new iPhone part adds its Android check in the same change.
+The parity test refuses a phase-only row or a missing counterpart.
 
 The native phrase check compares generated catalog IDs used by production Swift and Kotlin and native metadata, not the full catalog bundled by both.
-Each one-sided ID has a reason in `tests/fixtures/phone-phrase-exceptions.json`. Platform-specific words name the difference; outstanding shared work names its owner.
-The check refuses unlisted differences and stale exceptions. It does not measure feature or runtime translation parity.
+Each one-sided ID has a reason in `tests/fixtures/phone-phrase-exceptions.json`.
+Platform-specific words name the difference; outstanding shared work names its owner.
+The check refuses unlisted differences and stale exceptions.
+It does not measure feature or runtime translation parity.
 
 The approved exceptions have no part in `PHONE_PARTS` beyond `sample` and `cards-swipe`, each with its journey: the widget and app shortcuts are checked by their own tests, as `PhoneGlanceTests` and `PhoneShortcutTests` check them on the iPhone; on Android the widget has `PhoneGlanceTest` and the `widget` part ("The home screen widget"), and the app shortcuts have `PhoneShortcutTest`, `PhoneShortcutSendRulesTest` and the `shortcuts` part ("App shortcuts").
