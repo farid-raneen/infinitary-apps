@@ -209,6 +209,7 @@
   "phoneGoogleSignOutWarning": "Dein erster Offizier und die Crew erreichen Gmail, Kalender und Drive dann nicht mehr.",
   "phoneGoogleSignedIn": "Auf {computer} angemeldet.",
   "phoneGoogleSignedInAs": "Auf {computer} angemeldet als {account}.",
+  "phoneGoogleWithoutChatDetail": "Deine Google-Anmeldung auf {computer} lässt Google Chat aus. Gmail und Kalender funktionieren weiter. Um es hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.",
   "phoneGoogleWithoutDriveDetail": "Deine Google-Anmeldung auf {computer} lässt Drive, Docs und Tabellen aus. Gmail und Kalender funktionieren weiter. Um sie hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.",
   "phoneHideKeyboard": "Tastatur ausblenden",
   "phoneIdentityNotKept": "Die Identität dieses Telefons konnte nicht gelesen oder gespeichert werden. Entsperre dein Telefon und versuch es erneut.",

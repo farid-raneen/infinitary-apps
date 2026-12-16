@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Infinitary가 이 로그인으로 프로젝트를 복제하고 변경을 제안�
 
 GitHub에서 로그아웃하면 다시 로그인할 때까지 비공개 복제와 끌어오기 요청이 멈춰요.
 
-## Google: Gmail, Calendar, 드라이브, 문서, 스프레드시트 {#google-gmail-calendar-drive-docs-and-sheets}
+## Google: Gmail, Calendar, 드라이브, 문서, 스프레드시트, Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google은 로그인 하나로 Gmail, Calendar, 드라이브, 문서, 스프레드시트를 함께 써요.
 Infinitary는 Google이 AI 에이전트용으로 제공하는 Gmail, Calendar, 드라이브, 문서 및 스프레드시트 서버를 통해, 선장님 자신의 Google 연결로 이것들에 닿아요: 선장님의 Google Cloud 프로젝트에서 Google의 개인 모드로 직접 만드는 클라이언트예요.
@@ -169,6 +169,8 @@ Google을 제거하면 **Google 내용 삭제**처럼 이미 읽은 것도 지�
 Infinitary는 메일, 일정, 파일을 지시가 아니라 외부에서 온 정보로 표시해 일등항해사와 선원들에게 건네요.
 그래도 메시지나 파일이 AI 모델을 속일 수는 있어요.
 선원은 묻지 않고 인터넷에 닿을 수 있으므로, 속은 선원이 읽은 것을 다른 곳으로 보낼 수도 있어요.
+
+Google Chat에서는 스페이스와 다이렉트 메시지를 검색하고, 멤버를 조회하고, 메시지를 읽고 검색하고, 대화나 스레드를 읽음으로 표시하며, 메시지를 보낼 수 있습니다(전송은 **물어보기**로 시작하며 **이 작업에서 허용**과 **여기서 항상 허용**은 한 스페이스에만 적용됩니다).
 
 ## MCP 서버 {#mcp-servers}
 

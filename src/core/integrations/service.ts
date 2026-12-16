@@ -1673,7 +1673,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.binding.asksItself ? { asker: row.binding.asksItself.name } : {}),
       actions: row.connection.actions.map((spec) => {
         const enabled = !row.settings.off?.includes(spec.name);
-        const kept = this.keeps.keptFor(row.ref, spec.name);
+        const kept = this.keeps.keptFor(row.ref, spec.name, spec.placeTool ?? spec.name);
         return {
           name: spec.name,
           label: spec.label,

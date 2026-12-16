@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Infinitary 如何用它來複製專案、提出變更，請看 [專案](/zh-hant
 
 登出 GitHub 後，在你重新登入之前，私人存放庫的複製和 pull request 都會停止。
 
-## Google：Gmail、日曆、雲端硬碟、文件和試算表 {#google-gmail-calendar-drive-docs-and-sheets}
+## Google：Gmail、日曆、雲端硬碟、文件、試算表和 Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google 用一個登入同時連結 Gmail、日曆、雲端硬碟、文件和試算表。
 Infinitary 透過 Google 自己為 AI 代理程式提供的 Gmail、日曆、雲端硬碟、文件和試算表伺服器，以你自己的 Google 連線使用它們：也就是你在自己的 Google Cloud 專案中，以 Google 的個人模式建立的用戶端。
@@ -169,6 +169,8 @@ Google 提問時，Infinitary 會在一張註明由 Gmail、日曆、雲端硬�
 Infinitary 把你的郵件、活動和檔案交給大副和船員時，會標示為來自外部的資訊，絕不當作指示。
 但一則訊息或一個檔案仍然可能誤導 AI 模型。
 船員可以不經詢問就連上網際網路，所以被誤導的船員可能會把讀到的內容傳到別處。
+
+在 Google Chat 中，它們可以搜尋聊天室與私訊、列出成員、讀取與搜尋訊息、將對話或討論串標為已讀，以及傳送訊息（每次傳送皆從**詢問你**開始，**為此工作允許**與**在此處一律允許**僅涵蓋單一聊天室）。
 
 ## MCP 伺服器 {#mcp-servers}
 

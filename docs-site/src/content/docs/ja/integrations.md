@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Infinitary がこのサインインを使ってプロジェクトをクローン
 
 GitHub からサインアウトすると、もう一度サインインするまで、非公開のクローンとプルリクエストが止まります。
 
-## Google：Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシート {#google-gmail-calendar-drive-docs-and-sheets}
+## Google：Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシート、Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google は、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートに使う 1 つのサインインです。
 Infinitary は、Google が AI エージェント向けに提供する Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートのサーバーを通じ、あなた自身の Google 接続でこれらにアクセスします。これは、自分の Google Cloud プロジェクトに Google の個人モードで作成するクライアントです。
@@ -169,6 +169,8 @@ AI を誘導するために書かれた言葉は、誰でもあなたに送る�
 Infinitary は、メール、予定、ファイルを外部からの情報として印を付けて一等航海士と乗組員に渡し、指示としては決して渡しません。
 それでも、メッセージやファイルが AI モデルを惑わすことはありえます。
 乗組員はあなたに確認せずにインターネットにアクセスできるので、惑わされた乗組員が読んだ内容をほかの場所へ送ってしまう可能性があります。
+
+Google Chat では、スペースやダイレクトメッセージの検索、メンバーの一覧表示、メッセージの読み取りと検索、会話やスレッドの既読化、メッセージの送信ができます（送信は **確認する** から始まり、**このタスクで許可** と **ここでは常に許可** は 1 つのスペースのみに適用されます）。
 
 ## MCP サーバー {#mcp-servers}
 

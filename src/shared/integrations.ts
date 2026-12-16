@@ -241,7 +241,7 @@ export const GOOGLE_MCP_SERVICES = [
 export type GoogleMcpService = (typeof GOOGLE_MCP_SERVICES)[number];
 
 /** Services carried by `client.mcp.off` for views from before Google Chat was added. */
-const OLDER_GOOGLE_MCP_SERVICES = ["gmail", "calendar", "drive", "docs", "sheets"] as const;
+export const OLDER_GOOGLE_MCP_SERVICES = ["gmail", "calendar", "drive", "docs", "sheets"] as const;
 
 /**
  * The client a kind signs in as, for a kind that signs in as the person's
@@ -932,7 +932,7 @@ export type IntegrationNotice = {
 };
 
 /**
- * How long Gmail, Calendar, Drive, Docs and Sheets words stay in saved conversations before a
+ * How long Gmail, Calendar, Drive, Docs, Sheets and Chat words stay in saved conversations before a
  * note takes their place, and what a person calls them: 30 days after they
  * were read, the captain's answer on INF-952 ("30 days, the same as
  * Claude's own sweep"), so no Google data is kept for good

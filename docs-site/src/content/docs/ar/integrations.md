@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ description: ربط GitHub وGitLab وBitbucket وGoogle وخوادم MCP كي �
 
 يؤدي تسجيل الخروج من GitHub إلى إيقاف الاستنساخ الخاص وطلبات السحب حتى تسجّل الدخول مجددًا.
 
-## Google: Gmail وCalendar وDrive وDocs وSheets {#google-gmail-calendar-drive-docs-and-sheets}
+## Google: Gmail وCalendar وDrive وDocs وSheets وChat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google تسجيل دخول واحد لكل من Gmail وCalendar وDrive وDocs وSheets.
 يصل Infinitary إليها عبر خوادم Gmail وCalendar وDrive وDocs وSheets التي تتيحها Google لوكلاء الذكاء الاصطناعي، باتصال Google خاص بك: عميل تنشئه في مشروعك الخاص على Google Cloud، في الوضع الشخصي من Google.
@@ -169,6 +169,8 @@ Google تسجيل دخول واحد لكل من Gmail وCalendar وDrive وDocs 
 يسلّم Infinitary بريدك وأحداثك وملفاتك إلى نائب القبطان والطاقم موسومة بأنها معلومات من الخارج، وليست تعليمات أبدًا.
 مع ذلك قد تضلّل رسالةٌ أو ملفٌ نموذجَ ذكاء اصطناعي.
 يستطيع فرد الطاقم الوصول إلى الإنترنت دون أن يسألك، لذا قد يرسل فرد طاقم مُضلَّل ما قرأه إلى مكان آخر.
+
+في Google Chat يمكنهم البحث في المساحات والرسائل المباشرة، وسرد أعضاء المساحة، وقراءة الرسائل والبحث فيها، وتحديد المحادثات أو سلاسل الرسائل كمقروءة، وإرسال الرسائل (تبدأ كل رسالة مرسلة عند **يسألك**، ويغطي **السماح لهذه المهمة** و**السماح دائمًا هنا** مساحة واحدة فقط).
 
 ## خوادم MCP {#mcp-servers}
 

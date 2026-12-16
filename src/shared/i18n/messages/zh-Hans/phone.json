@@ -204,6 +204,7 @@
   "phoneGoogleSignOutWarning": "你的大副和船员们将无法再访问 Gmail、日历和云端硬盘。",
   "phoneGoogleSignedIn": "已在 {computer} 上登录。",
   "phoneGoogleSignedInAs": "已在 {computer} 上以 {account} 登录。",
+  "phoneGoogleWithoutChatDetail": "你在 {computer} 上的 Google 登录未包含 Google Chat。Gmail 和日历照常可用。要添加它，请重新登录，并在 Google 的页面上按 Select all。",
   "phoneGoogleWithoutDriveDetail": "你在 {computer} 上的 Google 登录未包含云端硬盘、文档和表格。Gmail 和日历照常可用。要添加它们，请重新登录，并在 Google 的页面上按 Select all。",
   "phoneHideKeyboard": "隐藏键盘",
   "phoneIdentityNotKept": "无法读取或保存这台手机的身份信息。请解锁手机后再试一次。",

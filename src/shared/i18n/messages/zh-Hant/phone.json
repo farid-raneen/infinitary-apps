@@ -204,6 +204,7 @@
   "phoneGoogleSignOutWarning": "你的大副和船員將無法再使用 Gmail、Google 日曆和雲端硬碟。",
   "phoneGoogleSignedIn": "已在 {computer} 上登入。",
   "phoneGoogleSignedInAs": "已在 {computer} 上以 {account} 登入。",
+  "phoneGoogleWithoutChatDetail": "你在 {computer} 上的 Google 登入未包含 Google Chat。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。",
   "phoneGoogleWithoutDriveDetail": "你在 {computer} 上的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。",
   "phoneHideKeyboard": "隱藏鍵盤",
   "phoneIdentityNotKept": "無法讀取或保存這支手機的身分。請解鎖手機後再試一次。",

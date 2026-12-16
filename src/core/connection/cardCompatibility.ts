@@ -95,6 +95,8 @@ export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
 export const SIGN_IN_ATTEMPTS = contractChange("integration-sign-in-attempts");
 /** A view that reads where an MCP server's row runs (`integration-runs-at.md`), which an older view reads strictly. */
 export const INTEGRATION_RUNS_AT = contractChange("integration-runs-at");
+/** A view that reads Google Chat's client fields (`google-chat.md`), which an older view reads strictly. */
+export const GOOGLE_CHAT = contractChange("google-chat");
 /** The person's own app for an MCP server's sign-in (`mcp-own-app.md`). */
 export const MCP_OWN_APPS = contractChange("mcp-own-app");
 
@@ -388,19 +390,36 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
     return unread.includes(SETTINGS_READ) ? panelsWithoutSettingsRead(value) : value;
   }
   if (integrationRowsRead(channel, unread)) {
-    type Listed = { integrations: object[]; signingIn?: object };
+    type Listed = { integrations: object[]; addable?: object[]; signingIn?: object };
     const view = value as Partial<Listed> & { view?: Listed };
+    const stripClient = (entry: object): object => {
+      if (!unread.includes("googleChat") || !("client" in entry)) return entry;
+      const client = (entry as { client?: Record<string, unknown> }).client;
+      if (!client || typeof client !== "object") return entry;
+      const next = without(client, ["withoutChat"]) as Record<string, unknown>;
+      const mcp = next.mcp as Record<string, unknown> | undefined;
+      if (mcp && typeof mcp === "object") {
+        const cleanedMcp = without(mcp, ["allOff"]) as Record<string, unknown>;
+        if (cleanedMcp.refused === "service" && !cleanedMcp.off && !cleanedMcp.services)
+          delete next.mcp;
+        else next.mcp = cleanedMcp;
+      }
+      return { ...entry, client: next };
+    };
     const strip = (listed: Listed): object => {
       const rowFields = ["runsRevision", "runsAt"].filter((field) => unread.includes(field));
-      const rows =
-        rowFields.length > 0
-          ? {
-              ...(unread.includes("runsRevision")
-                ? (without(listed, ["refreshPending"]) as object)
-                : listed),
-              integrations: listed.integrations.map((row) => without(row, rowFields)),
-            }
-          : listed;
+      const base = unread.includes("runsRevision")
+        ? (without(listed, ["refreshPending"]) as Listed)
+        : listed;
+      const rows = {
+        ...base,
+        integrations: listed.integrations.map((row) =>
+          stripClient(rowFields.length > 0 ? (without(row, rowFields) as object) : row),
+        ),
+        ...(Array.isArray(listed.addable) && unread.includes("googleChat")
+          ? { addable: listed.addable.map(stripClient) }
+          : {}),
+      };
       return unread.includes("signInAttempt") && listed.signingIn
         ? { ...rows, signingIn: without(listed.signingIn, ["attempt"]) }
         : rows;
@@ -476,7 +495,8 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
     (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
     (unread.includes("runsRevision") ||
       unread.includes("runsAt") ||
-      unread.includes("signInAttempt"))
+      unread.includes("signInAttempt") ||
+      unread.includes("googleChat"))
   );
 }
 

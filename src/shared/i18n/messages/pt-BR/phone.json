@@ -214,6 +214,7 @@
   "phoneGoogleSignOutWarning": "Seu imediato e a tripulação deixam de acessar o Gmail, o Calendário e o Drive.",
   "phoneGoogleSignedIn": "Login feito em {computer}.",
   "phoneGoogleSignedInAs": "Login feito como {account} em {computer}.",
+  "phoneGoogleWithoutChatDetail": "Seu login do Google em {computer} deixa de fora o Google Chat. O Gmail e a Agenda continuam funcionando. Para adicioná-lo, faça login de novo e toque em Select all na página do Google.",
   "phoneGoogleWithoutDriveDetail": "Seu login do Google em {computer} deixa de fora o Drive, o Documentos e o Planilhas. O Gmail e a Agenda continuam funcionando. Para adicioná-los, faça login de novo e toque em Select all na página do Google.",
   "phoneHideKeyboard": "Ocultar teclado",
   "phoneIdentityNotKept": "Não foi possível ler nem guardar a identidade deste celular. Desbloqueie o celular e tente de novo.",

@@ -2165,7 +2165,7 @@
 "integrationsGoogleAgentRefused" = "Marca tu cliente para agentes";
 "integrationsGoogleAgentRefusedDetail" = "Los servidores de Gmail, Calendar y Drive de Google solo aceptan un cliente marcado para un agente con IA. Abre tu cliente en Google Cloud, marca “Use this client for an AI-powered agent” y guarda. Infinitary vuelve a comprobarlo cuando regresas.";
 "integrationsGoogleBlocked" = "La política de tu organización no permite ninguno de los servidores MCP de Google, así que no puedes iniciar sesión en Google.";
-"integrationsGoogleBlockedDetail" = "La política de tu organización no permite ninguno de los servidores MCP de Google, así que no se accede a Gmail, Calendar, Drive, Docs ni Sheets. Se conserva tu inicio de sesión. Quítalo o pide a tu organización que los permita.";
+"integrationsGoogleBlockedDetail" = "La política de tu organización no permite ninguno de los servidores MCP de Google, así que no se accede a Gmail, Calendar, Drive, Docs, Sheets ni Chat. Se conserva tu inicio de sesión. Quítalo o pide a tu organización que los permita.";
 "integrationsGoogleChecking" = "Comprobando…";
 "integrationsGoogleClientFileIncomplete" = "A ese archivo de cliente le falta el ID o el secreto del cliente. Vuelve a descargarlo desde la página de Google.";
 "integrationsGoogleClientFileNotJson" = "Ese no es un archivo de cliente de Google. En la página de Google, descarga el archivo de tu cliente con Download JSON y suéltalo aquí.";
@@ -2209,7 +2209,7 @@
 "integrationsGoogleTurnOnCloud" = "Activar en Google Cloud";
 "integrationsGoogleTurnOnSteps" = "Pulsa Activar en Google Cloud y luego Next y Enable en la página de Google. Infinitary vuelve a comprobarlo cuando regresas.";
 "integrationsGoogleWithoutChat" = "Google Chat no añadido";
-"integrationsGoogleWithoutChatDetail" = "Tu inicio de sesión de Google no incluye Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Seleccionar todo en la página de Google.";
+"integrationsGoogleWithoutChatDetail" = "Tu inicio de sesión de Google deja fuera Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Select all en la página de Google.";
 "integrationsGoogleWithoutDrive" = "Drive, Documentos y Hojas de cálculo sin añadir";
 "integrationsGoogleWithoutDriveDetail" = "Tu inicio de sesión de Google deja fuera Drive, Documentos y Hojas de cálculo. Gmail y Calendar siguen funcionando. Para añadirlos, vuelve a iniciar sesión y pulsa Select all en la página de Google.";
 "integrationsMcpAdd" = "Añadir %1$@";
@@ -3195,6 +3195,7 @@
 "phoneGoogleSignOutWarning" = "Tu primer oficial y tu tripulación dejan de acceder a Gmail, Calendar y Drive.";
 "phoneGoogleSignedIn" = "Sesión iniciada en %1$@.";
 "phoneGoogleSignedInAs" = "Sesión iniciada como %1$@ en %2$@.";
+"phoneGoogleWithoutChatDetail" = "Tu inicio de sesión de Google en %1$@ deja fuera Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Select all en la página de Google.";
 "phoneGoogleWithoutDriveDetail" = "Tu inicio de sesión de Google en %1$@ deja fuera Drive, Documentos y Hojas de cálculo. Gmail y Calendar siguen funcionando. Para añadirlos, vuelve a iniciar sesión y pulsa Select all en la página de Google.";
 "phoneHideKeyboard" = "Ocultar teclado";
 "phoneIdentityNotKept" = "No se pudo leer ni guardar la identidad de este teléfono. Desbloquea tu teléfono y vuelve a intentarlo.";

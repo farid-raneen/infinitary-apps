@@ -2423,7 +2423,7 @@
     <string name="integrationsGoogleAgentRefused">請把你的用戶端標示為供代理程式使用</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google 的 Gmail、日曆和雲端硬碟伺服器只接受標記為 AI 代理使用的用戶端。在 Google Cloud 中開啟你的用戶端，勾選「Use this client for an AI-powered agent」並儲存。你回來時，Infinitary 會再次檢查。</string>
     <string name="integrationsGoogleBlocked">你的組織的政策不允許 Google 的任何 MCP 伺服器，所以無法登入 Google。</string>
-    <string name="integrationsGoogleBlockedDetail">你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件和試算表。你的登入會保留。移除它，或請你的組織允許它們。</string>
+    <string name="integrationsGoogleBlockedDetail">你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件、試算表和 Chat。你的登入會保留。移除它，或請你的組織允許它們。</string>
     <string name="integrationsGoogleChecking">正在檢查…</string>
     <string name="integrationsGoogleClientFileIncomplete">這個用戶端檔案缺少用戶端 ID 或密鑰。請從 Google 的頁面重新下載。</string>
     <string name="integrationsGoogleClientFileNotJson">這不是 Google 用戶端檔案。請在 Google 的頁面上用 Download JSON 下載用戶端檔案，然後拖到這裡。</string>
@@ -2479,7 +2479,7 @@
     <string name="integrationsGoogleTurnOnCloud">在 Google Cloud 中開啟</string>
     <string name="integrationsGoogleTurnOnSteps">按「在 Google Cloud 中開啟」，然後在 Google 的頁面上按 Next 和 Enable。你回來時，Infinitary 會再次檢查。</string>
     <string name="integrationsGoogleWithoutChat">未加入 Google Chat</string>
-    <string name="integrationsGoogleWithoutChatDetail">你的 Google 登入未包含 Google Chat。Gmail 與日曆仍可正常使用。若要加入，請重新登入並在 Google 頁面上點選全選。</string>
+    <string name="integrationsGoogleWithoutChatDetail">你的 Google 登入未包含 Google Chat。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="integrationsGoogleWithoutDrive">未新增雲端硬碟、文件和試算表</string>
     <string name="integrationsGoogleWithoutDriveDetail">你的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="integrationsMcpAdd">新增 %1$s</string>
@@ -3573,6 +3573,7 @@
     <string name="phoneGoogleSignOutWarning">你的大副和船員將無法再使用 Gmail、Google 日曆和雲端硬碟。</string>
     <string name="phoneGoogleSignedIn">已在 %1$s 上登入。</string>
     <string name="phoneGoogleSignedInAs">已在 %2$s 上以 %1$s 登入。</string>
+    <string name="phoneGoogleWithoutChatDetail">你在 %1$s 上的 Google 登入未包含 Google Chat。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="phoneGoogleWithoutDriveDetail">你在 %1$s 上的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="phoneHideKeyboard">隱藏鍵盤</string>
     <string name="phoneIdentityNotKept">無法讀取或保存這支手機的身分。請解鎖手機後再試一次。</string>

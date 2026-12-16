@@ -2165,7 +2165,7 @@
 "integrationsGoogleAgentRefused" = "Đánh dấu ứng dụng khách cho tác nhân";
 "integrationsGoogleAgentRefusedDetail" = "Các máy chủ Gmail, Lịch và Drive của Google chỉ chấp nhận ứng dụng khách được đánh dấu cho tác nhân dùng AI. Hãy mở ứng dụng khách của bạn trong Google Cloud, đánh dấu “Use this client for an AI-powered agent” rồi lưu. Infinitary sẽ kiểm tra lại khi bạn quay về.";
 "integrationsGoogleBlocked" = "Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên không thể đăng nhập Google.";
-"integrationsGoogleBlockedDetail" = "Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên Gmail, Lịch, Drive, Tài liệu và Trang tính không được truy cập. Phiên đăng nhập của bạn vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép chúng.";
+"integrationsGoogleBlockedDetail" = "Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên Gmail, Lịch, Drive, Tài liệu, Trang tính và Chat không được truy cập. Phiên đăng nhập của bạn vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép chúng.";
 "integrationsGoogleChecking" = "Đang kiểm tra…";
 "integrationsGoogleClientFileIncomplete" = "Tệp ứng dụng khách đó không có mã hoặc bí mật ứng dụng khách. Hãy tải lại từ trang của Google.";
 "integrationsGoogleClientFileNotJson" = "Đó không phải tệp ứng dụng khách của Google. Trên trang của Google, hãy tải tệp ứng dụng khách bằng Download JSON, rồi thả vào đây.";
@@ -2209,7 +2209,7 @@
 "integrationsGoogleTurnOnCloud" = "Bật trong Google Cloud";
 "integrationsGoogleTurnOnSteps" = "Nhấn Bật trong Google Cloud, rồi nhấn Next và Enable trên trang của Google. Infinitary sẽ kiểm tra lại khi bạn quay về.";
 "integrationsGoogleWithoutChat" = "Chưa thêm Google Chat";
-"integrationsGoogleWithoutChatDetail" = "Lần đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.";
+"integrationsGoogleWithoutChatDetail" = "Đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.";
 "integrationsGoogleWithoutDrive" = "Chưa thêm Drive, Tài liệu và Trang tính";
 "integrationsGoogleWithoutDriveDetail" = "Đăng nhập Google của bạn không bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động. Để thêm các dịch vụ đó, hãy đăng nhập lại và nhấn Select all trên trang của Google.";
 "integrationsMcpAdd" = "Thêm %1$@";
@@ -3195,6 +3195,7 @@
 "phoneGoogleSignOutWarning" = "Thuyền phó và thủy thủ đoàn của bạn sẽ ngừng truy cập Gmail, Lịch và Drive.";
 "phoneGoogleSignedIn" = "Đã đăng nhập trên %1$@.";
 "phoneGoogleSignedInAs" = "Đã đăng nhập bằng %1$@ trên %2$@.";
+"phoneGoogleWithoutChatDetail" = "Đăng nhập Google của bạn trên %1$@ chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.";
 "phoneGoogleWithoutDriveDetail" = "Đăng nhập Google của bạn trên %1$@ chưa bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.";
 "phoneHideKeyboard" = "Ẩn bàn phím";
 "phoneIdentityNotKept" = "Không thể đọc hoặc lưu danh tính của điện thoại này. Hãy mở khóa điện thoại và thử lại.";

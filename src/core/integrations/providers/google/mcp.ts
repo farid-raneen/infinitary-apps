@@ -11,7 +11,7 @@ import { IntegrationOutcomeUnknown } from "../../binding";
 import type { GoogleKeptCalls, KeptCall } from "./keptCalls";
 
 /**
- * Google's Gmail, Calendar, Drive, Docs and Sheets MCP servers (docs/integrations.md, "Google"):
+ * Google's Gmail, Calendar, Drive, Docs, Sheets and Chat MCP servers (docs/integrations.md, "Google"):
  * one MCP client per service, reached over the SDK's streamable HTTP
  * transport with the Google sign-in's access key on every request. Google
  * speaks the 2026-07-28 protocol, so a confirmation it asks for arrives as
@@ -56,7 +56,7 @@ export type GoogleMcpOptions = {
   service: GoogleService;
   /** The service's MCP address. */
   url: string;
-  /** The service's name in words served to the crew: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets. */
+  /** The service's name in words served to the crew: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, Google Chat. */
   label: string;
   /** The app's version, named to Google as the client's. */
   version: string;
@@ -91,7 +91,7 @@ export type GoogleChoice = { value: string; label: string };
  * Google's question about one tool call, for the captain: its words, its
  * question line, its choices, and the call to retry. `asker` is the service
  * the call went to, in the words its card names it by (Gmail, Google
- * Calendar, Google Drive, Google Docs, Google Sheets), never read from
+ * Calendar, Google Drive, Google Docs, Google Sheets, Google Chat), never read from
  * Google's words.
  */
 export type GoogleConfirm = {

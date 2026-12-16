@@ -7,6 +7,7 @@ import {
   type GoogleMcpService,
   type IntegrationClientView,
   type IntegrationsView,
+  OLDER_GOOGLE_MCP_SERVICES,
 } from "@shared/integrations";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { Button, SecretField, type SecretFieldHandle } from "../design";
@@ -290,7 +291,10 @@ export function googleClientState(
     const names = formatList(off.map(serviceName));
     const count = Math.max(off.length, 1);
     // What still works: the rest, less Drive, Docs, Sheets or Chat while the sign-in leaves them out.
-    const works = GOOGLE_MCP_SERVICES.filter(
+    // A home from before Google Chat omits `allOff`, so only the five pre-Chat services are checked.
+    const known: readonly GoogleMcpService[] =
+      client.mcp.allOff !== undefined ? GOOGLE_MCP_SERVICES : OLDER_GOOGLE_MCP_SERVICES;
+    const works = known.filter(
       (service) =>
         !off.includes(service) &&
         !(

@@ -214,6 +214,7 @@
   "phoneGoogleSignOutWarning": "Votre second et l’équipage n’accèdent plus à Gmail, à Agenda ni à Drive.",
   "phoneGoogleSignedIn": "Connecté sur {computer}.",
   "phoneGoogleSignedInAs": "Connecté en tant que {account} sur {computer}.",
+  "phoneGoogleWithoutChatDetail": "Votre connexion Google sur {computer} laisse de côté Google Chat. Gmail et Agenda continuent de fonctionner. Pour l'ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.",
   "phoneGoogleWithoutDriveDetail": "Votre connexion Google sur {computer} laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.",
   "phoneHideKeyboard": "Masquer le clavier",
   "phoneIdentityNotKept": "Impossible de lire ou de conserver l’identité de ce téléphone. Déverrouillez votre téléphone et réessayez.",

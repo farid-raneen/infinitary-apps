@@ -2508,7 +2508,7 @@
     <string name="integrationsGoogleAgentRefused">Client für Agenten kennzeichnen</string>
     <string name="integrationsGoogleAgentRefusedDetail">Die Gmail-, Kalender- und Drive-Server von Google nehmen nur einen Client an, der für einen KI-gestützten Agenten gekennzeichnet ist. Öffne deinen Client in Google Cloud, setz das Häkchen bei „Use this client for an AI-powered agent“ und speichere. Infinitary prüft erneut, wenn du zurückkommst.</string>
     <string name="integrationsGoogleBlocked">Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb ist keine Anmeldung bei Google möglich.</string>
-    <string name="integrationsGoogleBlockedDetail">Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb werden Gmail, Kalender, Drive, Docs und Sheets nicht erreicht. Deine Anmeldung bleibt erhalten. Entferne sie oder bitte deine Organisation, sie zu erlauben.</string>
+    <string name="integrationsGoogleBlockedDetail">Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb werden Gmail, Kalender, Drive, Docs, Sheets und Chat nicht erreicht. Deine Anmeldung bleibt erhalten. Entferne sie oder bitte deine Organisation, sie zu erlauben.</string>
     <string name="integrationsGoogleChecking">Wird geprüft …</string>
     <string name="integrationsGoogleClientFileIncomplete">In dieser Client-Datei fehlen Client-ID oder Geheimnis. Lade sie auf Googles Seite erneut herunter.</string>
     <string name="integrationsGoogleClientFileNotJson">Das ist keine Google-Client-Datei. Lade auf Googles Seite die Datei deines Clients mit Download JSON herunter und lege sie dann hier ab.</string>
@@ -2568,7 +2568,7 @@
     <string name="integrationsGoogleTurnOnCloud">In Google Cloud einschalten</string>
     <string name="integrationsGoogleTurnOnSteps">Drück „In Google Cloud einschalten“ und dann auf Googles Seite Next und Enable. Infinitary prüft erneut, wenn du zurückkommst.</string>
     <string name="integrationsGoogleWithoutChat">Google Chat nicht hinzugefügt</string>
-    <string name="integrationsGoogleWithoutChatDetail">Deine Google-Anmeldung schließt Google Chat aus. Gmail und Kalender funktionieren weiter. Melde dich erneut an und wähle auf der Seite von Google „Alle auswählen“, um es hinzuzufügen.</string>
+    <string name="integrationsGoogleWithoutChatDetail">Deine Google-Anmeldung lässt Google Chat aus. Gmail und Kalender funktionieren weiter. Um es hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Docs und Tabellen nicht hinzugefügt</string>
     <string name="integrationsGoogleWithoutDriveDetail">Deine Google-Anmeldung lässt Drive, Docs und Tabellen aus. Gmail und Kalender funktionieren weiter. Um sie hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.</string>
     <string name="integrationsMcpAdd">%1$s hinzufügen</string>
@@ -3698,6 +3698,7 @@
     <string name="phoneGoogleSignOutWarning">Dein erster Offizier und die Crew erreichen Gmail, Kalender und Drive dann nicht mehr.</string>
     <string name="phoneGoogleSignedIn">Auf %1$s angemeldet.</string>
     <string name="phoneGoogleSignedInAs">Auf %2$s angemeldet als %1$s.</string>
+    <string name="phoneGoogleWithoutChatDetail">Deine Google-Anmeldung auf %1$s lässt Google Chat aus. Gmail und Kalender funktionieren weiter. Um es hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.</string>
     <string name="phoneGoogleWithoutDriveDetail">Deine Google-Anmeldung auf %1$s lässt Drive, Docs und Tabellen aus. Gmail und Kalender funktionieren weiter. Um sie hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.</string>
     <string name="phoneHideKeyboard">Tastatur ausblenden</string>
     <string name="phoneIdentityNotKept">Die Identität dieses Telefons konnte nicht gelesen oder gespeichert werden. Entsperre dein Telefon und versuch es erneut.</string>

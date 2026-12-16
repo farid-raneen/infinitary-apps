@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
 Se déconnecter de GitHub arrête les clonages privés et les demandes de tirage jusqu’à ce que vous vous reconnectiez.
 
-## Google : Gmail, Agenda, Drive, Docs et Sheets {#google-gmail-calendar-drive-docs-and-sheets}
+## Google : Gmail, Agenda, Drive, Docs, Sheets et Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google est une seule connexion pour Gmail, Agenda, Drive, Docs et Sheets.
 Infinitary y accède par les propres serveurs Gmail, Agenda, Drive, Docs et Sheets de Google destinés aux agents d’IA, avec une connexion Google à vous : un client que vous créez dans votre propre projet Google Cloud, en mode personnel de Google.
@@ -169,6 +169,8 @@ N’importe qui peut vous envoyer des mots écrits pour orienter une IA.
 Infinitary remet votre courrier, vos événements et vos fichiers à votre second et à votre équipage marqués comme des informations venues de l’extérieur, jamais comme des instructions.
 Un message ou un fichier peut tout de même induire un modèle d’IA en erreur.
 Un équipier peut accéder à internet sans vous demander, donc un équipier induit en erreur pourrait envoyer ailleurs ce qu’il a lu.
+
+Dans Google Chat, ils peuvent rechercher des espaces et des messages directs, lister les membres, lire et rechercher des messages, marquer des conversations ou des fils comme lus et envoyer des messages (chaque envoi démarre sur **Vous demande**, et **Autoriser pour cette tâche** comme **Toujours autoriser ici** ne couvrent qu'un seul espace).
 
 ## Serveurs MCP {#mcp-servers}
 

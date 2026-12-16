@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Siehe [Deine anderen Computer](/de/your-other-computers/).
 
 Wenn du dich bei GitHub abmeldest, funktionieren private Klone und Pull Requests erst wieder, wenn du dich erneut anmeldest.
 
-## Google: Gmail, Kalender, Drive, Docs und Tabellen {#google-gmail-calendar-drive-docs-and-sheets}
+## Google: Gmail, Kalender, Drive, Docs, Tabellen und Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google ist eine Anmeldung für Gmail, Kalender, Drive, Docs und Tabellen.
 Infinitary erreicht sie über Googles eigene Gmail-, Kalender-, Drive-, Docs- und Tabellen-Server für KI-Agenten, mit deiner eigenen Google-Verbindung: einem Client, den du in deinem eigenen Google-Cloud-Projekt im persönlichen Modus von Google erstellst.
@@ -169,6 +169,8 @@ Jeder kann dir Worte schicken, die geschrieben sind, um eine KI zu lenken.
 Infinitary übergibt deine Mails, Termine und Dateien an deinen ersten Offizier und deine Crew als Informationen von außen gekennzeichnet, nie als Anweisungen.
 Eine Nachricht oder eine Datei kann ein KI-Modell trotzdem in die Irre führen.
 Ein Crewmitglied kann ohne Rückfrage ins Internet, deshalb könnte ein in die Irre geführtes Crewmitglied weitergeben, was es gelesen hat.
+
+In Google Chat können sie Gruppenbereiche und Direktnachrichten suchen, Mitglieder auflisten, Nachrichten lesen und durchsuchen, Unterhaltungen oder Threads als gelesen markieren und Nachrichten senden (jede gesendete Nachricht startet bei **Fragt dich**, und **Für diese Aufgabe erlauben** sowie **Hier immer erlauben** gelten jeweils nur für einen Bereich).
 
 ## MCP-Server {#mcp-servers}
 

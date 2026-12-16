@@ -2165,7 +2165,7 @@
 "integrationsGoogleAgentRefused" = "クライアントをエージェント用に設定してください";
 "integrationsGoogleAgentRefusedDetail" = "Google の Gmail、カレンダー、ドライブのサーバーは、AI エージェント用に設定されたクライアントしか受け付けません。Google Cloud でクライアントを開き、「Use this client for an AI-powered agent」にチェックを入れて保存してください。戻ってくると Infinitary がもう一度確認します。";
 "integrationsGoogleBlocked" = "組織のポリシーが Google の MCP サーバーをどれも許可していないため、Google にサインインできません。";
-"integrationsGoogleBlockedDetail" = "組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。";
+"integrationsGoogleBlockedDetail" = "組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシート、Chat には接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。";
 "integrationsGoogleChecking" = "確認中…";
 "integrationsGoogleClientFileIncomplete" = "このクライアント ファイルにはクライアント ID かシークレットがありません。Google のページからもう一度ダウンロードしてください。";
 "integrationsGoogleClientFileNotJson" = "これは Google のクライアント ファイルではありません。Google のページで Download JSON からクライアントのファイルをダウンロードし、ここにドロップしてください。";
@@ -2209,7 +2209,7 @@
 "integrationsGoogleTurnOnCloud" = "Google Cloud でオンにする";
 "integrationsGoogleTurnOnSteps" = "「Google Cloud でオンにする」を押し、Google のページで Next、Enable の順に押してください。戻ってくると Infinitary がもう一度確認します。";
 "integrationsGoogleWithoutChat" = "Google Chat は未追加です";
-"integrationsGoogleWithoutChatDetail" = "Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するにはもう一度サインインして、Google のページで「すべて選択」を押してください。";
+"integrationsGoogleWithoutChatDetail" = "Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。";
 "integrationsGoogleWithoutDrive" = "ドライブ、ドキュメント、スプレッドシートは未追加";
 "integrationsGoogleWithoutDriveDetail" = "Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。";
 "integrationsMcpAdd" = "%1$@ を追加";
@@ -3195,6 +3195,7 @@
 "phoneGoogleSignOutWarning" = "一等航海士と乗組員は Gmail、カレンダー、ドライブを使えなくなります。";
 "phoneGoogleSignedIn" = "%1$@ でサインインしています。";
 "phoneGoogleSignedInAs" = "%2$@ で %1$@ としてサインインしています。";
+"phoneGoogleWithoutChatDetail" = "%1$@ の Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。";
 "phoneGoogleWithoutDriveDetail" = "%1$@ の Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。";
 "phoneHideKeyboard" = "キーボードを隠す";
 "phoneIdentityNotKept" = "このスマートフォンの識別情報を読み込むか保存することができませんでした。スマートフォンのロックを解除して、もう一度お試しください。";

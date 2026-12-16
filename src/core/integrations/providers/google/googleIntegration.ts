@@ -67,7 +67,7 @@ import { googleWaits } from "./waits";
 /**
  * Google as an integration (docs/integrations.md, "Google"): one row that
  * signs in once, in the person's own browser, for every permission Gmail,
- * Calendar and Drive need (Drive's also reaches Docs and Sheets) (the captain's q8 on INF-775), as the person's own
+ * Calendar, Drive (which also reaches Docs and Sheets) and Chat need (the captain's q8 on INF-775), as the person's own
  * Google client, kept from the file Google gives for it (INF-5549's plan,
  * pieces 2 and 3). A new sign-in takes only an own client, unless the run
  * names a client of its own for development or tests (`googleSetup`); a
@@ -79,7 +79,7 @@ import { googleWaits } from "./waits";
  * lives in Secrets, as a hidden entry used only through the renewal broker
  * below (INF-785): each renewal is a brokered use, and the captain's one
  * saved decision on the first covers every later one. The access key a renewal gives lives only in the app's
- * memory and goes on each request to Gmail's, Calendar's and Drive's MCP servers
+ * memory and goes on each request to Gmail's, Calendar's, Drive's, Docs', Sheets' and Chat's MCP servers
  * (`./mcp`), to Gmail's own API for an attached file (`GmailFiles`), and
  * on removal to tell Google to forget the sign-in. A renewal the captain did not allow,
  * or let run out, is not asked again until the captain checks the row, signs in
@@ -103,7 +103,7 @@ import { googleWaits } from "./waits";
 const GOOGLE_ID = "google";
 
 /**
- * The label Gmail, Calendar, Drive, Docs and Sheets answers and event summaries reach every
+ * The label Gmail, Calendar, Drive, Docs, Sheets and Chat answers and event summaries reach every
  * agent under (INF-951): anyone can write a message, an invitation or a shared file, so
  * its words sit between marks they could not forge, as data from outside
  * (docs/integrations.md, "Data from outside").
@@ -792,13 +792,17 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     } catch (error) {
       if (error instanceof GoogleAsksToConfirm) {
         const { call, ...confirm } = error.confirm;
-        const effect = [
+        const spec = [
           ...GMAIL_ACTIONS,
           ...CALENDAR_ACTIONS,
           ...DRIVE_WIDE_ACTIONS,
           ...CHAT_ACTIONS,
-        ].find((spec) => spec.name === action)?.effect;
-        const step = effect !== undefined && effect !== "reads" && !call.change;
+        ].find((entry) => entry.name === action);
+        const step =
+          spec !== undefined &&
+          spec.effect !== "reads" &&
+          (!call.change ||
+            (spec.effect === "sends" && call.tool !== (spec.placeTool ?? spec.name)));
         return {
           text: "",
           confirm: { ...confirm, tool: call.tool, ...(step ? { step: call.tool } : {}) },

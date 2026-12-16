@@ -219,6 +219,7 @@
   "phoneGoogleSignOutWarning": "Ваш старпом и экипаж больше не смогут обращаться к Gmail, Календарю и Диску.",
   "phoneGoogleSignedIn": "Вход выполнен на компьютере {computer}.",
   "phoneGoogleSignedInAs": "Вход выполнен как {account} на компьютере {computer}.",
+  "phoneGoogleWithoutChatDetail": "Ваш вход в Google на компьютере {computer} не включает Google Chat. Gmail и Календарь продолжают работать. Чтобы добавить его, войдите снова и нажмите «Выбрать все» на странице Google.",
   "phoneGoogleWithoutDriveDetail": "Ваш вход в Google на компьютере {computer} не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.",
   "phoneHideKeyboard": "Скрыть клавиатуру",
   "phoneIdentityNotKept": "Не удалось прочитать или сохранить идентификатор этого телефона. Разблокируйте телефон и повторите попытку.",

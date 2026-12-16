@@ -2423,7 +2423,7 @@
     <string name="integrationsGoogleAgentRefused">クライアントをエージェント用に設定してください</string>
     <string name="integrationsGoogleAgentRefusedDetail">Google の Gmail、カレンダー、ドライブのサーバーは、AI エージェント用に設定されたクライアントしか受け付けません。Google Cloud でクライアントを開き、「Use this client for an AI-powered agent」にチェックを入れて保存してください。戻ってくると Infinitary がもう一度確認します。</string>
     <string name="integrationsGoogleBlocked">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Google にサインインできません。</string>
-    <string name="integrationsGoogleBlockedDetail">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
+    <string name="integrationsGoogleBlockedDetail">組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシート、Chat には接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。</string>
     <string name="integrationsGoogleChecking">確認中…</string>
     <string name="integrationsGoogleClientFileIncomplete">このクライアント ファイルにはクライアント ID かシークレットがありません。Google のページからもう一度ダウンロードしてください。</string>
     <string name="integrationsGoogleClientFileNotJson">これは Google のクライアント ファイルではありません。Google のページで Download JSON からクライアントのファイルをダウンロードし、ここにドロップしてください。</string>
@@ -2479,7 +2479,7 @@
     <string name="integrationsGoogleTurnOnCloud">Google Cloud でオンにする</string>
     <string name="integrationsGoogleTurnOnSteps">「Google Cloud でオンにする」を押し、Google のページで Next、Enable の順に押してください。戻ってくると Infinitary がもう一度確認します。</string>
     <string name="integrationsGoogleWithoutChat">Google Chat は未追加です</string>
-    <string name="integrationsGoogleWithoutChatDetail">Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するにはもう一度サインインして、Google のページで「すべて選択」を押してください。</string>
+    <string name="integrationsGoogleWithoutChatDetail">Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="integrationsGoogleWithoutDrive">ドライブ、ドキュメント、スプレッドシートは未追加</string>
     <string name="integrationsGoogleWithoutDriveDetail">Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="integrationsMcpAdd">%1$s を追加</string>
@@ -3573,6 +3573,7 @@
     <string name="phoneGoogleSignOutWarning">一等航海士と乗組員は Gmail、カレンダー、ドライブを使えなくなります。</string>
     <string name="phoneGoogleSignedIn">%1$s でサインインしています。</string>
     <string name="phoneGoogleSignedInAs">%2$s で %1$s としてサインインしています。</string>
+    <string name="phoneGoogleWithoutChatDetail">%1$s の Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="phoneGoogleWithoutDriveDetail">%1$s の Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="phoneHideKeyboard">キーボードを隠す</string>
     <string name="phoneIdentityNotKept">このスマートフォンの識別情報を読み込むか保存することができませんでした。スマートフォンのロックを解除して、もう一度お試しください。</string>

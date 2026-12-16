@@ -214,6 +214,7 @@
   "phoneGoogleSignOutWarning": "Tu primer oficial y tu tripulación dejan de acceder a Gmail, Calendar y Drive.",
   "phoneGoogleSignedIn": "Sesión iniciada en {computer}.",
   "phoneGoogleSignedInAs": "Sesión iniciada como {account} en {computer}.",
+  "phoneGoogleWithoutChatDetail": "Tu inicio de sesión de Google en {computer} deja fuera Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Select all en la página de Google.",
   "phoneGoogleWithoutDriveDetail": "Tu inicio de sesión de Google en {computer} deja fuera Drive, Documentos y Hojas de cálculo. Gmail y Calendar siguen funcionando. Para añadirlos, vuelve a iniciar sesión y pulsa Select all en la página de Google.",
   "phoneHideKeyboard": "Ocultar teclado",
   "phoneIdentityNotKept": "No se pudo leer ni guardar la identidad de este teléfono. Desbloquea tu teléfono y vuelve a intentarlo.",

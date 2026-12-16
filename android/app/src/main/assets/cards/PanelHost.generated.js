@@ -77964,33 +77964,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsGoogleBlockedDetail() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا تسمح سياسة مؤسستك بأي من خوادم MCP التابعة لـ Google، لذا لا يُوصَل إلى Gmail وCalendar وDrive وDocs وSheets. يبقى تسجيل دخولك محفوظًا. أزِله، أو اطلب من مؤسستك السماح بها.`;
+        return `لا تسمح سياسة مؤسستك بأي من خوادم MCP التابعة لـ Google، لذا لا يُوصَل إلى Gmail وCalendar وDrive وDocs وSheets وChat. يبقى تسجيل دخولك محفوظًا. أزِله، أو اطلب من مؤسستك السماح بها.`;
       case "de":
-        return `Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb werden Gmail, Kalender, Drive, Docs und Sheets nicht erreicht. Deine Anmeldung bleibt erhalten. Entferne sie oder bitte deine Organisation, sie zu erlauben.`;
+        return `Die Richtlinie deiner Organisation erlaubt keinen der MCP-Server von Google, deshalb werden Gmail, Kalender, Drive, Docs, Sheets und Chat nicht erreicht. Deine Anmeldung bleibt erhalten. Entferne sie oder bitte deine Organisation, sie zu erlauben.`;
       case "es":
-        return `La política de tu organización no permite ninguno de los servidores MCP de Google, así que no se accede a Gmail, Calendar, Drive, Docs ni Sheets. Se conserva tu inicio de sesión. Quítalo o pide a tu organización que los permita.`;
+        return `La política de tu organización no permite ninguno de los servidores MCP de Google, así que no se accede a Gmail, Calendar, Drive, Docs, Sheets ni Chat. Se conserva tu inicio de sesión. Quítalo o pide a tu organización que los permita.`;
       case "fr":
-        return `La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs et Sheets ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.`;
+        return `La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs, Sheets et Chat ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.`;
       case "ja":
-        return `組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシートには接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。`;
+        return `組織のポリシーが Google の MCP サーバーをどれも許可していないため、Gmail、カレンダー、ドライブ、ドキュメント、スプレッドシート、Chat には接続しません。サインインは保持されます。削除するか、許可するよう組織に依頼してください。`;
       case "ko":
-        return `조직의 정책이 Google의 MCP 서버를 하나도 허용하지 않아서 Gmail, Calendar, Drive, Docs, Sheets에 연결하지 않아요. 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.`;
+        return `조직의 정책이 Google의 MCP 서버를 하나도 허용하지 않아서 Gmail, Calendar, Drive, Docs, Sheets, Chat에 연결하지 않아요. 로그인은 그대로 남아 있어요. 제거하거나, 허용해 달라고 조직에 요청하세요.`;
       case "pt-BR":
-        return `A política da sua organização não permite nenhum dos servidores MCP do Google, então Gmail, Agenda, Drive, Docs e Planilhas não são acessados. Seu login é mantido. Remova-o ou peça à sua organização que os permita.`;
+        return `A política da sua organização não permite nenhum dos servidores MCP do Google, então Gmail, Agenda, Drive, Docs, Planilhas e Chat não são acessados. Seu login é mantido. Remova-o ou peça à sua organização que os permita.`;
       case "ru":
-        return `Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому к Gmail, Календарю, Диску, Документам и Таблицам нет обращений. Ваш вход сохранён. Удалите его или попросите организацию их разрешить.`;
+        return `Политика вашей организации не разрешает ни один MCP-сервер Google, поэтому к Gmail, Календарю, Диску, Документам, Таблицам и Chat нет обращений. Ваш вход сохранён. Удалите его или попросите организацию их разрешить.`;
       case "vi":
-        return `Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên Gmail, Lịch, Drive, Tài liệu và Trang tính không được truy cập. Phiên đăng nhập của bạn vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép chúng.`;
+        return `Chính sách của tổ chức bạn không cho phép máy chủ MCP nào của Google, nên Gmail, Lịch, Drive, Tài liệu, Trang tính và Chat không được truy cập. Phiên đăng nhập của bạn vẫn được giữ. Hãy gỡ nó, hoặc nhờ tổ chức của bạn cho phép chúng.`;
       case "zh-Hans":
-        return `你的组织的策略不允许 Google 的任何 MCP 服务器，所以不会访问 Gmail、日历、云端硬盘、文档和表格。你的登录会保留。移除它，或请你的组织允许它们。`;
+        return `你的组织的策略不允许 Google 的任何 MCP 服务器，所以不会访问 Gmail、日历、云端硬盘、文档、表格和 Chat。你的登录会保留。移除它，或请你的组织允许它们。`;
       case "zh-Hant":
-        return `你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件和試算表。你的登入會保留。移除它，或請你的組織允許它們。`;
+        return `你的組織的政策不允許 Google 的任何 MCP 伺服器，所以不會存取 Gmail、日曆、雲端硬碟、文件、試算表和 Chat。你的登入會保留。移除它，或請你的組織允許它們。`;
       case "en-XA":
-        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñöñé öƒ Ĝööĝļé'š ṀÇÞ šéŕṽéŕš, šö Ĝɱáîļ, Çáļéñðáŕ, Ðŕîṽé, Ðöçš áñð Šĥééţš áŕé ñöţ ŕéáçĥéð. Ýöûŕ šîĝñ-îñ îš ķéþţ. Ŕéɱöṽé îţ, öŕ ášķ ýöûŕ öŕĝáñîžáţîöñ ţö áļļöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ öŕĝáñîžáţîöñ'š þöļîçý áļļöŵš ñöñé öƒ Ĝööĝļé'š ṀÇÞ šéŕṽéŕš, šö Ĝɱáîļ, Çáļéñðáŕ, Ðŕîṽé, Ðöçš, Šĥééţš áñð Çĥáţ áŕé ñöţ ŕéáçĥéð. Ýöûŕ šîĝñ-îñ îš ķéþţ. Ŕéɱöṽé îţ, öŕ ášķ ýöûŕ öŕĝáñîžáţîöñ ţö áļļöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.‬`;
+        return `‮Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs, Sheets and Chat are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.‬`;
     }
-    return `Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.`;
+    return `Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs, Sheets and Chat are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.`;
   }
   function integrationsGoogleChecking() {
     switch (currentLanguage()) {
@@ -79775,33 +79775,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsGoogleWithoutChatDetail() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يشمل تسجيل الدخول إلى Google خدمة Google Chat. يستمر عمل Gmail وCalendar. لإضافتها، سجّل الدخول مجددًا واضغط على تحديد الكل في صفحة Google.`;
+        return `لا يشمل تسجيل دخولك إلى Google خدمة Google Chat. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.`;
       case "de":
-        return `Deine Google-Anmeldung schließt Google Chat aus. Gmail und Kalender funktionieren weiter. Melde dich erneut an und wähle auf der Seite von Google „Alle auswählen“, um es hinzuzufügen.`;
+        return `Deine Google-Anmeldung lässt Google Chat aus. Gmail und Kalender funktionieren weiter. Um es hinzuzufügen, melde dich erneut an und drück auf Googles Seite Select all.`;
       case "es":
-        return `Tu inicio de sesión de Google no incluye Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Seleccionar todo en la página de Google.`;
+        return `Tu inicio de sesión de Google deja fuera Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Select all en la página de Google.`;
       case "fr":
-        return `Votre connexion Google n’inclut pas Google Chat. Gmail et Agenda continuent de fonctionner. Pour l’ajouter, reconnectez-vous et sélectionnez Tout sélectionner sur la page de Google.`;
+        return `Votre connexion Google laisse de côté Google Chat. Gmail et Agenda continuent de fonctionner. Pour l'ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.`;
       case "ja":
-        return `Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するにはもう一度サインインして、Google のページで「すべて選択」を押してください。`;
+        return `Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。`;
       case "ko":
-        return `Google 로그인에 Google Chat이 포함되어 있지 않습니다. Gmail과 캘린더는 계속 작동합니다. 추가하려면 다시 로그인하고 Google 페이지에서 모두 선택을 누르세요.`;
+        return `Google 로그인에 Google Chat이 빠져 있어요. Gmail과 캘린더는 계속 작동해요. 추가하려면 다시 로그인하고 Google 페이지에서 Select all을 누르세요.`;
       case "pt-BR":
-        return `Seu login do Google não inclui o Google Chat. O Gmail e o Agenda continuam funcionando. Para adicioná-lo, entre novamente e clique em Selecionar tudo na página do Google.`;
+        return `Seu login do Google deixa de fora o Google Chat. O Gmail e a Agenda continuam funcionando. Para adicioná-lo, faça login de novo e toque em Select all na página do Google.`;
       case "ru":
-        return `Вход в Google не включает Google Chat. Gmail и Календарь продолжают работать. Чтобы добавить его, войдите снова и нажмите «Выбрать всё» на странице Google.`;
+        return `Ваш вход в Google не включает Google Chat. Gmail и Календарь продолжают работать. Чтобы добавить его, войдите снова и нажмите «Выбрать все» на странице Google.`;
       case "vi":
-        return `Lần đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.`;
+        return `Đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.`;
       case "zh-Hans":
-        return `你的 Google 登录未包含 Google Chat。Gmail 和日历仍可正常使用。如需添加，请重新登录并在 Google 页面上点击全选。`;
+        return `你的 Google 登录未包含 Google Chat。Gmail 和日历照常可用。要添加它，请重新登录，并在 Google 的页面上按 Select all。`;
       case "zh-Hant":
-        return `你的 Google 登入未包含 Google Chat。Gmail 與日曆仍可正常使用。若要加入，請重新登入並在 Google 頁面上點選全選。`;
+        return `你的 Google 登入未包含 Google Chat。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。`;
       case "en-XA":
-        return `[Ýöûŕ Ĝööĝļé šîĝñ-îñ ļéáṽéš öûţ Ĝööĝļé Çĥáţ. Ĝɱáîļ áñð Çáļéñðáŕ ķééþ ŵöŕķîñĝ. Ţö áðð îţ, šîĝñ îñ áĝáîñ áñð þŕéšš Šéļéçţ áļļ öñ Ĝööĝļé’š þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ Ĝööĝļé šîĝñ-îñ ļéáṽéš öûţ Ĝööĝļé Çĥáţ. Ĝɱáîļ áñð Çáļéñðáŕ ķééþ ŵöŕķîñĝ. Ţö áðð îţ, šîĝñ îñ áĝáîñ áñð þŕéšš Šéļéçţ áļļ öñ Ĝööĝļé'š þáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google’s page.‬`;
+        return `‮Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google's page.‬`;
     }
-    return `Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google’s page.`;
+    return `Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google's page.`;
   }
   function integrationsGoogleWithoutDrive() {
     switch (currentLanguage()) {

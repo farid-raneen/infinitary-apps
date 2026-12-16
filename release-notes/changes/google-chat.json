@@ -7,7 +7,7 @@
       "title": "Your crew can read and send Google Chat messages",
       "body": "The Google row now adds Google Chat through Google's Chat MCP server. Your crew can search spaces and direct messages, list space members, read and search messages, mark conversations or threads as read, and send messages. Each sent message waits for your approval, and Allow for this task or Always allow here covers only one Chat space. Existing Google sign-ins keep Gmail, Calendar, Drive, Docs and Sheets working until you sign in again to grant Chat permissions.",
       "noPicture": "Google Chat adds six actions to the existing Google integration row using the same Settings layout as Gmail, Calendar, Drive, Docs and Sheets.",
-      "noDocsSite": "Google Chat extends the existing Google row documented on the Integrations page without changing its setup flow.",
+      "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
   ],

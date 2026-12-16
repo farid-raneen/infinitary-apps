@@ -3325,6 +3325,7 @@ object PhoneMessages {
     fun `phoneGoogleSignOutWarning`(): String = PhoneWords.format("phoneGoogleSignOutWarning", listOf())
     fun `phoneGoogleSignedIn`(`computer`: String): String = PhoneWords.format("phoneGoogleSignedIn", listOf(`computer`))
     fun `phoneGoogleSignedInAs`(`account`: String, `computer`: String): String = PhoneWords.format("phoneGoogleSignedInAs", listOf(`account`, `computer`))
+    fun `phoneGoogleWithoutChatDetail`(`computer`: String): String = PhoneWords.format("phoneGoogleWithoutChatDetail", listOf(`computer`))
     fun `phoneGoogleWithoutDriveDetail`(`computer`: String): String = PhoneWords.format("phoneGoogleWithoutDriveDetail", listOf(`computer`))
     fun `phoneHideKeyboard`(): String = PhoneWords.format("phoneHideKeyboard", listOf())
     fun `phoneIdentityNotKept`(): String = PhoneWords.format("phoneIdentityNotKept", listOf())

@@ -2593,7 +2593,7 @@
     <string name="integrationsGoogleAgentRefused">Marquez votre client pour les agents</string>
     <string name="integrationsGoogleAgentRefusedDetail">Les serveurs Gmail, Agenda et Drive de Google n’acceptent qu’un client marqué pour un agent IA. Ouvrez votre client dans Google Cloud, cochez « Use this client for an AI-powered agent » et enregistrez. Infinitary vérifie de nouveau à votre retour.</string>
     <string name="integrationsGoogleBlocked">La politique de votre organisation n’autorise aucun des serveurs MCP de Google, vous ne pouvez donc pas vous connecter à Google.</string>
-    <string name="integrationsGoogleBlockedDetail">La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs et Sheets ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.</string>
+    <string name="integrationsGoogleBlockedDetail">La politique de votre organisation n’autorise aucun des serveurs MCP de Google, donc Gmail, Agenda, Drive, Docs, Sheets et Chat ne sont pas joints. Votre connexion est conservée. Supprimez-la, ou demandez à votre organisation de les autoriser.</string>
     <string name="integrationsGoogleChecking">Vérification…</string>
     <string name="integrationsGoogleClientFileIncomplete">Ce fichier de client n’a pas d’identifiant ou de secret de client. Téléchargez-le de nouveau depuis la page de Google.</string>
     <string name="integrationsGoogleClientFileNotJson">Ce n’est pas un fichier de client Google. Sur la page de Google, téléchargez le fichier de votre client avec Download JSON, puis déposez-le ici.</string>
@@ -2657,7 +2657,7 @@
     <string name="integrationsGoogleTurnOnCloud">Activer dans Google Cloud</string>
     <string name="integrationsGoogleTurnOnSteps">Appuyez sur Activer dans Google Cloud, puis sur Next et Enable sur la page de Google. Infinitary vérifie de nouveau à votre retour.</string>
     <string name="integrationsGoogleWithoutChat">Google Chat non ajouté</string>
-    <string name="integrationsGoogleWithoutChatDetail">Votre connexion Google n’inclut pas Google Chat. Gmail et Agenda continuent de fonctionner. Pour l’ajouter, reconnectez-vous et sélectionnez Tout sélectionner sur la page de Google.</string>
+    <string name="integrationsGoogleWithoutChatDetail">Votre connexion Google laisse de côté Google Chat. Gmail et Agenda continuent de fonctionner. Pour l\'ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Docs et Sheets non ajoutés</string>
     <string name="integrationsGoogleWithoutDriveDetail">Votre connexion Google laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.</string>
     <string name="integrationsMcpAdd">Ajouter %1$s</string>
@@ -3823,6 +3823,7 @@
     <string name="phoneGoogleSignOutWarning">Votre second et l’équipage n’accèdent plus à Gmail, à Agenda ni à Drive.</string>
     <string name="phoneGoogleSignedIn">Connecté sur %1$s.</string>
     <string name="phoneGoogleSignedInAs">Connecté en tant que %1$s sur %2$s.</string>
+    <string name="phoneGoogleWithoutChatDetail">Votre connexion Google sur %1$s laisse de côté Google Chat. Gmail et Agenda continuent de fonctionner. Pour l\'ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.</string>
     <string name="phoneGoogleWithoutDriveDetail">Votre connexion Google sur %1$s laisse de côté Drive, Docs et Sheets. Gmail et Agenda continuent de fonctionner. Pour les ajouter, reconnectez-vous et appuyez sur Select all sur la page de Google.</string>
     <string name="phoneHideKeyboard">Masquer le clavier</string>
     <string name="phoneIdentityNotKept">Impossible de lire ou de conserver l’identité de ce téléphone. Déverrouillez votre téléphone et réessayez.</string>

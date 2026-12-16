@@ -406,7 +406,10 @@ test("the Google row moves a sign-in to the person's own client by keys", async 
     await expect(state).toHaveText(m.integrationsGoogleTurnOn({ services: "Calendar" }));
     await expect(detail).toHaveText(
       [
-        m.integrationsGoogleServiceWorks({ count: 4, services: "Gmail, Drive, Docs and Sheets" }),
+        m.integrationsGoogleServiceWorks({
+          count: 5,
+          services: "Gmail, Drive, Docs, Sheets and Chat",
+        }),
         m.integrationsGoogleServiceOffDetail({ count: 1, services: "Calendar" }),
         m.integrationsGoogleTurnOnSteps(),
       ].join(" "),

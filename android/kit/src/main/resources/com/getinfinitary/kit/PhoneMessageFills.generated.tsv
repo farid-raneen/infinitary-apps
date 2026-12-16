@@ -3319,6 +3319,7 @@ phoneGoogleSignOutAsk	computer
 phoneGoogleSignOutWarning		
 phoneGoogleSignedIn	computer	
 phoneGoogleSignedInAs	account,computer	
+phoneGoogleWithoutChatDetail	computer	
 phoneGoogleWithoutDriveDetail	computer	
 phoneHideKeyboard		
 phoneIdentityNotKept		

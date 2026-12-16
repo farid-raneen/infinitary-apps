@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 Đăng xuất khỏi GitHub sẽ dừng việc clone dự án riêng tư và tạo pull request cho đến khi bạn đăng nhập lại.
 
-## Google: Gmail, Lịch, Drive, Tài liệu và Trang tính {#google-gmail-calendar-drive-docs-and-sheets}
+## Google: Gmail, Lịch, Drive, Tài liệu, Trang tính và Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google là một đăng nhập duy nhất cho Gmail, Lịch, Drive, Tài liệu và Trang tính.
 Infinitary truy cập chúng qua các máy chủ Gmail, Lịch, Drive, Tài liệu và Trang tính dành cho tác nhân AI của chính Google, với một kết nối Google của riêng bạn: một ứng dụng khách bạn tạo trong dự án Google Cloud của riêng bạn, ở chế độ Personal của Google.
@@ -169,6 +169,8 @@ Bất kỳ ai cũng có thể gửi cho bạn những lời được viết ra �
 Infinitary chuyển thư, sự kiện và tệp của bạn đến thuyền phó và thủy thủ đoàn, được đánh dấu là thông tin từ bên ngoài, không bao giờ là chỉ dẫn.
 Một thư hay một tệp vẫn có thể đánh lừa một mô hình AI.
 Một thủy thủ có thể truy cập internet mà không hỏi bạn, nên một thủy thủ bị đánh lừa có thể gửi những gì nó đã đọc đến nơi khác.
+
+Trong Google Chat, họ có thể tìm không gian và tin nhắn trực tiếp, liệt kê thành viên, đọc và tìm tin nhắn, đánh dấu cuộc trò chuyện hoặc chuỗi tin nhắn là đã đọc và gửi tin nhắn (mỗi lần gửi bắt đầu ở **Hỏi bạn**, và **Cho phép cho tác vụ này** cùng **Luôn cho phép tại đây** chỉ áp dụng cho một không gian).
 
 ## Máy chủ MCP {#mcp-servers}
 

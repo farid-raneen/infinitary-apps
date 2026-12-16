@@ -204,6 +204,7 @@
   "phoneGoogleSignOutWarning": "일등항해사와 선원들이 더 이상 Gmail, Calendar, Drive에 접근하지 못해요.",
   "phoneGoogleSignedIn": "{computer}에서 로그인했어요.",
   "phoneGoogleSignedInAs": "{computer}에서 {account}(으)로 로그인했어요.",
+  "phoneGoogleWithoutChatDetail": "{computer}의 Google 로그인에 Google Chat이 빠져 있어요. Gmail과 캘린더는 계속 작동해요. 추가하려면 다시 로그인하고 Google 페이지에서 Select all을 누르세요.",
   "phoneGoogleWithoutDriveDetail": "{computer}의 Google 로그인에 드라이브, 문서, 스프레드시트가 빠져 있어요. Gmail과 캘린더는 계속 작동해요. 추가하려면 다시 로그인하고 Google 페이지에서 Select all을 누르세요.",
   "phoneHideKeyboard": "키보드 숨기기",
   "phoneIdentityNotKept": "이 휴대폰의 신원 정보를 읽거나 보관할 수 없어요. 휴대폰 잠금을 해제하고 다시 시도하세요.",

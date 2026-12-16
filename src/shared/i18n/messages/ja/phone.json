@@ -204,6 +204,7 @@
   "phoneGoogleSignOutWarning": "一等航海士と乗組員は Gmail、カレンダー、ドライブを使えなくなります。",
   "phoneGoogleSignedIn": "{computer} でサインインしています。",
   "phoneGoogleSignedInAs": "{computer} で {account} としてサインインしています。",
+  "phoneGoogleWithoutChatDetail": "{computer} の Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。",
   "phoneGoogleWithoutDriveDetail": "{computer} の Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。",
   "phoneHideKeyboard": "キーボードを隠す",
   "phoneIdentityNotKept": "このスマートフォンの識別情報を読み込むか保存することができませんでした。スマートフォンのロックを解除して、もう一度お試しください。",

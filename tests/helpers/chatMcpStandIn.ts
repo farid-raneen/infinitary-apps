@@ -56,6 +56,8 @@ export type ChatWorld = {
   messages: StandInChatMessage[];
   sent: { conversationId: string; threadId?: string; messageText: string }[];
   markedRead: { conversationIds: string[]; threadIds: string[] }[];
+  /** When true, mark_as_read returns every requested id in failed*ReadStates. */
+  failMarkRead?: () => boolean;
   owner: () => string;
   now: () => number;
   granted: () => string[];
@@ -304,6 +306,18 @@ export function chatMcpServer(world: ChatWorld): McpServer {
     async (args) => {
       if (!hasScope(world, SCOPE_READSTATE))
         return refused("Request had insufficient authentication scopes.");
+      if (world.failMarkRead?.()) {
+        return ok({
+          failedConversationReadStates: (args.conversationIds ?? []).map((id) => ({
+            conversationId: id,
+            error: "NOT_FOUND",
+          })),
+          failedThreadReadStates: (args.threadIds ?? []).map((id) => ({
+            threadId: id,
+            error: "NOT_FOUND",
+          })),
+        });
+      }
       world.markedRead.push({
         conversationIds: args.conversationIds ?? [],
         threadIds: args.threadIds ?? [],

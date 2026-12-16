@@ -63,6 +63,12 @@ export type IntegrationActionSpec = {
   label: string;
   /** What it does to the world: the binding's own word, never read off its name. */
   effect: IntegrationEffect;
+  /**
+   * The upstream tool name the place asks about when it differs from `name`
+   * (e.g., Google Chat's `send_chat_message` calls `send_message`), so
+   * confirmation cards and recorded place choices match it without hardcoding.
+   */
+  placeTool?: string;
   /** What it does and how to call it, for the first mate and the crew. */
   description: string;
   /**

@@ -108,6 +108,20 @@ import PhoneTestIdentity
         #expect(state.detail.hasPrefix("Gmail, Calendar, Docs and Sheets work. Drive is switched off in your Google Cloud project."))
     }
 
+    @Test func chatOffAndWithoutChatMatchDesktopWords() throws {
+        let link = "https://console.cloud.google.com/flows/enableapi?apiid=chatmcp.googleapis.com&project=582093176224"
+        let (client, health) = try row(health: "ok", client: #"{"kept":true,"mcp":{"refused":"service","allOff":["chat"],"link":"\#(link)"}}"#)
+        let state = try #require(PhoneGoogleClientState.of(client, health: health, computer: "Studio Mac"))
+        #expect(state.words == "Turn on Chat")
+        #expect(state.detail.hasPrefix("Gmail, Calendar, Drive, Docs and Sheets work. Chat is switched off in your Google Cloud project."))
+        let (noChat, _) = try row(health: "ok", client: #"{"kept":true,"withoutChat":true}"#)
+        let quiet = try #require(PhoneGoogleClientState.of(noChat, health: health, computer: "Studio Mac"))
+        #expect(quiet.words == "Google Chat not added")
+        #expect(quiet.detail.hasPrefix("Your Google sign-in on Studio Mac leaves out Google Chat."))
+        #expect(quiet.tone == .quiet)
+        #expect(quiet.next == .signInAgain)
+    }
+
     /// INF-7536's plan, A4 on the phone, and its careful review: a phone that only reads cannot ask its computer to
     /// check, so pressing Google Cloud arms no return check and the row shows no refusal or keeps-checking line.
     @Test @MainActor func aPhoneThatOnlyReadsArmsNoReturnCheck() throws {

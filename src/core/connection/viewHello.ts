@@ -18,6 +18,7 @@ import {
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
   FORGE_COMMIT_IDENTITY,
+  GOOGLE_CHAT,
   HOME_ADDED_ADDRESSES,
   INTEGRATION_RUNS_AT,
   MCP_COMMAND_EDIT,
@@ -155,6 +156,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, MCP_COMMAND_EDIT) ? [] : ["runsRevision"]),
     // Where an MCP server's row runs, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, INTEGRATION_RUNS_AT) ? [] : ["runsAt"]),
+    // Google Chat's client fields (`withoutChat` and `mcp.allOff`), which an older view reads strictly.
+    ...(listsChange(hello.changes, GOOGLE_CHAT) ? [] : ["googleChat"]),
     // A browser sign-in's attempt, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
     // An Android phone's system word, which an older view's strict device list cannot read.

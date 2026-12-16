@@ -1,4 +1,4 @@
-import { NOTICE_ACCEPTED } from "@shared/integrations";
+import { NOTICE_ACCEPTED, PLACE_TOOL_ALWAYS } from "@shared/integrations";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   type GoogleWorld,
@@ -6,6 +6,7 @@ import {
   probeArrived,
 } from "../../../../../tests/helpers/googleWorld";
 import { allowIntegrationReads } from "../../../../../tests/helpers/integrationApprovals";
+import { integrationConfirmCard } from "../../../orchestrator/integrationConfirmCard";
 import { IntegrationOutcomeUnknown } from "../../binding";
 import { CHAT_SCOPES, GOOGLE_SCOPES } from "./client";
 import { GOOGLE_DATA_FENCE } from "./googleIntegration";
@@ -365,5 +366,160 @@ describe("Google Chat on the Google row (SCR-84)", () => {
     expect(row?.client?.mcp?.allOff).toEqual(["chat"]);
     expect(row?.client?.mcp?.off).toBeUndefined();
     expect(row?.client?.mcp?.link).toContain("apiid=chatmcp.googleapis.com");
+  });
+
+  it("rejects a thread belonging to a different conversation in send_chat_message and list_chat_messages", async () => {
+    const world = await signedIn();
+    seedChat(world);
+    const caller = world.integrations.forTask("task-1");
+
+    const badList = await caller.call(
+      "Google",
+      "list_chat_messages",
+      { conversation: "spaces/eng", thread: "spaces/dm-lena/threads/t1" },
+      undefined,
+      "Read thread.",
+    );
+    expect(badList.refused).toBe("invalid");
+    expect(badList.text).toContain("thread must belong to conversation");
+
+    const badSend = await caller.call(
+      "Google",
+      "send_chat_message",
+      {
+        conversation: "spaces/eng",
+        thread: "spaces/dm-lena/threads/t1",
+        text: "Cross-space attempt.",
+      },
+      undefined,
+      "Send reply.",
+    );
+    expect(badSend.refused).toBe("invalid");
+    expect(badSend.text).toContain("thread must belong to conversation");
+    expect(world.google.chat.sent).toHaveLength(0);
+  });
+
+  it("enforces combined 10-item cap on mark_chat_read and returns marked: false when all items fail", async () => {
+    const world = await signedIn();
+    const caller = world.integrations.forTask("task-1");
+
+    const tooMany = await caller.call(
+      "Google",
+      "mark_chat_read",
+      {
+        conversations: [
+          "spaces/s1",
+          "spaces/s2",
+          "spaces/s3",
+          "spaces/s4",
+          "spaces/s5",
+          "spaces/s6",
+        ],
+        threads: [
+          "spaces/s1/threads/t1",
+          "spaces/s1/threads/t2",
+          "spaces/s1/threads/t3",
+          "spaces/s1/threads/t4",
+          "spaces/s1/threads/t5",
+        ],
+      },
+      undefined,
+      "Mark 11 items read.",
+    );
+    expect(tooMany.refused).toBe("invalid");
+    expect(tooMany.text).toContain("at most 10");
+
+    world.google.knobs.failChatMarkRead = true;
+    const failed = await caller.call(
+      "Google",
+      "mark_chat_read",
+      { conversations: ["spaces/missing"] },
+      undefined,
+      "Mark missing space read.",
+    );
+    expect(failed.refused).toBeUndefined();
+    expect(unfence(failed.text)).toMatchObject({
+      marked: false,
+      failed_conversations: [{ conversationId: "spaces/missing", error: "NOT_FOUND" }],
+    });
+  });
+
+  it("supports space-scoped Always allow here and surfaces placeKept for send_chat_message elicitations", async () => {
+    const world = await signedIn();
+    seedChat(world);
+    const caller = world.integrations.forTask("task-1");
+    const asksOf = () =>
+      (world.tasks.get("task-1")?.delivery?.writeAsks ?? []).filter(
+        (entry) => entry.kind === "integration",
+      );
+
+    // Trigger send_chat_message with Google's own elicitation enabled on send_message.
+    world.google.knobs.confirm.add("send_message");
+    await caller.call(
+      "Google",
+      "send_chat_message",
+      { conversation: "spaces/eng", text: "Release cut." },
+      undefined,
+      "Announce release.",
+    );
+    const sendAsk = asksOf().find((entry) => entry.action === "send_chat_message");
+    expect(sendAsk).toBeDefined();
+
+    // Captain clicks Always allow here (scoped to spaces/eng); Google then asks its own confirmation.
+    const firstStep = await world.integrations.sendAsk("task-1", sendAsk?.id ?? "", "always");
+    expect(firstStep.outcome.kind).toBe("refused");
+
+    const confirmAsk = asksOf().find(
+      (entry) => entry.action === "send_chat_message" && entry.confirm !== undefined,
+    );
+    expect(confirmAsk?.confirm?.asker).toBe("Google Chat");
+    expect(confirmAsk?.confirm?.tool).toBe("send_message");
+
+    // Confirmation card defaults to ALLOW_TOOL_ALWAYS for send_chat_message under Asks you.
+    const card = integrationConfirmCard(
+      confirmAsk as Parameters<typeof integrationConfirmCard>[0],
+      { id: "task-1", title: "Answer Lena" },
+      { actionRule: "ask" },
+    );
+    const defaultBtn = card.actions.find((action) => action.default);
+    expect(defaultBtn?.effect).toMatchObject({ pick: PLACE_TOOL_ALWAYS });
+
+    // Captain picks ALLOW_TOOL_ALWAYS -> message sends and Settings surfaces placeKept on send_chat_message.
+    const confirmed = await world.integrations.sendAsk(
+      "task-1",
+      confirmAsk?.id ?? "",
+      "once",
+      PLACE_TOOL_ALWAYS,
+    );
+    expect(confirmed.outcome).toEqual({ kind: "ran" });
+    expect(world.google.chat.sent).toHaveLength(1);
+
+    const sendAction = world.integrations
+      .view()
+      .integrations.find((entry) => entry.kind === "google")
+      ?.actions.find((action) => action.name === "send_chat_message");
+    expect(sendAction?.placeKept).toMatchObject({ asker: "Google Chat" });
+
+    // Always allow here covers spaces/eng on a second call without asking, while spaces/dm-lena still asks.
+    world.google.knobs.confirm.clear();
+    const again = await caller.call(
+      "Google",
+      "send_chat_message",
+      { conversation: "spaces/eng", text: "Follow up." },
+      undefined,
+      "Follow up in engineering.",
+    );
+    expect(again.refused).toBeUndefined();
+    expect(world.google.chat.sent).toHaveLength(2);
+
+    const otherSpace = await caller.call(
+      "Google",
+      "send_chat_message",
+      { conversation: "spaces/dm-lena", text: "Hi Lena." },
+      undefined,
+      "DM Lena.",
+    );
+    expect(otherSpace.refused).toBe("refused");
+    expect(world.google.chat.sent).toHaveLength(2);
   });
 });

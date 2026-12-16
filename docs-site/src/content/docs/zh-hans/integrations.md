@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Infinitary 如何用它克隆项目和提交改动，请参阅[项目](/zh-hans/
 
 退出 GitHub 登录后，私有仓库的克隆和拉取请求都会停止，直到你重新登录。
 
-## Google：Gmail、Calendar、云端硬盘、文档和表格 {#google-gmail-calendar-drive-docs-and-sheets}
+## Google：Gmail、Calendar、云端硬盘、文档、表格和 Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google 用一个登录同时连接 Gmail、Calendar、云端硬盘、文档和表格。
 Infinitary 通过 Google 自己面向 AI 智能体的 Gmail、Calendar、云端硬盘、文档和表格服务器，借助你自己的 Google 连接访问它们：这是你在自己的 Google Cloud 项目中以 Google 个人模式创建的一个客户端。
@@ -169,6 +169,8 @@ Google 提问时，Infinitary 会在一张注明由 Gmail、日历、云端硬�
 Infinitary 把你的邮件、日程和文件交给大副和船员时，会标记为来自外部的信息，绝不作为指示。
 即便如此，一封邮件或一个文件仍可能误导 AI 模型。
 船员可以不经询问访问互联网，因此被误导的船员可能会把它读到的内容发往别处。
+
+在 Google Chat 中，它们可以搜索聊天室和私信、列出成员、读取和搜索消息、将会话或话题标为已读以及发送消息（每次发送均从**询问你**开始，**为此任务允许**和**在此处始终允许**仅覆盖单个聊天室）。
 
 ## MCP 服务器 {#mcp-servers}
 

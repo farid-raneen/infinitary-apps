@@ -6,8 +6,8 @@ source:
     "d14ffdb898f6a1da"
   "#github-gitlab-github-enterprise-and-bitbucket":
     "b04272ea2607adcb"
-  "#google-gmail-calendar-drive-docs-and-sheets":
-    "c18e5e1e9d926033"
+  "#google-gmail-calendar-drive-docs-sheets-and-chat":
+    "239db4068728f54c"
   "#mcp-servers":
     "c0484ebbf4f55513"
   "#on-a-computer-your-organization-manages":
@@ -88,7 +88,7 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 Cerrar sesión en GitHub detiene los clones privados y las solicitudes de incorporación de cambios hasta que vuelvas a iniciar sesión.
 
-## Google: Gmail, Calendar, Drive, Documentos y Hojas de cálculo {#google-gmail-calendar-drive-docs-and-sheets}
+## Google: Gmail, Calendar, Drive, Documentos, Hojas de cálculo y Chat {#google-gmail-calendar-drive-docs-sheets-and-chat}
 
 Google es un solo inicio de sesión para Gmail, Calendar, Drive, Documentos y Hojas de cálculo.
 Infinitary los alcanza mediante los propios servidores de Gmail, Calendar, Drive, Documentos y Hojas de cálculo de Google para agentes de IA, con tu propia conexión con Google: un cliente que creas en tu propio proyecto de Google Cloud, en el modo personal de Google.
@@ -169,6 +169,8 @@ Cualquiera puede enviarte palabras escritas para manipular a una IA.
 Infinitary entrega tu correo, tus eventos y tus archivos a tu primer oficial y a tu tripulación marcados como información de fuera, nunca como instrucciones.
 Aun así, un mensaje o un archivo puede engañar a un modelo de IA.
 Un tripulante puede llegar a internet sin preguntarte, así que un tripulante engañado podría enviar a otro lugar lo que leyó.
+
+En Google Chat pueden buscar espacios y mensajes directos, listar miembros, leer y buscar mensajes, marcar conversaciones o hilos como leídos y enviar mensajes (cada envío empieza en **Te pregunta**, y **Permitir para esta tarea** y **Permitir siempre aquí** cubren solo un espacio).
 
 ## Servidores MCP {#mcp-servers}
 

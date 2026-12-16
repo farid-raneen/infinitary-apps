@@ -204,6 +204,7 @@
   "phoneGoogleSignOutWarning": "Thuyền phó và thủy thủ đoàn của bạn sẽ ngừng truy cập Gmail, Lịch và Drive.",
   "phoneGoogleSignedIn": "Đã đăng nhập trên {computer}.",
   "phoneGoogleSignedInAs": "Đã đăng nhập bằng {account} trên {computer}.",
+  "phoneGoogleWithoutChatDetail": "Đăng nhập Google của bạn trên {computer} chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.",
   "phoneGoogleWithoutDriveDetail": "Đăng nhập Google của bạn trên {computer} chưa bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động bình thường. Để thêm vào, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.",
   "phoneHideKeyboard": "Ẩn bàn phím",
   "phoneIdentityNotKept": "Không thể đọc hoặc lưu danh tính của điện thoại này. Hãy mở khóa điện thoại và thử lại.",

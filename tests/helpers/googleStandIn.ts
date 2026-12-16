@@ -267,6 +267,8 @@ export async function startGoogleStandIn() {
     pageSize: undefined as number | undefined,
     /** Calendar lists a cancelled event with its status, as its event schema allows. */
     listsCancelled: false,
+    /** Chat mark_as_read reports every requested conversation/thread as failed. */
+    failChatMarkRead: false,
     /** The stand-in's clock, for Calendar's default window and an event's `updated`. */
     now: () => Date.now(),
   };
@@ -366,6 +368,7 @@ export async function startGoogleStandIn() {
           messages: chatMessages,
           sent: chatSent,
           markedRead: chatMarkedRead,
+          failMarkRead: () => knobs.failChatMarkRead,
           owner: () => knobs.account,
           now: () => knobs.now(),
           granted: () => context.authInfo?.scopes ?? [],

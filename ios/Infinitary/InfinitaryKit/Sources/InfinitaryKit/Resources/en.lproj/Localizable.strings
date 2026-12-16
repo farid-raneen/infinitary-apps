@@ -2165,7 +2165,7 @@
 "integrationsGoogleAgentRefused" = "Mark your client for agents";
 "integrationsGoogleAgentRefusedDetail" = "Google's Gmail, Calendar and Drive servers only take a client marked for an AI-powered agent. Open your client in Google Cloud, tick “Use this client for an AI-powered agent” and save. Infinitary checks again when you come back.";
 "integrationsGoogleBlocked" = "Your organization's policy allows none of Google's MCP servers, so Google cannot be signed in to.";
-"integrationsGoogleBlockedDetail" = "Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs and Sheets are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.";
+"integrationsGoogleBlockedDetail" = "Your organization's policy allows none of Google's MCP servers, so Gmail, Calendar, Drive, Docs, Sheets and Chat are not reached. Your sign-in is kept. Remove it, or ask your organization to allow them.";
 "integrationsGoogleChecking" = "Checking…";
 "integrationsGoogleClientFileIncomplete" = "That client file has no client ID or secret. Download it again from Google's page.";
 "integrationsGoogleClientFileNotJson" = "That isn't a Google client file. On Google's page, download your client's file with Download JSON, then drop it here.";
@@ -2209,7 +2209,7 @@
 "integrationsGoogleTurnOnCloud" = "Turn on in Google Cloud";
 "integrationsGoogleTurnOnSteps" = "Press Turn on in Google Cloud, then Next and Enable on Google's page. Infinitary checks again when you come back.";
 "integrationsGoogleWithoutChat" = "Google Chat not added";
-"integrationsGoogleWithoutChatDetail" = "Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google’s page.";
+"integrationsGoogleWithoutChatDetail" = "Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google's page.";
 "integrationsGoogleWithoutDrive" = "Drive, Docs and Sheets not added";
 "integrationsGoogleWithoutDriveDetail" = "Your Google sign-in leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google's page.";
 "integrationsMcpAdd" = "Add %1$@";
@@ -3195,6 +3195,7 @@
 "phoneGoogleSignOutWarning" = "Your first mate and crew stop reaching Gmail, Calendar and Drive.";
 "phoneGoogleSignedIn" = "Signed in on %1$@.";
 "phoneGoogleSignedInAs" = "Signed in as %1$@ on %2$@.";
+"phoneGoogleWithoutChatDetail" = "Your Google sign-in on %1$@ leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google's page.";
 "phoneGoogleWithoutDriveDetail" = "Your Google sign-in on %1$@ leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google's page.";
 "phoneHideKeyboard" = "Hide keyboard";
 "phoneIdentityNotKept" = "Could not read or keep this phone’s identity. Unlock your phone and try again.";

@@ -134,6 +134,11 @@ export const CHAT_ACTIONS: readonly IntegrationActionSpec[] = [
       .refine((v) => !v.from || !v.to || Date.parse(v.to) > Date.parse(v.from), {
         // i18n-exempt: served to the crew, which stays English
         message: "to must be after from",
+      })
+      .refine((v) => !v.thread || v.thread.startsWith(`${v.conversation}/threads/`), {
+        path: ["thread"],
+        // i18n-exempt: served to the crew, which stays English
+        message: "thread must belong to conversation",
       }),
   },
   {
@@ -167,6 +172,11 @@ export const CHAT_ACTIONS: readonly IntegrationActionSpec[] = [
       .refine((v) => !v.from || !v.to || Date.parse(v.to) > Date.parse(v.from), {
         // i18n-exempt: served to the crew, which stays English
         message: "to must be after from",
+      })
+      .refine((v) => !v.thread || v.thread.startsWith(`${v.conversation}/threads/`), {
+        path: ["thread"],
+        // i18n-exempt: served to the crew, which stays English
+        message: "thread must belong to conversation",
       }),
   },
   {
@@ -174,15 +184,22 @@ export const CHAT_ACTIONS: readonly IntegrationActionSpec[] = [
     // i18n-exempt: action label shown beside Google's other English action labels
     label: "Send a Google Chat message",
     effect: "sends",
+    placeTool: "send_message",
     scope: chatSpaceScope,
     // i18n-exempt: served to the crew, which stays English
     description:
       "Send a message to one Google Chat conversation (spaces/{space}), or reply in a thread (spaces/{space}/threads/{thread}). text supports Google Chat Markdown. Its approval state controls whether the host asks before sending, and Allow for this task or Always allow here covers only this space.",
-    input: z.strictObject({
-      conversation: conversationIdSchema,
-      text: z.string().min(1).max(32_000),
-      thread: threadIdSchema.optional(),
-    }),
+    input: z
+      .strictObject({
+        conversation: conversationIdSchema,
+        text: z.string().min(1).max(32_000),
+        thread: threadIdSchema.optional(),
+      })
+      .refine((v) => !v.thread || v.thread.startsWith(`${v.conversation}/threads/`), {
+        path: ["thread"],
+        // i18n-exempt: served to the crew, which stays English
+        message: "thread must belong to conversation",
+      }),
   },
   {
     name: "mark_chat_read",
@@ -200,6 +217,10 @@ export const CHAT_ACTIONS: readonly IntegrationActionSpec[] = [
       .refine((v) => (v.conversations?.length ?? 0) + (v.threads?.length ?? 0) > 0, {
         // i18n-exempt: served to the crew, which stays English
         message: "name at least one conversation or thread",
+      })
+      .refine((v) => (v.conversations?.length ?? 0) + (v.threads?.length ?? 0) <= 10, {
+        // i18n-exempt: served to the crew, which stays English
+        message: "mark at most 10 conversations and threads together",
       }),
   },
 ];
@@ -403,8 +424,10 @@ export async function runChatAction(
       );
       const failedConversations = body.failedConversationReadStates as unknown[] | undefined;
       const failedThreads = body.failedThreadReadStates as unknown[] | undefined;
+      const total = (v.conversations?.length ?? 0) + (v.threads?.length ?? 0);
+      const failed = (failedConversations?.length ?? 0) + (failedThreads?.length ?? 0);
       return answer({
-        marked: true,
+        marked: failed < total,
         ...(failedConversations?.length ? { failed_conversations: failedConversations } : {}),
         ...(failedThreads?.length ? { failed_threads: failedThreads } : {}),
       });

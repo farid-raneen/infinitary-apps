@@ -229,6 +229,7 @@
   "phoneGoogleSignOutWarning": "يتوقف نائب القبطان والطاقم عن الوصول إلى Gmail وCalendar وDrive.",
   "phoneGoogleSignedIn": "تم تسجيل الدخول على {computer}.",
   "phoneGoogleSignedInAs": "تم تسجيل الدخول باسم {account} على {computer}.",
+  "phoneGoogleWithoutChatDetail": "لا يشمل تسجيل دخولك إلى Google على {computer} خدمة Google Chat. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.",
   "phoneGoogleWithoutDriveDetail": "لا يشمل تسجيل دخولك إلى Google على {computer} كلًّا من Drive والمستندات وجداول البيانات. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.",
   "phoneHideKeyboard": "إخفاء لوحة المفاتيح",
   "phoneIdentityNotKept": "تعذّرت قراءة هوية هذا الهاتف أو حفظها. افتح قفل هاتفك وحاول مجددًا.",

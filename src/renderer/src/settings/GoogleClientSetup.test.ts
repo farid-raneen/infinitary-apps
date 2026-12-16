@@ -59,11 +59,7 @@ describe("the Google row's client state", () => {
     const link = "https://console.cloud.google.com/flows/enableapi";
     expect(
       googleClientState(
-        {
-          kept: true,
-          withoutChat: true,
-          mcp: { refused: "service", off: ["drive", "docs", "sheets"], link },
-        },
+        { kept: true, mcp: { refused: "service", off: ["drive", "docs", "sheets"], link } },
         "ok",
       ),
     ).toEqual({
@@ -78,7 +74,6 @@ describe("the Google row's client state", () => {
     const four = googleClientState(
       {
         kept: true,
-        withoutChat: true,
         mcp: { refused: "service", off: ["gmail", "drive", "docs", "sheets"], link },
       },
       "ok",
@@ -96,12 +91,7 @@ describe("the Google row's client state", () => {
     const link = "https://console.cloud.google.com/flows/enableapi";
     expect(
       googleClientState(
-        {
-          kept: true,
-          withoutDrive: true,
-          withoutChat: true,
-          mcp: { refused: "service", off: ["calendar"], link },
-        },
+        { kept: true, withoutDrive: true, mcp: { refused: "service", off: ["calendar"], link } },
         "ok",
       )?.detail.startsWith("Gmail works. Calendar is switched off"),
     ).toBe(true);
