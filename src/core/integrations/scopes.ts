@@ -225,3 +225,14 @@ export function newGoogleFileScope(
     };
   };
 }
+
+/**
+ * A Google Chat message sent to one conversation (space or DM), by its
+ * conversation id (`spaces/{space}`): one allowance covers sending messages
+ * in that space alone.
+ */
+export function chatSpaceScope(input: unknown): IntegrationScope {
+  const { conversation } = input as { conversation: string };
+  // i18n-exempt: a scope's English words, which the crew is told and a card's task line quotes
+  return { key: conversation, words: `messages in the Chat space ${conversation}` };
+}

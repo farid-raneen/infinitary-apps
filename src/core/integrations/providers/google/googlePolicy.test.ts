@@ -9,7 +9,7 @@ import {
 } from "../../../../../tests/helpers/googleWorld";
 import { allowIntegrationReads } from "../../../../../tests/helpers/integrationApprovals";
 import { serverBlockedWords, toolDeniedWords } from "../../heldWords";
-import { DRIVE_SCOPE, GOOGLE_SCOPES } from "./client";
+import { CHAT_SCOPES, DRIVE_SCOPE, GOOGLE_SCOPES } from "./client";
 
 /**
  * Google's services are MCP servers to the administrator's
@@ -123,9 +123,40 @@ describe("Google's services under the administrator's MCP policy", () => {
   });
 
   it("counts only Gmail and Calendar for a sign-in without Drive", async () => {
-    const world = await signedIn(GOOGLE_SCOPES.filter((scope) => scope !== DRIVE_SCOPE));
+    const world = await signedIn(
+      GOOGLE_SCOPES.filter((scope) => scope !== DRIVE_SCOPE && !CHAT_SCOPES.includes(scope)),
+    );
     const drive = world.setup.endpoints.driveMcp;
     world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: drive })]] };
     expect(world.integrations.view().integrations[0]?.blocked).toBe(true);
+  });
+
+  it("refuses Google Chat when policy excludes chatmcp or denies a Chat tool", async () => {
+    const world = await signedIn();
+    const gmail = world.setup.endpoints.gmailMcp;
+    world.policy.mcp = { ...NO_MCP_POLICY, allowedMcpServers: [[entry({ serverUrl: gmail })]] };
+    const before = world.google.calls("chat").length;
+    expect(
+      await world.integrations
+        .forTask("task-1")
+        .call("Google", "search_chat_conversations", { query: "Eng" }, undefined, "Find space."),
+    ).toEqual({ text: serverBlockedWords("Google Chat"), refused: "refused" });
+    expect(world.google.calls("chat")).toHaveLength(before);
+
+    world.policy.mcp = {
+      ...NO_MCP_POLICY,
+      deniedMcpTools: [
+        entry({ serverUrl: world.setup.endpoints.chatMcp, tools: ["search_conversations"] }),
+      ],
+    };
+    expect(
+      await world.integrations
+        .forTask("task-1")
+        .call("Google", "search_chat_conversations", { query: "Eng" }, undefined, "Find space."),
+    ).toEqual({
+      text: toolDeniedWords("Google Chat", "search_conversations"),
+      refused: "refused",
+    });
+    expect(world.google.calls("chat")).toHaveLength(before);
   });
 });

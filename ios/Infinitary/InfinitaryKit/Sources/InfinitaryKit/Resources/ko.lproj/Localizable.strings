@@ -2175,6 +2175,7 @@
 "integrationsGoogleExchangeResult" = "새 Google 로그인, 비밀 정보와 앱 메모리에 보관";
 "integrationsGoogleOpenCloud" = "Google Cloud 열기";
 "integrationsGoogleServiceCalendar" = "캘린더";
+"integrationsGoogleServiceChat" = "Chat";
 "integrationsGoogleServiceDocs" = "문서";
 "integrationsGoogleServiceDrive" = "드라이브";
 "integrationsGoogleServiceGmail" = "Gmail";
@@ -2207,6 +2208,8 @@
 "integrationsGoogleTurnOnAll" = "Google 서비스 켜기";
 "integrationsGoogleTurnOnCloud" = "Google Cloud에서 켜기";
 "integrationsGoogleTurnOnSteps" = "Google Cloud에서 켜기를 누른 뒤 Google 페이지에서 Next와 Enable을 누르세요. 돌아오면 Infinitary가 다시 확인해요.";
+"integrationsGoogleWithoutChat" = "Google Chat이 추가되지 않음";
+"integrationsGoogleWithoutChatDetail" = "Google 로그인에 Google Chat이 포함되어 있지 않습니다. Gmail과 캘린더는 계속 작동합니다. 추가하려면 다시 로그인하고 Google 페이지에서 모두 선택을 누르세요.";
 "integrationsGoogleWithoutDrive" = "드라이브, 문서, 스프레드시트 추가 안 됨";
 "integrationsGoogleWithoutDriveDetail" = "Google 로그인에 드라이브, 문서, 스프레드시트가 빠져 있어요. Gmail과 캘린더는 계속 작동해요. 추가하려면 다시 로그인하고 Google 페이지에서 Select all을 누르세요.";
 "integrationsMcpAdd" = "%1$@ 추가";

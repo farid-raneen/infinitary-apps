@@ -2608,6 +2608,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">Abrir Google Cloud</string>
     <string name="integrationsGoogleServiceCalendar">Calendar</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">Documentos</string>
     <string name="integrationsGoogleServiceDrive">Drive</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2655,6 +2656,8 @@
     <string name="integrationsGoogleTurnOnAll">Activar los servicios de Google</string>
     <string name="integrationsGoogleTurnOnCloud">Activar en Google Cloud</string>
     <string name="integrationsGoogleTurnOnSteps">Pulsa Activar en Google Cloud y luego Next y Enable en la página de Google. Infinitary vuelve a comprobarlo cuando regresas.</string>
+    <string name="integrationsGoogleWithoutChat">Google Chat no añadido</string>
+    <string name="integrationsGoogleWithoutChatDetail">Tu inicio de sesión de Google no incluye Google Chat. Gmail y Calendar siguen funcionando. Para añadirlo, vuelve a iniciar sesión y pulsa Seleccionar todo en la página de Google.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Documentos y Hojas de cálculo sin añadir</string>
     <string name="integrationsGoogleWithoutDriveDetail">Tu inicio de sesión de Google deja fuera Drive, Documentos y Hojas de cálculo. Gmail y Calendar siguen funcionando. Para añadirlos, vuelve a iniciar sesión y pulsa Select all en la página de Google.</string>
     <string name="integrationsMcpAdd">Añadir %1$s</string>

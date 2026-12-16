@@ -25,7 +25,7 @@ import type { GoogleKeptCalls, KeptCall } from "./keptCalls";
  * and whose `state` the same call takes back with the captain's pick.
  */
 
-export type GoogleService = "gmail" | "calendar" | "drive" | "docs" | "sheets";
+export type GoogleService = "gmail" | "calendar" | "drive" | "docs" | "sheets" | "chat";
 
 /**
  * A response cache that keeps nothing. Once the SDK's client holds a tool

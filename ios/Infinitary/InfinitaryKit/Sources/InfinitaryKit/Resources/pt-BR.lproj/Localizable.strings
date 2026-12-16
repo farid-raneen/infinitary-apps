@@ -2175,6 +2175,7 @@
 "integrationsGoogleExchangeResult" = "Um novo login no Google, guardado em Segredos e na memória do app";
 "integrationsGoogleOpenCloud" = "Abrir o Google Cloud";
 "integrationsGoogleServiceCalendar" = "Agenda";
+"integrationsGoogleServiceChat" = "Chat";
 "integrationsGoogleServiceDocs" = "Documentos";
 "integrationsGoogleServiceDrive" = "Drive";
 "integrationsGoogleServiceGmail" = "Gmail";
@@ -2207,6 +2208,8 @@
 "integrationsGoogleTurnOnAll" = "Ativar os serviços do Google";
 "integrationsGoogleTurnOnCloud" = "Ativar no Google Cloud";
 "integrationsGoogleTurnOnSteps" = "Toque em Ativar no Google Cloud e depois em Next e Enable na página do Google. O Infinitary verifica de novo quando você voltar.";
+"integrationsGoogleWithoutChat" = "Google Chat não adicionado";
+"integrationsGoogleWithoutChatDetail" = "Seu login do Google não inclui o Google Chat. O Gmail e o Agenda continuam funcionando. Para adicioná-lo, entre novamente e clique em Selecionar tudo na página do Google.";
 "integrationsGoogleWithoutDrive" = "Drive, Documentos e Planilhas não adicionados";
 "integrationsGoogleWithoutDriveDetail" = "Seu login do Google deixa de fora o Drive, o Documentos e o Planilhas. O Gmail e a Agenda continuam funcionando. Para adicioná-los, faça login de novo e toque em Select all na página do Google.";
 "integrationsMcpAdd" = "Adicionar %1$@";

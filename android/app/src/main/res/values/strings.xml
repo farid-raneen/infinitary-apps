@@ -2522,6 +2522,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">Open Google Cloud</string>
     <string name="integrationsGoogleServiceCalendar">Calendar</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">Docs</string>
     <string name="integrationsGoogleServiceDrive">Drive</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2566,6 +2567,8 @@
     <string name="integrationsGoogleTurnOnAll">Turn on Google\'s services</string>
     <string name="integrationsGoogleTurnOnCloud">Turn on in Google Cloud</string>
     <string name="integrationsGoogleTurnOnSteps">Press Turn on in Google Cloud, then Next and Enable on Google\'s page. Infinitary checks again when you come back.</string>
+    <string name="integrationsGoogleWithoutChat">Google Chat not added</string>
+    <string name="integrationsGoogleWithoutChatDetail">Your Google sign-in leaves out Google Chat. Gmail and Calendar keep working. To add it, sign in again and press Select all on Google’s page.</string>
     <string name="integrationsGoogleWithoutDrive">Drive, Docs and Sheets not added</string>
     <string name="integrationsGoogleWithoutDriveDetail">Your Google sign-in leaves out Drive, Docs and Sheets. Gmail and Calendar keep working. To add them, sign in again and press Select all on Google\'s page.</string>
     <string name="integrationsMcpAdd">Add %1$s</string>

@@ -240,7 +240,9 @@ const serviceName = (service: string) =>
         ? m.integrationsGoogleServiceDrive()
         : service === "docs"
           ? m.integrationsGoogleServiceDocs()
-          : m.integrationsGoogleServiceSheets();
+          : service === "chat"
+            ? m.integrationsGoogleServiceChat()
+            : m.integrationsGoogleServiceSheets();
 
 /** Sentences as one line: a sentence ending in a full-width stop, as Chinese and Japanese write it, takes no space after. */
 export function sentences(parts: readonly string[]): string {
@@ -282,18 +284,20 @@ export function googleClientState(
       link: client.mcp.link,
     };
   if (client.mcp?.refused === "service") {
-    // A view from before Drive names its services in `services` alone.
-    const off: readonly GoogleMcpService[] = client.mcp.off ?? client.mcp.services ?? [];
+    // A view from before Chat reads `off`, and one from before Drive names its services in `services` alone.
+    const off: readonly GoogleMcpService[] =
+      client.mcp.allOff ?? client.mcp.off ?? client.mcp.services ?? [];
     const names = formatList(off.map(serviceName));
     const count = Math.max(off.length, 1);
-    // What still works: the rest, less Drive, Docs and Sheets while the sign-in leaves them out.
+    // What still works: the rest, less Drive, Docs, Sheets or Chat while the sign-in leaves them out.
     const works = GOOGLE_MCP_SERVICES.filter(
       (service) =>
         !off.includes(service) &&
         !(
           client.withoutDrive &&
           (service === "drive" || service === "docs" || service === "sheets")
-        ),
+        ) &&
+        !(client.withoutChat && service === "chat"),
     );
     return {
       words:
@@ -330,6 +334,13 @@ export function googleClientState(
       words: m.integrationsGoogleWithoutDrive(),
       tone: "quiet",
       detail: m.integrationsGoogleWithoutDriveDetail(),
+      next: "sign-in-again",
+    };
+  if (client.withoutChat)
+    return {
+      words: m.integrationsGoogleWithoutChat(),
+      tone: "quiet",
+      detail: m.integrationsGoogleWithoutChatDetail(),
       next: "sign-in-again",
     };
   return undefined;

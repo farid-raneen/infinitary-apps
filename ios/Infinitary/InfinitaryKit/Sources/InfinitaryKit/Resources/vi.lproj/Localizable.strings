@@ -2175,6 +2175,7 @@
 "integrationsGoogleExchangeResult" = "Một đăng nhập Google mới, được giữ trong Bí mật và bộ nhớ của ứng dụng";
 "integrationsGoogleOpenCloud" = "Mở Google Cloud";
 "integrationsGoogleServiceCalendar" = "Lịch";
+"integrationsGoogleServiceChat" = "Chat";
 "integrationsGoogleServiceDocs" = "Tài liệu";
 "integrationsGoogleServiceDrive" = "Drive";
 "integrationsGoogleServiceGmail" = "Gmail";
@@ -2207,6 +2208,8 @@
 "integrationsGoogleTurnOnAll" = "Bật các dịch vụ của Google";
 "integrationsGoogleTurnOnCloud" = "Bật trong Google Cloud";
 "integrationsGoogleTurnOnSteps" = "Nhấn Bật trong Google Cloud, rồi nhấn Next và Enable trên trang của Google. Infinitary sẽ kiểm tra lại khi bạn quay về.";
+"integrationsGoogleWithoutChat" = "Chưa thêm Google Chat";
+"integrationsGoogleWithoutChatDetail" = "Lần đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.";
 "integrationsGoogleWithoutDrive" = "Chưa thêm Drive, Tài liệu và Trang tính";
 "integrationsGoogleWithoutDriveDetail" = "Đăng nhập Google của bạn không bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động. Để thêm các dịch vụ đó, hãy đăng nhập lại và nhấn Select all trên trang của Google.";
 "integrationsMcpAdd" = "Thêm %1$@";

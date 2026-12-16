@@ -340,6 +340,7 @@ describe("Google's MCP servers", () => {
       refused: "service",
       services: ["calendar"],
       off: ["calendar"],
+      allOff: ["calendar"],
       link: `https://console.cloud.google.com/flows/enableapi?apiid=calendarmcp.googleapis.com&project=${STAND_IN_PROJECT}&authuser=ada.park%40gmail.com`,
     });
 
@@ -349,6 +350,7 @@ describe("Google's MCP servers", () => {
       refused: "service",
       services: ["gmail", "calendar"],
       off: ["gmail", "calendar"],
+      allOff: ["gmail", "calendar"],
       link: `https://console.cloud.google.com/flows/enableapi?apiid=gmailmcp.googleapis.com,calendarmcp.googleapis.com&project=${STAND_IN_PROJECT}&authuser=ada.park%40gmail.com`,
     });
 

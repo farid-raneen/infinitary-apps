@@ -2694,6 +2694,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">Открыть Google Cloud</string>
     <string name="integrationsGoogleServiceCalendar">Календарь</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">Документы</string>
     <string name="integrationsGoogleServiceDrive">Диск</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2744,6 +2745,8 @@
     <string name="integrationsGoogleTurnOnAll">Включить службы Google</string>
     <string name="integrationsGoogleTurnOnCloud">Включить в Google Cloud</string>
     <string name="integrationsGoogleTurnOnSteps">Нажмите «Включить в Google Cloud», затем на странице Google — «Далее» и «Включить». Infinitary проверит снова, когда вы вернётесь.</string>
+    <string name="integrationsGoogleWithoutChat">Google Chat не добавлен</string>
+    <string name="integrationsGoogleWithoutChatDetail">Вход в Google не включает Google Chat. Gmail и Календарь продолжают работать. Чтобы добавить его, войдите снова и нажмите «Выбрать всё» на странице Google.</string>
     <string name="integrationsGoogleWithoutDrive">Диск, Документы и Таблицы не добавлены</string>
     <string name="integrationsGoogleWithoutDriveDetail">Ваш вход в Google не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.</string>
     <string name="integrationsMcpAdd">Добавить %1$s</string>

@@ -2436,6 +2436,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">開啟 Google Cloud</string>
     <string name="integrationsGoogleServiceCalendar">日曆</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">文件</string>
     <string name="integrationsGoogleServiceDrive">雲端硬碟</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2477,6 +2478,8 @@
     <string name="integrationsGoogleTurnOnAll">開啟 Google 的服務</string>
     <string name="integrationsGoogleTurnOnCloud">在 Google Cloud 中開啟</string>
     <string name="integrationsGoogleTurnOnSteps">按「在 Google Cloud 中開啟」，然後在 Google 的頁面上按 Next 和 Enable。你回來時，Infinitary 會再次檢查。</string>
+    <string name="integrationsGoogleWithoutChat">未加入 Google Chat</string>
+    <string name="integrationsGoogleWithoutChatDetail">你的 Google 登入未包含 Google Chat。Gmail 與日曆仍可正常使用。若要加入，請重新登入並在 Google 頁面上點選全選。</string>
     <string name="integrationsGoogleWithoutDrive">未新增雲端硬碟、文件和試算表</string>
     <string name="integrationsGoogleWithoutDriveDetail">你的 Google 登入未包含雲端硬碟、文件和試算表。Gmail 和日曆照常可用。若要新增，請重新登入，並在 Google 的頁面上按 Select all。</string>
     <string name="integrationsMcpAdd">新增 %1$s</string>

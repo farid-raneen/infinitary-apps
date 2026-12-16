@@ -55501,6 +55501,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -55512,6 +55528,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -55644,6 +55664,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -55655,6 +55691,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -56236,6 +56276,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -56247,6 +56303,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -56379,6 +56439,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -56390,6 +56466,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -56929,6 +57009,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -56940,6 +57036,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -57072,6 +57172,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -57083,6 +57199,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -57957,6 +58077,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -57968,6 +58104,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -58100,6 +58240,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -58111,6 +58267,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -58638,6 +58798,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -58649,6 +58825,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -58781,6 +58961,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -58792,6 +58988,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -59335,6 +59535,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -59346,6 +59562,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -59478,6 +59698,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -59489,6 +59725,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -60030,6 +60270,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -60041,6 +60297,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -60173,6 +60433,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -60184,6 +60460,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -60771,6 +61051,22 @@
                                 ]
                               }
                             },
+                            "allOff": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets",
+                                  "chat"
+                                ]
+                              }
+                            },
                             "link": {
                               "type": "string",
                               "maxLength": 2048
@@ -60782,6 +61078,10 @@
                           ]
                         },
                         "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "withoutChat": {
                           "type": "boolean",
                           "const": true
                         }
@@ -60914,6 +61214,22 @@
                                 ]
                               }
                             },
+                            "allOff": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets",
+                                  "chat"
+                                ]
+                              }
+                            },
                             "link": {
                               "type": "string",
                               "maxLength": 2048
@@ -60925,6 +61241,10 @@
                           ]
                         },
                         "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "withoutChat": {
                           "type": "boolean",
                           "const": true
                         }
@@ -61458,6 +61778,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -61469,6 +61805,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -61601,6 +61941,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -61612,6 +61968,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -62148,6 +62508,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -62159,6 +62535,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -62291,6 +62671,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -62302,6 +62698,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -62858,6 +63258,22 @@
                                 ]
                               }
                             },
+                            "allOff": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets",
+                                  "chat"
+                                ]
+                              }
+                            },
                             "link": {
                               "type": "string",
                               "maxLength": 2048
@@ -62869,6 +63285,10 @@
                           ]
                         },
                         "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "withoutChat": {
                           "type": "boolean",
                           "const": true
                         }
@@ -63001,6 +63421,22 @@
                                 ]
                               }
                             },
+                            "allOff": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets",
+                                  "chat"
+                                ]
+                              }
+                            },
                             "link": {
                               "type": "string",
                               "maxLength": 2048
@@ -63012,6 +63448,10 @@
                           ]
                         },
                         "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "withoutChat": {
                           "type": "boolean",
                           "const": true
                         }
@@ -63604,6 +64044,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -63615,6 +64071,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -63747,6 +64207,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -63758,6 +64234,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -64278,6 +64758,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -64289,6 +64785,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -64421,6 +64921,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -64432,6 +64948,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -176064,6 +176584,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -176075,6 +176611,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }
@@ -176207,6 +176747,22 @@
                             ]
                           }
                         },
+                        "allOff": {
+                          "minItems": 1,
+                          "maxItems": 6,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "gmail",
+                              "calendar",
+                              "drive",
+                              "docs",
+                              "sheets",
+                              "chat"
+                            ]
+                          }
+                        },
                         "link": {
                           "type": "string",
                           "maxLength": 2048
@@ -176218,6 +176774,10 @@
                       ]
                     },
                     "withoutDrive": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "withoutChat": {
                       "type": "boolean",
                       "const": true
                     }

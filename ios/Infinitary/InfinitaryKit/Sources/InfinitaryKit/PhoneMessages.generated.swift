@@ -2266,6 +2266,7 @@ public enum PhoneMessages {
     public static func `integrationsGoogleNotOnYet`(`count`: Int) -> String { PhoneWords.format("integrationsGoogleNotOnYet", [`count`]) }
     public static func `integrationsGoogleOpenCloud`() -> String { PhoneWords.format("integrationsGoogleOpenCloud", []) }
     public static func `integrationsGoogleServiceCalendar`() -> String { PhoneWords.format("integrationsGoogleServiceCalendar", []) }
+    public static func `integrationsGoogleServiceChat`() -> String { PhoneWords.format("integrationsGoogleServiceChat", []) }
     public static func `integrationsGoogleServiceDocs`() -> String { PhoneWords.format("integrationsGoogleServiceDocs", []) }
     public static func `integrationsGoogleServiceDrive`() -> String { PhoneWords.format("integrationsGoogleServiceDrive", []) }
     public static func `integrationsGoogleServiceGmail`() -> String { PhoneWords.format("integrationsGoogleServiceGmail", []) }
@@ -2301,6 +2302,8 @@ public enum PhoneMessages {
     public static func `integrationsGoogleTurnOnAll`() -> String { PhoneWords.format("integrationsGoogleTurnOnAll", []) }
     public static func `integrationsGoogleTurnOnCloud`() -> String { PhoneWords.format("integrationsGoogleTurnOnCloud", []) }
     public static func `integrationsGoogleTurnOnSteps`() -> String { PhoneWords.format("integrationsGoogleTurnOnSteps", []) }
+    public static func `integrationsGoogleWithoutChat`() -> String { PhoneWords.format("integrationsGoogleWithoutChat", []) }
+    public static func `integrationsGoogleWithoutChatDetail`() -> String { PhoneWords.format("integrationsGoogleWithoutChatDetail", []) }
     public static func `integrationsGoogleWithoutDrive`() -> String { PhoneWords.format("integrationsGoogleWithoutDrive", []) }
     public static func `integrationsGoogleWithoutDriveDetail`() -> String { PhoneWords.format("integrationsGoogleWithoutDriveDetail", []) }
     public static func `integrationsMcpAdd`(`name`: String) -> String { PhoneWords.format("integrationsMcpAdd", [`name`]) }
@@ -9980,6 +9983,7 @@ extension PhoneWords {
         "integrationsGoogleNotOnYet": ["count"],
         "integrationsGoogleOpenCloud": [],
         "integrationsGoogleServiceCalendar": [],
+        "integrationsGoogleServiceChat": [],
         "integrationsGoogleServiceDocs": [],
         "integrationsGoogleServiceDrive": [],
         "integrationsGoogleServiceGmail": [],
@@ -10015,6 +10019,8 @@ extension PhoneWords {
         "integrationsGoogleTurnOnAll": [],
         "integrationsGoogleTurnOnCloud": [],
         "integrationsGoogleTurnOnSteps": [],
+        "integrationsGoogleWithoutChat": [],
+        "integrationsGoogleWithoutChatDetail": [],
         "integrationsGoogleWithoutDrive": [],
         "integrationsGoogleWithoutDriveDetail": [],
         "integrationsMcpAdd": ["name"],

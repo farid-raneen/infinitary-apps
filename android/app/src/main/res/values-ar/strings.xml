@@ -2866,6 +2866,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">فتح Google Cloud</string>
     <string name="integrationsGoogleServiceCalendar">التقويم</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">المستندات</string>
     <string name="integrationsGoogleServiceDrive">Drive</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2922,6 +2923,8 @@
     <string name="integrationsGoogleTurnOnAll">تفعيل خدمات Google</string>
     <string name="integrationsGoogleTurnOnCloud">التفعيل في Google Cloud</string>
     <string name="integrationsGoogleTurnOnSteps">اضغط «التفعيل في Google Cloud»، ثم Next وEnable في صفحة Google. يتحقق Infinitary مجددًا عند عودتك.</string>
+    <string name="integrationsGoogleWithoutChat">لم تتم إضافة Google Chat</string>
+    <string name="integrationsGoogleWithoutChatDetail">لا يشمل تسجيل الدخول إلى Google خدمة Google Chat. يستمر عمل Gmail وCalendar. لإضافتها، سجّل الدخول مجددًا واضغط على تحديد الكل في صفحة Google.</string>
     <string name="integrationsGoogleWithoutDrive">لم تُضَف Drive والمستندات وجداول البيانات</string>
     <string name="integrationsGoogleWithoutDriveDetail">لا يشمل تسجيل دخولك إلى Google كلًّا من Drive والمستندات وجداول البيانات. يواصل Gmail والتقويم العمل. لإضافتها، سجّل الدخول مجددًا واضغط Select all في صفحة Google.</string>
     <string name="integrationsMcpAdd">إضافة %1$s</string>

@@ -21,7 +21,9 @@ import {
   lookForCalendar,
   runCalendarAction,
 } from "./calendar";
+import { CHAT_ACTIONS, runChatAction } from "./chat";
 import {
+  CHAT_SCOPES,
   DRIVE_SCOPE,
   GMAIL_SCOPE,
   GOOGLE_REQUIRED_SCOPES,
@@ -129,6 +131,10 @@ const PROBE_FILE = "infinitary-probe";
 /** A Drive, Docs or Sheets call on a sign-in without Drive's permission: nothing reaches Google. */
 const WITHOUT_DRIVE =
   "Not run: Drive, Docs and Sheets were not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
+/** A Google Chat call on a sign-in without Chat's permissions: nothing reaches Google. */
+// i18n-exempt: served to the crew, which stays English
+const WITHOUT_CHAT =
+  "Not run: Google Chat was not added to the captain's Google sign-in, so nothing reached Google. The captain chooses Sign in again on the Google row in Settings -> Integrations and presses Select all on Google's page; Gmail and Calendar keep working meanwhile.";
 
 export type GoogleIntegrationOptions = {
   /** The integrations folder, where `google.json` lives. */
@@ -577,12 +583,17 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
   const docs = mcpOf("docs", options.endpoints.docsMcp, "Google Docs");
   // i18n-exempt: a product name
   const sheets = mcpOf("sheets", options.endpoints.sheetsMcp, "Google Sheets");
+  // i18n-exempt: a product name
+  const chat = mcpOf("chat", options.endpoints.chatMcp, "Google Chat");
   /** Whether the sign-in granted Drive's permission (the captain's answer 2a on INF-6447). */
   const hasDrive = (record: { scopes: readonly string[] } | undefined) =>
     record?.scopes.includes(DRIVE_SCOPE) === true;
+  /** Whether the sign-in granted Google Chat's permissions. */
+  const hasChat = (record: { scopes: readonly string[] } | undefined) =>
+    CHAT_SCOPES.every((scope) => record?.scopes.includes(scope) === true);
   /**
    * Whether the home's policy allows none of the services a sign-in reaches
-   * (all five before one is made, Gmail and Calendar for one without Drive):
+   * (all six before one is made, and only the granted ones once signed in):
    * then Google is not signed in to and its row reads blocked, as an MCP
    * server the policy leaves out does. A policy allowing some of them leaves
    * the row as it is and refuses the rest at each request (`policed`).
@@ -590,11 +601,13 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
   const everyServiceBlocked = (record?: { scopes: readonly string[] }): boolean => {
     const lists = options.mcpPolicy?.().allowedMcpServers ?? null;
     if (lists === null) return false;
-    const { gmailMcp, calendarMcp, driveMcp, docsMcp, sheetsMcp } = options.endpoints;
-    const reached =
-      record && !hasDrive(record)
-        ? [gmailMcp, calendarMcp]
-        : [gmailMcp, calendarMcp, driveMcp, docsMcp, sheetsMcp];
+    const { gmailMcp, calendarMcp, driveMcp, docsMcp, sheetsMcp, chatMcp } = options.endpoints;
+    const reached = [
+      gmailMcp,
+      calendarMcp,
+      ...(!record || hasDrive(record) ? [driveMcp, docsMcp, sheetsMcp] : []),
+      ...(!record || hasChat(record) ? [chatMcp] : []),
+    ];
     return reached.every((url) => !serverAllowed(lists, { url }));
   };
 
@@ -650,7 +663,9 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     stopFollowUps();
     refusals.clear();
     agentRefused = undefined;
-    await Promise.all([gmail, calendar, drive, docs, sheets].map((service) => service.close()));
+    await Promise.all(
+      [gmail, calendar, drive, docs, sheets, chat].map((service) => service.close()),
+    );
   };
 
   /**
@@ -667,9 +682,16 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     docs: () => docs.tools()("read_doc", { documentId: PROBE_FILE }),
     sheets: () =>
       sheets.tools()("get_spreadsheet", { spreadsheetId: PROBE_FILE, fields: ["spreadsheetId"] }),
+    chat: () => chat.tools()("search_conversations", { pageSize: 1 }),
   };
   const probe = async (only?: readonly GoogleService[]) => {
-    const reached = hasDrive(store.read()) ? GOOGLE_MCP_SERVICES : (["gmail", "calendar"] as const);
+    const record = store.read();
+    const reached: GoogleService[] = [
+      "gmail",
+      "calendar",
+      ...(hasDrive(record) ? (["drive", "docs", "sheets"] as const) : []),
+      ...(hasChat(record) ? (["chat"] as const) : []),
+    ];
     await Promise.allSettled(
       reached
         .filter((service) => !only || only.includes(service))
@@ -729,21 +751,29 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     const [first] = off;
     if (!first) return undefined;
     const services = off.map((entry) => entry.service);
-    // A view from before `off` names only Gmail and Calendar.
+    // A view from before `off` names only Gmail and Calendar; one from before `allOff` excludes Chat.
     const older = services.filter(
       (service): service is "gmail" | "calendar" => service === "gmail" || service === "calendar",
     );
+    const beforeChat = services.filter(
+      (service): service is "gmail" | "calendar" | "drive" | "docs" | "sheets" =>
+        service !== "chat",
+    );
     const named = {
       ...(older.length > 0 ? { services: older } : {}),
-      off: services,
+      ...(beforeChat.length > 0 ? { off: beforeChat } : {}),
+      allOff: services,
     };
-    // One page turns every refused service on, in the project Google named, with Drive, Docs and
-    // Sheets too while the sign-in lacks Drive's permission, since nothing has asked those yet:
-    // an older setup then makes one trip to Google rather than two.
+    // One page turns every refused service on, in the project Google named, with Drive, Docs,
+    // Sheets and Chat too while the sign-in lacks their permissions, since nothing has asked those
+    // yet: an older setup then makes one trip to Google rather than two.
     const project = new URL(first.link).searchParams.get("project") ?? undefined;
-    const unasked = hasDrive(record) ? [] : (["drive", "docs", "sheets"] as const);
+    const unasked: GoogleService[] = [
+      ...(hasDrive(record) ? [] : (["drive", "docs", "sheets"] as const)),
+      ...(hasChat(record) ? [] : (["chat"] as const)),
+    ];
     const turnOn = GOOGLE_MCP_SERVICES.filter(
-      (service) => services.includes(service) || (unasked as readonly string[]).includes(service),
+      (service) => services.includes(service) || unasked.includes(service),
     );
     return { refused: "service", ...named, link: googleMcpEnablePage(turnOn, project, account) };
   };
@@ -762,9 +792,12 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
     } catch (error) {
       if (error instanceof GoogleAsksToConfirm) {
         const { call, ...confirm } = error.confirm;
-        const effect = [...GMAIL_ACTIONS, ...CALENDAR_ACTIONS, ...DRIVE_WIDE_ACTIONS].find(
-          (spec) => spec.name === action,
-        )?.effect;
+        const effect = [
+          ...GMAIL_ACTIONS,
+          ...CALENDAR_ACTIONS,
+          ...DRIVE_WIDE_ACTIONS,
+          ...CHAT_ACTIONS,
+        ].find((spec) => spec.name === action)?.effect;
         const step = effect !== undefined && effect !== "reads" && !call.change;
         return {
           text: "",
@@ -943,6 +976,9 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
             ...(hasDrive(record)
               ? DRIVE_WIDE_ACTIONS
               : DRIVE_WIDE_ACTIONS.map((spec) => ({ ...spec, unavailable: WITHOUT_DRIVE }))),
+            ...(hasChat(record)
+              ? CHAT_ACTIONS
+              : CHAT_ACTIONS.map((spec) => ({ ...spec, unavailable: WITHOUT_CHAT }))),
           ],
           events: [GMAIL_MESSAGE_EVENT, CALENDAR_CHANGED_EVENT],
         },
@@ -959,6 +995,7 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
         ...(options.client ? { runClient: true as const } : {}),
         ...(record && mcp ? { mcp } : {}),
         ...(record && !hasDrive(record) ? { withoutDrive: true as const } : {}),
+        ...(record && !hasChat(record) ? { withoutChat: true as const } : {}),
       };
     },
     keepClientFile: async (text) => {
@@ -1104,10 +1141,14 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       // A kept ask the captain clicks can outlive the sign-in it was asked under.
       if (DRIVE_WIDE_ACTIONS.some((spec) => spec.name === action) && !hasDrive(record))
         return { text: WITHOUT_DRIVE, refused: "refused" };
+      if (CHAT_ACTIONS.some((spec) => spec.name === action) && !hasChat(record))
+        return { text: WITHOUT_CHAT, refused: "refused" };
       return answered(action, () => {
         // One run across every service the action calls, so a retry after Google's
         // question takes the answers of the calls that finished before it, wherever they went.
         const run = googleRun(kept, confirmed);
+        if (CHAT_ACTIONS.some((spec) => spec.name === action))
+          return runChatAction(chat.tools(run, caller), action, input);
         if (DOCS_ACTIONS.some((spec) => spec.name === action))
           return runDocsAction(drive.tools(run, caller), docs.tools(run, caller), action, input);
         if (SHEETS_ACTIONS.some((spec) => spec.name === action))

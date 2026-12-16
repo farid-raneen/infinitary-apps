@@ -70,7 +70,11 @@ export function integrationConfirmCard(
   const always = choices.some((choice) => isPlaceAlwaysChoice(choice.value));
   // A question kept before it named its call (`tool`) is never taken for the send itself.
   const ownSend =
-    ask.effect === "sends" && step === undefined && ask.confirm.tool === ask.action && always;
+    ask.effect === "sends" &&
+    step === undefined &&
+    (ask.confirm.tool === ask.action ||
+      (ask.action === "send_chat_message" && ask.confirm.tool === "send_message")) &&
+    always;
   // A send a standing yes or job let run with no card of the app's own would
   // go with no question at all after an Always choice.
   const sendAsks = ownSend && options.actionRule === "ask" && !ask.confirm.unasked;

@@ -2436,6 +2436,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">Mở Google Cloud</string>
     <string name="integrationsGoogleServiceCalendar">Lịch</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">Tài liệu</string>
     <string name="integrationsGoogleServiceDrive">Drive</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2477,6 +2478,8 @@
     <string name="integrationsGoogleTurnOnAll">Bật các dịch vụ của Google</string>
     <string name="integrationsGoogleTurnOnCloud">Bật trong Google Cloud</string>
     <string name="integrationsGoogleTurnOnSteps">Nhấn Bật trong Google Cloud, rồi nhấn Next và Enable trên trang của Google. Infinitary sẽ kiểm tra lại khi bạn quay về.</string>
+    <string name="integrationsGoogleWithoutChat">Chưa thêm Google Chat</string>
+    <string name="integrationsGoogleWithoutChatDetail">Lần đăng nhập Google của bạn chưa bao gồm Google Chat. Gmail và Lịch vẫn hoạt động bình thường. Để thêm, hãy đăng nhập lại và nhấn Chọn tất cả trên trang của Google.</string>
     <string name="integrationsGoogleWithoutDrive">Chưa thêm Drive, Tài liệu và Trang tính</string>
     <string name="integrationsGoogleWithoutDriveDetail">Đăng nhập Google của bạn không bao gồm Drive, Tài liệu và Trang tính. Gmail và Lịch vẫn hoạt động. Để thêm các dịch vụ đó, hãy đăng nhập lại và nhấn Select all trên trang của Google.</string>
     <string name="integrationsMcpAdd">Thêm %1$s</string>

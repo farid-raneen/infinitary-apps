@@ -516,6 +516,8 @@ Docs' actions (`docs.ts`) and Sheets' (`sheets.ts`), INF-7010, make and change f
 `update_cells` sets a range with `update_formulas`, read as typed.
 Google's Sheets setters take no input option and both read every value as typed, so `entered: exact` gives each text cell Sheets' leading `'`, which keeps it as text unshown.
 `append_rows` is `append_values` after the last filled row of a tab's or range's table, read as typed.
+Chat's actions (`chat.ts`) reach Google Chat's MCP server (`https://chatmcp.googleapis.com/mcp/v1`) under the same sign-in, with optional Chat scopes (`chat.messages`, `chat.spaces.readonly`, `chat.memberships.readonly` and `chat.users.readstate`) so existing sign-ins keep Gmail, Calendar, Drive, Docs and Sheets working while `client.withoutChat` says Chat waits for a new sign-in.
+`search_chat_conversations`, `list_chat_memberships`, `list_chat_messages` and `search_chat_messages` read, `mark_chat_read` changes read state, and `send_chat_message` sends messages with space-scoped `Allow for this task` and `Always allow here` (`chatSpaceScope`, `scopes.ts`); every answer is fenced under `google-data` and kept for 30 days, and Google's own confirmation questions relay as cards through `googleMcp`.
 Every service shares one renewal, and each keeps its own wait: a Calendar rate limit holds Calendar alone.
 
 `googleSetup` names a client only for an unpackaged run that sets `INFINITARY_GOOGLE_CLIENT_ID`; a packaged build names none.

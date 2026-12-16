@@ -2436,6 +2436,7 @@
     </plurals>
     <string name="integrationsGoogleOpenCloud">Google Cloud を開く</string>
     <string name="integrationsGoogleServiceCalendar">カレンダー</string>
+    <string name="integrationsGoogleServiceChat">Chat</string>
     <string name="integrationsGoogleServiceDocs">ドキュメント</string>
     <string name="integrationsGoogleServiceDrive">ドライブ</string>
     <string name="integrationsGoogleServiceGmail">Gmail</string>
@@ -2477,6 +2478,8 @@
     <string name="integrationsGoogleTurnOnAll">Google のサービスをオンにする</string>
     <string name="integrationsGoogleTurnOnCloud">Google Cloud でオンにする</string>
     <string name="integrationsGoogleTurnOnSteps">「Google Cloud でオンにする」を押し、Google のページで Next、Enable の順に押してください。戻ってくると Infinitary がもう一度確認します。</string>
+    <string name="integrationsGoogleWithoutChat">Google Chat は未追加です</string>
+    <string name="integrationsGoogleWithoutChatDetail">Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するにはもう一度サインインして、Google のページで「すべて選択」を押してください。</string>
     <string name="integrationsGoogleWithoutDrive">ドライブ、ドキュメント、スプレッドシートは未追加</string>
     <string name="integrationsGoogleWithoutDriveDetail">Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。</string>
     <string name="integrationsMcpAdd">%1$s を追加</string>

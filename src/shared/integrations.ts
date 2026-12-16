@@ -230,8 +230,18 @@ export const integrationDoorViewSchema = z
 export type IntegrationDoorView = z.infer<typeof integrationDoorViewSchema>;
 
 /** Google's Workspace MCP services the setup turns on, by the name before `mcp.googleapis.com`. */
-export const GOOGLE_MCP_SERVICES = ["gmail", "calendar", "drive", "docs", "sheets"] as const;
+export const GOOGLE_MCP_SERVICES = [
+  "gmail",
+  "calendar",
+  "drive",
+  "docs",
+  "sheets",
+  "chat",
+] as const;
 export type GoogleMcpService = (typeof GOOGLE_MCP_SERVICES)[number];
+
+/** Services carried by `client.mcp.off` for views from before Google Chat was added. */
+const OLDER_GOOGLE_MCP_SERVICES = ["gmail", "calendar", "drive", "docs", "sheets"] as const;
 
 /**
  * The client a kind signs in as, for a kind that signs in as the person's
@@ -276,12 +286,20 @@ export const integrationClientViewSchema = z
           .max(2)
           .optional(),
         /**
-         * Every service whose MCP server is off. A new member of a closed
-         * set breaks every view from before it, so this one names each MCP
-         * service Google's setup turns on, Docs and Sheets before the row
-         * reaches them.
+         * Gmail, Calendar, Drive, Docs and Sheets among the services off, for a
+         * view from before `allOff`.
          */
-        off: z.array(z.enum(GOOGLE_MCP_SERVICES)).min(1).max(GOOGLE_MCP_SERVICES.length).optional(),
+        off: z
+          .array(z.enum(OLDER_GOOGLE_MCP_SERVICES))
+          .min(1)
+          .max(OLDER_GOOGLE_MCP_SERVICES.length)
+          .optional(),
+        /** Every service whose MCP server is off, Google Chat included. */
+        allOff: z
+          .array(z.enum(GOOGLE_MCP_SERVICES))
+          .min(1)
+          .max(GOOGLE_MCP_SERVICES.length)
+          .optional(),
         link: z.string().max(2048).refine(googleConsoleLink),
       })
       .strict()
@@ -293,6 +311,12 @@ export const integrationClientViewSchema = z
      * on INF-6447).
      */
     withoutDrive: z.literal(true).optional(),
+    /**
+     * The sign-in lacks Google Chat's permissions: made before the row asked
+     * for them, or with their boxes left unticked on Google's page. Gmail and
+     * Calendar keep working; Google Chat waits for a new sign-in.
+     */
+    withoutChat: z.literal(true).optional(),
   })
   .strict();
 export type IntegrationClientView = z.infer<typeof integrationClientViewSchema>;
@@ -958,7 +982,13 @@ const GOOGLE_NOTICE: IntegrationNotice = {
           text: "The names, types, owners, sizes and links of your files, and the content of each file the crew reads. A crewmate can save a file into its task's folder, and make Google Docs and Sheets and change their text and cells. Infinitary asks for all of Drive, which could also move, share or delete files; no action of Infinitary's does any of that.",
         },
         {
-          text: "Infinitary uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before Infinitary reads or changes what others own or see; labels, drafts and changes to your own events, docs and sheets go with no question, unless you set that action to Asks you in Settings → Integrations.",
+          // i18n-exempt: a product name
+          name: "Chat",
+          // i18n-exempt: Google's reviewed English notice (docs/integrations.md, "Google's notice")
+          text: "Your spaces, direct messages, members, message text and read state. A crewmate can search or list messages, mark spaces or threads as read, and send messages after you approve.",
+        },
+        {
+          text: "Infinitary uses them only to do what you ask and to run the rules you turn on. Each message it sends waits for your approval. Google asks you itself before Infinitary reads or changes what others own or see; labels, drafts and changes to your own events, docs, sheets and chat read state go with no question, unless you set that action to Asks you in Settings → Integrations.",
         },
       ],
     },

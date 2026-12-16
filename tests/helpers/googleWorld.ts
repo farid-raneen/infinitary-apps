@@ -14,7 +14,7 @@ import {
   mcpIntegration,
   OutsideReads,
 } from "../../src/core/integrations";
-import { DRIVE_SCOPE } from "../../src/core/integrations/providers/google/client";
+import { CHAT_SCOPES, DRIVE_SCOPE } from "../../src/core/integrations/providers/google/client";
 import { handoverFileName } from "../../src/core/tasks/handoverFiles";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
@@ -238,11 +238,12 @@ export type GoogleWorldOptions =
  * googleIntegration.ts): Drive, Docs and Sheets only when Drive was granted.
  * The probe test in googleIntegration.test.ts holds this list to the probe.
  */
-export function signInProbe(drive: boolean): string[] {
+export function signInProbe(drive: boolean, chat = false): string[] {
   return [
     "list_labels",
     "list_calendars",
     ...(drive ? ["search_files", "read_doc", "get_spreadsheet"] : []),
+    ...(chat ? ["search_conversations"] : []),
   ];
 }
 
@@ -252,7 +253,11 @@ export function signInProbe(drive: boolean): string[] {
  * last of them arrives, answers the probe instead of the test's own call.
  */
 export async function probeArrived(world: GoogleWorld): Promise<void> {
-  const tools = signInProbe(world.google.knobs.consent.grant.includes(DRIVE_SCOPE));
+  const grant = world.google.knobs.consent.grant;
+  const tools = signInProbe(
+    grant.includes(DRIVE_SCOPE),
+    CHAT_SCOPES.every((scope) => grant.includes(scope)),
+  );
   await vi.waitFor(() =>
     expect(world.google.calls().map((call) => call.tool)).toEqual(expect.arrayContaining(tools)),
   );

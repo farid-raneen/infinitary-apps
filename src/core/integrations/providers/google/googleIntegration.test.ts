@@ -144,7 +144,7 @@ describe("Google as an integration", () => {
         .slice(before)
         .map((call) => call.tool)
         .sort(),
-    ).toEqual(signInProbe(true).sort());
+    ).toEqual(signInProbe(true, true).sort());
   });
 
   it("signs in once on a loopback address with PKCE, asking every Gmail and Calendar permission, and shows one row", async () => {
@@ -196,6 +196,14 @@ describe("Google as an integration", () => {
           ...["create_document", "append_to_document", "replace_in_document"].map(changeAllowed),
           readAllowed("read_sheet"),
           ...["create_spreadsheet", "update_cells", "append_rows"].map(changeAllowed),
+          ...[
+            "search_chat_conversations",
+            "list_chat_memberships",
+            "list_chat_messages",
+            "search_chat_messages",
+          ].map(readAllowed),
+          expect.objectContaining({ name: "send_chat_message", effect: "sends", rule: "ask" }),
+          changeAllowed("mark_chat_read"),
         ],
         events: [
           expect.objectContaining({ name: "message_received", label: "A message arrives" }),
@@ -994,6 +1002,7 @@ describe("Google as an integration", () => {
       driveMcp: "https://drivemcp.googleapis.com/mcp/v1",
       docsMcp: "https://docsmcp.googleapis.com/mcp/v1",
       sheetsMcp: "https://sheetsmcp.googleapis.com/mcp/v1",
+      chatMcp: "https://chatmcp.googleapis.com/mcp/v1",
     });
   });
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   calendarScope,
+  chatSpaceScope,
   forgeScope,
   googleFileScope,
   newGoogleFileScope,
@@ -191,5 +192,15 @@ describe("Allow for this task's place off a forge (INF-2993)", () => {
       key: "1FoLdEr0rtiz",
       words: "new documents in the Drive folder 1FoLdEr0rtiz",
     });
+  });
+
+  it("names a Google Chat space by its conversation id", () => {
+    expect(chatSpaceScope({ conversation: "spaces/AAA", text: "Hello" })).toEqual({
+      key: "spaces/AAA",
+      words: "messages in the Chat space spaces/AAA",
+    });
+    expect(chatSpaceScope({ conversation: "spaces/BBB", text: "Hello" }).key).not.toBe(
+      chatSpaceScope({ conversation: "spaces/AAA", text: "Hello" }).key,
+    );
   });
 });

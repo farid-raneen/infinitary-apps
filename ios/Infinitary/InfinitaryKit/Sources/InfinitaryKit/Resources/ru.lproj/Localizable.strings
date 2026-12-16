@@ -2175,6 +2175,7 @@
 "integrationsGoogleExchangeResult" = "Новый вход в Google, сохранённый в Секретах и в памяти приложения";
 "integrationsGoogleOpenCloud" = "Открыть Google Cloud";
 "integrationsGoogleServiceCalendar" = "Календарь";
+"integrationsGoogleServiceChat" = "Chat";
 "integrationsGoogleServiceDocs" = "Документы";
 "integrationsGoogleServiceDrive" = "Диск";
 "integrationsGoogleServiceGmail" = "Gmail";
@@ -2207,6 +2208,8 @@
 "integrationsGoogleTurnOnAll" = "Включить службы Google";
 "integrationsGoogleTurnOnCloud" = "Включить в Google Cloud";
 "integrationsGoogleTurnOnSteps" = "Нажмите «Включить в Google Cloud», затем на странице Google — «Далее» и «Включить». Infinitary проверит снова, когда вы вернётесь.";
+"integrationsGoogleWithoutChat" = "Google Chat не добавлен";
+"integrationsGoogleWithoutChatDetail" = "Вход в Google не включает Google Chat. Gmail и Календарь продолжают работать. Чтобы добавить его, войдите снова и нажмите «Выбрать всё» на странице Google.";
 "integrationsGoogleWithoutDrive" = "Диск, Документы и Таблицы не добавлены";
 "integrationsGoogleWithoutDriveDetail" = "Ваш вход в Google не включает Диск, Документы и Таблицы. Gmail и Календарь продолжают работать. Чтобы добавить их, войдите снова и нажмите «Выбрать все» на странице Google.";
 "integrationsMcpAdd" = "Добавить %1$@";

@@ -2175,6 +2175,7 @@
 "integrationsGoogleExchangeResult" = "Google への新しいサインイン。シークレットとアプリのメモリに保持します";
 "integrationsGoogleOpenCloud" = "Google Cloud を開く";
 "integrationsGoogleServiceCalendar" = "カレンダー";
+"integrationsGoogleServiceChat" = "Chat";
 "integrationsGoogleServiceDocs" = "ドキュメント";
 "integrationsGoogleServiceDrive" = "ドライブ";
 "integrationsGoogleServiceGmail" = "Gmail";
@@ -2207,6 +2208,8 @@
 "integrationsGoogleTurnOnAll" = "Google のサービスをオンにする";
 "integrationsGoogleTurnOnCloud" = "Google Cloud でオンにする";
 "integrationsGoogleTurnOnSteps" = "「Google Cloud でオンにする」を押し、Google のページで Next、Enable の順に押してください。戻ってくると Infinitary がもう一度確認します。";
+"integrationsGoogleWithoutChat" = "Google Chat は未追加です";
+"integrationsGoogleWithoutChatDetail" = "Google のサインインに Google Chat が含まれていません。Gmail とカレンダーはそのまま使えます。追加するにはもう一度サインインして、Google のページで「すべて選択」を押してください。";
 "integrationsGoogleWithoutDrive" = "ドライブ、ドキュメント、スプレッドシートは未追加";
 "integrationsGoogleWithoutDriveDetail" = "Google のサインインにドライブ、ドキュメント、スプレッドシートが含まれていません。Gmail とカレンダーはそのまま使えます。追加するには、もう一度サインインし、Google のページで Select all を押してください。";
 "integrationsMcpAdd" = "%1$@ を追加";
