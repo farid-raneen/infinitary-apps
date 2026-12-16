@@ -16,13 +16,13 @@ import * as m from "@shared/i18n/messages.generated";
 import { mcpOwnAppReturn } from "@shared/integrations";
 import type { SignInReturnTo } from "../../../signInReturns";
 import { LoopbackError, listenOnLoopback } from "../../loopback";
+import { GOOGLE_DEFAULT_METADATA } from "./googleAuth";
 import {
   checkSignInAddress,
   guardedSignInFetch,
   McpAddressError,
   type McpResolver,
 } from "./guardedFetch";
-import { GOOGLE_DEFAULT_METADATA } from "./googleAuth";
 import { isGoogleOAuthPair, oneHost } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 

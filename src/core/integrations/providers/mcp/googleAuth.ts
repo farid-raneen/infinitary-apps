@@ -1,6 +1,11 @@
 import { execFile } from "node:child_process";
-import type { AuthorizationServerMetadata } from "@modelcontextprotocol/client";
+import type { AuthorizationServerMetadata, AuthProvider } from "@modelcontextprotocol/client";
 import { z } from "zod";
+import { REDACTED } from "../../secrets";
+import type { McpFetch } from "./guardedFetch";
+import { gcpQuotaProjectSchema, McpGoogleAuthStore, type McpSavedGoogleAuth } from "./store";
+
+export { gcpQuotaProjectSchema };
 
 /**
  * Google OAuth and Cloud Run OIDC ID token authentication for remote MCP
@@ -44,18 +49,6 @@ const GCLOUD_TIMEOUT_MS = 15_000;
 
 /** Maximum recently minted OIDC tokens retained in memory solely for redaction. */
 const REDACT_HISTORY_MAX = 32;
-
-/**
- * A Google Cloud quota/billing project identifier sent as `x-goog-user-project`
- * (a project ID or project number). Restricted to safe token characters so no
- * header injection can reach the transport.
- */
-export const gcpQuotaProjectSchema = z
-  .string()
-  .regex(
-    /^[a-z0-9][a-z0-9-]{0,62}$/,
-    "a Google Cloud quota project uses lowercase letters, digits and dashes",
-  );
 
 export const mcpGoogleAuthInputSchema = z.discriminatedUnion("mode", [
   z
@@ -117,9 +110,11 @@ export function mintGcloudIdToken(options: {
         if (error) {
           const code = (error as NodeJS.ErrnoException).code;
           if (code === "ENOENT") {
+            // i18n-exempt: provider error string matching mcpIntegration's own English error messages
             reject(new Error("Google Cloud CLI (gcloud) could not be found on this computer."));
             return;
           }
+          // i18n-exempt: provider error string matching mcpIntegration's own English error messages
           reject(
             new Error(
               "Could not mint a Google Cloud identity token with gcloud. Check that you are signed in with gcloud auth login.",
@@ -129,6 +124,7 @@ export function mintGcloudIdToken(options: {
         }
         const token = stdout.trim();
         if (!token || /[\r\n\s]/.test(token)) {
+          // i18n-exempt: provider error string matching mcpIntegration's own English error messages
           reject(new Error("gcloud returned an unusable identity token."));
           return;
         }
@@ -203,4 +199,107 @@ export class GcloudIdTokenCache {
     this.seen.push(token);
     if (this.seen.length > REDACT_HISTORY_MAX) this.seen.shift();
   }
+}
+
+/**
+ * Owns per-server Google auth sidecar state (`mcp-google-auth.json`), pending
+ * additions, `x-goog-user-project` header injection, Cloud Run OIDC ID token
+ * caching, and redaction so `mcpIntegration.ts` stays focused on MCP lifecycle.
+ */
+export function createGoogleAuthManager(options: {
+  root: string;
+  env: () => NodeJS.ProcessEnv;
+  now: () => number;
+  mintIdToken?: GcloudIdTokenMinter;
+  onUnavailable: (id: string) => void;
+  wrapError: (message: string) => Error;
+}) {
+  const store = new McpGoogleAuthStore(options.root);
+  const launched = store.read();
+  let entries = launched ?? [];
+  let leftUnreadable = false;
+  const pending = new Map<string, McpSavedGoogleAuth>();
+  const idTokens = new GcloudIdTokenCache({
+    env: options.env,
+    now: options.now,
+    ...(options.mintIdToken ? { mint: options.mintIdToken } : {}),
+  });
+
+  const save = (next: McpSavedGoogleAuth[]) => {
+    entries = next;
+    if (launched !== undefined) {
+      store.write(entries);
+      return;
+    }
+    if (!leftUnreadable) {
+      leftUnreadable = true;
+      console.warn(
+        "[integrations] the MCP Google auth file could not be read; leaving it as it is",
+      );
+    }
+  };
+
+  const of = (id: string): McpSavedGoogleAuth | undefined =>
+    pending.get(id) ?? entries.find((entry) => entry.id === id);
+
+  const authProvider = (id: string): AuthProvider => ({
+    token: async () => {
+      const auth = of(id);
+      if (auth?.mode !== "gcloud-id-token") return undefined;
+      try {
+        return await idTokens.token(id, auth.audience);
+      } catch (error) {
+        options.onUnavailable(id);
+        throw options.wrapError(error instanceof Error ? error.message : String(error));
+      }
+    },
+    onUnauthorized: async () => {
+      const auth = of(id);
+      if (auth?.mode !== "gcloud-id-token") return;
+      idTokens.invalidate(id);
+      try {
+        await idTokens.token(id, auth.audience);
+      } catch (error) {
+        options.onUnavailable(id);
+        throw options.wrapError(error instanceof Error ? error.message : String(error));
+      }
+    },
+  });
+
+  return {
+    of,
+    setPending: (entry: McpSavedGoogleAuth) => pending.set(entry.id, entry),
+    clearPending: (id: string) => pending.delete(id),
+    commitPending: (id: string) => {
+      const made = pending.get(id);
+      if (made) save([...entries.filter((entry) => entry.id !== id), made]);
+      pending.delete(id);
+    },
+    invalidate: (id: string) => idTokens.invalidate(id),
+    remove: (id: string) => {
+      idTokens.forget(id);
+      if (entries.some((entry) => entry.id === id))
+        save(entries.filter((entry) => entry.id !== id));
+    },
+    pruneOrphans: (serverIds: ReadonlySet<string>) => {
+      if (launched === undefined) return;
+      if (entries.some((entry) => !serverIds.has(entry.id)))
+        save(entries.filter((entry) => serverIds.has(entry.id)));
+    },
+    wrapFetch: (id: string, baseFetch: McpFetch): McpFetch => {
+      const quotaProject = of(id)?.quotaProject;
+      if (!quotaProject) return baseFetch;
+      return (url, init) => {
+        const headers = new Headers(init?.headers);
+        headers.set("x-goog-user-project", quotaProject);
+        return baseFetch(url, { ...init, headers });
+      };
+    },
+    authProvider,
+    redact: (text: string): string => {
+      let out = text;
+      for (const token of idTokens.tokens()) if (token) out = out.split(token).join(REDACTED);
+      return out;
+    },
+  };
 }

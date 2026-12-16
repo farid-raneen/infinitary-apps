@@ -2,7 +2,6 @@ import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node
 import { join } from "node:path";
 import { forgeSignInStateSchema } from "@shared/forges";
 import { z } from "zod";
-import { gcpQuotaProjectSchema } from "./googleAuth";
 
 /**
  * The MCP servers the person added (docs/integrations.md, "Where it
@@ -329,6 +328,17 @@ export class McpSignInStore {
  * memory.
  */
 const GOOGLE_AUTH_FILE = "mcp-google-auth.json";
+
+/**
+ * A Google Cloud quota/billing project identifier sent as `x-goog-user-project`
+ * (a project ID or project number). Restricted to safe token characters so no
+ * header injection can reach the transport.
+ */
+export const gcpQuotaProjectSchema = z.string().regex(
+  /^[a-z0-9][a-z0-9-]{0,62}$/,
+  // i18n-exempt: internal schema validation message, matching integrationActionNameSchema
+  "a Google Cloud quota project uses lowercase letters, digits and dashes",
+);
 
 const googleAuthSchema = z.discriminatedUnion("mode", [
   z

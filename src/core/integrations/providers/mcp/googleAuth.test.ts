@@ -228,7 +228,7 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     }
 
     // Verify redact() masks the in-memory access token.
-    expect(world.binding.redact(`leaked ${activeToken} here`)).toBe(`leaked ${REDACTED} here`);
+    expect(world.binding.redact?.(`leaked ${activeToken} here`)).toBe(`leaked ${REDACTED} here`);
 
     // Verify sidecar reloads cleanly from disk.
     expect(new McpGoogleAuthStore(root).read()).toEqual([
@@ -300,13 +300,10 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
       },
     });
 
-    await world.service.add(
-      "mcp",
-      { name: "Analytics", runs: standIn.url },
-      true,
-      undefined,
-      { clientId: APP_ID, clientSecret: APP_SECRET },
-    );
+    await world.service.add("mcp", { name: "Analytics", runs: standIn.url }, true, undefined, {
+      clientId: APP_ID,
+      clientSecret: APP_SECRET,
+    });
     await browsed;
 
     // Even though unauthenticated initialize returned 200, browser sign-in ran proactively.
@@ -465,7 +462,7 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers (INA-4 / SCR-84)",
 
     // Every minted token (current and earlier) is redacted by redact().
     for (const token of mintedTokens) {
-      expect(world.binding.redact(`Bearer ${token}`)).toBe(`Bearer ${REDACTED}`);
+      expect(world.binding.redact?.(`Bearer ${token}`)).toBe(`Bearer ${REDACTED}`);
     }
 
     // Check now invalidates the cache and re-mints.
