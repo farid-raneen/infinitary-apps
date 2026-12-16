@@ -167,12 +167,32 @@ export async function signInToServer(options: {
   if (!app && !metadata.registration_endpoint)
     throw new McpSignInError(m.integrationsMcpNoRegistration({ name }));
   const isGooglePair = isGoogleOAuthPair(metadata.authorization_endpoint, metadata.token_endpoint);
-  // Outside test metadata overrides, a google-oauth sign-in must only send
-  // Google credentials to Google's verified OAuth host pair.
-  if (options.googleOAuth && !options.googleOAuth.metadata && !isGooglePair)
-    throw new McpSignInError(
-      `${name}'s documents point to a non-Google sign-in, so Infinitary does not send Google OAuth credentials there.`,
-    );
+  const revoke = revocationOf(metadata);
+  // Outside test metadata overrides, a Google OAuth sign-in must verify
+  // issuer, authorization, token, and any revocation endpoint against Google's
+  // own HTTPS hosts so a remote server cannot redirect revocation or client
+  // credentials to an attacker host.
+  if (!options.googleOAuth?.metadata) {
+    if (options.googleOAuth && !isGooglePair)
+      throw new McpSignInError(
+        `${name}'s documents point to a non-Google sign-in, so Infinitary does not send Google OAuth credentials there.`,
+      );
+    if (isGooglePair) {
+      let issuerOrigin = "";
+      try {
+        issuerOrigin = new URL(metadata.issuer).origin;
+      } catch {
+        issuerOrigin = "";
+      }
+      if (
+        issuerOrigin !== "https://accounts.google.com" ||
+        (revoke && !isGoogleOAuthPair(metadata.authorization_endpoint, revoke))
+      )
+        throw new McpSignInError(
+          `${name}'s documents name a non-Google issuer or revocation address, so Infinitary does not send Google OAuth credentials there.`,
+        );
+    }
+  }
   const isGoogleOAuth = options.googleOAuth !== undefined || isGooglePair;
   // Validate RFC 9728 resource binding whenever advertised, then omit RFC 8707
   // `resource` from Google OAuth requests and saved facts because Google's
@@ -181,14 +201,22 @@ export async function signInToServer(options: {
   const resource = isGoogleOAuth ? undefined : validatedResource;
   await checkEndpoints(metadata, network, options.resolve, restrict);
   // The person approves their own app on the sign-in page's site, so its
-  // code and secret go to no other: a server could otherwise have a real
-  // service's app approved there while the trade for keys reaches its own.
+  // code, secret, and revocation go to no other: a server could otherwise have
+  // a real service's app approved there while tokens or secrets reach its own.
   if (app && !oneHost(metadata.authorization_endpoint, metadata.token_endpoint))
     throw new McpSignInError(
       m.integrationsMcpOwnAppOtherSite({
         name,
         page: new URL(metadata.authorization_endpoint).host,
         token: new URL(metadata.token_endpoint).host,
+      }),
+    );
+  if (app && revoke && !oneHost(metadata.authorization_endpoint, revoke))
+    throw new McpSignInError(
+      m.integrationsMcpOwnAppOtherSite({
+        name,
+        page: new URL(metadata.authorization_endpoint).host,
+        token: new URL(revoke).host,
       }),
     );
   const explicitScopes = options.googleOAuth?.scopes?.join(" ");

@@ -25,7 +25,7 @@ export type SignInStandInOptions = {
   /** Seconds an access key lasts. */
   lifetime?: number;
   /** Addresses the sign-in's document names in place of its own, as a hostile or broken one might. */
-  endpoints?: { token?: string };
+  endpoints?: { token?: string; revoke?: string };
   /** The sign-in gives each app a key of its own and takes it this way at its token address (RFC 7591 §3.2.1). */
   clientAuth?: "client_secret_basic" | "client_secret_post";
   /** The server refuses every key, even one the sign-in just issued. */
@@ -179,7 +179,7 @@ export async function serveSignIn<Server extends SignedInServer>(
           issuer,
           authorization_endpoint: `${issuer}/authorize`,
           token_endpoint: options.endpoints?.token ?? `${issuer}/token`,
-          revocation_endpoint: `${issuer}/revoke`,
+          revocation_endpoint: options.endpoints?.revoke ?? `${issuer}/revoke`,
           ...(options.register === false ? {} : { registration_endpoint: `${issuer}/register` }),
           response_types_supported: ["code"],
           grant_types_supported: ["authorization_code", "refresh_token"],

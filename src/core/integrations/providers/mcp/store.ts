@@ -350,6 +350,28 @@ export const googleOAuthModeSchema = z
   })
   .strict();
 
+const UNSAFE_AUDIENCE_CHARS = /[\s"'`&|<>^%!;\r\n]/;
+
+/**
+ * Target audience for a Cloud Run OIDC ID token: must be an `https:` URL free
+ * of whitespace, quotes, control characters, and Windows cmd.exe metacharacters.
+ */
+export const gcloudAudienceSchema = z
+  .string()
+  .url()
+  .max(2048)
+  .refine(
+    (value) => {
+      try {
+        return new URL(value).protocol === "https:" && !UNSAFE_AUDIENCE_CHARS.test(value);
+      } catch {
+        return false;
+      }
+    },
+    // i18n-exempt: internal schema validation message
+    "an OIDC audience must be an https URL without whitespace, quotes or shell metacharacters",
+  );
+
 export const gcloudIdTokenModeSchema = z
   .object({
     mode: z.literal("gcloud-id-token"),
@@ -358,7 +380,7 @@ export const gcloudIdTokenModeSchema = z
      * service accounts); omitted for user credentials, where `gcloud`
      * rejects `--audiences`.
      */
-    audience: z.string().url().max(2048).optional(),
+    audience: gcloudAudienceSchema.optional(),
     /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
     quotaProject: gcpQuotaProjectSchema.optional(),
   })

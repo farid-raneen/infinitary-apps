@@ -10,6 +10,7 @@ import { REDACTED } from "../../secrets";
 import type { McpFetch } from "./guardedFetch";
 import { findProgram } from "./program";
 import {
+  gcloudAudienceSchema,
   gcpQuotaProjectSchema,
   type McpGoogleAuthInput,
   McpGoogleAuthStore,
@@ -18,7 +19,12 @@ import {
   mcpGoogleAuthInputSchema,
 } from "./store";
 
-export { gcpQuotaProjectSchema, type McpGoogleAuthInput, mcpGoogleAuthInputSchema };
+export {
+  gcloudAudienceSchema,
+  gcpQuotaProjectSchema,
+  type McpGoogleAuthInput,
+  mcpGoogleAuthInputSchema,
+};
 
 /**
  * Google OAuth and Cloud Run OIDC ID token authentication for remote MCP
@@ -67,6 +73,49 @@ export type GcloudIdTokenMinter = (options: {
 }) => Promise<string>;
 
 const WINDOWS_BATCH = /\.(?:bat|cmd)$/i;
+const UNSAFE_BATCH_PATH_CHARS = /["\r\n%&|<>^!]/;
+
+function envLookupCaseInsensitive(env: NodeJS.ProcessEnv, name: string): string | undefined {
+  if (env[name] !== undefined) return env[name];
+  const upper = name.toUpperCase();
+  for (const [key, value] of Object.entries(env)) if (key.toUpperCase() === upper) return value;
+  return undefined;
+}
+
+/**
+ * Builds the cross-platform `execFile` invocation for `gcloud auth print-identity-token`.
+ * On Windows `.cmd`/`.bat` wrappers, resolves `COMSPEC` case-insensitively and
+ * builds a single outer-quoted `/d /s /c` command with `windowsVerbatimArguments`
+ * so paths containing spaces and parentheses (such as `Program Files (x86)`)
+ * work safely while rejecting unsafe batch metacharacters.
+ */
+export function gcloudSpawnSpec(
+  foundPath: string,
+  audience: string | undefined,
+  env: NodeJS.ProcessEnv,
+  platform: string = hostPlatform(),
+): { file: string; args: string[]; windowsVerbatimArguments: boolean } {
+  if (audience !== undefined) gcloudAudienceSchema.parse(audience);
+  const gcloudArgs = [
+    "auth",
+    "print-identity-token",
+    ...(audience ? [`--audiences=${audience}`] : []),
+  ];
+  const isWindowsBatch = platform === "win32" && WINDOWS_BATCH.test(foundPath);
+  if (!isWindowsBatch)
+    return { file: foundPath, args: gcloudArgs, windowsVerbatimArguments: false };
+  if (UNSAFE_BATCH_PATH_CHARS.test(foundPath)) {
+    // i18n-exempt: provider error string matching mcpIntegration's own English error messages
+    throw new Error("Google Cloud CLI (gcloud) path contains unsupported characters.");
+  }
+  const comspec = envLookupCaseInsensitive(env, "COMSPEC") || "cmd.exe";
+  const command = `""${foundPath}" ${gcloudArgs.join(" ")}"`;
+  return {
+    file: comspec,
+    args: ["/d", "/s", "/c", command],
+    windowsVerbatimArguments: true,
+  };
+}
 
 /**
  * Mint an OIDC ID token via `gcloud auth print-identity-token` using the
@@ -85,23 +134,22 @@ export function mintGcloudIdToken(options: {
       new Error("Google Cloud CLI (gcloud) could not be found on this computer."),
     );
   }
-  const gcloudArgs = [
-    "auth",
-    "print-identity-token",
-    ...(options.audience ? [`--audiences=${options.audience}`] : []),
-  ];
-  const isWindowsBatch = hostPlatform() === "win32" && WINDOWS_BATCH.test(found.found);
-  const file = isWindowsBatch ? (options.env.ComSpec ?? "cmd.exe") : found.found;
-  const args = isWindowsBatch ? ["/d", "/s", "/c", found.found, ...gcloudArgs] : gcloudArgs;
+  let spec: ReturnType<typeof gcloudSpawnSpec>;
+  try {
+    spec = gcloudSpawnSpec(found.found, options.audience, options.env);
+  } catch (error) {
+    return Promise.reject(error instanceof Error ? error : new Error(String(error)));
+  }
   return new Promise((resolve, reject) => {
     execFile(
-      file,
-      args,
+      spec.file,
+      spec.args,
       {
         env: options.env,
         timeout: GCLOUD_TIMEOUT_MS,
         maxBuffer: 64 * 1024,
         windowsHide: true,
+        ...(spec.windowsVerbatimArguments ? { windowsVerbatimArguments: true } : {}),
       },
       (error, stdout) => {
         if (error) {

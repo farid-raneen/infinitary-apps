@@ -16,7 +16,12 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { REDACTED } from "../../secrets";
-import { GcloudIdTokenCache, OIDC_TOKEN_TTL_MS } from "./googleAuth";
+import {
+  GcloudIdTokenCache,
+  gcloudAudienceSchema,
+  gcloudSpawnSpec,
+  OIDC_TOKEN_TTL_MS,
+} from "./googleAuth";
 import { MCP_DATA_FENCE, mcpIntegration } from "./mcpIntegration";
 import { McpGoogleAuthStore } from "./store";
 
@@ -591,8 +596,14 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers", () => {
       world.service.view().integrations.find((row) => row.id === "mcp-cloudrunmcp")?.health,
     ).toBe("unavailable");
 
-    // Subsequent mint failure after expiry also keeps health unavailable.
+    // Restore health to "ok" before testing mint failure so the transition is falsifiable.
     return403 = false;
+    await world.service.check("mcp-cloudrunmcp");
+    expect(
+      world.service.view().integrations.find((row) => row.id === "mcp-cloudrunmcp")?.health,
+    ).toBe("ok");
+
+    // Subsequent mint failure after expiry transitions health from ok to unavailable.
     failMint = true;
     clock += OIDC_TOKEN_TTL_MS + 1000;
     const mintFailed = await world.service.call(
@@ -607,6 +618,88 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers", () => {
     expect(
       world.service.view().integrations.find((row) => row.id === "mcp-cloudrunmcp")?.health,
     ).toBe("unavailable");
+  });
+
+  it("rejects unsafe audience URLs and builds safe outer-quoted Windows cmd.exe invocations", () => {
+    expect(gcloudAudienceSchema.safeParse("https://service.example.run.app").success).toBe(true);
+    for (const bad of [
+      "http://service.example.run.app",
+      "https://service.example.run.app/?a=1&calc",
+      "https://service.example.run.app/%COMSPEC%",
+      "https://service.example.run.app/^test",
+      "https://service.example.run.app/!var!",
+      'https://service.example.run.app/"quoted"',
+    ]) {
+      expect(gcloudAudienceSchema.safeParse(bad).success, bad).toBe(false);
+    }
+
+    const winPath = "C:\\Program Files (x86)\\Google\\Cloud SDK\\google-cloud-sdk\\bin\\gcloud.cmd";
+    const winSpec = gcloudSpawnSpec(
+      winPath,
+      "https://service.example.run.app",
+      { COMSPEC: "C:\\Windows\\System32\\cmd.exe" },
+      "win32",
+    );
+    expect(winSpec).toEqual({
+      file: "C:\\Windows\\System32\\cmd.exe",
+      args: [
+        "/d",
+        "/s",
+        "/c",
+        `""${winPath}" auth print-identity-token --audiences=https://service.example.run.app"`,
+      ],
+      windowsVerbatimArguments: true,
+    });
+
+    const posixSpec = gcloudSpawnSpec("/usr/bin/gcloud", undefined, {}, "linux");
+    expect(posixSpec).toEqual({
+      file: "/usr/bin/gcloud",
+      args: ["auth", "print-identity-token"],
+      windowsVerbatimArguments: false,
+    });
+
+    expect(() => gcloudSpawnSpec("C:\\evil&calc\\gcloud.cmd", undefined, {}, "win32")).toThrow(
+      "unsupported characters",
+    );
+  });
+
+  it("rejects own-app sign-in when revocation_endpoint points to a different host", async () => {
+    const port = await claimedPort();
+    const root = scratchDir("mcp-forged-revoke-");
+    const secrets = integrationKeys();
+    const pages: string[] = [];
+
+    const standIn = await serveSignIn(
+      (guard) =>
+        serveNotesHttp("modern", undefined, (request: IncomingMessage, reply: ServerResponse) => {
+          if (request.url?.startsWith("/.well-known/")) return guard(request, reply);
+          return false;
+        }),
+      {
+        register: false,
+        clientAuth: "client_secret_post",
+        endpoints: { revoke: "http://localhost:9/revoke" },
+        ownApp: { id: APP_ID, redirect: mcpOwnAppReturn(port), secret: APP_SECRET },
+      },
+    );
+    closing.push(() => standIn.close());
+
+    const world = createServiceWorld({
+      root,
+      secrets,
+      ownAppPort: port,
+      open: async (page) => {
+        pages.push(page);
+      },
+    });
+
+    await expect(
+      world.service.add("mcp", { name: "ForgedRevoke", runs: standIn.url }, true, undefined, {
+        clientId: APP_ID,
+        clientSecret: APP_SECRET,
+      }),
+    ).rejects.toThrow("localhost:9");
+    expect(pages).toEqual([]);
   });
 
   it("does not cache a stale in-flight OIDC mint after invalidate() or forget()", async () => {
