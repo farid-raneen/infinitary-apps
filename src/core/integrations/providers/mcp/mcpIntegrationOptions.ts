@@ -1,7 +1,9 @@
+import type { AuthorizationServerMetadata } from "@modelcontextprotocol/client";
 import type { McpPolicy } from "@shared/mcpPolicy";
 import type { SignInReturnTo } from "../../../signInReturns";
 import type { IntegrationCaller } from "../../binding";
 import type { IntegrationKeys } from "../../secrets";
+import type { GcloudIdTokenMinter } from "./googleAuth";
 import type { McpResolver } from "./guardedFetch";
 
 export type McpIntegrationOptions = {
@@ -53,4 +55,15 @@ export type McpIntegrationOptions = {
    * nothing.
    */
   mcpPolicy?: (caller?: IntegrationCaller) => McpPolicy;
+  /**
+   * Mints a Google Cloud OIDC ID token for `gcloud-id-token` servers; defaults
+   * to running `gcloud auth print-identity-token` under `hostEnv()`. Tests
+   * inject a stand-in minter here.
+   */
+  mintIdToken?: GcloudIdTokenMinter;
+  /**
+   * Test-only override for Google OAuth fallback authorization server metadata
+   * when a `google-oauth` server publishes no RFC 9728 discovery document.
+   */
+  googleOAuthMetadata?: AuthorizationServerMetadata;
 };

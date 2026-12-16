@@ -4,13 +4,34 @@ import type { McpOwnApp } from "./signIn";
 import type { McpSavedSignIn } from "./store";
 
 /**
+ * Whether `page` and `token` are Google's verified OAuth 2.0 host pair
+ * (`https://accounts.google.com` -> `https://oauth2.googleapis.com`): Google
+ * serves user consent and token exchange on separate Google-owned hosts.
+ */
+export function isGoogleOAuthPair(page: string, token: string): boolean {
+  try {
+    const pageUrl = new URL(page);
+    const tokenUrl = new URL(token);
+    return (
+      pageUrl.protocol === "https:" &&
+      tokenUrl.protocol === "https:" &&
+      pageUrl.host === "accounts.google.com" &&
+      tokenUrl.host === "oauth2.googleapis.com"
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Whether an app of the person's own may sign in where the page they approve
- * it on is `page` and its code and secret go to `token`: only on one host,
- * port included, read as a browser reads the address.
+ * it on is `page` and its code and secret go to `token`: on one host, port
+ * included, read as a browser reads the address, or Google's verified OAuth
+ * host pair (`accounts.google.com` -> `oauth2.googleapis.com`).
  */
 export function oneHost(page: string, token: string): boolean {
   try {
-    return new URL(page).host === new URL(token).host;
+    return new URL(page).host === new URL(token).host || isGoogleOAuthPair(page, token);
   } catch {
     return false;
   }

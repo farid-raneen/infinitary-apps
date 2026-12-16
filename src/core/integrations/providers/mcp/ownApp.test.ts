@@ -16,7 +16,7 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { mcpIntegration } from "./mcpIntegration";
-import { exchangeForm, oneHost } from "./ownApp";
+import { exchangeForm, isGoogleOAuthPair, oneHost } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -355,5 +355,41 @@ describe("the hosts an app of your own may sign in across", () => {
       }
     // slack.com four ways (16 pairs), other.example two ways (4), three hosts alone (3).
     expect(allowed).toBe(23);
+  });
+
+  // INA-4 / SCR-84: Google's verified OAuth pair splits consent and token
+  // endpoints across accounts.google.com and oauth2.googleapis.com.
+  it("allows Google's verified HTTPS host pair and refuses non-HTTPS, reversed, or spoofed pairs", () => {
+    expect(
+      isGoogleOAuthPair(
+        "https://accounts.google.com/o/oauth2/v2/auth",
+        "https://oauth2.googleapis.com/token",
+      ),
+    ).toBe(true);
+    expect(
+      oneHost(
+        "https://accounts.google.com/o/oauth2/v2/auth",
+        "https://oauth2.googleapis.com/token",
+      ),
+    ).toBe(true);
+    expect(
+      oneHost(
+        "https://accounts.google.com:443/o/oauth2/v2/auth",
+        "https://oauth2.googleapis.com:443/token",
+      ),
+    ).toBe(true);
+
+    const rejected: [string, string][] = [
+      ["http://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token"],
+      ["https://accounts.google.com/o/oauth2/v2/auth", "http://oauth2.googleapis.com/token"],
+      ["https://oauth2.googleapis.com/token", "https://accounts.google.com/o/oauth2/v2/auth"],
+      ["https://accounts.google.com:8443/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token"],
+      ["https://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com.evil/token"],
+      ["https://accounts.google.com/o/oauth2/v2/auth", "https://other.example/token"],
+    ];
+    for (const [page, token] of rejected) {
+      expect(isGoogleOAuthPair(page, token), `${page} -> ${token}`).toBe(false);
+      expect(oneHost(page, token), `${page} -> ${token}`).toBe(false);
+    }
   });
 });

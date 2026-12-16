@@ -343,7 +343,7 @@ Removing the server revokes its keys at the sign-in where it offers revocation (
 
 A sign-in that lets no app register itself, such as Slack's, Asana's, HubSpot's or GitHub's, signs in with an app the person registered there by hand (`ownApp.ts`).
 The MCP form's "Use an app of your own", offered for an address on a home that lists the `mcp-own-app` change (`thisMac.mcpOwnApps`), shows the one return address such an app names, `http://localhost:47613/callback` (`mcpOwnAppReturn`), with Copy, and takes the app's ID and its secret if it has one, sent as `app` on `inf:integrations:add`.
-Its sign-in page and token address must be on one host, since the person approves the app on that page's site and the code and secret go to the token address; a sign-in whose documents split them across hosts is refused before the browser opens, naming both.
+Its sign-in page and token address must be on one host, since the person approves the app on that page's site and the code and secret go to the token address, except for Google's verified OAuth host pair (`https://accounts.google.com` to `https://oauth2.googleapis.com`); any other sign-in whose documents split them across hosts is refused before the browser opens, naming both.
 That sign-in registers nothing; its loopback listens at port 47613 on 127.0.0.1 and ::1, since services differ on which `localhost` they send the browser to, and a port another program holds is refused before the browser opens, naming the port.
 The secret goes to the sign-in the way the server's documents offer: in the form when they offer `client_secret_post` and not `client_secret_basic`, otherwise as Basic; the code is still tied by PKCE, so an app the sign-in lets go without a secret signs in with its ID alone, while Slack's sign-in refuses a code trade without the app's secret.
 The secret is kept as the "<name> sign-in app" entry, and `mcp-sign-in-apps.json`, 0600 beside `mcp-sign-ins.json`, names the servers that signed in with an own app, so `mcp-sign-ins.json` keeps its shape.
@@ -351,6 +351,15 @@ Sign in again uses the same app: its code is traded for keys through the `mcp-si
 A sign-in whose server is gone is forgotten at launch, only when both files read whole.
 Answers and event summaries from a server at an address reach agents fenced as data from outside (`mcp-data`, "Data from outside"), kept for no days, so a read ties no conversation or panel to another kind's deletion; a program's stay unfenced.
 An older build reads `mcp.json` as before and still lists the server; its requests are refused until it signs in, which it cannot.
+
+### Google OAuth and Cloud Run OIDC
+
+Remote MCP servers that authenticate with Google OAuth or Cloud Run IAM keep their per-server auth settings in `mcp-google-auth.json`, 0600 beside `mcp.json` (`McpGoogleAuthStore`, `googleAuth.ts`), so older builds continue reading `mcp.json` unchanged.
+
+- **Google OAuth (`google-oauth`):** signs in proactively even when unauthenticated `initialize` answers HTTP 200 (as 3-legged OAuth Cloud Run servers do), sends `access_type=offline` and `prompt=consent`, omits RFC 8707 `resource`, falls back to Google's standard OAuth endpoints when the server publishes no RFC 9728 discovery document, keeps the refresh token and client secret in Secrets via the `mcp-sign-in` broker, and injects an optional `x-goog-user-project` quota project header on every request.
+  Providing own-app credentials for a server whose unauthenticated `initialize` answers HTTP 200 also triggers proactive sign-in.
+- **Cloud Run OIDC (`gcloud-id-token`):** mints an OIDC ID token via `gcloud auth print-identity-token` under `hostEnv()` (passing `--audiences` only when configured), caches it in memory for 45 minutes (`OIDC_TOKEN_TTL_MS`), re-mints on expiry, 401, or Check now, injects an optional `x-goog-user-project` header, and redacts every minted token in `redact()`.
+- Both modes stay kind `mcp` and keep `mcp-data` fencing on every answer and event summary.
 
 ## Slack
 

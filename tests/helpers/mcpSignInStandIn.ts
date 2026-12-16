@@ -44,6 +44,8 @@ export type SignInStandInOptions = {
   listed?: readonly string[];
   /** The scope the token answer grants, whatever the page was asked for. */
   grant?: string;
+  /** The sign-in omits RFC 8707 `resource` on renewal (as Google OAuth does). */
+  noResource?: boolean;
 };
 
 type Client = { id: string; redirects: string[]; secret?: string; scopes?: readonly string[] };
@@ -287,7 +289,8 @@ export async function serveSignIn<Server extends SignedInServer>(
         if (body.get("grant_type") === "refresh_token") {
           const refresh = body.get("refresh_token") ?? "";
           renewalsAsked.push(refresh);
-          if (!lasting.has(refresh) || body.get("resource") !== `${notesOrigin}/mcp`) {
+          const expectedResource = options.noResource ? null : `${notesOrigin}/mcp`;
+          if (!lasting.has(refresh) || body.get("resource") !== expectedResource) {
             json(reply, 400, { error: "invalid_grant" });
             return;
           }

@@ -22,7 +22,8 @@ import {
   McpAddressError,
   type McpResolver,
 } from "./guardedFetch";
-import { oneHost } from "./ownApp";
+import { GOOGLE_DEFAULT_METADATA } from "./googleAuth";
+import { isGoogleOAuthPair, oneHost } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -114,6 +115,17 @@ export async function signInToServer(options: {
    * server's list grows without the app.
    */
   declared?: readonly string[];
+  /**
+   * Google OAuth configuration for proactive sign-in or Google-hosted MCP
+   * servers: enables fallback to Google's standard OAuth endpoints when the
+   * server publishes no RFC 9728 metadata, requests offline access with
+   * consent, omits RFC 8707 `resource`, and applies explicit scopes if given.
+   */
+  googleOAuth?: {
+    scopes?: readonly string[];
+    /** Test-only override for the fallback metadata when discovery is absent. */
+    metadata?: AuthorizationServerMetadata;
+  };
 }): Promise<McpIssued> {
   const { name, server, network, signal, app } = options;
   const restrict = options.restrictLoopback === true;
@@ -129,7 +141,7 @@ export async function signInToServer(options: {
         ...(init.signal ? [init.signal] : []),
       ]),
     });
-  let info: Awaited<ReturnType<typeof discoverOAuthServerInfo>>;
+  let info: Awaited<ReturnType<typeof discoverOAuthServerInfo>> | undefined;
   try {
     info = await discoverOAuthServerInfo(server, {
       fetchFn,
@@ -139,16 +151,28 @@ export async function signInToServer(options: {
     });
   } catch (error) {
     if (signal.aborted) throw new McpSignInError("The sign-in was cancelled.");
-    throw signInError(error, name);
+    if (!options.googleOAuth) throw signInError(error, name);
   }
-  const metadata = info.authorizationServerMetadata;
+  const fallbackMetadata = options.googleOAuth
+    ? (options.googleOAuth.metadata ?? GOOGLE_DEFAULT_METADATA)
+    : undefined;
+  const metadata = info?.authorizationServerMetadata ?? fallbackMetadata;
   if (!metadata)
     throw new McpSignInError(
       `${name} asks for a sign-in, but its documents do not say where to sign in.`,
     );
+  const authorizationServerUrl = info?.authorizationServerMetadata
+    ? info.authorizationServerUrl
+    : new URL(metadata.issuer);
   if (!app && !metadata.registration_endpoint)
     throw new McpSignInError(m.integrationsMcpNoRegistration({ name }));
-  const resource = resourceOf(server, info.resourceMetadata?.resource, name);
+  const isGoogleOAuth =
+    options.googleOAuth !== undefined ||
+    isGoogleOAuthPair(metadata.authorization_endpoint, metadata.token_endpoint);
+  // Google's OAuth 2.0 endpoints reject or mishandle RFC 8707 `resource`.
+  const resource = isGoogleOAuth
+    ? undefined
+    : resourceOf(server, info?.resourceMetadata?.resource, name);
   await checkEndpoints(metadata, network, options.resolve, restrict);
   // The person approves their own app on the sign-in page's site, so its
   // code and secret go to no other: a server could otherwise have a real
@@ -161,8 +185,12 @@ export async function signInToServer(options: {
         token: new URL(metadata.token_endpoint).host,
       }),
     );
+  const explicitScopes = options.googleOAuth?.scopes?.join(" ");
   const named =
-    options.challenge.scope ?? info.resourceMetadata?.scopes_supported?.join(" ") ?? undefined;
+    explicitScopes ??
+    options.challenge.scope ??
+    info?.resourceMetadata?.scopes_supported?.join(" ") ??
+    undefined;
   const declared = options.declared;
   const scope =
     declared && named !== undefined
@@ -189,7 +217,7 @@ export async function signInToServer(options: {
     if (app) client = ownClient(app, redirectUri, metadata);
     else
       try {
-        client = await registerClient(info.authorizationServerUrl, {
+        client = await registerClient(authorizationServerUrl, {
           metadata,
           clientMetadata: {
             client_name: "Infinitary",
@@ -211,21 +239,22 @@ export async function signInToServer(options: {
     const clientAuth = app
       ? (client.token_endpoint_auth_method as McpSavedSignIn["clientAuth"])
       : clientAuthOf(client, metadata);
-    const { authorizationUrl, codeVerifier } = await startAuthorization(
-      info.authorizationServerUrl,
-      {
-        metadata,
-        clientInformation: client,
-        redirectUrl: redirectUri,
-        state,
-        ...(scope ? { scope } : {}),
-        ...(resource ? { resource } : {}),
-      },
-    );
+    const { authorizationUrl, codeVerifier } = await startAuthorization(authorizationServerUrl, {
+      metadata,
+      clientInformation: client,
+      redirectUrl: redirectUri,
+      state,
+      ...(scope ? { scope } : {}),
+      ...(resource ? { resource } : {}),
+    });
+    if (isGoogleOAuth) {
+      authorizationUrl.searchParams.set("access_type", "offline");
+      authorizationUrl.searchParams.set("prompt", "consent");
+    }
     await options.open(authorizationUrl.href, { port: loopback.port, ended: ended.signal });
     const answer = await loopback.answered;
     const kept = app?.kept;
-    const tokens = await exchangeAuthorization(info.authorizationServerUrl, {
+    const tokens = await exchangeAuthorization(authorizationServerUrl, {
       metadata,
       clientInformation: client,
       authorizationCode: answer.code,

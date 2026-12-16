@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node
 import { join } from "node:path";
 import { forgeSignInStateSchema } from "@shared/forges";
 import { z } from "zod";
+import { gcpQuotaProjectSchema } from "./googleAuth";
 
 /**
  * The MCP servers the person added (docs/integrations.md, "Where it
@@ -316,6 +317,102 @@ export class McpSignInStore {
     const file = join(this.root, name);
     const temp = `${file}.${process.pid}.tmp`;
     writeFileSync(temp, `${JSON.stringify(value)}\n`, { mode: 0o600 });
+    renameSync(temp, file);
+  }
+}
+
+/**
+ * Per-server Google auth settings (`google-oauth` or `gcloud-id-token`), kept
+ * in a sidecar file (`mcp-google-auth.json`, 0600) beside `mcp.json` so older
+ * builds still read `mcp.json` untouched. Holds no secrets: OAuth refresh
+ * tokens and client secrets live in Secrets, and OIDC ID tokens live only in
+ * memory.
+ */
+const GOOGLE_AUTH_FILE = "mcp-google-auth.json";
+
+const googleAuthSchema = z.discriminatedUnion("mode", [
+  z
+    .object({
+      id: z.string().min(1).max(48),
+      mode: z.literal("google-oauth"),
+      scopes: z.array(z.string().trim().min(1).max(512)).min(1).max(64).optional(),
+      quotaProject: gcpQuotaProjectSchema.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      id: z.string().min(1).max(48),
+      mode: z.literal("gcloud-id-token"),
+      audience: z.string().url().max(2048).optional(),
+      quotaProject: gcpQuotaProjectSchema.optional(),
+    })
+    .strict(),
+]);
+export type McpSavedGoogleAuth = z.infer<typeof googleAuthSchema>;
+
+const UNREADABLE_GOOGLE_AUTH =
+  "[integrations] the MCP Google auth file could not be read; using none";
+
+export class McpGoogleAuthStore {
+  private unread: unknown[] = [];
+
+  constructor(readonly root: string) {}
+
+  read(): McpSavedGoogleAuth[] | undefined {
+    this.unread = [];
+    let raw: string;
+    try {
+      raw = readFileSync(join(this.root, GOOGLE_AUTH_FILE), "utf8");
+    } catch (error) {
+      return (error as NodeJS.ErrnoException).code === "ENOENT" ? [] : undefined;
+    }
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    const file = parsed as Record<string, unknown>;
+    if (Object.keys(file).some((key) => key !== "servers") || !Array.isArray(file.servers)) {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    const kept: McpSavedGoogleAuth[] = [];
+    for (const item of file.servers) {
+      const result = googleAuthSchema.safeParse(item);
+      if (result.success) {
+        kept.push(result.data);
+        continue;
+      }
+      if (result.error.issues.some((issue) => issue.code === "unrecognized_keys"))
+        this.unread.push(item);
+      else
+        console.warn(
+          `[integrations] one MCP Google auth entry${skippedId(item)} could not be read; ignoring it`,
+        );
+    }
+    if (kept.length === 0 && this.unread.length > 0) {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    return kept;
+  }
+
+  write(entries: readonly McpSavedGoogleAuth[]): void {
+    mkdirSync(this.root, { recursive: true, mode: 0o700 });
+    const all = [...entries, ...this.unread];
+    if (all.length === 0) {
+      rmSync(join(this.root, GOOGLE_AUTH_FILE), { force: true });
+      return;
+    }
+    const file = join(this.root, GOOGLE_AUTH_FILE);
+    const temp = `${file}.${process.pid}.tmp`;
+    writeFileSync(temp, `${JSON.stringify({ servers: all })}\n`, { mode: 0o600 });
     renameSync(temp, file);
   }
 }
