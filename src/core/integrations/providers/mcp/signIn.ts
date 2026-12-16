@@ -166,13 +166,19 @@ export async function signInToServer(options: {
     : new URL(metadata.issuer);
   if (!app && !metadata.registration_endpoint)
     throw new McpSignInError(m.integrationsMcpNoRegistration({ name }));
-  const isGoogleOAuth =
-    options.googleOAuth !== undefined ||
-    isGoogleOAuthPair(metadata.authorization_endpoint, metadata.token_endpoint);
-  // Google's OAuth 2.0 endpoints reject or mishandle RFC 8707 `resource`.
-  const resource = isGoogleOAuth
-    ? undefined
-    : resourceOf(server, info?.resourceMetadata?.resource, name);
+  const isGooglePair = isGoogleOAuthPair(metadata.authorization_endpoint, metadata.token_endpoint);
+  // Outside test metadata overrides, a google-oauth sign-in must only send
+  // Google credentials to Google's verified OAuth host pair.
+  if (options.googleOAuth && !options.googleOAuth.metadata && !isGooglePair)
+    throw new McpSignInError(
+      `${name}'s documents point to a non-Google sign-in, so Infinitary does not send Google OAuth credentials there.`,
+    );
+  const isGoogleOAuth = options.googleOAuth !== undefined || isGooglePair;
+  // Validate RFC 9728 resource binding whenever advertised, then omit RFC 8707
+  // `resource` from Google OAuth requests and saved facts because Google's
+  // OAuth 2.0 endpoints reject or mishandle it.
+  const validatedResource = resourceOf(server, info?.resourceMetadata?.resource, name);
+  const resource = isGoogleOAuth ? undefined : validatedResource;
   await checkEndpoints(metadata, network, options.resolve, restrict);
   // The person approves their own app on the sign-in page's site, so its
   // code and secret go to no other: a server could otherwise have a real

@@ -472,7 +472,11 @@ export function mcpIntegration(
       } else await link.client.connect(made);
     } catch (error) {
       await link.client.close().catch(() => undefined);
-      throw (id ? signedOutBy(id, error) : undefined) ?? new McpConnectError(wordsOf(error, link));
+      throw (
+        (id
+          ? (signedOutBy(id, error) ?? googleAuth.refusedError(id, nameOf(id), error))
+          : undefined) ?? new McpConnectError(wordsOf(error, link))
+      );
     }
     return link;
   };
@@ -741,7 +745,10 @@ export function mcpIntegration(
     name = nameOf(signIn.id),
   ) => {
     const keys = options.keys;
-    if (signIn.revoke) {
+    if (
+      signIn.revoke &&
+      !googleAuth.sharesGoogleGrant(signIn, [...signIns, ...pendingSignIns.values()])
+    ) {
       if (token && signIn.clientAuth === "none")
         await guardedSignInFetch(
           network,
@@ -1109,7 +1116,9 @@ export function mcpIntegration(
   const refresh = async (id: string, link: Link) => {
     const active = links.get(id);
     if ((await active) !== link || links.get(id) !== active) return;
-    const lists = await listed(link.client);
+    const lists = await listed(link.client).catch((error) => {
+      throw signedOutBy(id, error) ?? googleAuth.refusedError(id, nameOf(id), error) ?? error;
+    });
     if (links.get(id) === active) update(id, { ...savedLists(lists, serverOf(id)), health: "ok" });
   };
 
@@ -1345,14 +1354,6 @@ export function mcpIntegration(
                   }
                 : undefined,
             );
-            // If the person supplied an app of their own and unauthenticated
-            // initialize still returned HTTP 200 (as 3LO Cloud Run servers do),
-            // sign in proactively instead of staying unauthenticated.
-            if (address && signIn?.app) {
-              await link.client.close().catch(() => undefined);
-              mine = await signInFor(id, name, address, network ?? "public", {}, signIn);
-              link = await connectSignedIn({ id, name, runs, network });
-            }
           } catch (error) {
             // A server that asks for a sign-in: the person signs in in their browser.
             if (!challenge || !address) throw error;
@@ -1361,6 +1362,14 @@ export function mcpIntegration(
                 `${name} asks for a sign-in, which you make in your browser from Settings → Integrations → ${INTEGRATION_KIND_NAMES.mcp}.`,
               );
             mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
+            link = await connectSignedIn({ id, name, runs, network });
+          }
+          // If the person supplied an app of their own and unauthenticated
+          // initialize still returned HTTP 200 (as 3LO Cloud Run servers do),
+          // sign in proactively instead of staying unauthenticated.
+          if (address && signIn?.app && !mine) {
+            await link.client.close().catch(() => undefined);
+            mine = await signInFor(id, name, address, network ?? "public", challenge ?? {}, signIn);
             link = await connectSignedIn({ id, name, runs, network });
           }
         }
@@ -1531,8 +1540,8 @@ export function mcpIntegration(
       const removed = servers.find((entry) => entry.id === id);
       void stop(id);
       save(servers.filter((entry) => entry.id !== id));
-      googleAuth.remove(id);
       // Its sign-in goes with it: the server forgets it where it offers that, and Secrets either way.
+      // Check shared Google grant before removing this server's googleAuth record.
       const signIn = signIns.find((entry) => entry.id === id);
       if (signIn) {
         saveSignIns(signIns.filter((entry) => entry.id !== id));
@@ -1540,6 +1549,7 @@ export function mcpIntegration(
         access.delete(id);
         await forgetSignIn(signIn, removed?.network ?? "public", token, removed?.name);
       }
+      googleAuth.remove(id);
       // Its keys go with it, unless another line names them.
       const keys = options.keys;
       if (!removed || !keys) return;
@@ -1590,7 +1600,7 @@ export function mcpIntegration(
         })) as CallToolResult;
       } catch (error) {
         // A key the server refused, or one that could not be renewed, never reached the tool.
-        const out = signedOutBy(id, error);
+        const out = signedOutBy(id, error) ?? googleAuth.refusedError(id, server.name, error);
         if (out) throw out;
         if (error instanceof McpConnectError) throw error;
         // Slack refused the call for its rate: the tool did not run, and waits out its Retry-After.

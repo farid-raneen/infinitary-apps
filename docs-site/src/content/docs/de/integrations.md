@@ -261,7 +261,7 @@ Registriere für sie auf der Entwicklerseite des Dienstes eine eigene App und ve
 Infinitary bewahrt das Geheimnis der App in [Geheimnisse](/de/secrets/) auf, und **Erneut anmelden** verwendet dieselbe App.
 Wenn du den Server entfernst, vergisst Infinitary auch das Geheimnis.
 Wenn ein anderes Programm auf diesem Computer Port 47613 belegt, sagt das Formular das; schließ es und verbinde dich erneut.
-Infinitary verwendet eine eigene App nur, wenn die Anmeldeseite des Dienstes und die Adresse, die Code und Geheimnis der App empfängt, auf derselben Website liegen; sonst nennt das Formular beide und verbindet nicht.
+Infinitary verwendet eine eigene App nur, wenn die Anmeldeseite des Dienstes und die Adresse, die Code und Geheimnis der App empfängt, auf derselben Website liegen oder Googles Anmeldepaar (`accounts.google.com` und `oauth2.googleapis.com`) verwenden; sonst nennt das Formular beide und verbindet nicht.
 
 Dein erster Offizier kann deinen Browser nicht öffnen.
 Für einen Server, der eine Anmeldung verlangt, bringt er dir eine Karte mit **Integrationen öffnen**; damit öffnet sich das Formular schon ausgefüllt.

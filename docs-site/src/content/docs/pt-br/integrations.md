@@ -261,7 +261,7 @@ Para esses, registre um app seu no site para desenvolvedores do serviço e depoi
 O Infinitary guarda o segredo do app em [Segredos](/pt-br/secrets/), e **Fazer login de novo** usa o mesmo app.
 Remover o servidor também esquece o segredo.
 Se outro programa usar a porta 47613 neste computador, o formulário avisa isso; feche esse programa e conecte de novo.
-O Infinitary só usa um app seu quando a página de entrada do serviço e o endereço que recebe o código e o segredo do app estão no mesmo site; senão, o formulário mostra os dois e não conecta.
+O Infinitary só usa um app seu quando a página de entrada do serviço e o endereço que recebe o código e o segredo do app estão no mesmo site, ou usam o par de entrada do Google (`accounts.google.com` e `oauth2.googleapis.com`); senão, o formulário mostra os dois e não conecta.
 
 Seu imediato não pode abrir seu navegador.
 Para um servidor que pede login, ele traz um cartão com **Abrir Integrações**, que abre o formulário já preenchido.

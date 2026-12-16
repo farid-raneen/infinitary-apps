@@ -261,7 +261,7 @@ Với những dịch vụ này, hãy đăng ký một ứng dụng của riêng 
 Infinitary giữ mã bí mật của ứng dụng trong [Bí mật](/vi/secrets/), và **Đăng nhập lại** dùng cùng ứng dụng đó.
 Gỡ bỏ máy chủ cũng sẽ quên mã bí mật.
 Nếu một chương trình khác đang dùng cổng 47613 trên máy tính này, biểu mẫu sẽ cho biết; hãy đóng chương trình đó rồi kết nối lại.
-Infinitary chỉ dùng ứng dụng của riêng bạn khi trang đăng nhập của dịch vụ và địa chỉ nhận mã cùng bí mật của ứng dụng nằm trên cùng một trang; nếu không, biểu mẫu sẽ nêu cả hai và không kết nối.
+Infinitary chỉ dùng ứng dụng của riêng bạn khi trang đăng nhập của dịch vụ và địa chỉ nhận mã cùng bí mật của ứng dụng nằm trên cùng một trang, hoặc dùng cặp đăng nhập của Google (`accounts.google.com` và `oauth2.googleapis.com`); nếu không, biểu mẫu sẽ nêu cả hai và không kết nối.
 
 Thuyền phó không thể mở trình duyệt của bạn.
 Với máy chủ yêu cầu đăng nhập, thuyền phó mang đến cho bạn một thẻ có **Mở Tích hợp**, nút này mở biểu mẫu đã điền sẵn.

@@ -230,7 +230,7 @@ For these, register an app of your own on the service's developer site, then con
 Infinitary keeps the app's secret in [Secrets](/secrets/), and **Sign in again** uses the same app.
 Removing the server forgets the secret too.
 If another program uses port 47613 on this computer, the form says so; close it and connect again.
-Infinitary uses an app of your own only where the service's sign-in page and the address that receives the app's code and secret are on the same site; otherwise the form names both and does not connect.
+Infinitary uses an app of your own only where the service's sign-in page and the address that receives the app's code and secret are on the same site, or use Google's sign-in pair (`accounts.google.com` and `oauth2.googleapis.com`); otherwise the form names both and does not connect.
 
 Your first mate cannot open your browser.
 For a server that asks for a sign-in, it brings you a card with **Open Integrations**, which opens the form already filled in.

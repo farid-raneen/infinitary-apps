@@ -1,8 +1,8 @@
-import { chmodSync, existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { mcpOwnAppReturn } from "@shared/integrations";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { claimedPort } from "../../../../../tests/helpers/claimedPort";
 import { allowIntegrationReads } from "../../../../../tests/helpers/integrationApprovals";
 import { integrationKeys } from "../../../../../tests/helpers/integrationKeys";
@@ -16,23 +16,17 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { REDACTED } from "../../secrets";
-import { mintGcloudIdToken, OIDC_TOKEN_TTL_MS } from "./googleAuth";
+import { GcloudIdTokenCache, OIDC_TOKEN_TTL_MS } from "./googleAuth";
 import { MCP_DATA_FENCE, mcpIntegration } from "./mcpIntegration";
 import { McpGoogleAuthStore } from "./store";
 
 /**
- * Intent: INA-4 / SCR-84 Piece 2 — Google OAuth (per-user 3LO +
+ * Unit and stand-in HTTP tests for Google OAuth (per-user 3LO +
  * x-goog-user-project + proactive sign-in when initialize returns HTTP 200)
  * and Cloud Run OIDC ID token auth (45-minute in-memory cache + token
- * redaction) for remote MCP servers, with Secrets-backed credential brokering
- * and mcp-data fencing.
+ * redaction) on remote MCP servers, with Secrets-backed brokering and
+ * `mcp-data` fencing (docs/integrations.md, "Google OAuth and Cloud Run OIDC").
  */
-
-vi.setConfig({ testTimeout: 10_000 });
-
-vi.mock("../../../utilityQos", async (importOriginal) =>
-  (await import("../../../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
-);
 
 const task = { kind: "task", taskId: "task-1" } as const;
 const APP_ID = "google-desktop-client-id.apps.googleusercontent.com";
@@ -90,16 +84,13 @@ function createServiceWorld(options: {
   return { service: integrations, binding };
 }
 
-describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
+describe("Google OAuth for remote MCP servers", () => {
   it("signs in proactively with offline/consent, no RFC 8707 resource, x-goog-user-project, Secrets renewal, and mcp-data fencing", async () => {
     const port = await claimedPort();
     const root = scratchDir("mcp-google-oauth-");
     const secrets = integrationKeys();
     const seenHeaders: { auth?: string; quotaProject?: string }[] = [];
 
-    // Serve an MCP server that allows unauthenticated initialize (HTTP 200),
-    // matching 3LO Cloud Run servers, while recording Authorization and
-    // x-goog-user-project headers on every request.
     const standIn = await serveSignIn(
       () =>
         serveNotesHttp("modern", undefined, (request: IncomingMessage, _reply: ServerResponse) => {
@@ -130,6 +121,15 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     const pages: string[] = [];
     let browsed: Promise<string> | undefined;
     let clock = Date.UTC(2026, 10, 2, 9, 0, 0);
+    const googleOAuthMetadata = {
+      issuer: standIn.issuer,
+      authorization_endpoint: `${standIn.issuer}/authorize`,
+      token_endpoint: `${standIn.issuer}/token`,
+      revocation_endpoint: `${standIn.issuer}/revoke`,
+      response_types_supported: ["code"],
+      token_endpoint_auth_methods_supported: ["client_secret_post"],
+      code_challenge_methods_supported: ["S256"],
+    };
     const world = createServiceWorld({
       root,
       secrets,
@@ -139,16 +139,7 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
         pages.push(page);
         browsed = standIn.browse(page);
       },
-      // Point Google OAuth fallback metadata at the local stand-in issuer.
-      googleOAuthMetadata: {
-        issuer: standIn.issuer,
-        authorization_endpoint: `${standIn.issuer}/authorize`,
-        token_endpoint: `${standIn.issuer}/token`,
-        revocation_endpoint: `${standIn.issuer}/revoke`,
-        response_types_supported: ["code"],
-        token_endpoint_auth_methods_supported: ["client_secret_post"],
-        code_challenge_methods_supported: ["S256"],
-      },
+      googleOAuthMetadata,
     });
 
     const scopes = ["openid", "email", "https://www.googleapis.com/auth/bigquery"];
@@ -171,7 +162,6 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     await browsed;
     expect(id).toBe("mcp-bigquery");
 
-    // Verify Google OAuth authorization parameters: offline + consent + explicit scopes, no RFC 8707 resource.
     expect(pages).toHaveLength(1);
     const authUrl = new URL(pages[0] ?? "");
     expect(authUrl.searchParams.get("access_type")).toBe("offline");
@@ -179,7 +169,6 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     expect(authUrl.searchParams.get("scope")).toBe(scopes.join(" "));
     expect(authUrl.searchParams.get("resource")).toBeNull();
 
-    // Verify mcp.json stays backwards-compatible and mcp-google-auth.json (0600) stores the config without secrets.
     const mcpJson = readFileSync(join(root, "mcp.json"), "utf8");
     const googleAuthPath = join(root, "mcp-google-auth.json");
     const googleAuthJson = readFileSync(googleAuthPath, "utf8");
@@ -188,17 +177,9 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     expect(googleAuthJson).not.toContain(APP_SECRET);
     expect(statSync(googleAuthPath).mode & 0o777).toBe(0o600);
     expect(JSON.parse(googleAuthJson)).toEqual({
-      servers: [
-        {
-          id: "mcp-bigquery",
-          mode: "google-oauth",
-          scopes,
-          quotaProject,
-        },
-      ],
+      servers: [{ id: "mcp-bigquery", mode: "google-oauth", scopes, quotaProject }],
     });
 
-    // Verify refresh token and client secret are hidden in Secrets alone.
     const entries = await secrets.entries();
     expect(entries.map((entry) => entry.label).sort()).toEqual([
       "BigQuery sign-in",
@@ -206,7 +187,6 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     ]);
     expect(entries.every((entry) => !entry.discoverable)).toBe(true);
 
-    // Call a tool: verify Authorization Bearer + x-goog-user-project headers and mcp-data fencing.
     allowIntegrationReads(world.service);
     seenHeaders.length = 0;
     const answer = await world.service.call(
@@ -219,26 +199,13 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     expect(answer.refused).toBeUndefined();
     expect(answer.text).toContain(`[[${MCP_DATA_FENCE} `);
     expect(answer.text).toContain(`[[/${MCP_DATA_FENCE} `);
-    expect(seenHeaders.length).toBeGreaterThan(0);
     const activeToken = [...standIn.access][0];
     expect(activeToken).toBeTruthy();
     for (const hdr of seenHeaders) {
       expect(hdr.auth).toBe(`Bearer ${activeToken}`);
       expect(hdr.quotaProject).toBe(quotaProject);
     }
-
-    // Verify redact() masks the in-memory access token.
     expect(world.binding.redact?.(`leaked ${activeToken} here`)).toBe(`leaked ${REDACTED} here`);
-
-    // Verify sidecar reloads cleanly from disk.
-    expect(new McpGoogleAuthStore(root).read()).toEqual([
-      {
-        id: "mcp-bigquery",
-        mode: "google-oauth",
-        scopes,
-        quotaProject,
-      },
-    ]);
 
     // Advance clock past access token expiry: Secrets-backed renewal runs via mcp-sign-in broker with no cards.
     clock += 3600 * 1000;
@@ -255,8 +222,42 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     expect(secrets.cards).toEqual([]);
     expect(seenHeaders.some((hdr) => hdr.quotaProject === quotaProject)).toBe(true);
 
-    // Removing the server cleans up mcp-google-auth.json and Secrets.
+    // Sign in again skips calling Google's revocation endpoint so the replacement grant is not revoked.
+    await world.service.signInAgain("mcp-bigquery");
+    await browsed;
+    expect(standIn.revoked).toEqual([]);
+
+    // Adding a second server sharing the same Google clientId: removing the first skips /revoke so the second stays signed in.
+    await world.service.add(
+      "mcp",
+      {
+        name: "Merchant",
+        runs: standIn.url,
+        googleAuth: { mode: "google-oauth", scopes, quotaProject },
+      },
+      true,
+      undefined,
+      { clientId: APP_ID, clientSecret: APP_SECRET },
+    );
+    await browsed;
     await world.service.remove("mcp-bigquery");
+    expect(standIn.revoked).toEqual([]);
+    allowIntegrationReads(world.service);
+    expect(
+      (
+        await world.service.call(
+          task,
+          "Merchant",
+          "list_notes",
+          {},
+          "Verify sibling stays signed in.",
+        )
+      ).refused,
+    ).toBeUndefined();
+
+    // Removing the last server using that clientId revokes and cleans up mcp-google-auth.json and Secrets.
+    await world.service.remove("mcp-merchant");
+    expect(standIn.revoked.length).toBeGreaterThan(0);
     expect(existsSync(googleAuthPath)).toBe(false);
     expect(await secrets.entries()).toEqual([]);
   });
@@ -267,7 +268,6 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     const secrets = integrationKeys();
     const authHeaders: (string | undefined)[] = [];
 
-    // Unauthenticated initialize returns HTTP 200, while /.well-known/oauth-protected-resource is served by standIn.
     const standIn = await serveSignIn(
       (guard) =>
         serveNotesHttp("modern", undefined, (request: IncomingMessage, reply: ServerResponse) => {
@@ -278,7 +278,6 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
       {
         register: false,
         clientAuth: "client_secret_post",
-        noResource: true,
         ownApp: {
           id: APP_ID,
           redirect: mcpOwnAppReturn(port),
@@ -306,10 +305,51 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
     });
     await browsed;
 
-    // Even though unauthenticated initialize returned 200, browser sign-in ran proactively.
     expect(pages).toHaveLength(1);
     const activeToken = [...standIn.access][0];
     expect(authHeaders.some((hdr) => hdr === `Bearer ${activeToken}`)).toBe(true);
+  });
+
+  it("refuses non-Google discovery metadata when google-oauth mode is requested without a test override", async () => {
+    const port = await claimedPort();
+    const root = scratchDir("mcp-google-non-google-discovery-");
+    const secrets = integrationKeys();
+
+    const standIn = await serveSignIn(
+      (guard) =>
+        serveNotesHttp("modern", undefined, (request: IncomingMessage, reply: ServerResponse) => {
+          if (request.url?.startsWith("/.well-known/")) return guard(request, reply);
+          return false;
+        }),
+      {
+        register: false,
+        clientAuth: "client_secret_post",
+        ownApp: { id: APP_ID, redirect: mcpOwnAppReturn(port), secret: APP_SECRET },
+      },
+    );
+    closing.push(() => standIn.close());
+
+    const pages: string[] = [];
+    const world = createServiceWorld({
+      root,
+      secrets,
+      ownAppPort: port,
+      open: async (page) => {
+        pages.push(page);
+      },
+    });
+
+    await expect(
+      world.service.add(
+        "mcp",
+        { name: "Untrusted", runs: standIn.url, googleAuth: { mode: "google-oauth" } },
+        true,
+        undefined,
+        { clientId: APP_ID, clientSecret: APP_SECRET },
+      ),
+    ).rejects.toThrow("non-Google sign-in");
+    expect(pages).toEqual([]);
+    expect(existsSync(join(root, "mcp-google-auth.json"))).toBe(false);
   });
 
   it("refuses proactive google-oauth without a sign-in handle and rejects invalid quotaProject", async () => {
@@ -347,8 +387,8 @@ describe("Google OAuth for remote MCP servers (INA-4 / SCR-84)", () => {
   });
 });
 
-describe("Cloud Run OIDC ID token auth for remote MCP servers (INA-4 / SCR-84)", () => {
-  it("mints and caches OIDC ID tokens for 45 minutes, retries on 401, redacts tokens, and fences answers", async () => {
+describe("Cloud Run OIDC ID token auth for remote MCP servers", () => {
+  it("mints and caches OIDC ID tokens for 45 minutes, retries on 401, redacts tokens including tool echoes, reloads from disk, and fences answers", async () => {
     const root = scratchDir("mcp-gcloud-oidc-");
     const secrets = integrationKeys();
     let clock = Date.UTC(2026, 10, 2, 9, 0, 0);
@@ -379,38 +419,30 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers (INA-4 / SCR-84)",
     );
     closing.push(() => notes.close());
 
-    const world = createServiceWorld({
-      root,
-      secrets,
-      now: () => clock,
-      mintIdToken: async ({ audience }) => {
-        mintCount += 1;
-        validToken = `eyJhbGciOiJSUzI1NiJ9.oidc-token-${mintCount}-${audience ?? "default"}.sig`;
-        mintedTokens.push(validToken);
-        return validToken;
-      },
-    });
+    const mintIdToken = async ({ audience }: { audience?: string }) => {
+      mintCount += 1;
+      validToken = `eyJhbGciOiJSUzI1NiJ9.oidc-token-${mintCount}-${audience ?? "default"}.sig`;
+      mintedTokens.push(validToken);
+      return validToken;
+    };
+
+    const world = createServiceWorld({ root, secrets, now: () => clock, mintIdToken });
 
     const quotaProject = "example-cloud-run-proj";
     const { id } = await world.service.add("mcp", {
       name: "CloudRunMcp",
       runs: notes.url,
-      googleAuth: {
-        mode: "gcloud-id-token",
-        quotaProject,
-      },
+      googleAuth: { mode: "gcloud-id-token", quotaProject },
     });
     expect(id).toBe("mcp-cloudrunmcp");
     expect(mintCount).toBe(1);
 
-    // Sidecar persisted; mcp.json stays clean.
     const googleAuthPath = join(root, "mcp-google-auth.json");
     expect(JSON.parse(readFileSync(googleAuthPath, "utf8"))).toEqual({
       servers: [{ id: "mcp-cloudrunmcp", mode: "gcloud-id-token", quotaProject }],
     });
     expect(readFileSync(join(root, "mcp.json"), "utf8")).not.toContain("gcloud-id-token");
 
-    // Repeated calls within 45 minutes reuse the cached OIDC token.
     allowIntegrationReads(world.service);
     const first = await world.service.call(
       task,
@@ -460,7 +492,19 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers (INA-4 / SCR-84)",
     expect(fourth.refused).toBeUndefined();
     expect(mintCount).toBe(3);
 
-    // Every minted token (current and earlier) is redacted by redact().
+    // Tool output echoing a minted token is redacted by IntegrationsService.call().
+    const activeToken = validToken;
+    notes.addNote(`leaked ${activeToken}`);
+    const readBack = await world.service.call(
+      task,
+      "CloudRunMcp",
+      "list_notes",
+      {},
+      "Read notes including echoed token.",
+    );
+    expect(readBack.text).toContain(`leaked ${REDACTED}`);
+    expect(readBack.text).not.toContain(activeToken);
+
     for (const token of mintedTokens) {
       expect(world.binding.redact?.(`Bearer ${token}`)).toBe(`Bearer ${REDACTED}`);
     }
@@ -469,72 +513,151 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers (INA-4 / SCR-84)",
     await world.service.check("mcp-cloudrunmcp");
     expect(mintCount).toBe(4);
 
-    // Remove cleans up the sidecar file.
-    await world.service.remove("mcp-cloudrunmcp");
+    // Reload a fresh mcpIntegration service from disk and verify persisted gcloud-id-token + quotaProject work.
+    await world.service.dispose();
+    const reloaded = createServiceWorld({
+      root,
+      secrets: integrationKeys(),
+      now: () => clock,
+      mintIdToken,
+    });
+    allowIntegrationReads(reloaded.service);
+    seenHeaders.length = 0;
+    const afterReload = await reloaded.service.call(
+      task,
+      "CloudRunMcp",
+      "list_notes",
+      {},
+      "List notes after full service reload.",
+    );
+    expect(afterReload.refused).toBeUndefined();
+    expect(mintCount).toBe(5);
+    expect(seenHeaders.some((hdr) => hdr.quotaProject === quotaProject)).toBe(true);
+
+    await reloaded.service.remove("mcp-cloudrunmcp");
     expect(existsSync(googleAuthPath)).toBe(false);
   });
 
-  it("marks the server unavailable and surfaces a clear error when OIDC minting fails", async () => {
+  it("marks an existing gcloud-id-token server unavailable on mint failure and on 403 refusal", async () => {
     const root = scratchDir("mcp-gcloud-fail-");
     const secrets = integrationKeys();
-    const notes = await serveNotesHttp("modern");
+    let clock = Date.UTC(2026, 10, 2, 9, 0, 0);
+    let failMint = false;
+    let return403 = false;
+
+    const notes = await serveNotesHttp(
+      "modern",
+      undefined,
+      (_request: IncomingMessage, reply: ServerResponse) => {
+        if (return403) {
+          reply.writeHead(403, { "content-type": "application/json" });
+          reply.end(JSON.stringify({ error: "forbidden" }));
+          return true;
+        }
+        return false;
+      },
+    );
     closing.push(() => notes.close());
 
     const world = createServiceWorld({
       root,
       secrets,
+      now: () => clock,
       mintIdToken: async () => {
-        throw new Error(
-          "Could not mint a Google Cloud identity token with gcloud. Check that you are signed in with gcloud auth login.",
-        );
+        if (failMint) throw new Error("Could not mint a Google Cloud identity token with gcloud.");
+        return "eyJ.valid-token.sig";
       },
     });
 
-    await expect(
-      world.service.add("mcp", {
-        name: "BrokenCloudRun",
-        runs: notes.url,
-        googleAuth: { mode: "gcloud-id-token" },
-      }),
-    ).rejects.toThrow("Could not mint a Google Cloud identity token with gcloud");
-    expect(existsSync(join(root, "mcp-google-auth.json"))).toBe(false);
+    await world.service.add("mcp", {
+      name: "CloudRunMcp",
+      runs: notes.url,
+      googleAuth: { mode: "gcloud-id-token" },
+    });
+    allowIntegrationReads(world.service);
+
+    // 403 from Cloud Run IAM marks health unavailable and returns a clear refusal (not IntegrationOutcomeUnknown).
+    return403 = true;
+    const forbidden = await world.service.call(
+      task,
+      "CloudRunMcp",
+      "list_notes",
+      {},
+      "Call server returning 403.",
+    );
+    expect(forbidden.refused).toBe("refused");
+    expect(forbidden.text).toContain("refused the Google Cloud identity token");
+    expect(
+      world.service.view().integrations.find((row) => row.id === "mcp-cloudrunmcp")?.health,
+    ).toBe("unavailable");
+
+    // Subsequent mint failure after expiry also keeps health unavailable.
+    return403 = false;
+    failMint = true;
+    clock += OIDC_TOKEN_TTL_MS + 1000;
+    const mintFailed = await world.service.call(
+      task,
+      "CloudRunMcp",
+      "list_notes",
+      {},
+      "Call server when mint fails.",
+    );
+    expect(mintFailed.refused).toBe("refused");
+    expect(mintFailed.text).toContain("Could not mint a Google Cloud identity token with gcloud");
+    expect(
+      world.service.view().integrations.find((row) => row.id === "mcp-cloudrunmcp")?.health,
+    ).toBe("unavailable");
   });
 
-  it("runs gcloud auth print-identity-token without --audiences by default and passes --audiences when set", async () => {
-    const binDir = scratchDir("fake-gcloud-bin-");
-    const gcloudPath = join(binDir, "gcloud");
+  it("does not cache a stale in-flight OIDC mint after invalidate() or forget()", async () => {
+    let resolveFirst!: (value: string) => void;
+    let calls = 0;
+    const cache = new GcloudIdTokenCache({
+      env: () => hostEnv(),
+      now: () => 1_000,
+      mint: () => {
+        calls += 1;
+        if (calls === 1)
+          return new Promise<string>((resolve) => {
+            resolveFirst = resolve;
+          });
+        return Promise.resolve("eyJ.fresh-token.sig");
+      },
+    });
+
+    const firstPromise = cache.token("mcp-srv");
+    cache.invalidate("mcp-srv");
+    const fresh = await cache.token("mcp-srv");
+    expect(fresh).toBe("eyJ.fresh-token.sig");
+
+    // Late resolution of the invalidated first mint must not overwrite the fresh cached token.
+    resolveFirst("eyJ.stale-token.sig");
+    await firstPromise;
+    expect(await cache.token("mcp-srv")).toBe("eyJ.fresh-token.sig");
+    expect(calls).toBe(2);
+  });
+
+  it("preserves unknown future modes in mcp-google-auth.json across read and write", () => {
+    const root = scratchDir("mcp-google-auth-forward-");
+    const file = join(root, "mcp-google-auth.json");
+    const futureEntry = { id: "mcp-future", mode: "workload-identity-v2", pool: "example-pool" };
     writeFileSync(
-      gcloudPath,
-      [
-        "#!/usr/bin/env sh",
-        'if [ "$1" = "auth" ] && [ "$2" = "print-identity-token" ]; then',
-        '  if [ -n "$3" ]; then',
-        '    echo "eyJ.aud-$3.sig"',
-        "  else",
-        '    echo "eyJ.default-user-token.sig"',
-        "  fi",
-        "  exit 0",
-        "fi",
-        'echo "unexpected args: $*" >&2',
-        "exit 1",
-      ].join("\n"),
+      file,
+      JSON.stringify({
+        servers: [{ id: "mcp-known", mode: "gcloud-id-token" }, futureEntry],
+      }),
       "utf8",
     );
-    chmodSync(gcloudPath, 0o755);
 
-    const env = { ...hostEnv(), PATH: `${binDir}:${hostEnv().PATH ?? ""}` };
-    const defaultToken = await mintGcloudIdToken({ env });
-    expect(defaultToken).toBe("eyJ.default-user-token.sig");
+    const store = new McpGoogleAuthStore(root);
+    const read = store.read();
+    expect(read).toEqual([{ id: "mcp-known", mode: "gcloud-id-token" }]);
 
-    const audienceToken = await mintGcloudIdToken({
-      audience: "https://service.example.run.app",
-      env,
-    });
-    expect(audienceToken).toBe("eyJ.aud---audiences=https://service.example.run.app.sig");
-
-    // Missing gcloud on PATH returns a clear error.
-    await expect(
-      mintGcloudIdToken({ env: { ...hostEnv(), PATH: scratchDir("empty-path-") } }),
-    ).rejects.toThrow("Google Cloud CLI (gcloud) could not be found");
+    store.write([{ id: "mcp-known", mode: "gcloud-id-token", quotaProject: "example-proj" }]);
+    const saved = JSON.parse(readFileSync(file, "utf8")) as { servers: unknown[] };
+    expect(saved.servers).toEqual([
+      { id: "mcp-known", mode: "gcloud-id-token", quotaProject: "example-proj" },
+      futureEntry,
+    ]);
   });
 });

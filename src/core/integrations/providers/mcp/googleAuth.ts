@@ -1,11 +1,24 @@
 import { execFile } from "node:child_process";
-import type { AuthorizationServerMetadata, AuthProvider } from "@modelcontextprotocol/client";
-import { z } from "zod";
+import {
+  type AuthorizationServerMetadata,
+  type AuthProvider,
+  SdkHttpError,
+  UnauthorizedError,
+} from "@modelcontextprotocol/client";
+import { hostPlatform } from "../../../platform";
 import { REDACTED } from "../../secrets";
 import type { McpFetch } from "./guardedFetch";
-import { gcpQuotaProjectSchema, McpGoogleAuthStore, type McpSavedGoogleAuth } from "./store";
+import { findProgram } from "./program";
+import {
+  gcpQuotaProjectSchema,
+  type McpGoogleAuthInput,
+  McpGoogleAuthStore,
+  type McpSavedGoogleAuth,
+  type McpSavedSignIn,
+  mcpGoogleAuthInputSchema,
+} from "./store";
 
-export { gcpQuotaProjectSchema };
+export { gcpQuotaProjectSchema, type McpGoogleAuthInput, mcpGoogleAuthInputSchema };
 
 /**
  * Google OAuth and Cloud Run OIDC ID token authentication for remote MCP
@@ -47,55 +60,42 @@ export const OIDC_TOKEN_TTL_MS = 45 * 60_000;
 /** How long one `gcloud auth print-identity-token` invocation may take. */
 const GCLOUD_TIMEOUT_MS = 15_000;
 
-export const mcpGoogleAuthInputSchema = z.discriminatedUnion("mode", [
-  z
-    .object({
-      mode: z.literal("google-oauth"),
-      /** OAuth scopes to request for this server; overrides discovered scopes when set. */
-      scopes: z.array(z.string().trim().min(1).max(512)).min(1).max(64).optional(),
-      /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
-      quotaProject: gcpQuotaProjectSchema.optional(),
-    })
-    .strict(),
-  z
-    .object({
-      mode: z.literal("gcloud-id-token"),
-      /**
-       * Optional target audience passed as `--audiences=<audience>` (for
-       * service accounts); omitted for user credentials, where `gcloud`
-       * rejects `--audiences`.
-       */
-      audience: z.string().url().max(2048).optional(),
-      /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
-      quotaProject: gcpQuotaProjectSchema.optional(),
-    })
-    .strict(),
-]);
-export type McpGoogleAuthInput = z.infer<typeof mcpGoogleAuthInputSchema>;
-
 /** Mints a Google Cloud OIDC ID token for a Cloud Run IAM-protected MCP server. */
 export type GcloudIdTokenMinter = (options: {
   audience?: string;
   env: NodeJS.ProcessEnv;
 }) => Promise<string>;
 
+const WINDOWS_BATCH = /\.(?:bat|cmd)$/i;
+
 /**
- * Mint an OIDC ID token via `gcloud auth print-identity-token` without a shell,
- * using the caller's `hostEnv()`. Throws plain words on failure without
- * exposing token material.
+ * Mint an OIDC ID token via `gcloud auth print-identity-token` using the
+ * caller's `hostEnv()`, resolving `gcloud` across platforms (including
+ * `gcloud.cmd` on Windows via `findProgram` and `cmd.exe`, without a shell on
+ * POSIX or `.exe`). Throws plain words on failure without exposing tokens.
  */
 export function mintGcloudIdToken(options: {
   audience?: string;
   env: NodeJS.ProcessEnv;
 }): Promise<string> {
-  const args = [
+  const found = findProgram("gcloud", { cwd: process.cwd(), env: options.env });
+  if (!("found" in found)) {
+    // i18n-exempt: provider error string matching mcpIntegration's own English error messages
+    return Promise.reject(
+      new Error("Google Cloud CLI (gcloud) could not be found on this computer."),
+    );
+  }
+  const gcloudArgs = [
     "auth",
     "print-identity-token",
     ...(options.audience ? [`--audiences=${options.audience}`] : []),
   ];
+  const isWindowsBatch = hostPlatform() === "win32" && WINDOWS_BATCH.test(found.found);
+  const file = isWindowsBatch ? (options.env.ComSpec ?? "cmd.exe") : found.found;
+  const args = isWindowsBatch ? ["/d", "/s", "/c", found.found, ...gcloudArgs] : gcloudArgs;
   return new Promise((resolve, reject) => {
     execFile(
-      "gcloud",
+      file,
       args,
       {
         env: options.env,
@@ -134,8 +134,8 @@ export function mintGcloudIdToken(options: {
 /**
  * In-memory cache of minted Cloud Run OIDC ID tokens, keyed by server id.
  * Deduplicates concurrent mints, expires tokens after `ttlMs` (default 45 min),
- * and remembers recently minted tokens so `redact()` strips them even after
- * invalidation or expiry.
+ * guards against invalidate/forget races, and remembers minted tokens so
+ * `redact()` strips them even after invalidation or expiry.
  */
 export class GcloudIdTokenCache {
   private readonly cached = new Map<string, { token: string; expiresAt: number }>();
@@ -165,13 +165,16 @@ export class GcloudIdTokenCache {
     if (running) return running;
     const made = (async () => {
       const minted = await this.mint({ ...(audience ? { audience } : {}), env: this.env() });
-      this.cached.set(id, { token: minted, expiresAt: this.now() + this.ttlMs });
       let history = this.seen.get(id);
       if (!history) {
         history = new Set<string>();
         this.seen.set(id, history);
       }
       history.add(minted);
+      // Only cache if this mint was not invalidated or forgotten while in flight.
+      if (this.pending.get(id) === made) {
+        this.cached.set(id, { token: minted, expiresAt: this.now() + this.ttlMs });
+      }
       return minted;
     })().finally(() => {
       if (this.pending.get(id) === made) this.pending.delete(id);
@@ -182,6 +185,7 @@ export class GcloudIdTokenCache {
 
   invalidate(id: string): void {
     this.cached.delete(id);
+    this.pending.delete(id);
   }
 
   forget(id: string): void {
@@ -293,6 +297,39 @@ export function createGoogleAuthManager(options: {
       };
     },
     authProvider,
+    /**
+     * Google revokes the entire (account, client) grant rather than one token,
+     * so skip calling Google's revocation endpoint while another kept or
+     * pending sign-in still shares the same clientId and issuer.
+     */
+    sharesGoogleGrant: (signIn: McpSavedSignIn, others: Iterable<McpSavedSignIn>): boolean => {
+      const isGoogle =
+        signIn.revoke === GOOGLE_OAUTH_REVOKE_ENDPOINT || of(signIn.id)?.mode === "google-oauth";
+      if (!isGoogle) return false;
+      for (const entry of others)
+        if (
+          entry !== signIn &&
+          entry.clientId === signIn.clientId &&
+          entry.issuer === signIn.issuer
+        )
+          return true;
+      return false;
+    },
+    /** A Cloud Run IAM server refused the minted OIDC ID token even after retry. */
+    refusedError: (id: string, name: string, error: unknown): Error | undefined => {
+      if (of(id)?.mode !== "gcloud-id-token") return undefined;
+      if (
+        error instanceof UnauthorizedError ||
+        (SdkHttpError.isInstance(error) && (error.status === 401 || error.status === 403))
+      ) {
+        options.onUnavailable(id);
+        // i18n-exempt: provider error string matching mcpIntegration's own English error messages
+        return options.wrapError(
+          `${name} refused the Google Cloud identity token. Check your gcloud login and IAM permissions.`,
+        );
+      }
+      return undefined;
+    },
     redact: (text: string): string => {
       let out = text;
       for (const token of idTokens.tokens()) if (token) out = out.split(token).join(REDACTED);

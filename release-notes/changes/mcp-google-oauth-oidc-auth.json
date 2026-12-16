@@ -4,10 +4,10 @@
       "id": "mcp-google-oauth-oidc-auth",
       "kind": "improvement",
       "area": "settings",
-      "title": "Remote MCP servers can sign in with Google OAuth or Cloud Run identity tokens",
-      "body": "Connecting a remote MCP server with an app of your own now supports Google OAuth across accounts.google.com and oauth2.googleapis.com, requests offline refresh tokens without RFC 8707 resource parameters, signs in proactively when unauthenticated discovery returns HTTP 200, supports x-goog-user-project headers, and supports cached Cloud Run OIDC identity tokens with Secrets-backed brokering and mcp-data fencing.",
-      "noPicture": "This adds backend authentication support for remote MCP servers without changing any screen layout.",
-      "noDocsSite": "No docs-site page covers Google OAuth or Cloud Run OIDC authentication for remote MCP servers yet.",
+      "title": "Connect Google-authenticated remote MCP servers with an app of your own",
+      "body": "When you add a remote MCP server under Use an app of your own, Infinitary now accepts Google's sign-in and token addresses together, requests lasting sign-ins automatically, and starts sign-in even when the server answers discovery before you sign in.",
+      "noPicture": "The MCP server form looks the same as before; only which sign-in addresses and flows it accepts changed.",
+      "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }
   ],

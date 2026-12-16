@@ -261,7 +261,7 @@ Pour ceux-là, enregistrez votre propre app sur le site pour développeurs du se
 Infinitary garde le secret de l’app dans [Secrets](/fr/secrets/), et **Se reconnecter** utilise la même app.
 Retirer le serveur oublie aussi le secret.
 Si un autre programme utilise le port 47613 sur cet ordinateur, le formulaire le dit ; fermez-le et connectez-vous à nouveau.
-Infinitary n’utilise votre propre app que si la page de connexion du service et l’adresse qui reçoit le code et le secret de l’app sont sur le même site ; sinon, le formulaire nomme les deux et ne se connecte pas.
+Infinitary n’utilise votre propre app que si la page de connexion du service et l’adresse qui reçoit le code et le secret de l’app sont sur le même site, ou utilisent la paire de connexion de Google (`accounts.google.com` et `oauth2.googleapis.com`) ; sinon, le formulaire nomme les deux et ne se connecte pas.
 
 Votre second ne peut pas ouvrir votre navigateur.
 Pour un serveur qui demande une connexion, il vous apporte une carte avec **Ouvrir Intégrations**, qui ouvre le formulaire déjà rempli.

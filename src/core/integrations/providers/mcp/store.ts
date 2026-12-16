@@ -340,28 +340,52 @@ export const gcpQuotaProjectSchema = z.string().regex(
   "a Google Cloud quota project uses lowercase letters, digits and dashes",
 );
 
+export const googleOAuthModeSchema = z
+  .object({
+    mode: z.literal("google-oauth"),
+    /** OAuth scopes to request for this server; overrides discovered scopes when set. */
+    scopes: z.array(z.string().trim().min(1).max(512)).min(1).max(64).optional(),
+    /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
+    quotaProject: gcpQuotaProjectSchema.optional(),
+  })
+  .strict();
+
+export const gcloudIdTokenModeSchema = z
+  .object({
+    mode: z.literal("gcloud-id-token"),
+    /**
+     * Optional target audience passed as `--audiences=<audience>` (for
+     * service accounts); omitted for user credentials, where `gcloud`
+     * rejects `--audiences`.
+     */
+    audience: z.string().url().max(2048).optional(),
+    /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
+    quotaProject: gcpQuotaProjectSchema.optional(),
+  })
+  .strict();
+
+export const mcpGoogleAuthInputSchema = z.discriminatedUnion("mode", [
+  googleOAuthModeSchema,
+  gcloudIdTokenModeSchema,
+]);
+export type McpGoogleAuthInput = z.infer<typeof mcpGoogleAuthInputSchema>;
+
+const KNOWN_GOOGLE_AUTH_MODES = new Set(["google-oauth", "gcloud-id-token"]);
+
 const googleAuthSchema = z.discriminatedUnion("mode", [
-  z
-    .object({
-      id: z.string().min(1).max(48),
-      mode: z.literal("google-oauth"),
-      scopes: z.array(z.string().trim().min(1).max(512)).min(1).max(64).optional(),
-      quotaProject: gcpQuotaProjectSchema.optional(),
-    })
-    .strict(),
-  z
-    .object({
-      id: z.string().min(1).max(48),
-      mode: z.literal("gcloud-id-token"),
-      audience: z.string().url().max(2048).optional(),
-      quotaProject: gcpQuotaProjectSchema.optional(),
-    })
-    .strict(),
+  googleOAuthModeSchema.extend({ id: z.string().min(1).max(48) }).strict(),
+  gcloudIdTokenModeSchema.extend({ id: z.string().min(1).max(48) }).strict(),
 ]);
 export type McpSavedGoogleAuth = z.infer<typeof googleAuthSchema>;
 
 const UNREADABLE_GOOGLE_AUTH =
   "[integrations] the MCP Google auth file could not be read; using none";
+
+function isUnknownFutureMode(item: unknown): boolean {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+  const mode = (item as { mode?: unknown }).mode;
+  return typeof mode === "string" && mode.length > 0 && !KNOWN_GOOGLE_AUTH_MODES.has(mode);
+}
 
 export class McpGoogleAuthStore {
   private unread: unknown[] = [];
@@ -399,7 +423,10 @@ export class McpGoogleAuthStore {
         kept.push(result.data);
         continue;
       }
-      if (result.error.issues.some((issue) => issue.code === "unrecognized_keys"))
+      if (
+        isUnknownFutureMode(item) ||
+        result.error.issues.some((issue) => issue.code === "unrecognized_keys")
+      )
         this.unread.push(item);
       else
         console.warn(

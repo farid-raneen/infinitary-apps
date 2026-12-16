@@ -328,8 +328,8 @@ describe("the trade a kept app secret is added to", () => {
 /**
  * The rule the sign-in keeps for an app of your own (docs/integrations.md,
  * "An app of the person's own"): its code and secret go only to the host of
- * the page the person approves it on, port included. Every ordered pair of
- * the address shapes below, each labelled with the host a browser reads in it.
+ * the page the person approves it on, port included, except for Google's
+ * verified OAuth host pair (`accounts.google.com` -> `oauth2.googleapis.com`).
  */
 describe("the hosts an app of your own may sign in across", () => {
   const shapes: [address: string, host: string][] = [
@@ -357,8 +357,8 @@ describe("the hosts an app of your own may sign in across", () => {
     expect(allowed).toBe(23);
   });
 
-  // INA-4 / SCR-84: Google's verified OAuth pair splits consent and token
-  // endpoints across accounts.google.com and oauth2.googleapis.com.
+  // Google's verified OAuth pair splits consent and token endpoints across
+  // accounts.google.com and oauth2.googleapis.com.
   it("allows Google's verified HTTPS host pair and refuses non-HTTPS, reversed, or spoofed pairs", () => {
     expect(
       isGoogleOAuthPair(
