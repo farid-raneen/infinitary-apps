@@ -360,7 +360,17 @@ export type IntegrationBinding = {
     input: unknown,
     claim?: (id: string) => boolean,
     signIn?: IntegrationSignInHandle,
+    preauthorized?: unknown,
   ) => Promise<string>;
+  /**
+   * Run one combined-scope Google OAuth sign-in in the person's browser for a
+   * batch of MCP servers and keep one shared refresh token and client secret in
+   * Secrets; `release` cleans up unused entries if no server commits them.
+   */
+  authorizeGoogleOAuth?: (
+    options: { scopes?: readonly string[]; app?: IntegrationOwnApp },
+    signIn: IntegrationSignInHandle,
+  ) => Promise<{ bundle: unknown; release: () => Promise<void> }>;
   /**
    * Sign one connection in again in the person's browser (an MCP server's
    * whose sign-in ended); throws words when it cannot. Its actions and

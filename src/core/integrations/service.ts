@@ -1203,6 +1203,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     attempt?: string,
     /** The app the person registered there, for a sign-in that registers none itself. */
     app?: IntegrationOwnApp,
+    /** A pre-authorized sign-in bundle from `authorizeGoogleOAuth`, skipping per-server OAuth. */
+    preauthorized?: unknown,
   ) {
     const binding = this.options.bindings.find((entry) => entry.kind === kind);
     if (!binding?.add)
@@ -1216,7 +1218,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     this.names.claim(input.name, kind, by);
     // Only Settings' own form signs in, in the person's browser; the first
     // mate's addition of a server that asks for one is refused with words.
-    const waiting = signIn ? this.waitForSignIn(input.name, attempt) : undefined;
+    const waiting = signIn && !preauthorized ? this.waitForSignIn(input.name, attempt) : undefined;
     let id: string;
     try {
       id = await binding.add(
@@ -1228,6 +1230,7 @@ Do not repeat this call; read ${name} to check what happened first.`
           return true;
         },
         waiting && app ? { ...waiting.handle, app } : waiting?.handle,
+        preauthorized,
       );
     } catch (error) {
       const ended = waiting?.ended();
@@ -1238,6 +1241,32 @@ Do not repeat this call; read ${name} to check what happened first.`
       waiting?.done();
     }
     return { id, view: this.changed() };
+  }
+
+  /** Run one combined-scope Google OAuth sign-in for a batch of MCP servers. */
+  async authorizeGoogleOAuth(options: {
+    scopes?: readonly string[];
+    attempt?: string;
+    app?: IntegrationOwnApp;
+  }): Promise<{ bundle: unknown; release: () => Promise<void> }> {
+    const binding = this.options.bindings.find((entry) => entry.kind === "mcp");
+    const run = binding?.authorizeGoogleOAuth;
+    // i18n-exempt: internal provider refusal matching add()
+    if (!run) throw new IntegrationRefusal("Batch Google sign-in is unavailable.");
+    // i18n-exempt: provider display label for batch Google OAuth
+    const waiting = this.waitForSignIn("Google MCP", options.attempt);
+    const { scopes, app } = options;
+    try {
+      return await run(
+        { ...(scopes?.length ? { scopes } : {}), ...(app ? { app } : {}) },
+        app ? { ...waiting.handle, app } : waiting.handle,
+      );
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      throw new IntegrationRefusal(waiting.ended() ?? msg);
+    } finally {
+      waiting.done();
+    }
   }
 
   /**

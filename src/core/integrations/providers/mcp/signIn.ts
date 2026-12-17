@@ -123,6 +123,8 @@ export async function signInToServer(options: {
    */
   googleOAuth?: {
     scopes?: readonly string[];
+    /** Skip per-server RFC 9728 discovery and use Google's standard metadata directly (batch sync). */
+    skipDiscovery?: boolean;
     /** Test-only override for the fallback metadata when discovery is absent. */
     metadata?: AuthorizationServerMetadata;
   };
@@ -142,16 +144,18 @@ export async function signInToServer(options: {
       ]),
     });
   let info: Awaited<ReturnType<typeof discoverOAuthServerInfo>> | undefined;
-  try {
-    info = await discoverOAuthServerInfo(server, {
-      fetchFn,
-      ...(options.challenge.resourceMetadataUrl
-        ? { resourceMetadataUrl: options.challenge.resourceMetadataUrl }
-        : {}),
-    });
-  } catch (error) {
-    if (signal.aborted) throw new McpSignInError("The sign-in was cancelled.");
-    if (!options.googleOAuth) throw signInError(error, name);
+  if (!options.googleOAuth?.skipDiscovery) {
+    try {
+      info = await discoverOAuthServerInfo(server, {
+        fetchFn,
+        ...(options.challenge.resourceMetadataUrl
+          ? { resourceMetadataUrl: options.challenge.resourceMetadataUrl }
+          : {}),
+      });
+    } catch (error) {
+      if (signal.aborted) throw new McpSignInError("The sign-in was cancelled.");
+      if (!options.googleOAuth) throw signInError(error, name);
+    }
   }
   const fallbackMetadata = options.googleOAuth
     ? (options.googleOAuth.metadata ?? GOOGLE_DEFAULT_METADATA)
@@ -219,7 +223,10 @@ export async function signInToServer(options: {
         token: new URL(revoke).host,
       }),
     );
-  const explicitScopes = options.googleOAuth?.scopes?.join(" ");
+  const explicitScopes =
+    options.googleOAuth?.scopes && options.googleOAuth.scopes.length > 0
+      ? options.googleOAuth.scopes.join(" ")
+      : undefined;
   const named =
     explicitScopes ??
     options.challenge.scope ??
