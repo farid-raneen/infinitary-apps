@@ -319,3 +319,159 @@ export class McpSignInStore {
     renameSync(temp, file);
   }
 }
+
+/**
+ * Per-server Google auth settings (`google-oauth` or `gcloud-id-token`), kept
+ * in a sidecar file (`mcp-google-auth.json`, 0600) beside `mcp.json` so older
+ * builds still read `mcp.json` untouched. Holds no secrets: OAuth refresh
+ * tokens and client secrets live in Secrets, and OIDC ID tokens live only in
+ * memory.
+ */
+const GOOGLE_AUTH_FILE = "mcp-google-auth.json";
+
+/**
+ * A Google Cloud quota/billing project identifier sent as `x-goog-user-project`
+ * (a project ID or project number). Restricted to safe token characters so no
+ * header injection can reach the transport.
+ */
+export const gcpQuotaProjectSchema = z.string().regex(
+  /^[a-z0-9][a-z0-9-]{0,62}$/,
+  // i18n-exempt: internal schema validation message, matching integrationActionNameSchema
+  "a Google Cloud quota project uses lowercase letters, digits and dashes",
+);
+
+export const googleOAuthModeSchema = z
+  .object({
+    mode: z.literal("google-oauth"),
+    /** OAuth scopes to request for this server; overrides discovered scopes when set. */
+    scopes: z.array(z.string().trim().min(1).max(512)).min(1).max(64).optional(),
+    /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
+    quotaProject: gcpQuotaProjectSchema.optional(),
+  })
+  .strict();
+
+const UNSAFE_AUDIENCE_CHARS = /[\s"'`&|<>^%!;\r\n]/;
+
+/**
+ * Target audience for a Cloud Run OIDC ID token: must be an `https:` URL free
+ * of whitespace, quotes, control characters, and Windows cmd.exe metacharacters.
+ */
+export const gcloudAudienceSchema = z
+  .string()
+  .url()
+  .max(2048)
+  .refine(
+    (value) => {
+      try {
+        return new URL(value).protocol === "https:" && !UNSAFE_AUDIENCE_CHARS.test(value);
+      } catch {
+        return false;
+      }
+    },
+    // i18n-exempt: internal schema validation message
+    "an OIDC audience must be an https URL without whitespace, quotes or shell metacharacters",
+  );
+
+export const gcloudIdTokenModeSchema = z
+  .object({
+    mode: z.literal("gcloud-id-token"),
+    /**
+     * Optional target audience passed as `--audiences=<audience>` (for
+     * service accounts); omitted for user credentials, where `gcloud`
+     * rejects `--audiences`.
+     */
+    audience: gcloudAudienceSchema.optional(),
+    /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
+    quotaProject: gcpQuotaProjectSchema.optional(),
+  })
+  .strict();
+
+export const mcpGoogleAuthInputSchema = z.discriminatedUnion("mode", [
+  googleOAuthModeSchema,
+  gcloudIdTokenModeSchema,
+]);
+export type McpGoogleAuthInput = z.infer<typeof mcpGoogleAuthInputSchema>;
+
+const KNOWN_GOOGLE_AUTH_MODES = new Set(["google-oauth", "gcloud-id-token"]);
+
+const googleAuthSchema = z.discriminatedUnion("mode", [
+  googleOAuthModeSchema.extend({ id: z.string().min(1).max(48) }).strict(),
+  gcloudIdTokenModeSchema.extend({ id: z.string().min(1).max(48) }).strict(),
+]);
+export type McpSavedGoogleAuth = z.infer<typeof googleAuthSchema>;
+
+const UNREADABLE_GOOGLE_AUTH =
+  "[integrations] the MCP Google auth file could not be read; using none";
+
+function isUnknownFutureMode(item: unknown): boolean {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return false;
+  const mode = (item as { mode?: unknown }).mode;
+  return typeof mode === "string" && mode.length > 0 && !KNOWN_GOOGLE_AUTH_MODES.has(mode);
+}
+
+export class McpGoogleAuthStore {
+  private unread: unknown[] = [];
+
+  constructor(readonly root: string) {}
+
+  read(): McpSavedGoogleAuth[] | undefined {
+    this.unread = [];
+    let raw: string;
+    try {
+      raw = readFileSync(join(this.root, GOOGLE_AUTH_FILE), "utf8");
+    } catch (error) {
+      return (error as NodeJS.ErrnoException).code === "ENOENT" ? [] : undefined;
+    }
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    const file = parsed as Record<string, unknown>;
+    if (Object.keys(file).some((key) => key !== "servers") || !Array.isArray(file.servers)) {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    const kept: McpSavedGoogleAuth[] = [];
+    for (const item of file.servers) {
+      const result = googleAuthSchema.safeParse(item);
+      if (result.success) {
+        kept.push(result.data);
+        continue;
+      }
+      if (
+        isUnknownFutureMode(item) ||
+        result.error.issues.some((issue) => issue.code === "unrecognized_keys")
+      )
+        this.unread.push(item);
+      else
+        console.warn(
+          `[integrations] one MCP Google auth entry${skippedId(item)} could not be read; ignoring it`,
+        );
+    }
+    if (kept.length === 0 && this.unread.length > 0) {
+      console.warn(UNREADABLE_GOOGLE_AUTH);
+      return undefined;
+    }
+    return kept;
+  }
+
+  write(entries: readonly McpSavedGoogleAuth[]): void {
+    mkdirSync(this.root, { recursive: true, mode: 0o700 });
+    const all = [...entries, ...this.unread];
+    if (all.length === 0) {
+      rmSync(join(this.root, GOOGLE_AUTH_FILE), { force: true });
+      return;
+    }
+    const file = join(this.root, GOOGLE_AUTH_FILE);
+    const temp = `${file}.${process.pid}.tmp`;
+    writeFileSync(temp, `${JSON.stringify({ servers: all })}\n`, { mode: 0o600 });
+    renameSync(temp, file);
+  }
+}

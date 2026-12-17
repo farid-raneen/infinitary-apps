@@ -44,6 +44,7 @@ import {
 } from "../../binding";
 import { type HeldReason, serverBlockedWords, toolDeniedWords } from "../../heldWords";
 import { type IntegrationKeys, REDACTED } from "../../secrets";
+import { createGoogleAuthManager, mcpGoogleAuthInputSchema } from "./googleAuth";
 import {
   followsLoopbackRule,
   guardedMcpFetch,
@@ -189,6 +190,10 @@ export class McpConnectError extends Error {}
 /** A server's sign-in ended: the person signs in again in Settings. */
 export class McpSignedOutError extends McpConnectError {}
 
+const mcpAddInputSchema = integrationMcpAddSchema.extend({
+  googleAuth: mcpGoogleAuthInputSchema.optional(),
+});
+
 export function mcpIntegration(
   options: McpIntegrationOptions,
 ): IntegrationBinding & { moveKeys: () => Promise<void>; policyChanged: () => Promise<void> } {
@@ -325,6 +330,14 @@ export function mcpIntegration(
       if (value !== undefined) env[name] = value;
     return env;
   };
+  const googleAuth = createGoogleAuthManager({
+    root: options.root,
+    env: hostEnv,
+    now,
+    ...(options.mintIdToken ? { mintIdToken: options.mintIdToken } : {}),
+    onUnavailable: (id) => setHealth(id, "unavailable"),
+    wrapError: (message) => new McpConnectError(message),
+  });
 
   /**
    * The program a line names, found here, before it starts below the
@@ -374,7 +387,8 @@ export function mcpIntegration(
       );
       const reached = guardedMcpFetch(destination, options.resolve);
       if (isSlackAddress(runs.url)) link.slack = true;
-      const guarded = link.slack ? slackWaits.watch(server.id, reached) : reached;
+      const baseFetch = link.slack ? slackWaits.watch(server.id, reached) : reached;
+      const guarded = googleAuth.wrapFetch(server.id, baseFetch);
       // Listening for a sign-in's ask sends no key: it is what a server says
       // before anyone has signed in.
       if (heard) {
@@ -387,9 +401,15 @@ export function mcpIntegration(
           fetch: listening,
         });
       }
+      const authProvider =
+        googleAuth.of(server.id)?.mode === "gcloud-id-token"
+          ? googleAuth.authProvider(server.id)
+          : signInOf(server.id)
+            ? authOf(server.id)
+            : undefined;
       return new StreamableHTTPClientTransport(new URL(destination.baseUrl), {
         fetch: guarded,
-        ...(signInOf(server.id) ? { authProvider: authOf(server.id) } : {}),
+        ...(authProvider ? { authProvider } : {}),
       });
     }
     const env = { ...hostEnv(), ...runs.env };
@@ -452,7 +472,11 @@ export function mcpIntegration(
       } else await link.client.connect(made);
     } catch (error) {
       await link.client.close().catch(() => undefined);
-      throw (id ? signedOutBy(id, error) : undefined) ?? new McpConnectError(wordsOf(error, link));
+      throw (
+        (id
+          ? (signedOutBy(id, error) ?? googleAuth.refusedError(id, nameOf(id), error))
+          : undefined) ?? new McpConnectError(wordsOf(error, link))
+      );
     }
     return link;
   };
@@ -721,7 +745,10 @@ export function mcpIntegration(
     name = nameOf(signIn.id),
   ) => {
     const keys = options.keys;
-    if (signIn.revoke) {
+    if (
+      signIn.revoke &&
+      !googleAuth.sharesGoogleGrant(signIn, [...signIns, ...pendingSignIns.values()])
+    ) {
       if (token && signIn.clientAuth === "none")
         await guardedSignInFetch(
           network,
@@ -792,6 +819,7 @@ export function mcpIntegration(
     const app = ownAppOf(handle.app, again, (signIn, token, form) =>
       exchangeKept(id, name, { signIn, token }, form),
     );
+    const gAuth = googleAuth.of(id);
     const issued = await signInToServer({
       name,
       server: reachOf(url),
@@ -804,6 +832,14 @@ export function mcpIntegration(
       ...(app ? { app } : {}),
       appPort: ownAppPort,
       ...(isSlackAddress(url) ? { declared: SLACK_USER_SCOPES } : {}),
+      ...(gAuth?.mode === "google-oauth"
+        ? {
+            googleOAuth: {
+              ...(gAuth.scopes ? { scopes: gAuth.scopes } : {}),
+              ...(options.googleOAuthMetadata ? { metadata: options.googleOAuthMetadata } : {}),
+            },
+          }
+        : {}),
       open: async (page, to) => {
         await open(page, to);
         handle.opened({ page, again: () => open(page, to) });
@@ -1080,7 +1116,9 @@ export function mcpIntegration(
   const refresh = async (id: string, link: Link) => {
     const active = links.get(id);
     if ((await active) !== link || links.get(id) !== active) return;
-    const lists = await listed(link.client);
+    const lists = await listed(link.client).catch((error) => {
+      throw signedOutBy(id, error) ?? googleAuth.refusedError(id, nameOf(id), error) ?? error;
+    });
     if (links.get(id) === active) update(id, { ...savedLists(lists, serverOf(id)), health: "ok" });
   };
 
@@ -1168,6 +1206,8 @@ export function mcpIntegration(
           for (const ref of [signIn.key, signIn.clientKey])
             if (ref) await keys.forgetHidden(ref).catch(() => false);
         }
+      if (launched && adding.size === 0)
+        googleAuth.pruneOrphans(new Set(servers.map((server) => server.id)));
       const kept = await keys.programKeys();
       if (!kept) return;
       const named = launched ? namedRefs(servers) : undefined;
@@ -1241,11 +1281,11 @@ export function mcpIntegration(
     redact: (text) => {
       let out = text;
       for (const { token } of access.values()) if (token) out = out.split(token).join(REDACTED);
-      return out;
+      return googleAuth.redact(out);
     },
 
     add: async (input, claim, signIn) => {
-      const { name, runs: typed } = integrationMcpAddSchema.parse(input);
+      const { name, runs: typed, googleAuth: gAuthInput } = mcpAddInputSchema.parse(input);
       // The id is held before anything waits, so an overlapping addition takes another.
       const id = freeId(name, servers, claim);
       let network: McpSavedServer["network"];
@@ -1258,6 +1298,8 @@ export function mcpIntegration(
           throw new McpConnectError(
             "Runs names a key kept in Secrets: write the key itself, and Infinitary keeps it in Secrets for this server.",
           );
+        if (gAuthInput && parsed.kind !== "address")
+          throw new McpConnectError("Google authentication applies only to a remote MCP address.");
         // Before its keys are kept or anything is reached.
         const refused = policyRefusal(typed);
         if (refused) throw new McpConnectError(refused);
@@ -1270,6 +1312,7 @@ export function mcpIntegration(
       }
       // Its values go into Secrets first, so the line it saves names them.
       adding.set(id, { name, runs: typed, ...(network ? { network } : {}) });
+      if (gAuthInput) googleAuth.setPending({ id, ...gAuthInput });
       let kept: string[] = [];
       let mine: PendingSignIn | undefined;
       try {
@@ -1290,35 +1333,56 @@ export function mcpIntegration(
           adding.set(id, { name, runs, ...(network ? { network } : {}) });
         }
         let link: Link;
-        let challenge: McpChallenge | undefined;
-        try {
-          link = await connect(
-            { id, name, runs, network },
-            address
-              ? (heard) => {
-                  challenge = heard;
-                }
-              : undefined,
-          );
-        } catch (error) {
-          // A server that asks for a sign-in: the person signs in in their browser.
-          if (!challenge || !address) throw error;
+        if (address && gAuthInput?.mode === "google-oauth") {
+          // Proactive Google OAuth sign-in, even when unauthenticated initialize returns HTTP 200.
           if (!signIn)
             throw new McpConnectError(
               `${name} asks for a sign-in, which you make in your browser from Settings → Integrations → ${INTEGRATION_KIND_NAMES.mcp}.`,
             );
-          mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
+          mine = await signInFor(id, name, address, network ?? "public", {}, signIn);
           link = await connectSignedIn({ id, name, runs, network });
+        } else if (address && gAuthInput?.mode === "gcloud-id-token") {
+          link = await connect({ id, name, runs, network });
+        } else {
+          let challenge: McpChallenge | undefined;
+          try {
+            link = await connect(
+              { id, name, runs, network },
+              address
+                ? (heard) => {
+                    challenge = heard;
+                  }
+                : undefined,
+            );
+          } catch (error) {
+            // A server that asks for a sign-in: the person signs in in their browser.
+            if (!challenge || !address) throw error;
+            if (!signIn)
+              throw new McpConnectError(
+                `${name} asks for a sign-in, which you make in your browser from Settings → Integrations → ${INTEGRATION_KIND_NAMES.mcp}.`,
+              );
+            mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
+            link = await connectSignedIn({ id, name, runs, network });
+          }
+          // If the person supplied an app of their own and unauthenticated
+          // initialize still returned HTTP 200 (as 3LO Cloud Run servers do),
+          // sign in proactively instead of staying unauthenticated.
+          if (address && signIn?.app && !mine) {
+            await link.client.close().catch(() => undefined);
+            mine = await signInFor(id, name, address, network ?? "public", challenge ?? {}, signIn);
+            link = await connectSignedIn({ id, name, runs, network });
+          }
         }
         try {
           const lists = savedLists(await listed(link.client));
           // A sign-in its wait ended (cancelled, replaced or past its time
           // limit) while the server answered is never saved.
           if (pendingSignIns.has(id)) signIn?.signal.throwIfAborted();
-          // The sign-in first: one left without its server is forgotten at the next start.
+          // The sidecar records first: one left without its server is forgotten at the next start.
           const made = pendingSignIns.get(id);
           if (made) saveSignIns([...signIns.filter((entry) => entry.id !== id), made]);
           pendingSignIns.delete(id);
+          googleAuth.commitPending(id);
           save([
             ...servers,
             {
@@ -1339,6 +1403,7 @@ export function mcpIntegration(
         return id;
       } finally {
         await dropPending(id, network ?? "public", mine);
+        googleAuth.clearPending(id);
         adding.delete(id);
         if (kept.length > 0 && options.keys) await forgetKept(options.keys, kept);
       }
@@ -1459,6 +1524,7 @@ export function mcpIntegration(
     },
 
     check: async (id) => {
+      googleAuth.invalidate(id);
       await stop(id);
       await linkOf(id)
         .then(
@@ -1475,6 +1541,7 @@ export function mcpIntegration(
       void stop(id);
       save(servers.filter((entry) => entry.id !== id));
       // Its sign-in goes with it: the server forgets it where it offers that, and Secrets either way.
+      // Check shared Google grant before removing this server's googleAuth record.
       const signIn = signIns.find((entry) => entry.id === id);
       if (signIn) {
         saveSignIns(signIns.filter((entry) => entry.id !== id));
@@ -1482,6 +1549,7 @@ export function mcpIntegration(
         access.delete(id);
         await forgetSignIn(signIn, removed?.network ?? "public", token, removed?.name);
       }
+      googleAuth.remove(id);
       // Its keys go with it, unless another line names them.
       const keys = options.keys;
       if (!removed || !keys) return;
@@ -1532,7 +1600,7 @@ export function mcpIntegration(
         })) as CallToolResult;
       } catch (error) {
         // A key the server refused, or one that could not be renewed, never reached the tool.
-        const out = signedOutBy(id, error);
+        const out = signedOutBy(id, error) ?? googleAuth.refusedError(id, server.name, error);
         if (out) throw out;
         if (error instanceof McpConnectError) throw error;
         // Slack refused the call for its rate: the tool did not run, and waits out its Retry-After.

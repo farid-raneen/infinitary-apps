@@ -926,6 +926,7 @@ A scope longer than 2,048 characters is left out of `mcp-sign-ins.json` when thi
 An older build still rejects a scope past that length as the whole file, which this build no longer writes.
 A record with a field this build does not know is left in the file and not used; a file of only such records is not read as empty and is not replaced.
 A file that is not a list of sign-ins is left untouched, and a sign-in made while it cannot be read is kept only for that run.
+Per-server Google authentication settings (`google-oauth` scopes and optional quota project, or `gcloud-id-token` audience and optional quota project) live in `integrations/mcp-google-auth.json`, 0600 beside `mcp.json`, holding no secrets; `mcp.json` keeps the shape it had so older builds still read it untouched, and entries with unknown fields or future modes are preserved unread rather than dropped.
 
 ## Asking ahead
 
