@@ -2542,6 +2542,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s ferramentas destrutivas ou de envio ao vivo começam desativadas</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Desativar ferramentas destrutivas e de envio ao vivo por padrão</string>
     <string name="integrationsAgentRegistryDiscover">Descobrir servidores</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">Não foi possível descobrir os servidores do Agent Registry. Tente novamente.</string>
     <string name="integrationsAgentRegistryDiscovering">Descobrindo…</string>
     <string name="integrationsAgentRegistryEmpty">Nenhum servidor MCP encontrado em %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">ID do mecanismo (opcional)</string>
@@ -2557,6 +2558,7 @@
     <string name="integrationsAgentRegistryStatusInternal">Somente interno</string>
     <string name="integrationsAgentRegistryStatusReady">Pronto</string>
     <string name="integrationsAgentRegistrySync">Sincronizar selecionados (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">Não foi possível sincronizar os servidores do Agent Registry. Tente novamente.</string>
     <string name="integrationsAgentRegistrySyncing">Sincronizando…</string>
     <string name="integrationsAgentRegistryTitle">Importar do Vertex AI Agent Registry</string>
     <string name="integrationsAheadAllow">Permitir</string>

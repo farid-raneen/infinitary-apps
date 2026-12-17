@@ -282,8 +282,14 @@ export const REQUEST_COPY = {
   },
   // The binding's own words already say why the server could not connect.
   "inf:integrations:add": { fallback: "Could not add this server. Please try again.", prefix: "" },
-  "inf:integrations:agent-registry-discover": { fallback: m.settingsSaveFailed(), prefix: "" },
-  "inf:integrations:agent-registry-sync": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:integrations:agent-registry-discover": {
+    fallback: m.integrationsAgentRegistryDiscoverFailed(),
+    prefix: "",
+  },
+  "inf:integrations:agent-registry-sync": {
+    fallback: m.integrationsAgentRegistrySyncFailed(),
+    prefix: "",
+  },
   "inf:integrations:configure": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:integrations:sign-in": INTEGRATION_SIGN_IN,
   "inf:integrations:sign-in-again": INTEGRATION_SIGN_IN,

@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ herramientas destructivas o de envío en vivo empiezan desactivadas";
 "integrationsAgentRegistryDefaultOffToggle" = "Desactivar herramientas destructivas y de envío en vivo por defecto";
 "integrationsAgentRegistryDiscover" = "Descubrir servidores";
+"integrationsAgentRegistryDiscoverFailed" = "No se pudieron descubrir los servidores de Agent Registry. Inténtalo de nuevo.";
 "integrationsAgentRegistryDiscovering" = "Descubriendo…";
 "integrationsAgentRegistryEmpty" = "No se encontraron servidores MCP en %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "ID de motor (opcional)";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "Solo interno";
 "integrationsAgentRegistryStatusReady" = "Listo";
 "integrationsAgentRegistrySync" = "Sincronizar seleccionados (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "No se pudieron sincronizar los servidores de Agent Registry. Inténtalo de nuevo.";
 "integrationsAgentRegistrySyncing" = "Sincronizando…";
 "integrationsAgentRegistryTitle" = "Importar desde Vertex AI Agent Registry";
 "integrationsAheadAllow" = "Permitir";

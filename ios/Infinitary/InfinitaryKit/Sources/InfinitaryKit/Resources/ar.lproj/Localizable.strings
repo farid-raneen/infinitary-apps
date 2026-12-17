@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "تبدأ %1$@ من الأدوات التدميرية أو الإرسال المباشر متوقفة";
 "integrationsAgentRegistryDefaultOffToggle" = "إيقاف الأدوات التدميرية وأدوات الإرسال المباشر افتراضياً";
 "integrationsAgentRegistryDiscover" = "اكتشاف الخوادم";
+"integrationsAgentRegistryDiscoverFailed" = "تعذّر اكتشاف الخوادم من Agent Registry. يرجى المحاولة مرة أخرى.";
 "integrationsAgentRegistryDiscovering" = "جارٍ الاكتشاف…";
 "integrationsAgentRegistryEmpty" = "لم يتم العثور على خوادم MCP في %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "معرّف المحرك (اختياري)";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "داخلي فقط";
 "integrationsAgentRegistryStatusReady" = "جاهز";
 "integrationsAgentRegistrySync" = "مزامنة المحدد (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "تعذّرت مزامنة الخوادم من Agent Registry. يرجى المحاولة مرة أخرى.";
 "integrationsAgentRegistrySyncing" = "جارٍ المزامنة…";
 "integrationsAgentRegistryTitle" = "استيراد من Vertex AI Agent Registry";
 "integrationsAheadAllow" = "سماح";

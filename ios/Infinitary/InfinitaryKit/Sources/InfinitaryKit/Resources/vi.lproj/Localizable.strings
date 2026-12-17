@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ công cụ phá hủy hoặc gửi trực tiếp bắt đầu ở trạng thái Tắt";
 "integrationsAgentRegistryDefaultOffToggle" = "Tắt mặc định các công cụ phá hủy và gửi trực tiếp";
 "integrationsAgentRegistryDiscover" = "Khám phá máy chủ";
+"integrationsAgentRegistryDiscoverFailed" = "Không thể khám phá máy chủ từ Agent Registry. Vui lòng thử lại.";
 "integrationsAgentRegistryDiscovering" = "Đang khám phá…";
 "integrationsAgentRegistryEmpty" = "Không tìm thấy máy chủ MCP nào trong %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "ID công cụ (tùy chọn)";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "Chỉ nội bộ";
 "integrationsAgentRegistryStatusReady" = "Sẵn sàng";
 "integrationsAgentRegistrySync" = "Đồng bộ mục đã chọn (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "Không thể đồng bộ máy chủ từ Agent Registry. Vui lòng thử lại.";
 "integrationsAgentRegistrySyncing" = "Đang đồng bộ…";
 "integrationsAgentRegistryTitle" = "Nhập từ Vertex AI Agent Registry";
 "integrationsAheadAllow" = "Cho phép";

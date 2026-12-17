@@ -61112,7 +61112,7 @@
                 "id": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 128
+                  "maxLength": 512
                 },
                 "name": {
                   "type": "string",

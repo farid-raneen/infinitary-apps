@@ -2627,6 +2627,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s разрушительных или отправляющих инструментов отключены по умолчанию</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Отключать разрушительные и отправляющие инструменты по умолчанию</string>
     <string name="integrationsAgentRegistryDiscover">Найти серверы</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">Не удалось найти серверы в Agent Registry. Повторите попытку.</string>
     <string name="integrationsAgentRegistryDiscovering">Поиск…</string>
     <string name="integrationsAgentRegistryEmpty">В %2$s (%1$s) серверы MCP не найдены.</string>
     <string name="integrationsAgentRegistryEngine">ID движка (необязательно)</string>
@@ -2642,6 +2643,7 @@
     <string name="integrationsAgentRegistryStatusInternal">Только внутренний</string>
     <string name="integrationsAgentRegistryStatusReady">Готов</string>
     <string name="integrationsAgentRegistrySync">Синхронизировать выбранные (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">Не удалось синхронизировать серверы из Agent Registry. Повторите попытку.</string>
     <string name="integrationsAgentRegistrySyncing">Синхронизация…</string>
     <string name="integrationsAgentRegistryTitle">Импорт из Vertex AI Agent Registry</string>
     <string name="integrationsAheadAllow">Разрешить</string>

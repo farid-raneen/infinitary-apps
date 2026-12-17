@@ -2372,6 +2372,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s 个破坏性或实时发送工具默认关闭</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">默认关闭破坏性和实时发送工具</string>
     <string name="integrationsAgentRegistryDiscover">发现服务器</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">无法从 Agent Registry 发现服务器。请重试。</string>
     <string name="integrationsAgentRegistryDiscovering">正在发现…</string>
     <string name="integrationsAgentRegistryEmpty">在 %2$s (%1$s) 中未找到 MCP 服务器。</string>
     <string name="integrationsAgentRegistryEngine">引擎 ID（可选）</string>
@@ -2387,6 +2388,7 @@
     <string name="integrationsAgentRegistryStatusInternal">仅限内部</string>
     <string name="integrationsAgentRegistryStatusReady">就绪</string>
     <string name="integrationsAgentRegistrySync">同步所选 (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">无法从 Agent Registry 同步服务器。请重试。</string>
     <string name="integrationsAgentRegistrySyncing">正在同步…</string>
     <string name="integrationsAgentRegistryTitle">从 Vertex AI Agent Registry 导入</string>
     <string name="integrationsAheadAllow">允许</string>

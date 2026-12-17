@@ -76119,6 +76119,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Discover servers`;
   }
+  function integrationsAgentRegistryDiscoverFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر اكتشاف الخوادم من Agent Registry. يرجى المحاولة مرة أخرى.`;
+      case "de":
+        return `Server konnten nicht aus der Agent Registry entdeckt werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudieron descubrir los servidores de Agent Registry. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible de découvrir les serveurs dans Agent Registry. Veuillez réessayer.`;
+      case "ja":
+        return `Agent Registry からサーバーを検出できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `Agent Registry에서 서버를 검색하지 못했습니다. 다시 시도하세요.`;
+      case "pt-BR":
+        return `Não foi possível descobrir os servidores do Agent Registry. Tente novamente.`;
+      case "ru":
+        return `Не удалось найти серверы в Agent Registry. Повторите попытку.`;
+      case "vi":
+        return `Không thể khám phá máy chủ từ Agent Registry. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法从 Agent Registry 发现服务器。请重试。`;
+      case "zh-Hant":
+        return `無法從 Agent Registry 探索伺服器。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ðîšçöṽéŕ šéŕṽéŕš ƒŕöɱ Åĝéñţ Ŕéĝîšţŕý. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not discover servers from Agent Registry. Please try again.‬`;
+    }
+    return `Could not discover servers from Agent Registry. Please try again.`;
+  }
   function integrationsAgentRegistryDiscovering() {
     switch (currentLanguage()) {
       case "ar":
@@ -76592,6 +76623,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Sync selected (‬${count}‮)‬`;
     }
     return `Sync selected (${count})`;
+  }
+  function integrationsAgentRegistrySyncFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت مزامنة الخوادم من Agent Registry. يرجى المحاولة مرة أخرى.`;
+      case "de":
+        return `Server konnten nicht aus der Agent Registry synchronisiert werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudieron sincronizar los servidores de Agent Registry. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible de synchroniser les serveurs depuis Agent Registry. Veuillez réessayer.`;
+      case "ja":
+        return `Agent Registry からサーバーを同期できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `Agent Registry에서 서버를 동기화하지 못했습니다. 다시 시도하세요.`;
+      case "pt-BR":
+        return `Não foi possível sincronizar os servidores do Agent Registry. Tente novamente.`;
+      case "ru":
+        return `Не удалось синхронизировать серверы из Agent Registry. Повторите попытку.`;
+      case "vi":
+        return `Không thể đồng bộ máy chủ từ Agent Registry. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法从 Agent Registry 同步服务器。请重试。`;
+      case "zh-Hant":
+        return `無法從 Agent Registry 同步伺服器。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šýñç šéŕṽéŕš ƒŕöɱ Åĝéñţ Ŕéĝîšţŕý. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not sync servers from Agent Registry. Please try again.‬`;
+    }
+    return `Could not sync servers from Agent Registry. Please try again.`;
   }
   function integrationsAgentRegistrySyncing() {
     switch (currentLanguage()) {
@@ -224798,6 +224860,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsAgentRegistryDefaultOffCount,
     integrationsAgentRegistryDefaultOffToggle,
     integrationsAgentRegistryDiscover,
+    integrationsAgentRegistryDiscoverFailed,
     integrationsAgentRegistryDiscovering,
     integrationsAgentRegistryEmpty,
     integrationsAgentRegistryEngine,
@@ -224813,6 +224876,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsAgentRegistryStatusInternal,
     integrationsAgentRegistryStatusReady,
     integrationsAgentRegistrySync,
+    integrationsAgentRegistrySyncFailed,
     integrationsAgentRegistrySyncing,
     integrationsAgentRegistryTitle,
     integrationsAheadAllow,
@@ -231211,6 +231275,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsAgentRegistryDefaultOffCount": ["count"],
     "integrationsAgentRegistryDefaultOffToggle": [],
     "integrationsAgentRegistryDiscover": [],
+    "integrationsAgentRegistryDiscoverFailed": [],
     "integrationsAgentRegistryDiscovering": [],
     "integrationsAgentRegistryEmpty": ["location", "project"],
     "integrationsAgentRegistryEngine": [],
@@ -231226,6 +231291,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsAgentRegistryStatusInternal": [],
     "integrationsAgentRegistryStatusReady": [],
     "integrationsAgentRegistrySync": ["count"],
+    "integrationsAgentRegistrySyncFailed": [],
     "integrationsAgentRegistrySyncing": [],
     "integrationsAgentRegistryTitle": [],
     "integrationsAheadAllow": [],

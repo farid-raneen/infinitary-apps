@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ разрушительных или отправляющих инструментов отключены по умолчанию";
 "integrationsAgentRegistryDefaultOffToggle" = "Отключать разрушительные и отправляющие инструменты по умолчанию";
 "integrationsAgentRegistryDiscover" = "Найти серверы";
+"integrationsAgentRegistryDiscoverFailed" = "Не удалось найти серверы в Agent Registry. Повторите попытку.";
 "integrationsAgentRegistryDiscovering" = "Поиск…";
 "integrationsAgentRegistryEmpty" = "В %2$@ (%1$@) серверы MCP не найдены.";
 "integrationsAgentRegistryEngine" = "ID движка (необязательно)";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "Только внутренний";
 "integrationsAgentRegistryStatusReady" = "Готов";
 "integrationsAgentRegistrySync" = "Синхронизировать выбранные (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "Не удалось синхронизировать серверы из Agent Registry. Повторите попытку.";
 "integrationsAgentRegistrySyncing" = "Синхронизация…";
 "integrationsAgentRegistryTitle" = "Импорт из Vertex AI Agent Registry";
 "integrationsAheadAllow" = "Разрешить";

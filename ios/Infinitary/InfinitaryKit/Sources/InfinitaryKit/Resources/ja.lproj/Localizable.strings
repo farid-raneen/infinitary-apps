@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "破壊的またはライブ送信ツール %1$@ 件は初期状態でオフ";
 "integrationsAgentRegistryDefaultOffToggle" = "破壊的・ライブ送信ツールをデフォルトでオフにする";
 "integrationsAgentRegistryDiscover" = "サーバーを検出";
+"integrationsAgentRegistryDiscoverFailed" = "Agent Registry からサーバーを検出できませんでした。もう一度お試しください。";
 "integrationsAgentRegistryDiscovering" = "検出中…";
 "integrationsAgentRegistryEmpty" = "%2$@ (%1$@) に MCP サーバーが見つかりませんでした。";
 "integrationsAgentRegistryEngine" = "エンジン ID（任意）";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "内部専用";
 "integrationsAgentRegistryStatusReady" = "同期可能";
 "integrationsAgentRegistrySync" = "選択項目を同期 (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "Agent Registry からサーバーを同期できませんでした。もう一度お試しください。";
 "integrationsAgentRegistrySyncing" = "同期中…";
 "integrationsAgentRegistryTitle" = "Vertex AI Agent Registry からインポート";
 "integrationsAheadAllow" = "許可";

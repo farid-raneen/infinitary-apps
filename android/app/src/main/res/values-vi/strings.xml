@@ -2372,6 +2372,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s công cụ phá hủy hoặc gửi trực tiếp bắt đầu ở trạng thái Tắt</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Tắt mặc định các công cụ phá hủy và gửi trực tiếp</string>
     <string name="integrationsAgentRegistryDiscover">Khám phá máy chủ</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">Không thể khám phá máy chủ từ Agent Registry. Vui lòng thử lại.</string>
     <string name="integrationsAgentRegistryDiscovering">Đang khám phá…</string>
     <string name="integrationsAgentRegistryEmpty">Không tìm thấy máy chủ MCP nào trong %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">ID công cụ (tùy chọn)</string>
@@ -2387,6 +2388,7 @@
     <string name="integrationsAgentRegistryStatusInternal">Chỉ nội bộ</string>
     <string name="integrationsAgentRegistryStatusReady">Sẵn sàng</string>
     <string name="integrationsAgentRegistrySync">Đồng bộ mục đã chọn (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">Không thể đồng bộ máy chủ từ Agent Registry. Vui lòng thử lại.</string>
     <string name="integrationsAgentRegistrySyncing">Đang đồng bộ…</string>
     <string name="integrationsAgentRegistryTitle">Nhập từ Vertex AI Agent Registry</string>
     <string name="integrationsAheadAllow">Cho phép</string>

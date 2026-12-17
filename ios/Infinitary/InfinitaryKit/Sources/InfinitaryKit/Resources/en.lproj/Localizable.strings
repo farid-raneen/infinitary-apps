@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ destructive or live-send tools start Off";
 "integrationsAgentRegistryDefaultOffToggle" = "Turn destructive and live-send tools Off by default";
 "integrationsAgentRegistryDiscover" = "Discover servers";
+"integrationsAgentRegistryDiscoverFailed" = "Could not discover servers from Agent Registry. Please try again.";
 "integrationsAgentRegistryDiscovering" = "Discovering…";
 "integrationsAgentRegistryEmpty" = "No MCP servers found in %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "Engine ID (optional)";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "Internal only";
 "integrationsAgentRegistryStatusReady" = "Ready";
 "integrationsAgentRegistrySync" = "Sync selected (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "Could not sync servers from Agent Registry. Please try again.";
 "integrationsAgentRegistrySyncing" = "Syncing…";
 "integrationsAgentRegistryTitle" = "Import from Vertex AI Agent Registry";
 "integrationsAheadAllow" = "Allow";

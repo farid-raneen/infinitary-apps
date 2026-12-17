@@ -2114,6 +2114,7 @@
 "integrationsAgentRegistryDefaultOffCount" = "파괴적 또는 실시간 전송 도구 %1$@개가 기본적으로 꺼짐";
 "integrationsAgentRegistryDefaultOffToggle" = "파괴적 및 실시간 전송 도구를 기본적으로 끄기";
 "integrationsAgentRegistryDiscover" = "서버 검색";
+"integrationsAgentRegistryDiscoverFailed" = "Agent Registry에서 서버를 검색하지 못했습니다. 다시 시도하세요.";
 "integrationsAgentRegistryDiscovering" = "검색 중…";
 "integrationsAgentRegistryEmpty" = "%2$@ (%1$@)에서 MCP 서버를 찾지 못했습니다.";
 "integrationsAgentRegistryEngine" = "엔진 ID(선택)";
@@ -2129,6 +2130,7 @@
 "integrationsAgentRegistryStatusInternal" = "내부 전용";
 "integrationsAgentRegistryStatusReady" = "준비됨";
 "integrationsAgentRegistrySync" = "선택 항목 동기화 (%1$@)";
+"integrationsAgentRegistrySyncFailed" = "Agent Registry에서 서버를 동기화하지 못했습니다. 다시 시도하세요.";
 "integrationsAgentRegistrySyncing" = "동기화 중…";
 "integrationsAgentRegistryTitle" = "Vertex AI Agent Registry에서 가져오기";
 "integrationsAheadAllow" = "허용";

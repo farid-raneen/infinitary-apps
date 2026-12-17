@@ -2372,6 +2372,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">파괴적 또는 실시간 전송 도구 %1$s개가 기본적으로 꺼짐</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">파괴적 및 실시간 전송 도구를 기본적으로 끄기</string>
     <string name="integrationsAgentRegistryDiscover">서버 검색</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">Agent Registry에서 서버를 검색하지 못했습니다. 다시 시도하세요.</string>
     <string name="integrationsAgentRegistryDiscovering">검색 중…</string>
     <string name="integrationsAgentRegistryEmpty">%2$s (%1$s)에서 MCP 서버를 찾지 못했습니다.</string>
     <string name="integrationsAgentRegistryEngine">엔진 ID(선택)</string>
@@ -2387,6 +2388,7 @@
     <string name="integrationsAgentRegistryStatusInternal">내부 전용</string>
     <string name="integrationsAgentRegistryStatusReady">준비됨</string>
     <string name="integrationsAgentRegistrySync">선택 항목 동기화 (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">Agent Registry에서 서버를 동기화하지 못했습니다. 다시 시도하세요.</string>
     <string name="integrationsAgentRegistrySyncing">동기화 중…</string>
     <string name="integrationsAgentRegistryTitle">Vertex AI Agent Registry에서 가져오기</string>
     <string name="integrationsAheadAllow">허용</string>

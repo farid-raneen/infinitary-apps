@@ -218,10 +218,9 @@ export function normalizeEndpointUrl(raw: string): string {
 }
 
 function serverSlug(raw: RawAgentRegistryServer, index: number): string {
-  if (raw.mcpServerId?.trim()) return raw.mcpServerId.trim();
-  const tail = raw.name?.split("/").filter(Boolean).at(-1);
-  if (tail) return tail;
-  return `server-${index + 1}`;
+  const candidate =
+    raw.mcpServerId?.trim() || raw.name?.split("/").filter(Boolean).at(-1) || `server-${index + 1}`;
+  return candidate.slice(0, 512);
 }
 
 function cleanDisplayName(raw: RawAgentRegistryServer, slug: string): string {
@@ -331,6 +330,13 @@ function classifyKnownService(
     .filter(Boolean);
 
   for (const host of hosts) {
+    if (host === "api.githubcopilot.com") {
+      return {
+        kind: "builtin",
+        // i18n-exempt: diagnostic status reason surfaced in preview
+        reason: "Covered by built-in GitHub integration",
+      };
+    }
     const ws = GOOGLE_WORKSPACE_BUILTIN_HOSTS.get(host);
     if (ws && hasBuiltInGoogleService(ws)) {
       return {
@@ -344,7 +350,7 @@ function classifyKnownService(
   const onlyInternal = urls.length > 0 && urls.every((url) => isInternalDataConnectorUrl(url));
   if (!onlyInternal && urls.length > 0) return undefined;
 
-  if (/\bgithub\b/.test(haystack)) {
+  if (/(?:^|[^a-z])github(?:$|[^a-z])/.test(haystack)) {
     return {
       kind: "builtin",
       // i18n-exempt: diagnostic status reason surfaced in preview
@@ -352,7 +358,7 @@ function classifyKnownService(
     };
   }
   if (
-    /\b(gmail|google[\s_-]?calendar|google[\s_-]?drive|google[\s_-]?docs|google[\s_-]?sheets)\b/.test(
+    /(?:^|[^a-z])(gmail|google[\s_-]?mail|google[\s_-]?calendar|google[\s_-]?drive|google[\s_-]?docs|google[\s_-]?sheets)(?:$|[^a-z])/.test(
       haystack,
     )
   ) {
@@ -362,7 +368,7 @@ function classifyKnownService(
       reason: "Covered by built-in Google integration",
     };
   }
-  if (/\b(google[\s_-]?chat|chat)\b/.test(haystack)) {
+  if (/(?:^|[^a-z])(google[\s_-]?chat|chat)(?:$|[^a-z])/.test(haystack)) {
     if (hasBuiltInGoogleService("chat")) {
       return {
         kind: "builtin",
@@ -378,21 +384,21 @@ function classifyKnownService(
       usesQuotaProject: true,
     };
   }
-  if (/\blinear\b/.test(haystack)) {
+  if (/(?:^|[^a-z])linear(?:$|[^a-z])/.test(haystack)) {
     return {
       kind: "direct",
       runs: "https://mcp.linear.app/mcp",
       authMode: "none",
     };
   }
-  if (/\bnotion\b/.test(haystack)) {
+  if (/(?:^|[^a-z])notion(?:$|[^a-z])/.test(haystack)) {
     return {
       kind: "direct",
       runs: "https://mcp.notion.com/mcp",
       authMode: "none",
     };
   }
-  if (/\batlassian\b/.test(haystack)) {
+  if (/(?:^|[^a-z])atlassian(?:$|[^a-z])/.test(haystack)) {
     return {
       kind: "direct",
       runs: "https://mcp.atlassian.com/v2/mcp",
@@ -547,7 +553,7 @@ export async function normalizeAgentRegistryServers(options: {
     }
 
     const name = cleanDisplayName(raw, slug);
-    const resourceName = raw.name?.trim() || slug;
+    const resourceName = (raw.name?.trim() || slug).slice(0, 512);
     const urls = extractCandidateUrls(raw);
     const defaultOffTools = classifyDefaultOffTools(
       (raw.tools ?? [])
@@ -557,7 +563,7 @@ export async function normalizeAgentRegistryServers(options: {
           readOnly: t.annotations?.readOnlyHint,
           destructive: t.annotations?.destructiveHint,
         })),
-    );
+    ).slice(0, 256);
     const toolCount = Array.isArray(raw.tools) ? raw.tools.length : undefined;
 
     const known = classifyKnownService(raw, slug, urls);
@@ -633,7 +639,7 @@ export async function normalizeAgentRegistryServers(options: {
       resourceName,
       runs: mappedUrl,
       authMode,
-      ...(scopes && scopes.length > 0 ? { scopes } : {}),
+      ...(scopes && scopes.length > 0 ? { scopes: scopes.slice(0, 64) } : {}),
       ...(quotaProject ? { quotaProject } : {}),
       status,
       ...(status === "already-connected"

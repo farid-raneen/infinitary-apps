@@ -2797,6 +2797,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">تبدأ %1$s من الأدوات التدميرية أو الإرسال المباشر متوقفة</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">إيقاف الأدوات التدميرية وأدوات الإرسال المباشر افتراضياً</string>
     <string name="integrationsAgentRegistryDiscover">اكتشاف الخوادم</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">تعذّر اكتشاف الخوادم من Agent Registry. يرجى المحاولة مرة أخرى.</string>
     <string name="integrationsAgentRegistryDiscovering">جارٍ الاكتشاف…</string>
     <string name="integrationsAgentRegistryEmpty">لم يتم العثور على خوادم MCP في %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">معرّف المحرك (اختياري)</string>
@@ -2812,6 +2813,7 @@
     <string name="integrationsAgentRegistryStatusInternal">داخلي فقط</string>
     <string name="integrationsAgentRegistryStatusReady">جاهز</string>
     <string name="integrationsAgentRegistrySync">مزامنة المحدد (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">تعذّرت مزامنة الخوادم من Agent Registry. يرجى المحاولة مرة أخرى.</string>
     <string name="integrationsAgentRegistrySyncing">جارٍ المزامنة…</string>
     <string name="integrationsAgentRegistryTitle">استيراد من Vertex AI Agent Registry</string>
     <string name="integrationsAheadAllow">سماح</string>

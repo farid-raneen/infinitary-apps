@@ -2457,6 +2457,7 @@
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s destructive or live-send tools start Off</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Turn destructive and live-send tools Off by default</string>
     <string name="integrationsAgentRegistryDiscover">Discover servers</string>
+    <string name="integrationsAgentRegistryDiscoverFailed">Could not discover servers from Agent Registry. Please try again.</string>
     <string name="integrationsAgentRegistryDiscovering">Discovering…</string>
     <string name="integrationsAgentRegistryEmpty">No MCP servers found in %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">Engine ID (optional)</string>
@@ -2472,6 +2473,7 @@
     <string name="integrationsAgentRegistryStatusInternal">Internal only</string>
     <string name="integrationsAgentRegistryStatusReady">Ready</string>
     <string name="integrationsAgentRegistrySync">Sync selected (%1$s)</string>
+    <string name="integrationsAgentRegistrySyncFailed">Could not sync servers from Agent Registry. Please try again.</string>
     <string name="integrationsAgentRegistrySyncing">Syncing…</string>
     <string name="integrationsAgentRegistryTitle">Import from Vertex AI Agent Registry</string>
     <string name="integrationsAheadAllow">Allow</string>
