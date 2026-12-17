@@ -1,3 +1,4 @@
+import { agentRegistryDiscoverResultSchema } from "@shared/agentRegistry";
 import { describe, expect, it, vi } from "vitest";
 import {
   classifyDefaultOffTools,
@@ -274,6 +275,70 @@ describe("discoverAgentRegistryServers", () => {
       quotaProject: "demo-project",
       status: "ready",
     });
+  });
+
+  it("validates long URN mcpServerIds (>128 chars), Google Mail connectors, and GitHub Copilot MCP URLs against the published response schema", async () => {
+    const longBigQueryUrn =
+      "urn:mcp:projects-123456789012:projects:123456789012:locations:global:discoveryengine:collections:bigquery-data-warehouse_1791966934679:dataConnector";
+    const longGmailUrn =
+      "urn:mcp:projects-123456789012:projects:123456789012:locations:global:discoveryengine:collections:gmail_1779698712664:dataConnector";
+    const longGitHubUrn =
+      "urn:mcp:projects-123456789012:projects:123456789012:locations:global:discoveryengine:collections:example-github_1779648871984:dataConnector";
+    expect(longBigQueryUrn.length).toBeGreaterThan(128);
+
+    const servers = await normalizeAgentRegistryServers({
+      location: "global",
+      quotaProject: "demo-project",
+      probe: false,
+      rawServers: [
+        {
+          name: "projects/demo-project/locations/global/mcpServers/agentregistry-1",
+          mcpServerId: longBigQueryUrn,
+          displayName: "BigQuery - bigquery-data-warehouse_1791966934679",
+          interfaces: [
+            {
+              url: "https://discoveryengine.googleapis.com/v1/projects/123456789012/locations/global/collections/bigquery-data-warehouse_1791966934679/dataConnector/mcp",
+            },
+            { url: "https://bigquery.googleapis.com/mcp" },
+          ],
+        },
+        {
+          name: "projects/demo-project/locations/global/mcpServers/agentregistry-2",
+          mcpServerId: longGmailUrn,
+          displayName: "Google Mail - gmail_1779698712664",
+          interfaces: [
+            {
+              url: "https://discoveryengine.googleapis.com/v1/projects/123456789012/locations/global/collections/gmail_1779698712664/dataConnector/mcp",
+            },
+          ],
+        },
+        {
+          name: "projects/demo-project/locations/global/mcpServers/agentregistry-3",
+          mcpServerId: longGitHubUrn,
+          displayName: "GitHub - example-github_1779648871984",
+          interfaces: [
+            {
+              url: "https://discoveryengine.googleapis.com/v1/projects/123456789012/locations/global/collections/example-github_1779648871984/dataConnector/mcp",
+            },
+            { url: "https://api.githubcopilot.com/mcp/" },
+          ],
+        },
+      ],
+    });
+
+    const parsed = agentRegistryDiscoverResultSchema.parse({
+      project: "demo-project",
+      location: "global",
+      servers,
+    });
+    const byId = new Map(parsed.servers.map((server) => [server.id, server]));
+    expect(byId.get(longBigQueryUrn)).toMatchObject({
+      runs: "https://bigquery.googleapis.com/mcp",
+      authMode: "google-oauth",
+      status: "ready",
+    });
+    expect(byId.get(longGmailUrn)?.status).toBe("builtin");
+    expect(byId.get(longGitHubUrn)?.status).toBe("builtin");
   });
 });
 

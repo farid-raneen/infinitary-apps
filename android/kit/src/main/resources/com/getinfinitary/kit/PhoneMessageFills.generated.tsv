@@ -2200,6 +2200,7 @@ integrationsAgentRegistryChip
 integrationsAgentRegistryDefaultOffCount	count	
 integrationsAgentRegistryDefaultOffToggle		
 integrationsAgentRegistryDiscover		
+integrationsAgentRegistryDiscoverFailed		
 integrationsAgentRegistryDiscovering		
 integrationsAgentRegistryEmpty	location,project	
 integrationsAgentRegistryEngine		
@@ -2215,6 +2216,7 @@ integrationsAgentRegistryStatusConnected
 integrationsAgentRegistryStatusInternal		
 integrationsAgentRegistryStatusReady		
 integrationsAgentRegistrySync	count	
+integrationsAgentRegistrySyncFailed		
 integrationsAgentRegistrySyncing		
 integrationsAgentRegistryTitle		
 integrationsAheadAllow		

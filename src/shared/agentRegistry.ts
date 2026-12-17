@@ -60,7 +60,7 @@ export type AgentRegistryDiscoverInput = z.infer<typeof agentRegistryDiscoverInp
 
 export const agentRegistryDiscoveredServerSchema = z
   .object({
-    id: z.string().min(1).max(128),
+    id: z.string().min(1).max(512),
     name: integrationNameSchema,
     resourceName: z.string().min(1).max(512),
     runs: z.string().min(1).max(MCP_RUNS_MAX).nullable(),

@@ -2206,6 +2206,7 @@ public enum PhoneMessages {
     public static func `integrationsAgentRegistryDefaultOffCount`(`count`: String) -> String { PhoneWords.format("integrationsAgentRegistryDefaultOffCount", [`count`]) }
     public static func `integrationsAgentRegistryDefaultOffToggle`() -> String { PhoneWords.format("integrationsAgentRegistryDefaultOffToggle", []) }
     public static func `integrationsAgentRegistryDiscover`() -> String { PhoneWords.format("integrationsAgentRegistryDiscover", []) }
+    public static func `integrationsAgentRegistryDiscoverFailed`() -> String { PhoneWords.format("integrationsAgentRegistryDiscoverFailed", []) }
     public static func `integrationsAgentRegistryDiscovering`() -> String { PhoneWords.format("integrationsAgentRegistryDiscovering", []) }
     public static func `integrationsAgentRegistryEmpty`(`location`: String, `project`: String) -> String { PhoneWords.format("integrationsAgentRegistryEmpty", [`location`, `project`]) }
     public static func `integrationsAgentRegistryEngine`() -> String { PhoneWords.format("integrationsAgentRegistryEngine", []) }
@@ -2221,6 +2222,7 @@ public enum PhoneMessages {
     public static func `integrationsAgentRegistryStatusInternal`() -> String { PhoneWords.format("integrationsAgentRegistryStatusInternal", []) }
     public static func `integrationsAgentRegistryStatusReady`() -> String { PhoneWords.format("integrationsAgentRegistryStatusReady", []) }
     public static func `integrationsAgentRegistrySync`(`count`: String) -> String { PhoneWords.format("integrationsAgentRegistrySync", [`count`]) }
+    public static func `integrationsAgentRegistrySyncFailed`() -> String { PhoneWords.format("integrationsAgentRegistrySyncFailed", []) }
     public static func `integrationsAgentRegistrySyncing`() -> String { PhoneWords.format("integrationsAgentRegistrySyncing", []) }
     public static func `integrationsAgentRegistryTitle`() -> String { PhoneWords.format("integrationsAgentRegistryTitle", []) }
     public static func `integrationsAheadAllow`() -> String { PhoneWords.format("integrationsAheadAllow", []) }
@@ -9968,6 +9970,7 @@ extension PhoneWords {
         "integrationsAgentRegistryDefaultOffCount": ["count"],
         "integrationsAgentRegistryDefaultOffToggle": [],
         "integrationsAgentRegistryDiscover": [],
+        "integrationsAgentRegistryDiscoverFailed": [],
         "integrationsAgentRegistryDiscovering": [],
         "integrationsAgentRegistryEmpty": ["location", "project"],
         "integrationsAgentRegistryEngine": [],
@@ -9983,6 +9986,7 @@ extension PhoneWords {
         "integrationsAgentRegistryStatusInternal": [],
         "integrationsAgentRegistryStatusReady": [],
         "integrationsAgentRegistrySync": ["count"],
+        "integrationsAgentRegistrySyncFailed": [],
         "integrationsAgentRegistrySyncing": [],
         "integrationsAgentRegistryTitle": [],
         "integrationsAheadAllow": [],
