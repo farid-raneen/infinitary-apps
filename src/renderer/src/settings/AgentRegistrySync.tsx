@@ -161,6 +161,29 @@ export function AgentRegistrySync({
         defaultOffDestructive,
       });
       setSyncResult(result);
+      if (result.added.length > 0) {
+        const addedNames = new Set(result.added.map((entry) => entry.name));
+        setDiscovered((current) =>
+          current
+            ? {
+                ...current,
+                servers: current.servers.map((server) =>
+                  addedNames.has(server.name)
+                    ? { ...server, status: "already-connected" as const }
+                    : server,
+                ),
+              }
+            : current,
+        );
+        setSelected((current) => {
+          if (!discovered) return current;
+          const next = new Set(current);
+          for (const server of discovered.servers) {
+            if (addedNames.has(server.name)) next.delete(server.id);
+          }
+          return next;
+        });
+      }
       onSynced(result);
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : String(caught));
@@ -465,16 +488,38 @@ export function AgentRegistrySync({
             aria-live="polite"
             data-agent-registry-result=""
             style={{
+              display: "grid",
+              gap: "var(--space-1)",
               fontSize: "var(--text-sm)",
-              color: syncResult.failed.length > 0 ? "var(--danger)" : "var(--ok)",
               marginTop: "var(--space-2)",
             }}
           >
-            {m.integrationsAgentRegistryResult({
-              added: formatNumber(syncResult.added.length),
-              skipped: formatNumber(syncResult.skipped.length),
-              failed: formatNumber(syncResult.failed.length),
-            })}
+            <div style={{ color: syncResult.failed.length > 0 ? "var(--danger)" : "var(--ok)" }}>
+              {m.integrationsAgentRegistryResult({
+                added: formatNumber(syncResult.added.length),
+                skipped: formatNumber(syncResult.skipped.length),
+                failed: formatNumber(syncResult.failed.length),
+              })}
+            </div>
+            {syncResult.failed.length > 0 && (
+              <ul
+                data-agent-registry-failures=""
+                style={{
+                  margin: 0,
+                  paddingInlineStart: "1.2rem",
+                  display: "grid",
+                  gap: "4px",
+                  fontSize: "var(--text-xs)",
+                  color: "var(--danger)",
+                }}
+              >
+                {syncResult.failed.map((item) => (
+                  <li key={`${item.name}:${item.error}`}>
+                    <strong>{item.name}</strong>: {item.error}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
 
