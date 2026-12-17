@@ -24,6 +24,19 @@ export const gcpProjectIdSchema = z.string().regex(
   "a Google Cloud project uses lowercase letters, digits and dashes",
 );
 
+/**
+ * Google Cloud service account email safe for POSIX execFile and Windows
+ * cmd.exe argument quoting (no whitespace, quotes, or shell metacharacters).
+ */
+export const gcpServiceAccountSchema = z
+  .string()
+  .max(256)
+  .regex(
+    /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+    // i18n-exempt: internal schema validation message
+    "a Google Cloud service account must be a valid email address",
+  );
+
 export const agentRegistryLocationSchema = z.string().regex(
   /^[a-z0-9][a-z0-9-]{0,62}$/,
   // i18n-exempt: internal schema validation message
@@ -92,6 +105,7 @@ export const agentRegistrySyncServerSchema = z
     authMode: agentRegistryAuthModeSchema,
     scopes: z.array(z.string().trim().min(1).max(512)).min(1).max(64).optional(),
     quotaProject: gcpProjectIdSchema.optional(),
+    impersonateServiceAccount: gcpServiceAccountSchema.optional(),
     offActions: z.array(integrationActionNameSchema).max(256).optional(),
   })
   .strict();

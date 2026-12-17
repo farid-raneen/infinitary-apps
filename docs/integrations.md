@@ -358,7 +358,7 @@ Remote MCP servers that authenticate with Google OAuth or Cloud Run IAM keep the
 
 - **Google OAuth (`google-oauth`):** signs in proactively even when unauthenticated `initialize` answers HTTP 200 (as 3-legged OAuth Cloud Run servers do), sends `access_type=offline` and `prompt=consent`, omits RFC 8707 `resource`, falls back to Google's standard OAuth endpoints when the server publishes no RFC 9728 discovery document, keeps the refresh token and client secret in Secrets via the `mcp-sign-in` broker, and injects an optional `x-goog-user-project` quota project header on every request.
   Providing own-app credentials for a server whose unauthenticated `initialize` answers HTTP 200 also triggers proactive sign-in.
-- **Cloud Run OIDC (`gcloud-id-token`):** mints an OIDC ID token via `gcloud auth print-identity-token` under `hostEnv()` (passing `--audiences` only when configured), caches it in memory for 45 minutes (`OIDC_TOKEN_TTL_MS`), re-mints on expiry, 401, or Check now, injects an optional `x-goog-user-project` header, and redacts every minted token in `redact()`.
+- **Cloud Run OIDC (`gcloud-id-token`):** mints an OIDC ID token via `gcloud auth print-identity-token` under `hostEnv()` (passing `--impersonate-service-account` and `--audiences` when configured), caches it in memory for 45 minutes (`OIDC_TOKEN_TTL_MS`), re-mints on expiry, 401, or Check now, injects an optional `x-goog-user-project` header, diagnoses non-CLOUDSDK JWT `aud` mismatches on 401/403 refusals, and redacts every minted token in `redact()`.
 - Both modes stay kind `mcp` and keep `mcp-data` fencing on every answer and event summary.
 
 ### Vertex AI Agent Registry

@@ -26,6 +26,8 @@ import { Badge, Button, Input } from "../design";
 const PROJECT_PLACEHOLDER = "my-gcp-project";
 // i18n-exempt: Google Cloud global location identifier
 const DEFAULT_LOCATION = "global";
+// i18n-exempt: example Google Cloud service account email
+const SERVICE_ACCOUNT_PLACEHOLDER = "invoker@my-gcp-project.iam.gserviceaccount.com";
 
 function authModeLabel(mode: AgentRegistryAuthMode): string {
   switch (mode) {
@@ -72,6 +74,7 @@ export function AgentRegistrySync({
   const [defaultOffDestructive, setDefaultOffDestructive] = useState(true);
   const [clientId, setClientId] = useState("");
   const [clientSecret, setClientSecret] = useState("");
+  const [impersonateServiceAccount, setImpersonateServiceAccount] = useState("");
   const [syncResult, setSyncResult] = useState<AgentRegistrySyncResult | null>(null);
 
   const returnAddress = mcpOwnAppReturn();
@@ -121,6 +124,7 @@ export function AgentRegistrySync({
     : [];
 
   const needsGoogleOAuth = selectedServers.some((server) => server.authMode === "google-oauth");
+  const needsCloudRunIam = selectedServers.some((server) => server.authMode === "gcloud-id-token");
   const canSync =
     selectedServers.length > 0 &&
     !syncing &&
@@ -131,6 +135,7 @@ export function AgentRegistrySync({
     if (!canSync) return;
     setSyncing(true);
     setProblem("");
+    const trimmedSa = impersonateServiceAccount.trim();
     try {
       const result = await window.infinitary.integrations.syncAgentRegistry({
         servers: selectedServers.map((server) => ({
@@ -139,6 +144,9 @@ export function AgentRegistrySync({
           authMode: server.authMode,
           ...(server.scopes && server.scopes.length > 0 ? { scopes: server.scopes } : {}),
           ...(server.quotaProject ? { quotaProject: server.quotaProject } : {}),
+          ...(server.authMode === "gcloud-id-token" && trimmedSa
+            ? { impersonateServiceAccount: trimmedSa }
+            : {}),
           ...(defaultOffDestructive && server.defaultOffTools.length > 0
             ? { offActions: server.defaultOffTools }
             : {}),
@@ -451,6 +459,40 @@ export function AgentRegistrySync({
                         disabled={syncing}
                         data-agent-registry-client-secret=""
                         onChange={(event) => setClientSecret(event.target.value)}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {needsCloudRunIam && (
+                  <div
+                    data-agent-registry-cloud-run-iam=""
+                    style={{
+                      display: "grid",
+                      gap: "var(--space-2)",
+                      padding: "var(--space-2)",
+                      borderRadius: "var(--radius-sm)",
+                      border: "1px solid var(--line-1)",
+                      background: "var(--bg-1)",
+                    }}
+                  >
+                    <div style={{ fontSize: "var(--text-xs)", color: "var(--fg-2)" }}>
+                      {m.integrationsAgentRegistryCloudRunIamHint()}
+                    </div>
+                    <div className="fm-forges-field">
+                      <label htmlFor={`${ids}-impersonate-sa`}>
+                        {m.integrationsAgentRegistryImpersonateServiceAccount()}
+                      </label>
+                      <Input
+                        mono
+                        id={`${ids}-impersonate-sa`}
+                        value={impersonateServiceAccount}
+                        placeholder={SERVICE_ACCOUNT_PLACEHOLDER}
+                        autoComplete="off"
+                        spellCheck={false}
+                        disabled={syncing}
+                        data-agent-registry-impersonate-sa=""
+                        onChange={(event) => setImpersonateServiceAccount(event.target.value)}
                       />
                     </div>
                   </div>

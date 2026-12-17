@@ -2197,6 +2197,7 @@ integrationsAgentRegistryAuthGcloudIdToken
 integrationsAgentRegistryAuthGoogleOAuth		
 integrationsAgentRegistryAuthStandard		
 integrationsAgentRegistryChip		
+integrationsAgentRegistryCloudRunIamHint		
 integrationsAgentRegistryDefaultOffCount	count	
 integrationsAgentRegistryDefaultOffToggle		
 integrationsAgentRegistryDiscover		
@@ -2205,6 +2206,7 @@ integrationsAgentRegistryDiscovering
 integrationsAgentRegistryEmpty	location,project	
 integrationsAgentRegistryEngine		
 integrationsAgentRegistryFound	count,location,project	
+integrationsAgentRegistryImpersonateServiceAccount		
 integrationsAgentRegistryLead		
 integrationsAgentRegistryLocation		
 integrationsAgentRegistryOAuthHint		
