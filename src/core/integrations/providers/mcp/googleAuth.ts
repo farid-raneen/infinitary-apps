@@ -351,9 +351,15 @@ export function createGoogleAuthManager(options: {
      * so skip calling Google's revocation endpoint while another kept or
      * pending sign-in still shares the same clientId and issuer.
      */
-    sharesGoogleGrant: (signIn: McpSavedSignIn, others: Iterable<McpSavedSignIn>): boolean => {
+    sharesGoogleGrant: (
+      signIn: McpSavedSignIn,
+      others: Iterable<McpSavedSignIn>,
+      isGoogleOverride = false,
+    ): boolean => {
       const isGoogle =
-        signIn.revoke === GOOGLE_OAUTH_REVOKE_ENDPOINT || of(signIn.id)?.mode === "google-oauth";
+        isGoogleOverride ||
+        signIn.revoke === GOOGLE_OAUTH_REVOKE_ENDPOINT ||
+        of(signIn.id)?.mode === "google-oauth";
       if (!isGoogle) return false;
       for (const entry of others)
         if (

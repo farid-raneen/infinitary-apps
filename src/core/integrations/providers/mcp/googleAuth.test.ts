@@ -16,14 +16,20 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { REDACTED } from "../../secrets";
+import { syncAgentRegistryServers } from "./agentRegistrySync";
 import {
   GcloudIdTokenCache,
   gcloudAudienceSchema,
   gcloudSpawnSpec,
   OIDC_TOKEN_TTL_MS,
 } from "./googleAuth";
-import { MCP_DATA_FENCE, mcpIntegration } from "./mcpIntegration";
-import { McpGoogleAuthStore } from "./store";
+import {
+  MCP_DATA_FENCE,
+  mcpIntegration,
+  SHARED_GOOGLE_APP_LABEL,
+  SHARED_GOOGLE_SIGN_IN_LABEL,
+} from "./mcpIntegration";
+import { McpGoogleAuthStore, McpSignInStore } from "./store";
 
 /**
  * Unit and stand-in HTTP tests for Google OAuth (per-user 3LO +
@@ -389,6 +395,383 @@ describe("Google OAuth for remote MCP servers", () => {
       ),
     ).rejects.toThrow();
     expect(existsSync(join(root, "mcp-google-auth.json"))).toBe(false);
+  });
+
+  it("consolidates Agent Registry google-oauth sync into one combined-scope prompt, one shared Secrets pair, coalesced renewal by signIn.key, and safe removal via stillNamed", async () => {
+    const port = await claimedPort();
+    const root = scratchDir("mcp-google-batch-sync-");
+    const secrets = integrationKeys();
+
+    const standIn = await serveSignIn(() => serveNotesHttp("modern"), {
+      register: false,
+      rotate: true,
+      clientAuth: "client_secret_post",
+      noResource: true,
+      ownApp: {
+        id: APP_ID,
+        redirect: mcpOwnAppReturn(port),
+        secret: APP_SECRET,
+      },
+    });
+    closing.push(() => standIn.close());
+
+    // Second distinct MCP HTTP server validating bearer tokens issued by the same Google OAuth stand-in.
+    const secondServer = await serveNotesHttp(
+      "modern",
+      undefined,
+      (request: IncomingMessage, reply: ServerResponse) => {
+        const auth = request.headers.authorization;
+        const token = auth?.startsWith("Bearer ") ? auth.slice(7) : "";
+        if (!standIn.access.has(token)) {
+          reply.writeHead(401, { "content-type": "application/json" });
+          reply.end(JSON.stringify({ error: "unauthorized" }));
+          return true;
+        }
+        return false;
+      },
+    );
+    closing.push(() => secondServer.close());
+
+    const pages: string[] = [];
+    let browsed: Promise<string> | undefined;
+    let clock = Date.UTC(2026, 10, 2, 9, 0, 0);
+    const googleOAuthMetadata = {
+      issuer: standIn.issuer,
+      authorization_endpoint: `${standIn.issuer}/authorize`,
+      token_endpoint: `${standIn.issuer}/token`,
+      revocation_endpoint: `${standIn.issuer}/revoke`,
+      response_types_supported: ["code"],
+      token_endpoint_auth_methods_supported: ["client_secret_post"],
+      code_challenge_methods_supported: ["S256"],
+    };
+    const world = createServiceWorld({
+      root,
+      secrets,
+      ownAppPort: port,
+      now: () => clock,
+      open: async (page) => {
+        pages.push(page);
+        browsed = standIn.browse(page);
+      },
+      googleOAuthMetadata,
+    });
+
+    const syncResult = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "BigQuery MCP",
+            runs: standIn.url,
+            authMode: "google-oauth",
+            scopes: ["openid", "email", "https://www.googleapis.com/auth/bigquery"],
+            quotaProject: "example-proj-1",
+          },
+          {
+            name: "Analytics MCP",
+            runs: secondServer.url,
+            authMode: "google-oauth",
+            scopes: ["openid", "https://www.googleapis.com/auth/analytics.readonly"],
+            quotaProject: "example-proj-1",
+          },
+        ],
+        signIn: true,
+        app: { clientId: APP_ID, clientSecret: APP_SECRET },
+      },
+      world.service,
+    );
+    await browsed;
+
+    expect(syncResult.failed).toEqual([]);
+    expect(syncResult.added.map((entry) => entry.name)).toEqual(["BigQuery MCP", "Analytics MCP"]);
+
+    // One combined-scope OAuth prompt with deduplicated union of scopes and no RFC 8707 resource.
+    expect(pages).toHaveLength(1);
+    const authUrl = new URL(pages[0] ?? "");
+    expect(authUrl.searchParams.get("scope")).toBe(
+      "openid email https://www.googleapis.com/auth/bigquery https://www.googleapis.com/auth/analytics.readonly",
+    );
+    expect(authUrl.searchParams.get("access_type")).toBe("offline");
+    expect(authUrl.searchParams.get("prompt")).toBe("consent");
+    expect(authUrl.searchParams.get("resource")).toBeNull();
+
+    // Exactly two shared Secrets entries (not 2N = 4).
+    const initialEntries = await secrets.entries();
+    expect(initialEntries.map((entry) => entry.label).sort()).toEqual([
+      SHARED_GOOGLE_SIGN_IN_LABEL,
+      SHARED_GOOGLE_APP_LABEL,
+    ]);
+
+    // Both saved sign-ins reference the exact same shared key and clientKey.
+    const savedSignIns = new McpSignInStore(root).read() ?? [];
+    expect(savedSignIns).toHaveLength(2);
+    expect(savedSignIns[0]?.key).toBeTruthy();
+    expect(savedSignIns[0]?.clientKey).toBeTruthy();
+    expect(savedSignIns[0]?.key).toBe(savedSignIns[1]?.key);
+    expect(savedSignIns[0]?.clientKey).toBe(savedSignIns[1]?.clientKey);
+
+    allowIntegrationReads(world.service);
+    const [firstAnswer, secondAnswer] = await Promise.all([
+      world.service.call(task, "BigQuery MCP", "list_notes", {}, "Read notes from BigQuery."),
+      world.service.call(task, "Analytics MCP", "list_notes", {}, "Read notes from Analytics."),
+    ]);
+    expect(firstAnswer.refused).toBeUndefined();
+    expect(secondAnswer.refused).toBeUndefined();
+
+    // Expire the access token and trigger concurrent calls on both servers: renewal must coalesce by signIn.key.
+    clock += 3600 * 1000;
+    const [renewedFirst, renewedSecond] = await Promise.all([
+      world.service.call(task, "BigQuery MCP", "list_notes", {}, "Renew concurrently 1."),
+      world.service.call(task, "Analytics MCP", "list_notes", {}, "Renew concurrently 2."),
+    ]);
+    expect(renewedFirst.refused).toBeUndefined();
+    expect(renewedSecond.refused).toBeUndefined();
+    expect(standIn.renewals).toHaveLength(1);
+    expect((await secrets.entries()).map((entry) => entry.label).sort()).toEqual([
+      SHARED_GOOGLE_SIGN_IN_LABEL,
+      SHARED_GOOGLE_APP_LABEL,
+    ]);
+
+    // Removing the first server keeps both shared Secrets entries via stillNamed(ref) and skips /revoke.
+    await world.service.remove("mcp-bigquery-mcp");
+    expect(standIn.revoked).toEqual([]);
+    expect((await secrets.entries()).map((entry) => entry.label).sort()).toEqual([
+      SHARED_GOOGLE_SIGN_IN_LABEL,
+      SHARED_GOOGLE_APP_LABEL,
+    ]);
+    const siblingAfterRemove = await world.service.call(
+      task,
+      "Analytics MCP",
+      "list_notes",
+      {},
+      "Verify sibling still works after first server removed.",
+    );
+    expect(siblingAfterRemove.refused).toBeUndefined();
+
+    // Removing the last server revokes the grant and removes both shared Secrets entries.
+    await world.service.remove("mcp-analytics-mcp");
+    expect(standIn.revoked.length).toBeGreaterThan(0);
+    expect(await secrets.entries()).toEqual([]);
+  });
+
+  it("allocates a fresh clientKey on a later sync with a different clientSecret without clobbering earlier servers' clientKey", async () => {
+    const port1 = await claimedPort();
+    const port2 = await claimedPort();
+    const root = scratchDir("mcp-google-no-clobber-");
+    const secrets = integrationKeys();
+    const SECRET_ONE = "google-client-secret-first-batch";
+    const SECRET_TWO = "google-client-secret-second-batch";
+
+    const standIn1 = await serveSignIn(() => serveNotesHttp("modern"), {
+      register: false,
+      clientAuth: "client_secret_post",
+      noResource: true,
+      ownApp: { id: APP_ID, redirect: mcpOwnAppReturn(port1), secret: SECRET_ONE },
+    });
+    const standIn2 = await serveSignIn(() => serveNotesHttp("modern"), {
+      register: false,
+      clientAuth: "client_secret_post",
+      noResource: true,
+      ownApp: { id: APP_ID, redirect: mcpOwnAppReturn(port2), secret: SECRET_TWO },
+    });
+    closing.push(
+      () => standIn1.close(),
+      () => standIn2.close(),
+    );
+
+    let clock = Date.UTC(2026, 10, 2, 9, 0, 0);
+    let browsed1: Promise<string> | undefined;
+    const world1 = createServiceWorld({
+      root,
+      secrets,
+      ownAppPort: port1,
+      now: () => clock,
+      open: async (page) => {
+        browsed1 = standIn1.browse(page);
+      },
+      googleOAuthMetadata: {
+        issuer: standIn1.issuer,
+        authorization_endpoint: `${standIn1.issuer}/authorize`,
+        token_endpoint: `${standIn1.issuer}/token`,
+        revocation_endpoint: `${standIn1.issuer}/revoke`,
+        response_types_supported: ["code"],
+        token_endpoint_auth_methods_supported: ["client_secret_post"],
+        code_challenge_methods_supported: ["S256"],
+      },
+    });
+
+    const batch1 = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "Batch One MCP",
+            runs: standIn1.url,
+            authMode: "google-oauth",
+            scopes: ["openid"],
+          },
+        ],
+        signIn: true,
+        app: { clientId: APP_ID, clientSecret: SECRET_ONE },
+      },
+      world1.service,
+    );
+    await browsed1;
+    expect(batch1.failed).toEqual([]);
+    await world1.service.dispose();
+
+    // Second sync with the SAME clientId but a DIFFERENT clientSecret on the same Secrets store.
+    let browsed2: Promise<string> | undefined;
+    const world2 = createServiceWorld({
+      root,
+      secrets,
+      ownAppPort: port2,
+      now: () => clock,
+      open: async (page) => {
+        browsed2 = standIn2.browse(page);
+      },
+      googleOAuthMetadata: {
+        issuer: standIn2.issuer,
+        authorization_endpoint: `${standIn2.issuer}/authorize`,
+        token_endpoint: `${standIn2.issuer}/token`,
+        revocation_endpoint: `${standIn2.issuer}/revoke`,
+        response_types_supported: ["code"],
+        token_endpoint_auth_methods_supported: ["client_secret_post"],
+        code_challenge_methods_supported: ["S256"],
+      },
+    });
+
+    const batch2 = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "Batch Two MCP",
+            runs: standIn2.url,
+            authMode: "google-oauth",
+            scopes: ["openid"],
+          },
+        ],
+        signIn: true,
+        app: { clientId: APP_ID, clientSecret: SECRET_TWO },
+      },
+      world2.service,
+    );
+    await browsed2;
+    expect(batch2.failed).toEqual([]);
+
+    const saved = new McpSignInStore(root).read() ?? [];
+    const firstRecord = saved.find((entry) => entry.id === "mcp-batch-one-mcp");
+    const secondRecord = saved.find((entry) => entry.id === "mcp-batch-two-mcp");
+    expect(firstRecord?.clientKey).toBeTruthy();
+    expect(secondRecord?.clientKey).toBeTruthy();
+    expect(firstRecord?.clientKey).not.toBe(secondRecord?.clientKey);
+
+    // Renewing Batch One against standIn1 (which only accepts SECRET_ONE) proves SECRET_ONE was not clobbered.
+    allowIntegrationReads(world2.service);
+    clock += 3600 * 1000;
+    const renewedOne = await world2.service.call(
+      task,
+      "Batch One MCP",
+      "list_notes",
+      {},
+      "Renew batch one with original secret.",
+    );
+    expect(renewedOne.refused).toBeUndefined();
+    expect(standIn1.renewals).toHaveLength(1);
+  });
+
+  it("preserves shared Secrets when one server in a batch fails to connect, and cleans them up if all fail", async () => {
+    const port = await claimedPort();
+    const root = scratchDir("mcp-google-batch-partial-fail-");
+    const secrets = integrationKeys();
+
+    const standIn = await serveSignIn(() => serveNotesHttp("modern"), {
+      register: false,
+      clientAuth: "client_secret_post",
+      noResource: true,
+      ownApp: { id: APP_ID, redirect: mcpOwnAppReturn(port), secret: APP_SECRET },
+    });
+    closing.push(() => standIn.close());
+
+    const refusingServer = await serveNotesHttp(
+      "modern",
+      undefined,
+      (_request: IncomingMessage, reply: ServerResponse) => {
+        reply.writeHead(401, { "content-type": "application/json" });
+        reply.end(JSON.stringify({ error: "unauthorized" }));
+        return true;
+      },
+    );
+    closing.push(() => refusingServer.close());
+
+    let browsed: Promise<string> | undefined;
+    const world = createServiceWorld({
+      root,
+      secrets,
+      ownAppPort: port,
+      open: async (page) => {
+        browsed = standIn.browse(page);
+      },
+      googleOAuthMetadata: {
+        issuer: standIn.issuer,
+        authorization_endpoint: `${standIn.issuer}/authorize`,
+        token_endpoint: `${standIn.issuer}/token`,
+        revocation_endpoint: `${standIn.issuer}/revoke`,
+        response_types_supported: ["code"],
+        token_endpoint_auth_methods_supported: ["client_secret_post"],
+        code_challenge_methods_supported: ["S256"],
+      },
+    });
+
+    // Server 1 fails first, Server 2 succeeds: shared Secrets and grant must remain intact for Server 2.
+    const partial = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "Refusing MCP",
+            runs: refusingServer.url,
+            authMode: "google-oauth",
+            scopes: ["openid"],
+          },
+          {
+            name: "Working MCP",
+            runs: standIn.url,
+            authMode: "google-oauth",
+            scopes: ["email"],
+          },
+        ],
+        signIn: true,
+        app: { clientId: APP_ID, clientSecret: APP_SECRET },
+      },
+      world.service,
+    );
+    await browsed;
+    expect(partial.failed.map((entry) => entry.name)).toEqual(["Refusing MCP"]);
+    expect(partial.added.map((entry) => entry.name)).toEqual(["Working MCP"]);
+    expect(standIn.revoked).toEqual([]);
+    expect(await secrets.entries()).toHaveLength(2);
+
+    // Clean up Working MCP, then run a batch where ALL servers fail: Secrets must not leak.
+    await world.service.remove("mcp-working-mcp");
+    expect(await secrets.entries()).toEqual([]);
+
+    const allFail = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "Refusing Only",
+            runs: refusingServer.url,
+            authMode: "google-oauth",
+            scopes: ["openid"],
+          },
+        ],
+        signIn: true,
+        app: { clientId: APP_ID, clientSecret: APP_SECRET },
+      },
+      world.service,
+    );
+    await browsed;
+    expect(allFail.added).toEqual([]);
+    expect(allFail.failed.map((entry) => entry.name)).toEqual(["Refusing Only"]);
+    expect(await secrets.entries()).toEqual([]);
   });
 });
 

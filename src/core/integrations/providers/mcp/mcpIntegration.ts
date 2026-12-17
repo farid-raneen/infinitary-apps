@@ -3,10 +3,7 @@ import {
   type AuthProvider,
   type CallToolResult,
   Client,
-  extractWWWAuthenticateParams,
   type McpSubscription,
-  SdkError,
-  SdkErrorCode,
   SdkHttpError,
   StreamableHTTPClientTransport,
   type Transport,
@@ -33,7 +30,6 @@ import { isSlackAddress, SLACK_USER_SCOPES } from "@shared/slack";
 import { cutTextEnd } from "@shared/textCut";
 import { type HttpCredential, httpSecretBroker } from "../../../secrets/httpBroker";
 import { type ProgramStarted, programSecretBroker } from "../../../secrets/programBroker";
-import type { UseState } from "../../../secrets/requests";
 import {
   type IntegrationBinding,
   type IntegrationCaller,
@@ -45,6 +41,7 @@ import {
 import { type HeldReason, serverBlockedWords, toolDeniedWords } from "../../heldWords";
 import { type IntegrationKeys, REDACTED } from "../../secrets";
 import { createGoogleAuthManager, mcpGoogleAuthInputSchema } from "./googleAuth";
+import { createGoogleBatchSignIn, SHARED_GOOGLE_SIGN_IN_LABEL } from "./googleBatchSignIn";
 import {
   followsLoopbackRule,
   guardedMcpFetch,
@@ -67,6 +64,17 @@ import {
   titleOf,
   toolAnswer,
 } from "./mcpActions";
+import {
+  challengeOf,
+  freeId,
+  isAddress,
+  isProbeTimeout,
+  keptWords,
+  namedRefs,
+  runsAtOf,
+  withFacts,
+  withHeld,
+} from "./mcpHelpers";
 import type { McpIntegrationOptions } from "./mcpIntegrationOptions";
 import { addClient, exchangeForm, ownAppOf } from "./ownApp";
 import { findProgram } from "./program";
@@ -127,6 +135,11 @@ import { type McpSavedServer, type McpSavedSignIn, McpServerStore, McpSignInStor
  * signed out until the person signs in again.
  */
 
+export {
+  type McpPreauthorizedSignIn,
+  SHARED_GOOGLE_APP_LABEL,
+  SHARED_GOOGLE_SIGN_IN_LABEL,
+} from "./googleBatchSignIn";
 export {
   actionName,
   MCP_READ_RESOURCE,
@@ -659,9 +672,24 @@ export function mcpIntegration(
     }
   };
 
-  /** Trade a server's lasting key for a new access key, inside Secrets; one renewal at a time. */
+  /** Every server id (saved or pending) that currently shares a Secrets refresh-token reference. */
+  const peerIdsForKey = (keyRef: string): string[] => {
+    const ids = new Set<string>();
+    for (const entry of signIns) if (entry.key === keyRef) ids.add(entry.id);
+    for (const entry of pendingSignIns.values()) if (entry.key === keyRef) ids.add(entry.id);
+    return [...ids];
+  };
+
+  /**
+   * Trade a server's lasting key for a new access key, inside Secrets;
+   * coalesced by `signIn.key` so servers sharing one refresh token never race
+   * on renewal or `keepHidden({ ref })`, and every sharing server receives the
+   * fresh access token.
+   */
   const renew = (id: string): Promise<void> => {
-    const running = renewing.get(id);
+    const initialSignIn = signInOf(id);
+    const coalesceKey = initialSignIn?.key ? `key:${initialSignIn.key}` : `id:${id}`;
+    const running = renewing.get(coalesceKey);
     if (running) return running;
     const made = (async () => {
       const signIn = signInOf(id);
@@ -695,23 +723,29 @@ export function mcpIntegration(
         typeof body.access_token === "string" && body.access_token ? body.access_token : undefined;
       if (!response.ok || !token) {
         // The sign-in refused the lasting key or the client itself: signed out there, or revoked.
-        if (response.status === 400 || response.status === 401) throw signedOut(id);
+        if (response.status === 400 || response.status === 401) {
+          for (const peerId of peerIdsForKey(signIn.key)) if (peerId !== id) signedOut(peerId);
+          throw signedOut(id);
+        }
         setHealth(id, "unavailable");
         throw new McpConnectError(`${name}'s sign-in did not renew (status ${response.status}).`);
       }
       const expiresAt = expiryOf(body.expires_in, now());
-      access.set(id, { token, ...(expiresAt !== undefined ? { expiresAt } : {}) });
+      const nextAccess = { token, ...(expiresAt !== undefined ? { expiresAt } : {}) };
+      const peers = peerIdsForKey(signIn.key);
+      access.set(id, nextAccess);
+      for (const peerId of peers) access.set(peerId, nextAccess);
       // A new lasting key replaces the old one in place, under its reference.
       if (typeof body.refresh_token === "string" && body.refresh_token)
         await keys.keepHidden({
           ref: signIn.key,
-          label: `${name} sign-in`,
+          label: peers.length > 1 ? SHARED_GOOGLE_SIGN_IN_LABEL : `${name} sign-in`,
           value: Buffer.from(body.refresh_token, "utf8"),
         });
     })().finally(() => {
-      renewing.delete(id);
+      renewing.delete(coalesceKey);
     });
-    renewing.set(id, made);
+    renewing.set(coalesceKey, made);
     return made;
   };
 
@@ -743,11 +777,16 @@ export function mcpIntegration(
     network: NonNullable<McpSavedServer["network"]>,
     token: string | undefined,
     name = nameOf(signIn.id),
+    isGoogleOverride = false,
   ) => {
     const keys = options.keys;
     if (
       signIn.revoke &&
-      !googleAuth.sharesGoogleGrant(signIn, [...signIns, ...pendingSignIns.values()])
+      !googleAuth.sharesGoogleGrant(
+        signIn,
+        [...signIns, ...pendingSignIns.values(), ...googleBatch.activeSignIns()],
+        isGoogleOverride,
+      )
     ) {
       if (token && signIn.clientAuth === "none")
         await guardedSignInFetch(
@@ -783,15 +822,23 @@ export function mcpIntegration(
         if (ref && !stillNamed(ref)) await keys.forgetHidden(ref).catch(() => false);
   };
 
-  /**
-   * A Secrets entry a kept or pending sign-in still names, such as the
-   * person's own app's secret, which a sign-in again shares with the one
-   * it replaces.
-   */
   const stillNamed = (ref: string) =>
     [...signIns, ...pendingSignIns.values()].some(
       (entry) => entry.key === ref || entry.clientKey === ref,
-    );
+    ) || googleBatch.stillNamed(ref);
+
+  const googleBatch = createGoogleBatchSignIn({
+    ...(options.open ? { open: options.open } : {}),
+    ...(options.keys ? { keys: options.keys } : {}),
+    ...(options.googleOAuthMetadata ? { googleOAuthMetadata: options.googleOAuthMetadata } : {}),
+    ...(options.resolve ? { resolve: options.resolve } : {}),
+    restrict,
+    now,
+    ownAppPort,
+    stillNamed,
+    forgetSignIn,
+    wrapError: (message) => new McpConnectError(message),
+  });
 
   /**
    * Sign in to the server saved at `url` in the person's browser, keep its keys -
@@ -1204,7 +1251,7 @@ export function mcpIntegration(
           if (servers.some((entry) => entry.id === signIn.id)) continue;
           saveSignIns(signIns.filter((entry) => entry.id !== signIn.id));
           for (const ref of [signIn.key, signIn.clientKey])
-            if (ref) await keys.forgetHidden(ref).catch(() => false);
+            if (ref && !stillNamed(ref)) await keys.forgetHidden(ref).catch(() => false);
         }
       if (launched && adding.size === 0)
         googleAuth.pruneOrphans(new Set(servers.map((server) => server.id)));
@@ -1284,7 +1331,9 @@ export function mcpIntegration(
       return googleAuth.redact(out);
     },
 
-    add: async (input, claim, signIn) => {
+    authorizeGoogleOAuth: googleBatch.authorize,
+
+    add: async (input, claim, signIn, preauthorized) => {
       const { name, runs: typed, googleAuth: gAuthInput } = mcpAddInputSchema.parse(input);
       // The id is held before anything waits, so an overlapping addition takes another.
       const id = freeId(name, servers, claim);
@@ -1334,13 +1383,32 @@ export function mcpIntegration(
         }
         let link: Link;
         if (address && gAuthInput?.mode === "google-oauth") {
-          // Proactive Google OAuth sign-in, even when unauthenticated initialize returns HTTP 200.
-          if (!signIn)
-            throw new McpConnectError(
-              `${name} asks for a sign-in, which you make in your browser from Settings → Integrations → ${INTEGRATION_KIND_NAMES.mcp}.`,
-            );
-          mine = await signInFor(id, name, address, network ?? "public", {}, signIn);
-          link = await connectSignedIn({ id, name, runs, network });
+          const shared = googleBatch.isActive(preauthorized) ? preauthorized : undefined;
+          if (shared) {
+            const record: McpSavedSignIn = {
+              id,
+              ...shared.facts,
+              ...(shared.clientKey ? { clientKey: shared.clientKey } : {}),
+              ...(shared.key ? { key: shared.key } : {}),
+              signedInAt: now(),
+              ...(shared.ownApp ? { ownApp: true as const } : {}),
+            };
+            pendingSignIns.set(id, record);
+            access.set(id, {
+              token: shared.accessToken,
+              ...(shared.expiresAt !== undefined ? { expiresAt: shared.expiresAt } : {}),
+            });
+            mine = { record, token: shared.accessToken };
+            link = await connectSignedIn({ id, name, runs, network });
+          } else {
+            // Proactive Google OAuth sign-in, even when unauthenticated initialize returns HTTP 200.
+            if (!signIn)
+              throw new McpConnectError(
+                `${name} asks for a sign-in, which you make in your browser from Settings → Integrations → ${INTEGRATION_KIND_NAMES.mcp}.`,
+              );
+            mine = await signInFor(id, name, address, network ?? "public", {}, signIn);
+            link = await connectSignedIn({ id, name, runs, network });
+          }
         } else if (address && gAuthInput?.mode === "gcloud-id-token") {
           link = await connect({ id, name, runs, network });
         } else {
@@ -1664,96 +1732,6 @@ export function mcpIntegration(
   };
 }
 
-/** Where a saved line runs, for its row's line; a line that cannot be read names nowhere. */
-function runsAtOf(line: string): Pick<IntegrationConnection, "runsAt"> {
-  try {
-    const runs = parseRuns(line);
-    if (runs.kind === "program") return { runsAt: { kind: "program" } };
-    return { runsAt: { kind: "address", host: new URL(runs.url).host } };
-  } catch {
-    return {};
-  }
-}
-
-/**
- * The library's verdict on a probe that heard no answer with its own id
- * within `wait`; a later request's timeout carries the 60 s default instead.
- */
-function isProbeTimeout(error: unknown, wait: number): boolean {
-  if (!SdkError.isInstance(error) || error.code !== SdkErrorCode.RequestTimeout) return false;
-  const data = error.data as { timeout?: unknown } | undefined;
-  return data?.timeout === wait;
-}
-
-function isAddress(line: string): boolean {
-  try {
-    return parseRuns(line).kind === "address";
-  } catch {
-    return false;
-  }
-}
-
-/** What a server's 401 said about its sign-in (RFC 9728 §5.1). */
-function challengeOf(response: Response): McpChallenge {
-  const { resourceMetadataUrl, scope } = extractWWWAuthenticateParams(response);
-  return { ...(resourceMetadataUrl ? { resourceMetadataUrl } : {}), ...(scope ? { scope } : {}) };
-}
-
-/** Every kept key's reference the lines name; undefined when a line cannot be read, since it might name any. */
-function namedRefs(servers: readonly Pick<McpSavedServer, "runs">[]): Set<string> | undefined {
-  const named = new Set<string>();
-  for (const server of servers) {
-    let runs: McpRuns;
-    try {
-      runs = parseRuns(server.runs);
-    } catch {
-      return undefined;
-    }
-    if (runs.kind === "program") for (const ref of Object.values(runs.keys)) named.add(ref);
-  }
-  return named;
-}
-
-function keptWords(state: UseState, name: string, keys: IntegrationKeys): string {
-  switch (state) {
-    case "denied":
-      return `You did not allow ${name} its keys, so it did not start.`;
-    case "cancelled":
-      return `${name} did not start: its start was cancelled before it had its keys.`;
-    case "expired":
-      return `${name} did not start: nobody answered whether it may have its keys.`;
-    case "unavailable":
-      return keys.shown()
-        ? `${name} could not get its keys: Secrets is locked, or a key is no longer there. Unlock Secrets in Settings → Secrets, or remove ${name} and add it again.`
-        : `${name} keeps its keys in Secrets, which this computer does not offer, so it cannot start here.`;
-    default:
-      return `${name} did not start: a key or your decisions changed while it waited. Try again.`;
-  }
-}
-
-/**
- * An id for a new server from its name: `mcp-` and the name's words, never
- * one in use or one `claim` refuses.
- */
-function freeId(
-  name: string,
-  servers: readonly McpSavedServer[],
-  claim: (id: string) => boolean = () => true,
-): string {
-  const words =
-    name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 36)
-      .replace(/-+$/, "") || "server";
-  const base = `mcp-${words}`;
-  const taken = new Set(servers.map((server) => server.id));
-  let id = base;
-  for (let count = 2; taken.has(id) || !claim(id); count++) id = `${base}-${count}`;
-  return id;
-}
-
 function wordsOf(error: unknown, link?: Link): string {
   if (
     error instanceof McpAddressError ||
@@ -1792,7 +1770,3 @@ function wordsOf(error: unknown, link?: Link): string {
   const message = error instanceof Error ? error.message : String(error);
   return `The server did not answer as an MCP server: ${clip(message, 200)}`;
 }
-
-const withHeld = (held: HeldReason | undefined) =>
-  held === "server-policy" ? { blocked: true as const } : held ? { held } : {};
-const withFacts = (mcpServer: McpServerFacts | undefined) => (mcpServer ? { mcpServer } : {});

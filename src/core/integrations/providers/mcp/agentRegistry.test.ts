@@ -507,4 +507,182 @@ describe("syncAgentRegistryServers", () => {
       app: { clientId: "demo-client-id" },
     });
   });
+
+  it("runs one combined-scope authorizeGoogleOAuth across selected google-oauth servers, skips already-connected scopes, and releases the batch", async () => {
+    const rows: Array<{
+      id: string;
+      kind: "mcp";
+      name: string;
+      runs: string;
+      actions: Array<{
+        name: string;
+        label: string;
+        effect: "reads" | "changes" | "sends";
+        enabled: boolean;
+        rule: "ask" | "never";
+      }>;
+    }> = [
+      {
+        id: "mcp-already",
+        kind: "mcp",
+        name: "Already Connected",
+        runs: "https://already.googleapis.com/mcp",
+        actions: [],
+      },
+    ];
+    const makeView = () => ({
+      integrations: rows.map((row) => ({
+        ...row,
+        account: null,
+        health: "ok" as const,
+        paused: false,
+      })),
+      addable: [],
+    });
+
+    const authorizeCalls: unknown[] = [];
+    const addCalls: Array<{
+      name: string;
+      signIn?: boolean;
+      app?: unknown;
+      preauthorized?: unknown;
+    }> = [];
+    let released = 0;
+    const fakeBundle = { tag: "shared-google-bundle" };
+
+    const target: AgentRegistrySyncTarget = {
+      view: makeView,
+      authorizeGoogleOAuth: async (options) => {
+        authorizeCalls.push(options);
+        return {
+          bundle: fakeBundle,
+          release: async () => {
+            released += 1;
+          },
+        };
+      },
+      add: async (_kind, input, signIn, _attempt, app, preauthorized) => {
+        addCalls.push({ name: input.name, signIn, app, preauthorized });
+        const id = `mcp-${rows.length + 1}`;
+        rows.push({ id, kind: "mcp", name: input.name, runs: input.runs, actions: [] });
+        return { id, view: makeView() };
+      },
+      configure: () => makeView(),
+    };
+
+    const result = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "Already Connected",
+            runs: "https://already.googleapis.com/mcp",
+            authMode: "google-oauth",
+            scopes: ["https://www.googleapis.com/auth/already-only"],
+          },
+          {
+            name: "BigQuery MCP",
+            runs: "https://bigquery.googleapis.com/mcp",
+            authMode: "google-oauth",
+            scopes: ["openid", "email", "https://www.googleapis.com/auth/bigquery"],
+          },
+          {
+            name: "Analytics MCP",
+            runs: "https://analytics.googleapis.com/mcp",
+            authMode: "google-oauth",
+            scopes: ["openid", "https://www.googleapis.com/auth/analytics.readonly"],
+          },
+          {
+            name: "Cloud Run IAM MCP",
+            runs: "https://iam-mcp.example.run.app/mcp",
+            authMode: "gcloud-id-token",
+          },
+        ],
+        signIn: true,
+        attempt: "attempt-1",
+        app: { clientId: "shared-client-id", clientSecret: "shared-secret" },
+      },
+      target,
+    );
+
+    expect(authorizeCalls).toEqual([
+      {
+        scopes: [
+          "openid",
+          "email",
+          "https://www.googleapis.com/auth/bigquery",
+          "https://www.googleapis.com/auth/analytics.readonly",
+        ],
+        attempt: "attempt-1",
+        app: { clientId: "shared-client-id", clientSecret: "shared-secret" },
+      },
+    ]);
+    expect(released).toBe(1);
+    expect(result.skipped).toHaveLength(1);
+    expect(result.added.map((entry) => entry.name)).toEqual([
+      "BigQuery MCP",
+      "Analytics MCP",
+      "Cloud Run IAM MCP",
+    ]);
+    expect(addCalls).toEqual([
+      { name: "BigQuery MCP", signIn: false, app: undefined, preauthorized: fakeBundle },
+      { name: "Analytics MCP", signIn: false, app: undefined, preauthorized: fakeBundle },
+      { name: "Cloud Run IAM MCP", signIn: true, app: undefined, preauthorized: undefined },
+    ]);
+  });
+
+  it("isolates batch Google OAuth failure to google-oauth servers while allowing non-OAuth servers to sync", async () => {
+    const rows: Array<{
+      id: string;
+      kind: "mcp";
+      name: string;
+      runs: string;
+      actions: never[];
+    }> = [];
+    const makeView = () => ({
+      integrations: rows.map((row) => ({
+        ...row,
+        account: null,
+        health: "ok" as const,
+        paused: false,
+      })),
+      addable: [],
+    });
+
+    const target: AgentRegistrySyncTarget = {
+      view: makeView,
+      authorizeGoogleOAuth: async () => {
+        throw new Error("The sign-in was cancelled.");
+      },
+      add: async (_kind, input) => {
+        const id = `mcp-${rows.length + 1}`;
+        rows.push({ id, kind: "mcp", name: input.name, runs: input.runs, actions: [] });
+        return { id, view: makeView() };
+      },
+      configure: () => makeView(),
+    };
+
+    const result = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "BigQuery MCP",
+            runs: "https://bigquery.googleapis.com/mcp",
+            authMode: "google-oauth",
+            scopes: ["https://www.googleapis.com/auth/bigquery"],
+          },
+          {
+            name: "Cloud Run IAM MCP",
+            runs: "https://iam-mcp.example.run.app/mcp",
+            authMode: "gcloud-id-token",
+          },
+        ],
+        signIn: true,
+        app: { clientId: "shared-client-id" },
+      },
+      target,
+    );
+
+    expect(result.failed).toEqual([{ name: "BigQuery MCP", error: "The sign-in was cancelled." }]);
+    expect(result.added.map((entry) => entry.name)).toEqual(["Cloud Run IAM MCP"]);
+  });
 });
