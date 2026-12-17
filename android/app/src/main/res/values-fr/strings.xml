@@ -2539,6 +2539,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">Standard</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">Les serveurs Cloud Run IAM sélectionnés s\'authentifient avec des jetons d\'identité gcloud. Saisissez un compte de service à emprunter si Cloud Run exige un compte invocateur.</string>
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s outils destructifs ou d’envoi en direct démarrent désactivés</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Désactiver par défaut les outils destructifs et d’envoi en direct</string>
     <string name="integrationsAgentRegistryDiscover">Découvrir les serveurs</string>
@@ -2547,6 +2548,7 @@
     <string name="integrationsAgentRegistryEmpty">Aucun serveur MCP trouvé dans %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">ID du moteur (facultatif)</string>
     <string name="integrationsAgentRegistryFound">%1$s serveurs trouvés dans %3$s (%2$s).</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">Compte de service à emprunter (facultatif)</string>
     <string name="integrationsAgentRegistryLead">Découvrez les serveurs MCP distants de votre projet Google Cloud, vérifiez leurs modes d’authentification et synchronisez les lignes sélectionnées dans Intégrations.</string>
     <string name="integrationsAgentRegistryLocation">Emplacement</string>
     <string name="integrationsAgentRegistryOAuthHint">Les serveurs Google OAuth sélectionnés se connectent avec votre client Desktop OAuth. Enregistrez cette adresse de retour auprès de lui :</string>

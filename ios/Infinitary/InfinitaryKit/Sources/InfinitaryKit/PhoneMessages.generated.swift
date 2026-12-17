@@ -2201,6 +2201,7 @@ public enum PhoneMessages {
     public static func `integrationsAgentRegistryAuthGoogleOAuth`() -> String { PhoneWords.format("integrationsAgentRegistryAuthGoogleOAuth", []) }
     public static func `integrationsAgentRegistryAuthStandard`() -> String { PhoneWords.format("integrationsAgentRegistryAuthStandard", []) }
     public static func `integrationsAgentRegistryChip`() -> String { PhoneWords.format("integrationsAgentRegistryChip", []) }
+    public static func `integrationsAgentRegistryCloudRunIamHint`() -> String { PhoneWords.format("integrationsAgentRegistryCloudRunIamHint", []) }
     public static func `integrationsAgentRegistryDefaultOffCount`(`count`: String) -> String { PhoneWords.format("integrationsAgentRegistryDefaultOffCount", [`count`]) }
     public static func `integrationsAgentRegistryDefaultOffToggle`() -> String { PhoneWords.format("integrationsAgentRegistryDefaultOffToggle", []) }
     public static func `integrationsAgentRegistryDiscover`() -> String { PhoneWords.format("integrationsAgentRegistryDiscover", []) }
@@ -2209,6 +2210,7 @@ public enum PhoneMessages {
     public static func `integrationsAgentRegistryEmpty`(`location`: String, `project`: String) -> String { PhoneWords.format("integrationsAgentRegistryEmpty", [`location`, `project`]) }
     public static func `integrationsAgentRegistryEngine`() -> String { PhoneWords.format("integrationsAgentRegistryEngine", []) }
     public static func `integrationsAgentRegistryFound`(`count`: String, `location`: String, `project`: String) -> String { PhoneWords.format("integrationsAgentRegistryFound", [`count`, `location`, `project`]) }
+    public static func `integrationsAgentRegistryImpersonateServiceAccount`() -> String { PhoneWords.format("integrationsAgentRegistryImpersonateServiceAccount", []) }
     public static func `integrationsAgentRegistryLead`() -> String { PhoneWords.format("integrationsAgentRegistryLead", []) }
     public static func `integrationsAgentRegistryLocation`() -> String { PhoneWords.format("integrationsAgentRegistryLocation", []) }
     public static func `integrationsAgentRegistryOAuthHint`() -> String { PhoneWords.format("integrationsAgentRegistryOAuthHint", []) }
@@ -9941,6 +9943,7 @@ extension PhoneWords {
         "integrationsAgentRegistryAuthGoogleOAuth": [],
         "integrationsAgentRegistryAuthStandard": [],
         "integrationsAgentRegistryChip": [],
+        "integrationsAgentRegistryCloudRunIamHint": [],
         "integrationsAgentRegistryDefaultOffCount": ["count"],
         "integrationsAgentRegistryDefaultOffToggle": [],
         "integrationsAgentRegistryDiscover": [],
@@ -9949,6 +9952,7 @@ extension PhoneWords {
         "integrationsAgentRegistryEmpty": ["location", "project"],
         "integrationsAgentRegistryEngine": [],
         "integrationsAgentRegistryFound": ["count", "location", "project"],
+        "integrationsAgentRegistryImpersonateServiceAccount": [],
         "integrationsAgentRegistryLead": [],
         "integrationsAgentRegistryLocation": [],
         "integrationsAgentRegistryOAuthHint": [],

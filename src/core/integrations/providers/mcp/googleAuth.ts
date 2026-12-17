@@ -5,6 +5,7 @@ import {
   SdkHttpError,
   UnauthorizedError,
 } from "@modelcontextprotocol/client";
+import { gcpServiceAccountSchema } from "@shared/agentRegistry";
 import { hostPlatform } from "../../../platform";
 import { REDACTED } from "../../secrets";
 import type { McpFetch } from "./guardedFetch";
@@ -22,6 +23,7 @@ import {
 export {
   gcloudAudienceSchema,
   gcpQuotaProjectSchema,
+  gcpServiceAccountSchema,
   type McpGoogleAuthInput,
   mcpGoogleAuthInputSchema,
 };
@@ -66,9 +68,30 @@ export const OIDC_TOKEN_TTL_MS = 45 * 60_000;
 /** How long one `gcloud auth print-identity-token` invocation may take. */
 const GCLOUD_TIMEOUT_MS = 15_000;
 
+/** Google Cloud SDK's allowlisted user OAuth client ID accepted by Cloud Run IAM. */
+export const GCLOUD_SDK_CLIENT_ID = "32555940559.apps.googleusercontent.com";
+
+/**
+ * Decodes the `aud` claim from a JWT payload without verifying its signature,
+ * used only to diagnose Cloud Run IAM 401/403 refusals on bare user tokens.
+ */
+export function decodeJwtAudience(token: string): string | undefined {
+  const parts = token.split(".");
+  if (parts.length < 2 || !parts[1]) return undefined;
+  try {
+    const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8")) as {
+      aud?: unknown;
+    };
+    return typeof payload?.aud === "string" && payload.aud.length > 0 ? payload.aud : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Mints a Google Cloud OIDC ID token for a Cloud Run IAM-protected MCP server. */
 export type GcloudIdTokenMinter = (options: {
   audience?: string;
+  impersonateServiceAccount?: string;
   env: NodeJS.ProcessEnv;
 }) => Promise<string>;
 
@@ -94,11 +117,17 @@ export function gcloudSpawnSpec(
   audience: string | undefined,
   env: NodeJS.ProcessEnv,
   platform: string = hostPlatform(),
+  impersonateServiceAccount?: string,
 ): { file: string; args: string[]; windowsVerbatimArguments: boolean } {
   if (audience !== undefined) gcloudAudienceSchema.parse(audience);
+  if (impersonateServiceAccount !== undefined)
+    gcpServiceAccountSchema.parse(impersonateServiceAccount);
   const gcloudArgs = [
     "auth",
     "print-identity-token",
+    ...(impersonateServiceAccount
+      ? [`--impersonate-service-account=${impersonateServiceAccount}`]
+      : []),
     ...(audience ? [`--audiences=${audience}`] : []),
   ];
   const isWindowsBatch = platform === "win32" && WINDOWS_BATCH.test(foundPath);
@@ -125,6 +154,7 @@ export function gcloudSpawnSpec(
  */
 export function mintGcloudIdToken(options: {
   audience?: string;
+  impersonateServiceAccount?: string;
   env: NodeJS.ProcessEnv;
 }): Promise<string> {
   const found = findProgram("gcloud", { cwd: process.cwd(), env: options.env });
@@ -136,7 +166,13 @@ export function mintGcloudIdToken(options: {
   }
   let spec: ReturnType<typeof gcloudSpawnSpec>;
   try {
-    spec = gcloudSpawnSpec(found.found, options.audience, options.env);
+    spec = gcloudSpawnSpec(
+      found.found,
+      options.audience,
+      options.env,
+      undefined,
+      options.impersonateServiceAccount,
+    );
   } catch (error) {
     return Promise.reject(error instanceof Error ? error : new Error(String(error)));
   }
@@ -189,6 +225,7 @@ export class GcloudIdTokenCache {
   private readonly cached = new Map<string, { token: string; expiresAt: number }>();
   private readonly pending = new Map<string, Promise<string>>();
   private readonly seen = new Map<string, Set<string>>();
+  private readonly latest = new Map<string, string>();
   private readonly ttlMs: number;
   private readonly mint: GcloudIdTokenMinter;
   private readonly env: () => NodeJS.ProcessEnv;
@@ -206,20 +243,25 @@ export class GcloudIdTokenCache {
     this.ttlMs = options.ttlMs ?? OIDC_TOKEN_TTL_MS;
   }
 
-  async token(id: string, audience?: string): Promise<string> {
+  async token(id: string, audience?: string, impersonateServiceAccount?: string): Promise<string> {
     const held = this.cached.get(id);
     if (held && held.expiresAt > this.now()) return held.token;
     const running = this.pending.get(id);
     if (running) return running;
     let made: Promise<string> | undefined;
     made = (async () => {
-      const minted = await this.mint({ ...(audience ? { audience } : {}), env: this.env() });
+      const minted = await this.mint({
+        ...(audience ? { audience } : {}),
+        ...(impersonateServiceAccount ? { impersonateServiceAccount } : {}),
+        env: this.env(),
+      });
       let history = this.seen.get(id);
       if (!history) {
         history = new Set<string>();
         this.seen.set(id, history);
       }
       history.add(minted);
+      this.latest.set(id, minted);
       // Only cache if this mint was not invalidated or forgotten while in flight.
       if (this.pending.get(id) === made) {
         this.cached.set(id, { token: minted, expiresAt: this.now() + this.ttlMs });
@@ -232,6 +274,10 @@ export class GcloudIdTokenCache {
     return made;
   }
 
+  lastToken(id: string): string | undefined {
+    return this.latest.get(id);
+  }
+
   invalidate(id: string): void {
     this.cached.delete(id);
     this.pending.delete(id);
@@ -241,6 +287,7 @@ export class GcloudIdTokenCache {
     this.cached.delete(id);
     this.pending.delete(id);
     this.seen.delete(id);
+    this.latest.delete(id);
   }
 
   tokens(): Iterable<string> {
@@ -297,7 +344,7 @@ export function createGoogleAuthManager(options: {
       const auth = of(id);
       if (auth?.mode !== "gcloud-id-token") return undefined;
       try {
-        return await idTokens.token(id, auth.audience);
+        return await idTokens.token(id, auth.audience, auth.impersonateServiceAccount);
       } catch (error) {
         options.onUnavailable(id);
         throw options.wrapError(error instanceof Error ? error.message : String(error));
@@ -308,7 +355,7 @@ export function createGoogleAuthManager(options: {
       if (auth?.mode !== "gcloud-id-token") return;
       idTokens.invalidate(id);
       try {
-        await idTokens.token(id, auth.audience);
+        await idTokens.token(id, auth.audience, auth.impersonateServiceAccount);
       } catch (error) {
         options.onUnavailable(id);
         throw options.wrapError(error instanceof Error ? error.message : String(error));
@@ -366,12 +413,28 @@ export function createGoogleAuthManager(options: {
     },
     /** A Cloud Run IAM server refused the minted OIDC ID token even after retry. */
     refusedError: (id: string, name: string, error: unknown): Error | undefined => {
-      if (of(id)?.mode !== "gcloud-id-token") return undefined;
+      const auth = of(id);
+      if (auth?.mode !== "gcloud-id-token") return undefined;
       if (
         error instanceof UnauthorizedError ||
         (SdkHttpError.isInstance(error) && (error.status === 401 || error.status === 403))
       ) {
         options.onUnavailable(id);
+        if (!auth.impersonateServiceAccount) {
+          const last = idTokens.lastToken(id);
+          const aud = last ? decodeJwtAudience(last) : undefined;
+          if (
+            aud &&
+            aud !== GCLOUD_SDK_CLIENT_ID &&
+            aud !== auth.audience &&
+            !aud.startsWith("https://")
+          ) {
+            // i18n-exempt: provider error string matching mcpIntegration's own English error messages
+            return options.wrapError(
+              `${name} refused the Google Cloud identity token: gcloud minted a token for OAuth client "${aud}", which Cloud Run IAM does not accept. Enter an invoker service account to impersonate or sign in with standard "gcloud auth login".`,
+            );
+          }
+        }
         // i18n-exempt: provider error string matching mcpIntegration's own English error messages
         return options.wrapError(
           `${name} refused the Google Cloud identity token. Check your gcloud login and IAM permissions.`,

@@ -48,7 +48,11 @@ function createServiceWorld(options: {
   open?: (page: string) => Promise<void>;
   ownAppPort?: number;
   now?: () => number;
-  mintIdToken?: (opts: { audience?: string; env: NodeJS.ProcessEnv }) => Promise<string>;
+  mintIdToken?: (opts: {
+    audience?: string;
+    impersonateServiceAccount?: string;
+    env: NodeJS.ProcessEnv;
+  }) => Promise<string>;
   googleOAuthMetadata?: Parameters<typeof mcpIntegration>[0]["googleOAuthMetadata"];
 }) {
   const db = openInMemoryDatabase();
@@ -661,6 +665,28 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers", () => {
     expect(() => gcloudSpawnSpec("C:\\evil&calc\\gcloud.cmd", undefined, {}, "win32")).toThrow(
       "unsupported characters",
     );
+
+    const winImpersonateSpec = gcloudSpawnSpec(
+      winPath,
+      "https://service.example.run.app",
+      { COMSPEC: "C:\\Windows\\System32\\cmd.exe" },
+      "win32",
+      "invoker@example-project.iam.gserviceaccount.com",
+    );
+    expect(winImpersonateSpec).toEqual({
+      file: "C:\\Windows\\System32\\cmd.exe",
+      args: [
+        "/d",
+        "/s",
+        "/c",
+        `""${winPath}" auth print-identity-token --impersonate-service-account=invoker@example-project.iam.gserviceaccount.com --audiences=https://service.example.run.app"`,
+      ],
+      windowsVerbatimArguments: true,
+    });
+
+    expect(() =>
+      gcloudSpawnSpec("/usr/bin/gcloud", undefined, {}, "linux", "bad&calc@example.com"),
+    ).toThrow();
   });
 
   it("rejects own-app sign-in when revocation_endpoint points to a different host", async () => {
@@ -752,5 +778,116 @@ describe("Cloud Run OIDC ID token auth for remote MCP servers", () => {
       { id: "mcp-known", mode: "gcloud-id-token", quotaProject: "example-proj" },
       futureEntry,
     ]);
+  });
+
+  // Stated intent: INA-16 non-OAuth Cloud Run IAM MCP auth with SA impersonation and JWT aud mismatch diagnostics.
+  it("passes impersonateServiceAccount and audience when configured and persists them in mcp-google-auth.json", async () => {
+    const root = scratchDir("mcp-gcloud-impersonate-");
+    const secrets = integrationKeys();
+    const mintCalls: { audience?: string; impersonateServiceAccount?: string }[] = [];
+    const expectedSa = "invoker@example-project.iam.gserviceaccount.com";
+    const expectedAudience = "https://messaging-mcp.example.run.app";
+    const saJwt = [
+      Buffer.from(JSON.stringify({ alg: "RS256" })).toString("base64url"),
+      Buffer.from(JSON.stringify({ aud: expectedAudience, email: expectedSa })).toString(
+        "base64url",
+      ),
+      "sig",
+    ].join(".");
+
+    const notes = await serveNotesHttp(
+      "modern",
+      undefined,
+      (request: IncomingMessage, reply: ServerResponse) => {
+        if (request.headers.authorization !== `Bearer ${saJwt}`) {
+          reply.writeHead(401, { "content-type": "application/json" });
+          reply.end(JSON.stringify({ error: "unauthorized" }));
+          return true;
+        }
+        return false;
+      },
+    );
+    closing.push(() => notes.close());
+
+    const world = createServiceWorld({
+      root,
+      secrets,
+      mintIdToken: async (opts: {
+        audience?: string;
+        impersonateServiceAccount?: string;
+        env: NodeJS.ProcessEnv;
+      }) => {
+        mintCalls.push({
+          audience: opts.audience,
+          impersonateServiceAccount: opts.impersonateServiceAccount,
+        });
+        return saJwt;
+      },
+    });
+
+    const { id } = await world.service.add("mcp", {
+      name: "ImpersonatedCloudRun",
+      runs: notes.url,
+      googleAuth: {
+        mode: "gcloud-id-token",
+        audience: expectedAudience,
+        impersonateServiceAccount: expectedSa,
+      },
+    });
+
+    expect(id).toBe("mcp-impersonatedcloudrun");
+    expect(mintCalls).toEqual([
+      { audience: expectedAudience, impersonateServiceAccount: expectedSa },
+    ]);
+    expect(JSON.parse(readFileSync(join(root, "mcp-google-auth.json"), "utf8"))).toEqual({
+      servers: [
+        {
+          id: "mcp-impersonatedcloudrun",
+          mode: "gcloud-id-token",
+          audience: expectedAudience,
+          impersonateServiceAccount: expectedSa,
+        },
+      ],
+    });
+  });
+
+  // Stated intent: INA-16 diagnostic refusal when bare gcloud prints a non-CLOUDSDK OAuth client JWT.
+  it("explains JWT aud mismatch when Cloud Run returns 401 for a non-CLOUDSDK user identity token", async () => {
+    const root = scratchDir("mcp-gcloud-aud-mismatch-");
+    const secrets = integrationKeys();
+    const wrongClientId = "999999999999-customcli.apps.googleusercontent.com";
+    const wrongAudJwt = [
+      Buffer.from(JSON.stringify({ alg: "RS256" })).toString("base64url"),
+      Buffer.from(JSON.stringify({ aud: wrongClientId, azp: wrongClientId })).toString("base64url"),
+      "sig",
+    ].join(".");
+
+    const notes = await serveNotesHttp(
+      "modern",
+      undefined,
+      (_request: IncomingMessage, reply: ServerResponse) => {
+        reply.writeHead(401, {
+          "content-type": "text/plain",
+          "www-authenticate": 'Bearer error="invalid_token"',
+        });
+        reply.end("The access token could not be verified.");
+        return true;
+      },
+    );
+    closing.push(() => notes.close());
+
+    const world = createServiceWorld({
+      root,
+      secrets,
+      mintIdToken: async () => wrongAudJwt,
+    });
+
+    await expect(
+      world.service.add("mcp", {
+        name: "OneSignal",
+        runs: notes.url,
+        googleAuth: { mode: "gcloud-id-token" },
+      }),
+    ).rejects.toThrow(wrongClientId);
   });
 });

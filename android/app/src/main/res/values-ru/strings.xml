@@ -2624,6 +2624,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">Стандартный</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">Выбранные серверы Cloud Run IAM аутентифицируются с помощью токенов идентичности gcloud. Укажите сервисный аккаунт для олицетворения, если Cloud Run требует сервисный аккаунт вызывающего.</string>
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s разрушительных или отправляющих инструментов отключены по умолчанию</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Отключать разрушительные и отправляющие инструменты по умолчанию</string>
     <string name="integrationsAgentRegistryDiscover">Найти серверы</string>
@@ -2632,6 +2633,7 @@
     <string name="integrationsAgentRegistryEmpty">В %2$s (%1$s) серверы MCP не найдены.</string>
     <string name="integrationsAgentRegistryEngine">ID движка (необязательно)</string>
     <string name="integrationsAgentRegistryFound">Найдено серверов в %3$s (%2$s): %1$s.</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">Сервисный аккаунт для олицетворения (необязательно)</string>
     <string name="integrationsAgentRegistryLead">Найдите удалённые MCP-серверы в проекте Google Cloud, проверьте режимы аутентификации и синхронизируйте выбранные строки в Интеграции.</string>
     <string name="integrationsAgentRegistryLocation">Регион</string>
     <string name="integrationsAgentRegistryOAuthHint">Выбранные серверы Google OAuth входят через ваш клиент Desktop OAuth. Зарегистрируйте в нём этот адрес возврата:</string>

@@ -2111,6 +2111,7 @@
 "integrationsAgentRegistryAuthGoogleOAuth" = "Google OAuth";
 "integrationsAgentRegistryAuthStandard" = "표준";
 "integrationsAgentRegistryChip" = "Agent Registry";
+"integrationsAgentRegistryCloudRunIamHint" = "선택한 Cloud Run IAM 서버는 gcloud ID 토큰으로 인증합니다. Cloud Run에 호출자 서비스 계정이 필요한 경우 가장할 서비스 계정을 입력하세요.";
 "integrationsAgentRegistryDefaultOffCount" = "파괴적 또는 실시간 전송 도구 %1$@개가 기본적으로 꺼짐";
 "integrationsAgentRegistryDefaultOffToggle" = "파괴적 및 실시간 전송 도구를 기본적으로 끄기";
 "integrationsAgentRegistryDiscover" = "서버 검색";
@@ -2119,6 +2120,7 @@
 "integrationsAgentRegistryEmpty" = "%2$@ (%1$@)에서 MCP 서버를 찾지 못했습니다.";
 "integrationsAgentRegistryEngine" = "엔진 ID(선택)";
 "integrationsAgentRegistryFound" = "%3$@ (%2$@)에서 서버 %1$@개를 찾았습니다.";
+"integrationsAgentRegistryImpersonateServiceAccount" = "가장할 서비스 계정 (선택)";
 "integrationsAgentRegistryLead" = "Google Cloud 프로젝트의 원격 MCP 서버를 검색하고 인증 방식을 미리 본 뒤 선택한 항목을 연동에 동기화합니다.";
 "integrationsAgentRegistryLocation" = "위치";
 "integrationsAgentRegistryOAuthHint" = "선택한 Google OAuth 서버는 데스크톱 OAuth 클라이언트로 로그인합니다. 다음 리디렉션 주소를 등록하세요:";

@@ -507,4 +507,57 @@ describe("syncAgentRegistryServers", () => {
       app: { clientId: "demo-client-id" },
     });
   });
+
+  // Stated intent: INA-16 non-OAuth Cloud Run IAM MCP sync with service account impersonation.
+  it("forwards impersonateServiceAccount and target-origin audience for gcloud-id-token servers", async () => {
+    const addCalls: Parameters<AgentRegistrySyncTarget["add"]>[1][] = [];
+    const rows: { id: string; kind: "mcp"; name: string; runs: string; actions: [] }[] = [];
+    const makeView = () => ({
+      integrations: rows.map((row) => ({
+        ...row,
+        account: null,
+        health: "ok" as const,
+        paused: false,
+      })),
+      addable: [],
+    });
+
+    const target: AgentRegistrySyncTarget = {
+      view: makeView,
+      add: async (_kind, input) => {
+        addCalls.push(input);
+        const id = `mcp-${rows.length + 1}`;
+        rows.push({ id, kind: "mcp", name: input.name, runs: input.runs, actions: [] });
+        return { id, view: makeView() };
+      },
+      configure: () => makeView(),
+    };
+
+    const result = await syncAgentRegistryServers(
+      {
+        servers: [
+          {
+            name: "Messaging MCP",
+            runs: "https://messaging-mcp-12345.europe-west3.run.app/mcp",
+            authMode: "gcloud-id-token",
+            impersonateServiceAccount: "invoker@example-project.iam.gserviceaccount.com",
+          },
+        ],
+        signIn: false,
+      },
+      target,
+    );
+
+    expect(result.failed).toEqual([]);
+    expect(result.added).toHaveLength(1);
+    expect(addCalls[0]).toEqual({
+      name: "Messaging MCP",
+      runs: "https://messaging-mcp-12345.europe-west3.run.app/mcp",
+      googleAuth: {
+        mode: "gcloud-id-token",
+        impersonateServiceAccount: "invoker@example-project.iam.gserviceaccount.com",
+        audience: "https://messaging-mcp-12345.europe-west3.run.app",
+      },
+    });
+  });
 });

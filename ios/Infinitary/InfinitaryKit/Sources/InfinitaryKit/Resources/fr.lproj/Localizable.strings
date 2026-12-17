@@ -2111,6 +2111,7 @@
 "integrationsAgentRegistryAuthGoogleOAuth" = "Google OAuth";
 "integrationsAgentRegistryAuthStandard" = "Standard";
 "integrationsAgentRegistryChip" = "Agent Registry";
+"integrationsAgentRegistryCloudRunIamHint" = "Les serveurs Cloud Run IAM sélectionnés s'authentifient avec des jetons d'identité gcloud. Saisissez un compte de service à emprunter si Cloud Run exige un compte invocateur.";
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ outils destructifs ou d’envoi en direct démarrent désactivés";
 "integrationsAgentRegistryDefaultOffToggle" = "Désactiver par défaut les outils destructifs et d’envoi en direct";
 "integrationsAgentRegistryDiscover" = "Découvrir les serveurs";
@@ -2119,6 +2120,7 @@
 "integrationsAgentRegistryEmpty" = "Aucun serveur MCP trouvé dans %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "ID du moteur (facultatif)";
 "integrationsAgentRegistryFound" = "%1$@ serveurs trouvés dans %3$@ (%2$@).";
+"integrationsAgentRegistryImpersonateServiceAccount" = "Compte de service à emprunter (facultatif)";
 "integrationsAgentRegistryLead" = "Découvrez les serveurs MCP distants de votre projet Google Cloud, vérifiez leurs modes d’authentification et synchronisez les lignes sélectionnées dans Intégrations.";
 "integrationsAgentRegistryLocation" = "Emplacement";
 "integrationsAgentRegistryOAuthHint" = "Les serveurs Google OAuth sélectionnés se connectent avec votre client Desktop OAuth. Enregistrez cette adresse de retour auprès de lui :";

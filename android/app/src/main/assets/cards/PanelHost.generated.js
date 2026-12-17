@@ -76261,6 +76261,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Agent Registry`;
   }
+  function integrationsAgentRegistryCloudRunIamHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُصادق خوادم Cloud Run IAM المحددة باستخدام رموز هوية gcloud. أدخل حساب خدمة لانتحال هويته إذا كان Cloud Run يتطلب حساب خدمة مُستدعيًا.`;
+      case "de":
+        return `Ausgewählte Cloud-Run-IAM-Server authentifizieren sich mit gcloud-Identitätstokens. Gib ein Dienstkonto zum Annehmen an, wenn Cloud Run ein Invoker-Dienstkonto verlangt.`;
+      case "es":
+        return `Los servidores Cloud Run IAM seleccionados se autentican con tokens de identidad de gcloud. Introduce una cuenta de servicio para suplantar si Cloud Run requiere una cuenta invocadora.`;
+      case "fr":
+        return `Les serveurs Cloud Run IAM sélectionnés s'authentifient avec des jetons d'identité gcloud. Saisissez un compte de service à emprunter si Cloud Run exige un compte invocateur.`;
+      case "ja":
+        return `選択した Cloud Run IAM サーバーは gcloud の ID トークンで認証します。Cloud Run が呼び出し用サービスアカウントを必要とする場合は、権限借用するサービスアカウントを入力してください。`;
+      case "ko":
+        return `선택한 Cloud Run IAM 서버는 gcloud ID 토큰으로 인증합니다. Cloud Run에 호출자 서비스 계정이 필요한 경우 가장할 서비스 계정을 입력하세요.`;
+      case "pt-BR":
+        return `Os servidores Cloud Run IAM selecionados autenticam com tokens de identidade do gcloud. Informe uma conta de serviço para assumir se o Cloud Run exigir uma conta invocadora.`;
+      case "ru":
+        return `Выбранные серверы Cloud Run IAM аутентифицируются с помощью токенов идентичности gcloud. Укажите сервисный аккаунт для олицетворения, если Cloud Run требует сервисный аккаунт вызывающего.`;
+      case "vi":
+        return `Các máy chủ Cloud Run IAM đã chọn xác thực bằng mã thông báo danh tính gcloud. Nhập tài khoản dịch vụ để mạo danh nếu Cloud Run yêu cầu tài khoản dịch vụ gọi.`;
+      case "zh-Hans":
+        return `所选 Cloud Run IAM 服务器使用 gcloud 身份令牌认证。如果 Cloud Run 需要调用者服务账号，请输入要模拟的服务账号。`;
+      case "zh-Hant":
+        return `所選 Cloud Run IAM 伺服器使用 gcloud 身分權杖驗證。如果 Cloud Run 需要呼叫者服務帳戶，請輸入要模擬的服務帳戶。`;
+      case "en-XA":
+        return `[Šéļéçţéð Çļöûð Ŕûñ ÎÅṀ šéŕṽéŕš áûţĥéñţîçáţé ŵîţĥ ĝçļöûð îðéñţîţý ţöķéñš. Éñţéŕ á šéŕṽîçé áççöûñţ ţö îɱþéŕšöñáţé îƒ Çļöûð Ŕûñ ŕéǫûîŕéš áñ îñṽöķéŕ šéŕṽîçé áççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Selected Cloud Run IAM servers authenticate with gcloud identity tokens. Enter a service account to impersonate if Cloud Run requires an invoker service account.‬`;
+    }
+    return `Selected Cloud Run IAM servers authenticate with gcloud identity tokens. Enter a service account to impersonate if Cloud Run requires an invoker service account.`;
+  }
   function integrationsAgentRegistryDefaultOffCount(input2) {
     const count = input2.count;
     switch (currentLanguage()) {
@@ -76514,6 +76545,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Found ‬${count}‮ servers in ‬${project}‮ (‬${location2}‮).‬`;
     }
     return `Found ${count} servers in ${project} (${location2}).`;
+  }
+  function integrationsAgentRegistryImpersonateServiceAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حساب الخدمة المراد انتحال هويته (اختياري)`;
+      case "de":
+        return `Anzunehmendes Dienstkonto (optional)`;
+      case "es":
+        return `Cuenta de servicio para suplantar (opcional)`;
+      case "fr":
+        return `Compte de service à emprunter (facultatif)`;
+      case "ja":
+        return `権限借用するサービスアカウント（任意）`;
+      case "ko":
+        return `가장할 서비스 계정 (선택)`;
+      case "pt-BR":
+        return `Conta de serviço para assumir (opcional)`;
+      case "ru":
+        return `Сервисный аккаунт для олицетворения (необязательно)`;
+      case "vi":
+        return `Tài khoản dịch vụ để mạo danh (tùy chọn)`;
+      case "zh-Hans":
+        return `要模拟的服务账号（可选）`;
+      case "zh-Hant":
+        return `要模擬的服務帳戶（選填）`;
+      case "en-XA":
+        return `[Šéŕṽîçé áççöûñţ ţö îɱþéŕšöñáţé (öþţîöñáļ) ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Service account to impersonate (optional)‬`;
+    }
+    return `Service account to impersonate (optional)`;
   }
   function integrationsAgentRegistryLead() {
     switch (currentLanguage()) {
@@ -225093,6 +225155,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsAgentRegistryAuthGoogleOAuth,
     integrationsAgentRegistryAuthStandard,
     integrationsAgentRegistryChip,
+    integrationsAgentRegistryCloudRunIamHint,
     integrationsAgentRegistryDefaultOffCount,
     integrationsAgentRegistryDefaultOffToggle,
     integrationsAgentRegistryDiscover,
@@ -225101,6 +225164,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsAgentRegistryEmpty,
     integrationsAgentRegistryEngine,
     integrationsAgentRegistryFound,
+    integrationsAgentRegistryImpersonateServiceAccount,
     integrationsAgentRegistryLead,
     integrationsAgentRegistryLocation,
     integrationsAgentRegistryOAuthHint,
@@ -231508,6 +231572,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsAgentRegistryAuthGoogleOAuth": [],
     "integrationsAgentRegistryAuthStandard": [],
     "integrationsAgentRegistryChip": [],
+    "integrationsAgentRegistryCloudRunIamHint": [],
     "integrationsAgentRegistryDefaultOffCount": ["count"],
     "integrationsAgentRegistryDefaultOffToggle": [],
     "integrationsAgentRegistryDiscover": [],
@@ -231516,6 +231581,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsAgentRegistryEmpty": ["location", "project"],
     "integrationsAgentRegistryEngine": [],
     "integrationsAgentRegistryFound": ["count", "location", "project"],
+    "integrationsAgentRegistryImpersonateServiceAccount": [],
     "integrationsAgentRegistryLead": [],
     "integrationsAgentRegistryLocation": [],
     "integrationsAgentRegistryOAuthHint": [],

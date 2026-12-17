@@ -2454,6 +2454,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">Standard</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">Ausgewählte Cloud-Run-IAM-Server authentifizieren sich mit gcloud-Identitätstokens. Gib ein Dienstkonto zum Annehmen an, wenn Cloud Run ein Invoker-Dienstkonto verlangt.</string>
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s destruktive oder Live-Send-Tools starten aus</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Destruktive und Live-Send-Tools standardmäßig ausschalten</string>
     <string name="integrationsAgentRegistryDiscover">Server entdecken</string>
@@ -2462,6 +2463,7 @@
     <string name="integrationsAgentRegistryEmpty">Keine MCP-Server in %2$s (%1$s) gefunden.</string>
     <string name="integrationsAgentRegistryEngine">Engine-ID (optional)</string>
     <string name="integrationsAgentRegistryFound">%1$s Server in %3$s (%2$s) gefunden.</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">Anzunehmendes Dienstkonto (optional)</string>
     <string name="integrationsAgentRegistryLead">Entdecke entfernte MCP-Server in deinem Google-Cloud-Projekt, prüfe ihre Auth-Modi und synchronisiere ausgewählte Zeilen in Integrationen.</string>
     <string name="integrationsAgentRegistryLocation">Standort</string>
     <string name="integrationsAgentRegistryOAuthHint">Ausgewählte Google-OAuth-Server melden sich mit deinem Desktop-OAuth-Client an. Registriere dort diese Rücksprungadresse:</string>

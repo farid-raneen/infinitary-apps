@@ -2794,6 +2794,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">قياسي</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">تُصادق خوادم Cloud Run IAM المحددة باستخدام رموز هوية gcloud. أدخل حساب خدمة لانتحال هويته إذا كان Cloud Run يتطلب حساب خدمة مُستدعيًا.</string>
     <string name="integrationsAgentRegistryDefaultOffCount">تبدأ %1$s من الأدوات التدميرية أو الإرسال المباشر متوقفة</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">إيقاف الأدوات التدميرية وأدوات الإرسال المباشر افتراضياً</string>
     <string name="integrationsAgentRegistryDiscover">اكتشاف الخوادم</string>
@@ -2802,6 +2803,7 @@
     <string name="integrationsAgentRegistryEmpty">لم يتم العثور على خوادم MCP في %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">معرّف المحرك (اختياري)</string>
     <string name="integrationsAgentRegistryFound">تم العثور على %1$s خادم في %3$s (%2$s).</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">حساب الخدمة المراد انتحال هويته (اختياري)</string>
     <string name="integrationsAgentRegistryLead">اكتشف خوادم MCP البعيدة في مشروع Google Cloud وعاين أوضاع المصادقة وزامن الصفوف المحددة إلى التكاملات.</string>
     <string name="integrationsAgentRegistryLocation">الموقع</string>
     <string name="integrationsAgentRegistryOAuthHint">تُسجّل خوادم Google OAuth المحددة الدخول باستخدام عميل Desktop OAuth الخاص بك. سجّل عنوان العودة هذا معه:</string>

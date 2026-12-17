@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { gcpServiceAccountSchema } from "@shared/agentRegistry";
 import { forgeSignInStateSchema } from "@shared/forges";
 import { z } from "zod";
 
@@ -377,10 +378,15 @@ export const gcloudIdTokenModeSchema = z
     mode: z.literal("gcloud-id-token"),
     /**
      * Optional target audience passed as `--audiences=<audience>` (for
-     * service accounts); omitted for user credentials, where `gcloud`
-     * rejects `--audiences`.
+     * service accounts or impersonated service accounts); omitted for bare
+     * user credentials, where `gcloud` rejects `--audiences`.
      */
     audience: gcloudAudienceSchema.optional(),
+    /**
+     * Optional Google Cloud service account email passed as
+     * `--impersonate-service-account=<email>` when minting the OIDC ID token.
+     */
+    impersonateServiceAccount: gcpServiceAccountSchema.optional(),
     /** Optional Google Cloud quota project sent as `x-goog-user-project`. */
     quotaProject: gcpQuotaProjectSchema.optional(),
   })

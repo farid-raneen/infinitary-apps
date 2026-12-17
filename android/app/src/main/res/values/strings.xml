@@ -2454,6 +2454,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">Standard</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">Selected Cloud Run IAM servers authenticate with gcloud identity tokens. Enter a service account to impersonate if Cloud Run requires an invoker service account.</string>
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s destructive or live-send tools start Off</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Turn destructive and live-send tools Off by default</string>
     <string name="integrationsAgentRegistryDiscover">Discover servers</string>
@@ -2462,6 +2463,7 @@
     <string name="integrationsAgentRegistryEmpty">No MCP servers found in %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">Engine ID (optional)</string>
     <string name="integrationsAgentRegistryFound">Found %1$s servers in %3$s (%2$s).</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">Service account to impersonate (optional)</string>
     <string name="integrationsAgentRegistryLead">Discover remote MCP servers in your Google Cloud project, preview their auth modes, and sync selected rows into Integrations.</string>
     <string name="integrationsAgentRegistryLocation">Location</string>
     <string name="integrationsAgentRegistryOAuthHint">Selected Google OAuth servers sign in with your Desktop OAuth client. Register this return address with it:</string>

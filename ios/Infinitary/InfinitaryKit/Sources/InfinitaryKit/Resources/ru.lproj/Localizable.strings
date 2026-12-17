@@ -2111,6 +2111,7 @@
 "integrationsAgentRegistryAuthGoogleOAuth" = "Google OAuth";
 "integrationsAgentRegistryAuthStandard" = "Стандартный";
 "integrationsAgentRegistryChip" = "Agent Registry";
+"integrationsAgentRegistryCloudRunIamHint" = "Выбранные серверы Cloud Run IAM аутентифицируются с помощью токенов идентичности gcloud. Укажите сервисный аккаунт для олицетворения, если Cloud Run требует сервисный аккаунт вызывающего.";
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ разрушительных или отправляющих инструментов отключены по умолчанию";
 "integrationsAgentRegistryDefaultOffToggle" = "Отключать разрушительные и отправляющие инструменты по умолчанию";
 "integrationsAgentRegistryDiscover" = "Найти серверы";
@@ -2119,6 +2120,7 @@
 "integrationsAgentRegistryEmpty" = "В %2$@ (%1$@) серверы MCP не найдены.";
 "integrationsAgentRegistryEngine" = "ID движка (необязательно)";
 "integrationsAgentRegistryFound" = "Найдено серверов в %3$@ (%2$@): %1$@.";
+"integrationsAgentRegistryImpersonateServiceAccount" = "Сервисный аккаунт для олицетворения (необязательно)";
 "integrationsAgentRegistryLead" = "Найдите удалённые MCP-серверы в проекте Google Cloud, проверьте режимы аутентификации и синхронизируйте выбранные строки в Интеграции.";
 "integrationsAgentRegistryLocation" = "Регион";
 "integrationsAgentRegistryOAuthHint" = "Выбранные серверы Google OAuth входят через ваш клиент Desktop OAuth. Зарегистрируйте в нём этот адрес возврата:";

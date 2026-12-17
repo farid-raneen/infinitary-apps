@@ -2539,6 +2539,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">Padrão</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">Os servidores Cloud Run IAM selecionados autenticam com tokens de identidade do gcloud. Informe uma conta de serviço para assumir se o Cloud Run exigir uma conta invocadora.</string>
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s ferramentas destrutivas ou de envio ao vivo começam desativadas</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">Desativar ferramentas destrutivas e de envio ao vivo por padrão</string>
     <string name="integrationsAgentRegistryDiscover">Descobrir servidores</string>
@@ -2547,6 +2548,7 @@
     <string name="integrationsAgentRegistryEmpty">Nenhum servidor MCP encontrado em %2$s (%1$s).</string>
     <string name="integrationsAgentRegistryEngine">ID do mecanismo (opcional)</string>
     <string name="integrationsAgentRegistryFound">%1$s servidores encontrados em %3$s (%2$s).</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">Conta de serviço para assumir (opcional)</string>
     <string name="integrationsAgentRegistryLead">Descubra servidores MCP remotos no seu projeto do Google Cloud, visualize seus modos de autenticação e sincronize as linhas selecionadas em Integrações.</string>
     <string name="integrationsAgentRegistryLocation">Localização</string>
     <string name="integrationsAgentRegistryOAuthHint">Os servidores Google OAuth selecionados entram com seu cliente Desktop OAuth. Registre este endereço de retorno nele:</string>

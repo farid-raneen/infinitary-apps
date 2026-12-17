@@ -64,6 +64,12 @@ export async function syncAgentRegistryServers(
         : server.authMode === "gcloud-id-token"
           ? {
               mode: "gcloud-id-token",
+              ...(server.impersonateServiceAccount
+                ? {
+                    impersonateServiceAccount: server.impersonateServiceAccount,
+                    audience: new URL(server.runs).origin,
+                  }
+                : {}),
               ...(server.quotaProject ? { quotaProject: server.quotaProject } : {}),
             }
           : undefined;

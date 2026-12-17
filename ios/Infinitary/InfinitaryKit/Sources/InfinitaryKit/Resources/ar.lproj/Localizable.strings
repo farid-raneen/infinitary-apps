@@ -2111,6 +2111,7 @@
 "integrationsAgentRegistryAuthGoogleOAuth" = "Google OAuth";
 "integrationsAgentRegistryAuthStandard" = "قياسي";
 "integrationsAgentRegistryChip" = "Agent Registry";
+"integrationsAgentRegistryCloudRunIamHint" = "تُصادق خوادم Cloud Run IAM المحددة باستخدام رموز هوية gcloud. أدخل حساب خدمة لانتحال هويته إذا كان Cloud Run يتطلب حساب خدمة مُستدعيًا.";
 "integrationsAgentRegistryDefaultOffCount" = "تبدأ %1$@ من الأدوات التدميرية أو الإرسال المباشر متوقفة";
 "integrationsAgentRegistryDefaultOffToggle" = "إيقاف الأدوات التدميرية وأدوات الإرسال المباشر افتراضياً";
 "integrationsAgentRegistryDiscover" = "اكتشاف الخوادم";
@@ -2119,6 +2120,7 @@
 "integrationsAgentRegistryEmpty" = "لم يتم العثور على خوادم MCP في %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "معرّف المحرك (اختياري)";
 "integrationsAgentRegistryFound" = "تم العثور على %1$@ خادم في %3$@ (%2$@).";
+"integrationsAgentRegistryImpersonateServiceAccount" = "حساب الخدمة المراد انتحال هويته (اختياري)";
 "integrationsAgentRegistryLead" = "اكتشف خوادم MCP البعيدة في مشروع Google Cloud وعاين أوضاع المصادقة وزامن الصفوف المحددة إلى التكاملات.";
 "integrationsAgentRegistryLocation" = "الموقع";
 "integrationsAgentRegistryOAuthHint" = "تُسجّل خوادم Google OAuth المحددة الدخول باستخدام عميل Desktop OAuth الخاص بك. سجّل عنوان العودة هذا معه:";

@@ -2111,6 +2111,7 @@
 "integrationsAgentRegistryAuthGoogleOAuth" = "Google OAuth";
 "integrationsAgentRegistryAuthStandard" = "Tiêu chuẩn";
 "integrationsAgentRegistryChip" = "Agent Registry";
+"integrationsAgentRegistryCloudRunIamHint" = "Các máy chủ Cloud Run IAM đã chọn xác thực bằng mã thông báo danh tính gcloud. Nhập tài khoản dịch vụ để mạo danh nếu Cloud Run yêu cầu tài khoản dịch vụ gọi.";
 "integrationsAgentRegistryDefaultOffCount" = "%1$@ công cụ phá hủy hoặc gửi trực tiếp bắt đầu ở trạng thái Tắt";
 "integrationsAgentRegistryDefaultOffToggle" = "Tắt mặc định các công cụ phá hủy và gửi trực tiếp";
 "integrationsAgentRegistryDiscover" = "Khám phá máy chủ";
@@ -2119,6 +2120,7 @@
 "integrationsAgentRegistryEmpty" = "Không tìm thấy máy chủ MCP nào trong %2$@ (%1$@).";
 "integrationsAgentRegistryEngine" = "ID công cụ (tùy chọn)";
 "integrationsAgentRegistryFound" = "Tìm thấy %1$@ máy chủ trong %3$@ (%2$@).";
+"integrationsAgentRegistryImpersonateServiceAccount" = "Tài khoản dịch vụ để mạo danh (tùy chọn)";
 "integrationsAgentRegistryLead" = "Khám phá máy chủ MCP từ xa trong dự án Google Cloud của bạn, xem trước chế độ xác thực và đồng bộ các hàng đã chọn vào Tích hợp.";
 "integrationsAgentRegistryLocation" = "Vị trí";
 "integrationsAgentRegistryOAuthHint" = "Các máy chủ Google OAuth đã chọn đăng nhập bằng ứng dụng khách Desktop OAuth của bạn. Đăng ký địa chỉ trả về này với nó:";

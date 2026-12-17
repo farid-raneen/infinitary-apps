@@ -47,4 +47,34 @@ describe("mintGcloudIdToken subprocess execution", () => {
       mintGcloudIdToken({ env: { ...hostEnv(), PATH: scratchDir("empty-path-") } }),
     ).rejects.toThrow("Google Cloud CLI (gcloud) could not be found");
   });
+
+  // Stated intent: INA-16 pass --impersonate-service-account + --audiences and ignore stderr warnings.
+  it("passes --impersonate-service-account and --audiences and ignores gcloud stderr warnings", async () => {
+    const binDir = scratchDir("fake-gcloud-impersonate-bin-");
+    const gcloudPath = join(binDir, "gcloud");
+    writeFileSync(
+      gcloudPath,
+      [
+        "#!/usr/bin/env sh",
+        'if [ "$1" = "auth" ] && [ "$2" = "print-identity-token" ]; then',
+        '  echo "WARNING: This command is using service account impersonation." >&2',
+        '  echo "eyJ.$3.$4.sig"',
+        "  exit 0",
+        "fi",
+        "exit 1",
+      ].join("\n"),
+      "utf8",
+    );
+    chmodSync(gcloudPath, 0o755);
+
+    const env = { ...hostEnv(), PATH: `${binDir}:${hostEnv().PATH ?? ""}` };
+    const token = await mintGcloudIdToken({
+      impersonateServiceAccount: "invoker@example-project.iam.gserviceaccount.com",
+      audience: "https://service.example.run.app",
+      env,
+    });
+    expect(token).toBe(
+      "eyJ.--impersonate-service-account=invoker@example-project.iam.gserviceaccount.com.--audiences=https://service.example.run.app.sig",
+    );
+  });
 });

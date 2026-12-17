@@ -2369,6 +2369,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">標準</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">所選 Cloud Run IAM 伺服器使用 gcloud 身分權杖驗證。如果 Cloud Run 需要呼叫者服務帳戶，請輸入要模擬的服務帳戶。</string>
     <string name="integrationsAgentRegistryDefaultOffCount">%1$s 個破壞性或即時傳送工具預設關閉</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">預設關閉破壞性與即時傳送工具</string>
     <string name="integrationsAgentRegistryDiscover">探索伺服器</string>
@@ -2377,6 +2378,7 @@
     <string name="integrationsAgentRegistryEmpty">在 %2$s (%1$s) 中找不到 MCP 伺服器。</string>
     <string name="integrationsAgentRegistryEngine">引擎 ID（選填）</string>
     <string name="integrationsAgentRegistryFound">在 %3$s (%2$s) 中找到 %1$s 個伺服器。</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">要模擬的服務帳戶（選填）</string>
     <string name="integrationsAgentRegistryLead">探索 Google Cloud 專案中的遠端 MCP 伺服器，預覽驗證模式，並將所選項目同步至整合。</string>
     <string name="integrationsAgentRegistryLocation">位置</string>
     <string name="integrationsAgentRegistryOAuthHint">所選 Google OAuth 伺服器使用你的桌面 OAuth 用戶端登入。請在用戶端中註冊此回呼位址：</string>

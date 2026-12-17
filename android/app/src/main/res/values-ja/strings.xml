@@ -2369,6 +2369,7 @@
     <string name="integrationsAgentRegistryAuthGoogleOAuth">Google OAuth</string>
     <string name="integrationsAgentRegistryAuthStandard">標準</string>
     <string name="integrationsAgentRegistryChip">Agent Registry</string>
+    <string name="integrationsAgentRegistryCloudRunIamHint">選択した Cloud Run IAM サーバーは gcloud の ID トークンで認証します。Cloud Run が呼び出し用サービスアカウントを必要とする場合は、権限借用するサービスアカウントを入力してください。</string>
     <string name="integrationsAgentRegistryDefaultOffCount">破壊的またはライブ送信ツール %1$s 件は初期状態でオフ</string>
     <string name="integrationsAgentRegistryDefaultOffToggle">破壊的・ライブ送信ツールをデフォルトでオフにする</string>
     <string name="integrationsAgentRegistryDiscover">サーバーを検出</string>
@@ -2377,6 +2378,7 @@
     <string name="integrationsAgentRegistryEmpty">%2$s (%1$s) に MCP サーバーが見つかりませんでした。</string>
     <string name="integrationsAgentRegistryEngine">エンジン ID（任意）</string>
     <string name="integrationsAgentRegistryFound">%3$s (%2$s) で %1$s 件のサーバーを検出しました。</string>
+    <string name="integrationsAgentRegistryImpersonateServiceAccount">権限借用するサービスアカウント（任意）</string>
     <string name="integrationsAgentRegistryLead">Google Cloud プロジェクト内のリモート MCP サーバーを検出し、認証方式を確認して選択した行を連携に同期します。</string>
     <string name="integrationsAgentRegistryLocation">ロケーション</string>
     <string name="integrationsAgentRegistryOAuthHint">選択した Google OAuth サーバーは Desktop OAuth クライアントでサインインします。次のリダイレクト URI を登録してください：</string>
