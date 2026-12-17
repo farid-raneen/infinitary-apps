@@ -1,4 +1,10 @@
 import type { AccountView } from "./accounts";
+import type {
+  AgentRegistryDiscoverInput,
+  AgentRegistryDiscoverResult,
+  AgentRegistrySyncInput,
+  AgentRegistrySyncResult,
+} from "./agentRegistry";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
 import type { ChosenFile, DroppedPath, SentPictureOwner, SentPictureRead } from "./attachments";
@@ -1448,6 +1454,12 @@ export type FirstmateApi = {
       server: IntegrationMcpAdd,
       how?: IntegrationAddHow,
     ) => Promise<{ id: string; view: IntegrationsView }>;
+    /** Discover MCP servers registered in a Google Cloud Vertex AI Agent Registry. */
+    discoverAgentRegistry: (
+      input: AgentRegistryDiscoverInput,
+    ) => Promise<AgentRegistryDiscoverResult>;
+    /** Sync selected Vertex AI Agent Registry MCP servers into Integrations. */
+    syncAgentRegistry: (input: AgentRegistrySyncInput) => Promise<AgentRegistrySyncResult>;
     /** Sign an MCP server's row in again in the person's browser; Always allow on its actions ends. */
     signInAgain: (id: string) => Promise<IntegrationsView>;
     /** Open the waiting sign-in's page once more; with `attempt`, only that attempt's page. */

@@ -48,6 +48,7 @@ import { IntegrationRow, type IntegrationRowPlace } from "./IntegrationRow";
 import { splitIntegrations } from "./integrationSplit";
 import "./integrations.css";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { AgentRegistrySync } from "./AgentRegistrySync";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
@@ -125,6 +126,7 @@ export function IntegrationsTab() {
   const [adding, setAdding] = useState(false);
   const addChip = useRef<HTMLButtonElement>(null);
   const slackChip = useRef<HTMLButtonElement>(null);
+  const agentRegistryChip = useRef<HTMLButtonElement>(null);
   /** What the MCP form opens with - a pick, or a card's server - and whether it connects at once. */
   const [mcpPreset, setMcpPreset] = useState<{ server: IntegrationMcpAdd; go: boolean } | null>(
     null,
@@ -132,6 +134,8 @@ export function IntegrationsTab() {
   const mcpForm = useRef(0);
   /** Slack's setup takes the MCP form's place, with the name a card asked for (docs/integrations.md, "Slack"). */
   const [slackSetup, setSlackSetup] = useState<{ name?: string } | null>(null);
+  /** Vertex AI Agent Registry discovery and sync panel takes the MCP form's place. */
+  const [agentRegistryOpen, setAgentRegistryOpen] = useState(false);
   /**
    * Where an MCP server's sign-in waits for the browser: the form that
    * connected, by its key and the server's name, or the row signing in
@@ -357,6 +361,7 @@ export function IntegrationsTab() {
     mcpForm.current++;
     setMcpPreset(preset);
     setSlackSetup(null);
+    setAgentRegistryOpen(false);
     setAdding(true);
   }, []);
   // Slack's setup opens in the form's place, with the form's own wait.
@@ -367,6 +372,11 @@ export function IntegrationsTab() {
     },
     [openMcpForm],
   );
+  // Vertex AI Agent Registry discovery & sync panel opens in the form's place.
+  const openAgentRegistry = useCallback(() => {
+    openMcpForm(null);
+    setAgentRegistryOpen(true);
+  }, [openMcpForm]);
   // A signed-out MCP server signs in again in the browser; its row waits meanwhile.
   const mcpSignInAgain = (id: string) => {
     setError(null);
@@ -416,8 +426,10 @@ export function IntegrationsTab() {
     setOpen(id);
   };
   const formCancel = () => {
+    const returnTo = agentRegistryOpen ? agentRegistryChip : slackSetup ? slackChip : addChip;
     setAdding(false);
-    (slackSetup ? slackChip : addChip).current?.focus();
+    setAgentRegistryOpen(false);
+    returnTo.current?.focus();
   };
 
   // A card's MCP server (`settingsItem` "mcp?name=…&runs=…") opens the form
@@ -854,7 +866,7 @@ export function IntegrationsTab() {
                         type="button"
                         className="fm-connect-chip"
                         aria-label={INTEGRATIONS_MCP_WORDS.title}
-                        aria-expanded={adding && slackSetup === null}
+                        aria-expanded={adding && slackSetup === null && !agentRegistryOpen}
                         onClick={() => openMcpForm(null)}
                       >
                         {plusIcon}
@@ -915,7 +927,34 @@ export function IntegrationsTab() {
                     <span>{SLACK_NAME}</span>
                   </button>
                 )}
+                {mcpAddable && (
+                  <button
+                    ref={agentRegistryChip}
+                    type="button"
+                    className="fm-connect-chip"
+                    data-integration-agent-registry=""
+                    aria-label={m.integrationsAgentRegistryTitle()}
+                    aria-expanded={adding && agentRegistryOpen}
+                    onClick={openAgentRegistry}
+                  >
+                    {plusIcon}
+                    <span>{m.integrationsAgentRegistryChip()}</span>
+                  </button>
+                )}
               </div>
+            )}
+            {adding && agentRegistryOpen && (
+              <AgentRegistrySync
+                key={mcpForm.current}
+                onSynced={(result) => {
+                  setView(result.view);
+                  const first = result.added[0];
+                  if (first && result.failed.length === 0) {
+                    setOpen(first.id);
+                  }
+                }}
+                onCancel={formCancel}
+              />
             )}
             {adding && slackSetup && (
               <SlackSetup
@@ -928,7 +967,7 @@ export function IntegrationsTab() {
                 onCancel={formCancel}
               />
             )}
-            {adding && !slackSetup && (
+            {adding && !slackSetup && !agentRegistryOpen && (
               <McpAddForm
                 key={mcpForm.current}
                 preset={mcpPreset}

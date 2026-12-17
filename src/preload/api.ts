@@ -1020,6 +1020,14 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
             ? invoke("inf:integrations:add", server, how)
             : invoke("inf:integrations:add", server),
         ),
+      discoverAgentRegistry: (input) =>
+        readableRequest("inf:integrations:agent-registry-discover", () =>
+          invoke("inf:integrations:agent-registry-discover", input),
+        ),
+      syncAgentRegistry: (input) =>
+        readableRequest("inf:integrations:agent-registry-sync", () =>
+          invoke("inf:integrations:agent-registry-sync", input),
+        ),
       signInAgain: (id) =>
         readableRequest("inf:integrations:sign-in-again", () =>
           invoke("inf:integrations:sign-in-again", id),

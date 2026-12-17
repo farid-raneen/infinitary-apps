@@ -76137,6 +76137,760 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${from} has not stopped`;
   }
+  function integrationsAgentRegistryAuthGcloudIdToken() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Cloud Run IAM`;
+      case "de":
+        return `Cloud Run IAM`;
+      case "es":
+        return `Cloud Run IAM`;
+      case "fr":
+        return `Cloud Run IAM`;
+      case "ja":
+        return `Cloud Run IAM`;
+      case "ko":
+        return `Cloud Run IAM`;
+      case "pt-BR":
+        return `Cloud Run IAM`;
+      case "ru":
+        return `Cloud Run IAM`;
+      case "vi":
+        return `Cloud Run IAM`;
+      case "zh-Hans":
+        return `Cloud Run IAM`;
+      case "zh-Hant":
+        return `Cloud Run IAM`;
+      case "en-XA":
+        return `[Çļöûð Ŕûñ ÎÅṀ ~~~~~]`;
+      case "ar-XB":
+        return `‮Cloud Run IAM‬`;
+    }
+    return `Cloud Run IAM`;
+  }
+  function integrationsAgentRegistryAuthGoogleOAuth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Google OAuth`;
+      case "de":
+        return `Google OAuth`;
+      case "es":
+        return `Google OAuth`;
+      case "fr":
+        return `Google OAuth`;
+      case "ja":
+        return `Google OAuth`;
+      case "ko":
+        return `Google OAuth`;
+      case "pt-BR":
+        return `Google OAuth`;
+      case "ru":
+        return `Google OAuth`;
+      case "vi":
+        return `Google OAuth`;
+      case "zh-Hans":
+        return `Google OAuth`;
+      case "zh-Hant":
+        return `Google OAuth`;
+      case "en-XA":
+        return `[Ĝööĝļé ÖÅûţĥ ~~~~]`;
+      case "ar-XB":
+        return `‮Google OAuth‬`;
+    }
+    return `Google OAuth`;
+  }
+  function integrationsAgentRegistryAuthStandard() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قياسي`;
+      case "de":
+        return `Standard`;
+      case "es":
+        return `Estándar`;
+      case "fr":
+        return `Standard`;
+      case "ja":
+        return `標準`;
+      case "ko":
+        return `표준`;
+      case "pt-BR":
+        return `Padrão`;
+      case "ru":
+        return `Стандартный`;
+      case "vi":
+        return `Tiêu chuẩn`;
+      case "zh-Hans":
+        return `标准`;
+      case "zh-Hant":
+        return `標準`;
+      case "en-XA":
+        return `[Šţáñðáŕð ~~~]`;
+      case "ar-XB":
+        return `‮Standard‬`;
+    }
+    return `Standard`;
+  }
+  function integrationsAgentRegistryChip() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Agent Registry`;
+      case "de":
+        return `Agent Registry`;
+      case "es":
+        return `Agent Registry`;
+      case "fr":
+        return `Agent Registry`;
+      case "ja":
+        return `Agent Registry`;
+      case "ko":
+        return `Agent Registry`;
+      case "pt-BR":
+        return `Agent Registry`;
+      case "ru":
+        return `Agent Registry`;
+      case "vi":
+        return `Agent Registry`;
+      case "zh-Hans":
+        return `Agent Registry`;
+      case "zh-Hant":
+        return `Agent Registry`;
+      case "en-XA":
+        return `[Åĝéñţ Ŕéĝîšţŕý ~~~~~]`;
+      case "ar-XB":
+        return `‮Agent Registry‬`;
+    }
+    return `Agent Registry`;
+  }
+  function integrationsAgentRegistryDefaultOffCount(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبدأ ${count} من الأدوات التدميرية أو الإرسال المباشر متوقفة`;
+      case "de":
+        return `${count} destruktive oder Live-Send-Tools starten aus`;
+      case "es":
+        return `${count} herramientas destructivas o de envío en vivo empiezan desactivadas`;
+      case "fr":
+        return `${count} outils destructifs ou d’envoi en direct démarrent désactivés`;
+      case "ja":
+        return `破壊的またはライブ送信ツール ${count} 件は初期状態でオフ`;
+      case "ko":
+        return `파괴적 또는 실시간 전송 도구 ${count}개가 기본적으로 꺼짐`;
+      case "pt-BR":
+        return `${count} ferramentas destrutivas ou de envio ao vivo começam desativadas`;
+      case "ru":
+        return `${count} разрушительных или отправляющих инструментов отключены по умолчанию`;
+      case "vi":
+        return `${count} công cụ phá hủy hoặc gửi trực tiếp bắt đầu ở trạng thái Tắt`;
+      case "zh-Hans":
+        return `${count} 个破坏性或实时发送工具默认关闭`;
+      case "zh-Hant":
+        return `${count} 個破壞性或即時傳送工具預設關閉`;
+      case "en-XA":
+        return `[${count} ðéšţŕûçţîṽé öŕ ļîṽé-šéñð ţööļš šţáŕţ Öƒƒ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${count}‮ destructive or live-send tools start Off‬`;
+    }
+    return `${count} destructive or live-send tools start Off`;
+  }
+  function integrationsAgentRegistryDefaultOffToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف الأدوات التدميرية وأدوات الإرسال المباشر افتراضياً`;
+      case "de":
+        return `Destruktive und Live-Send-Tools standardmäßig ausschalten`;
+      case "es":
+        return `Desactivar herramientas destructivas y de envío en vivo por defecto`;
+      case "fr":
+        return `Désactiver par défaut les outils destructifs et d’envoi en direct`;
+      case "ja":
+        return `破壊的・ライブ送信ツールをデフォルトでオフにする`;
+      case "ko":
+        return `파괴적 및 실시간 전송 도구를 기본적으로 끄기`;
+      case "pt-BR":
+        return `Desativar ferramentas destrutivas e de envio ao vivo por padrão`;
+      case "ru":
+        return `Отключать разрушительные и отправляющие инструменты по умолчанию`;
+      case "vi":
+        return `Tắt mặc định các công cụ phá hủy và gửi trực tiếp`;
+      case "zh-Hans":
+        return `默认关闭破坏性和实时发送工具`;
+      case "zh-Hant":
+        return `預設關閉破壞性與即時傳送工具`;
+      case "en-XA":
+        return `[Ţûŕñ ðéšţŕûçţîṽé áñð ļîṽé-šéñð ţööļš Öƒƒ ƀý ðéƒáûļţ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn destructive and live-send tools Off by default‬`;
+    }
+    return `Turn destructive and live-send tools Off by default`;
+  }
+  function integrationsAgentRegistryDiscover() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتشاف الخوادم`;
+      case "de":
+        return `Server entdecken`;
+      case "es":
+        return `Descubrir servidores`;
+      case "fr":
+        return `Découvrir les serveurs`;
+      case "ja":
+        return `サーバーを検出`;
+      case "ko":
+        return `서버 검색`;
+      case "pt-BR":
+        return `Descobrir servidores`;
+      case "ru":
+        return `Найти серверы`;
+      case "vi":
+        return `Khám phá máy chủ`;
+      case "zh-Hans":
+        return `发现服务器`;
+      case "zh-Hant":
+        return `探索伺服器`;
+      case "en-XA":
+        return `[Ðîšçöṽéŕ šéŕṽéŕš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Discover servers‬`;
+    }
+    return `Discover servers`;
+  }
+  function integrationsAgentRegistryDiscovering() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ الاكتشاف…`;
+      case "de":
+        return `Suche läuft…`;
+      case "es":
+        return `Descubriendo…`;
+      case "fr":
+        return `Découverte…`;
+      case "ja":
+        return `検出中…`;
+      case "ko":
+        return `검색 중…`;
+      case "pt-BR":
+        return `Descobrindo…`;
+      case "ru":
+        return `Поиск…`;
+      case "vi":
+        return `Đang khám phá…`;
+      case "zh-Hans":
+        return `正在发现…`;
+      case "zh-Hant":
+        return `探索中…`;
+      case "en-XA":
+        return `[Ðîšçöṽéŕîñĝ… ~~~~]`;
+      case "ar-XB":
+        return `‮Discovering…‬`;
+    }
+    return `Discovering…`;
+  }
+  function integrationsAgentRegistryEmpty(input2) {
+    const location2 = input2.location;
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتم العثور على خوادم MCP في ${project} (${location2}).`;
+      case "de":
+        return `Keine MCP-Server in ${project} (${location2}) gefunden.`;
+      case "es":
+        return `No se encontraron servidores MCP en ${project} (${location2}).`;
+      case "fr":
+        return `Aucun serveur MCP trouvé dans ${project} (${location2}).`;
+      case "ja":
+        return `${project} (${location2}) に MCP サーバーが見つかりませんでした。`;
+      case "ko":
+        return `${project} (${location2})에서 MCP 서버를 찾지 못했습니다.`;
+      case "pt-BR":
+        return `Nenhum servidor MCP encontrado em ${project} (${location2}).`;
+      case "ru":
+        return `В ${project} (${location2}) серверы MCP не найдены.`;
+      case "vi":
+        return `Không tìm thấy máy chủ MCP nào trong ${project} (${location2}).`;
+      case "zh-Hans":
+        return `在 ${project} (${location2}) 中未找到 MCP 服务器。`;
+      case "zh-Hant":
+        return `在 ${project} (${location2}) 中找不到 MCP 伺服器。`;
+      case "en-XA":
+        return `[Ñö ṀÇÞ šéŕṽéŕš ƒöûñð îñ ${project} (${location2}). ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No MCP servers found in ‬${project}‮ (‬${location2}‮).‬`;
+    }
+    return `No MCP servers found in ${project} (${location2}).`;
+  }
+  function integrationsAgentRegistryEngine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معرّف المحرك (اختياري)`;
+      case "de":
+        return `Engine-ID (optional)`;
+      case "es":
+        return `ID de motor (opcional)`;
+      case "fr":
+        return `ID du moteur (facultatif)`;
+      case "ja":
+        return `エンジン ID（任意）`;
+      case "ko":
+        return `엔진 ID(선택)`;
+      case "pt-BR":
+        return `ID do mecanismo (opcional)`;
+      case "ru":
+        return `ID движка (необязательно)`;
+      case "vi":
+        return `ID công cụ (tùy chọn)`;
+      case "zh-Hans":
+        return `引擎 ID（可选）`;
+      case "zh-Hant":
+        return `引擎 ID（選填）`;
+      case "en-XA":
+        return `[Éñĝîñé ÎÐ (öþţîöñáļ) ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Engine ID (optional)‬`;
+    }
+    return `Engine ID (optional)`;
+  }
+  function integrationsAgentRegistryFound(input2) {
+    const count = input2.count;
+    const location2 = input2.location;
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم العثور على ${count} خادم في ${project} (${location2}).`;
+      case "de":
+        return `${count} Server in ${project} (${location2}) gefunden.`;
+      case "es":
+        return `Se encontraron ${count} servidores en ${project} (${location2}).`;
+      case "fr":
+        return `${count} serveurs trouvés dans ${project} (${location2}).`;
+      case "ja":
+        return `${project} (${location2}) で ${count} 件のサーバーを検出しました。`;
+      case "ko":
+        return `${project} (${location2})에서 서버 ${count}개를 찾았습니다.`;
+      case "pt-BR":
+        return `${count} servidores encontrados em ${project} (${location2}).`;
+      case "ru":
+        return `Найдено серверов в ${project} (${location2}): ${count}.`;
+      case "vi":
+        return `Tìm thấy ${count} máy chủ trong ${project} (${location2}).`;
+      case "zh-Hans":
+        return `在 ${project} (${location2}) 中找到 ${count} 个服务器。`;
+      case "zh-Hant":
+        return `在 ${project} (${location2}) 中找到 ${count} 個伺服器。`;
+      case "en-XA":
+        return `[Ƒöûñð ${count} šéŕṽéŕš îñ ${project} (${location2}). ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Found ‬${count}‮ servers in ‬${project}‮ (‬${location2}‮).‬`;
+    }
+    return `Found ${count} servers in ${project} (${location2}).`;
+  }
+  function integrationsAgentRegistryLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتشف خوادم MCP البعيدة في مشروع Google Cloud وعاين أوضاع المصادقة وزامن الصفوف المحددة إلى التكاملات.`;
+      case "de":
+        return `Entdecke entfernte MCP-Server in deinem Google-Cloud-Projekt, prüfe ihre Auth-Modi und synchronisiere ausgewählte Zeilen in Integrationen.`;
+      case "es":
+        return `Descubre servidores MCP remotos en tu proyecto de Google Cloud, revisa sus modos de autenticación y sincroniza las filas seleccionadas en Integraciones.`;
+      case "fr":
+        return `Découvrez les serveurs MCP distants de votre projet Google Cloud, vérifiez leurs modes d’authentification et synchronisez les lignes sélectionnées dans Intégrations.`;
+      case "ja":
+        return `Google Cloud プロジェクト内のリモート MCP サーバーを検出し、認証方式を確認して選択した行を連携に同期します。`;
+      case "ko":
+        return `Google Cloud 프로젝트의 원격 MCP 서버를 검색하고 인증 방식을 미리 본 뒤 선택한 항목을 연동에 동기화합니다.`;
+      case "pt-BR":
+        return `Descubra servidores MCP remotos no seu projeto do Google Cloud, visualize seus modos de autenticação e sincronize as linhas selecionadas em Integrações.`;
+      case "ru":
+        return `Найдите удалённые MCP-серверы в проекте Google Cloud, проверьте режимы аутентификации и синхронизируйте выбранные строки в Интеграции.`;
+      case "vi":
+        return `Khám phá máy chủ MCP từ xa trong dự án Google Cloud của bạn, xem trước chế độ xác thực và đồng bộ các hàng đã chọn vào Tích hợp.`;
+      case "zh-Hans":
+        return `发现 Google Cloud 项目中的远程 MCP 服务器，预览认证方式，并将所选项目同步到集成中。`;
+      case "zh-Hant":
+        return `探索 Google Cloud 專案中的遠端 MCP 伺服器，預覽驗證模式，並將所選項目同步至整合。`;
+      case "en-XA":
+        return `[Ðîšçöṽéŕ ŕéɱöţé ṀÇÞ šéŕṽéŕš îñ ýöûŕ Ĝööĝļé Çļöûð þŕöĵéçţ, þŕéṽîéŵ ţĥéîŕ áûţĥ ɱöðéš, áñð šýñç šéļéçţéð ŕöŵš îñţö Îñţéĝŕáţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Discover remote MCP servers in your Google Cloud project, preview their auth modes, and sync selected rows into Integrations.‬`;
+    }
+    return `Discover remote MCP servers in your Google Cloud project, preview their auth modes, and sync selected rows into Integrations.`;
+  }
+  function integrationsAgentRegistryLocation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الموقع`;
+      case "de":
+        return `Standort`;
+      case "es":
+        return `Ubicación`;
+      case "fr":
+        return `Emplacement`;
+      case "ja":
+        return `ロケーション`;
+      case "ko":
+        return `위치`;
+      case "pt-BR":
+        return `Localização`;
+      case "ru":
+        return `Регион`;
+      case "vi":
+        return `Vị trí`;
+      case "zh-Hans":
+        return `位置`;
+      case "zh-Hant":
+        return `位置`;
+      case "en-XA":
+        return `[Ļöçáţîöñ ~~~]`;
+      case "ar-XB":
+        return `‮Location‬`;
+    }
+    return `Location`;
+  }
+  function integrationsAgentRegistryOAuthHint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُسجّل خوادم Google OAuth المحددة الدخول باستخدام عميل Desktop OAuth الخاص بك. سجّل عنوان العودة هذا معه:`;
+      case "de":
+        return `Ausgewählte Google-OAuth-Server melden sich mit deinem Desktop-OAuth-Client an. Registriere dort diese Rücksprungadresse:`;
+      case "es":
+        return `Los servidores Google OAuth seleccionados inician sesión con tu cliente Desktop OAuth. Registra esta dirección de retorno en él:`;
+      case "fr":
+        return `Les serveurs Google OAuth sélectionnés se connectent avec votre client Desktop OAuth. Enregistrez cette adresse de retour auprès de lui :`;
+      case "ja":
+        return `選択した Google OAuth サーバーは Desktop OAuth クライアントでサインインします。次のリダイレクト URI を登録してください：`;
+      case "ko":
+        return `선택한 Google OAuth 서버는 데스크톱 OAuth 클라이언트로 로그인합니다. 다음 리디렉션 주소를 등록하세요:`;
+      case "pt-BR":
+        return `Os servidores Google OAuth selecionados entram com seu cliente Desktop OAuth. Registre este endereço de retorno nele:`;
+      case "ru":
+        return `Выбранные серверы Google OAuth входят через ваш клиент Desktop OAuth. Зарегистрируйте в нём этот адрес возврата:`;
+      case "vi":
+        return `Các máy chủ Google OAuth đã chọn đăng nhập bằng ứng dụng khách Desktop OAuth của bạn. Đăng ký địa chỉ trả về này với nó:`;
+      case "zh-Hans":
+        return `所选 Google OAuth 服务器使用你的桌面 OAuth 客户端登录。请在客户端中注册此回调地址：`;
+      case "zh-Hant":
+        return `所選 Google OAuth 伺服器使用你的桌面 OAuth 用戶端登入。請在用戶端中註冊此回呼位址：`;
+      case "en-XA":
+        return `[Šéļéçţéð Ĝööĝļé ÖÅûţĥ šéŕṽéŕš šîĝñ îñ ŵîţĥ ýöûŕ Ðéšķţöþ ÖÅûţĥ çļîéñţ. Ŕéĝîšţéŕ ţĥîš ŕéţûŕñ áððŕéšš ŵîţĥ îţ: ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Selected Google OAuth servers sign in with your Desktop OAuth client. Register this return address with it:‬`;
+    }
+    return `Selected Google OAuth servers sign in with your Desktop OAuth client. Register this return address with it:`;
+  }
+  function integrationsAgentRegistryProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `معرّف مشروع Google Cloud`;
+      case "de":
+        return `Google-Cloud-Projekt-ID`;
+      case "es":
+        return `ID del proyecto de Google Cloud`;
+      case "fr":
+        return `ID du projet Google Cloud`;
+      case "ja":
+        return `Google Cloud プロジェクト ID`;
+      case "ko":
+        return `Google Cloud 프로젝트 ID`;
+      case "pt-BR":
+        return `ID do projeto Google Cloud`;
+      case "ru":
+        return `ID проекта Google Cloud`;
+      case "vi":
+        return `ID dự án Google Cloud`;
+      case "zh-Hans":
+        return `Google Cloud 项目 ID`;
+      case "zh-Hant":
+        return `Google Cloud 專案 ID`;
+      case "en-XA":
+        return `[Ĝööĝļé Çļöûð þŕöĵéçţ ÎÐ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google Cloud project ID‬`;
+    }
+    return `Google Cloud project ID`;
+  }
+  function integrationsAgentRegistryQuotaProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشروع الحصة (اختياري)`;
+      case "de":
+        return `Kontingentprojekt (optional)`;
+      case "es":
+        return `Proyecto de cuota (opcional)`;
+      case "fr":
+        return `Projet de quota (facultatif)`;
+      case "ja":
+        return `クォータプロジェクト（任意）`;
+      case "ko":
+        return `할당량 프로젝트(선택)`;
+      case "pt-BR":
+        return `Projeto de cota (opcional)`;
+      case "ru":
+        return `Проект квоты (необязательно)`;
+      case "vi":
+        return `Dự án hạn mức (tùy chọn)`;
+      case "zh-Hans":
+        return `配额项目（可选）`;
+      case "zh-Hant":
+        return `配額專案（選填）`;
+      case "en-XA":
+        return `[Ǫûöţá þŕöĵéçţ (öþţîöñáļ) ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Quota project (optional)‬`;
+    }
+    return `Quota project (optional)`;
+  }
+  function integrationsAgentRegistryResult(input2) {
+    const added = input2.added;
+    const failed = input2.failed;
+    const skipped = input2.skipped;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت المزامنة: أُضيف ${added}، تُم تخطي ${skipped}، فشل ${failed}.`;
+      case "de":
+        return `Synchronisiert: ${added} hinzugefügt, ${skipped} übersprungen, ${failed} fehlgeschlagen.`;
+      case "es":
+        return `Sincronizado: ${added} añadidos, ${skipped} omitidos, ${failed} fallidos.`;
+      case "fr":
+        return `Synchronisé : ${added} ajoutés, ${skipped} ignorés, ${failed} en échec.`;
+      case "ja":
+        return `同期完了：追加 ${added} 件、スキップ ${skipped} 件、失敗 ${failed} 件。`;
+      case "ko":
+        return `동기화됨: 추가 ${added}개, 건너뜀 ${skipped}개, 실패 ${failed}개.`;
+      case "pt-BR":
+        return `Sincronizado: ${added} adicionados, ${skipped} ignorados, ${failed} com falha.`;
+      case "ru":
+        return `Синхронизировано: добавлено ${added}, пропущено ${skipped}, ошибок ${failed}.`;
+      case "vi":
+        return `Đã đồng bộ: thêm ${added}, bỏ qua ${skipped}, lỗi ${failed}.`;
+      case "zh-Hans":
+        return `已同步：新增 ${added}，跳过 ${skipped}，失败 ${failed}。`;
+      case "zh-Hant":
+        return `已同步：新增 ${added}、略過 ${skipped}、失敗 ${failed}。`;
+      case "en-XA":
+        return `[Šýñçéð: ${added} áððéð, ${skipped} šķîþþéð, ${failed} ƒáîļéð. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Synced: ‬${added}‮ added, ‬${skipped}‮ skipped, ‬${failed}‮ failed.‬`;
+    }
+    return `Synced: ${added} added, ${skipped} skipped, ${failed} failed.`;
+  }
+  function integrationsAgentRegistryStatusBuiltin() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مدمج`;
+      case "de":
+        return `Integriert`;
+      case "es":
+        return `Integrado`;
+      case "fr":
+        return `Intégré`;
+      case "ja":
+        return `組み込み`;
+      case "ko":
+        return `기본 제공`;
+      case "pt-BR":
+        return `Integrado`;
+      case "ru":
+        return `Встроенный`;
+      case "vi":
+        return `Tích hợp sẵn`;
+      case "zh-Hans":
+        return `内置`;
+      case "zh-Hant":
+        return `內建`;
+      case "en-XA":
+        return `[Ɓûîļţ-îñ ~~~]`;
+      case "ar-XB":
+        return `‮Built-in‬`;
+    }
+    return `Built-in`;
+  }
+  function integrationsAgentRegistryStatusConnected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متصل بالفعل`;
+      case "de":
+        return `Bereits verbunden`;
+      case "es":
+        return `Ya conectado`;
+      case "fr":
+        return `Déjà connecté`;
+      case "ja":
+        return `接続済み`;
+      case "ko":
+        return `이미 연결됨`;
+      case "pt-BR":
+        return `Já conectado`;
+      case "ru":
+        return `Уже подключён`;
+      case "vi":
+        return `Đã kết nối`;
+      case "zh-Hans":
+        return `已连接`;
+      case "zh-Hant":
+        return `已連線`;
+      case "en-XA":
+        return `[Åļŕéáðý çöññéçţéð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Already connected‬`;
+    }
+    return `Already connected`;
+  }
+  function integrationsAgentRegistryStatusInternal() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `داخلي فقط`;
+      case "de":
+        return `Nur intern`;
+      case "es":
+        return `Solo interno`;
+      case "fr":
+        return `Interne uniquement`;
+      case "ja":
+        return `内部専用`;
+      case "ko":
+        return `내부 전용`;
+      case "pt-BR":
+        return `Somente interno`;
+      case "ru":
+        return `Только внутренний`;
+      case "vi":
+        return `Chỉ nội bộ`;
+      case "zh-Hans":
+        return `仅限内部`;
+      case "zh-Hant":
+        return `僅限內部`;
+      case "en-XA":
+        return `[Îñţéŕñáļ öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮Internal only‬`;
+    }
+    return `Internal only`;
+  }
+  function integrationsAgentRegistryStatusReady() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جاهز`;
+      case "de":
+        return `Bereit`;
+      case "es":
+        return `Listo`;
+      case "fr":
+        return `Prêt`;
+      case "ja":
+        return `同期可能`;
+      case "ko":
+        return `준비됨`;
+      case "pt-BR":
+        return `Pronto`;
+      case "ru":
+        return `Готов`;
+      case "vi":
+        return `Sẵn sàng`;
+      case "zh-Hans":
+        return `就绪`;
+      case "zh-Hant":
+        return `就緒`;
+      case "en-XA":
+        return `[Ŕéáðý ~~]`;
+      case "ar-XB":
+        return `‮Ready‬`;
+    }
+    return `Ready`;
+  }
+  function integrationsAgentRegistrySync(input2) {
+    const count = input2.count;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مزامنة المحدد (${count})`;
+      case "de":
+        return `Ausgewählte synchronisieren (${count})`;
+      case "es":
+        return `Sincronizar seleccionados (${count})`;
+      case "fr":
+        return `Synchroniser la sélection (${count})`;
+      case "ja":
+        return `選択項目を同期 (${count})`;
+      case "ko":
+        return `선택 항목 동기화 (${count})`;
+      case "pt-BR":
+        return `Sincronizar selecionados (${count})`;
+      case "ru":
+        return `Синхронизировать выбранные (${count})`;
+      case "vi":
+        return `Đồng bộ mục đã chọn (${count})`;
+      case "zh-Hans":
+        return `同步所选 (${count})`;
+      case "zh-Hant":
+        return `同步所選 (${count})`;
+      case "en-XA":
+        return `[Šýñç šéļéçţéð (${count}) ~~~~~~]`;
+      case "ar-XB":
+        return `‮Sync selected (‬${count}‮)‬`;
+    }
+    return `Sync selected (${count})`;
+  }
+  function integrationsAgentRegistrySyncing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ المزامنة…`;
+      case "de":
+        return `Synchronisiere…`;
+      case "es":
+        return `Sincronizando…`;
+      case "fr":
+        return `Synchronisation…`;
+      case "ja":
+        return `同期中…`;
+      case "ko":
+        return `동기화 중…`;
+      case "pt-BR":
+        return `Sincronizando…`;
+      case "ru":
+        return `Синхронизация…`;
+      case "vi":
+        return `Đang đồng bộ…`;
+      case "zh-Hans":
+        return `正在同步…`;
+      case "zh-Hant":
+        return `同步中…`;
+      case "en-XA":
+        return `[Šýñçîñĝ… ~~~]`;
+      case "ar-XB":
+        return `‮Syncing…‬`;
+    }
+    return `Syncing…`;
+  }
+  function integrationsAgentRegistryTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استيراد من Vertex AI Agent Registry`;
+      case "de":
+        return `Aus Vertex AI Agent Registry importieren`;
+      case "es":
+        return `Importar desde Vertex AI Agent Registry`;
+      case "fr":
+        return `Importer depuis Vertex AI Agent Registry`;
+      case "ja":
+        return `Vertex AI Agent Registry からインポート`;
+      case "ko":
+        return `Vertex AI Agent Registry에서 가져오기`;
+      case "pt-BR":
+        return `Importar do Vertex AI Agent Registry`;
+      case "ru":
+        return `Импорт из Vertex AI Agent Registry`;
+      case "vi":
+        return `Nhập từ Vertex AI Agent Registry`;
+      case "zh-Hans":
+        return `从 Vertex AI Agent Registry 导入`;
+      case "zh-Hant":
+        return `從 Vertex AI Agent Registry 匯入`;
+      case "en-XA":
+        return `[Îɱþöŕţ ƒŕöɱ Ṽéŕţéẋ ÅÎ Åĝéñţ Ŕéĝîšţŕý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Import from Vertex AI Agent Registry‬`;
+    }
+    return `Import from Vertex AI Agent Registry`;
+  }
   function integrationsAheadAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -224273,6 +225027,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     handoverStoppingTitle,
     handoverWontStopText,
     handoverWontStopTitle,
+    integrationsAgentRegistryAuthGcloudIdToken,
+    integrationsAgentRegistryAuthGoogleOAuth,
+    integrationsAgentRegistryAuthStandard,
+    integrationsAgentRegistryChip,
+    integrationsAgentRegistryDefaultOffCount,
+    integrationsAgentRegistryDefaultOffToggle,
+    integrationsAgentRegistryDiscover,
+    integrationsAgentRegistryDiscovering,
+    integrationsAgentRegistryEmpty,
+    integrationsAgentRegistryEngine,
+    integrationsAgentRegistryFound,
+    integrationsAgentRegistryLead,
+    integrationsAgentRegistryLocation,
+    integrationsAgentRegistryOAuthHint,
+    integrationsAgentRegistryProject,
+    integrationsAgentRegistryQuotaProject,
+    integrationsAgentRegistryResult,
+    integrationsAgentRegistryStatusBuiltin,
+    integrationsAgentRegistryStatusConnected,
+    integrationsAgentRegistryStatusInternal,
+    integrationsAgentRegistryStatusReady,
+    integrationsAgentRegistrySync,
+    integrationsAgentRegistrySyncing,
+    integrationsAgentRegistryTitle,
     integrationsAheadAllow,
     integrationsAheadExact,
     integrationsAheadExample,
@@ -230662,6 +231440,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "handoverStoppingTitle": ["from"],
     "handoverWontStopText": ["to"],
     "handoverWontStopTitle": ["from"],
+    "integrationsAgentRegistryAuthGcloudIdToken": [],
+    "integrationsAgentRegistryAuthGoogleOAuth": [],
+    "integrationsAgentRegistryAuthStandard": [],
+    "integrationsAgentRegistryChip": [],
+    "integrationsAgentRegistryDefaultOffCount": ["count"],
+    "integrationsAgentRegistryDefaultOffToggle": [],
+    "integrationsAgentRegistryDiscover": [],
+    "integrationsAgentRegistryDiscovering": [],
+    "integrationsAgentRegistryEmpty": ["location", "project"],
+    "integrationsAgentRegistryEngine": [],
+    "integrationsAgentRegistryFound": ["count", "location", "project"],
+    "integrationsAgentRegistryLead": [],
+    "integrationsAgentRegistryLocation": [],
+    "integrationsAgentRegistryOAuthHint": [],
+    "integrationsAgentRegistryProject": [],
+    "integrationsAgentRegistryQuotaProject": [],
+    "integrationsAgentRegistryResult": ["added", "failed", "skipped"],
+    "integrationsAgentRegistryStatusBuiltin": [],
+    "integrationsAgentRegistryStatusConnected": [],
+    "integrationsAgentRegistryStatusInternal": [],
+    "integrationsAgentRegistryStatusReady": [],
+    "integrationsAgentRegistrySync": ["count"],
+    "integrationsAgentRegistrySyncing": [],
+    "integrationsAgentRegistryTitle": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],
     "integrationsAheadExample": [],

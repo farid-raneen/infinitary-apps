@@ -2,6 +2,12 @@ import { z } from "zod";
 import { ACCOUNT_LABEL_MAX, accountViewSchema } from "../accounts";
 import { useOnSchema } from "../accountUseOn";
 import {
+  agentRegistryDiscoverInputSchema,
+  agentRegistryDiscoverResultSchema,
+  agentRegistrySyncInputSchema,
+  agentRegistrySyncResultSchema,
+} from "../agentRegistry";
+import {
   allowanceReaderCheckSchema,
   allowanceReaderCommandSchema,
   allowanceReaderOfferStateSchema,
@@ -573,6 +579,24 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([integrationMcpAddSchema, integrationAddHowSchema.optional()]),
     response: z.object({ id: integrationIdSchema, view: integrationsViewSchema }).strict(),
+  },
+  // Discover MCP servers registered in a Google Cloud Vertex AI Agent Registry
+  // (docs/integrations.md, "Vertex AI Agent Registry").
+  "inf:integrations:agent-registry-discover": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([agentRegistryDiscoverInputSchema]),
+    response: agentRegistryDiscoverResultSchema,
+  },
+  // Sync selected Vertex AI Agent Registry MCP servers into Integrations,
+  // applying Google auth settings and default-Off gating for destructive tools.
+  "inf:integrations:agent-registry-sync": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([agentRegistrySyncInputSchema]),
+    response: agentRegistrySyncResultSchema,
   },
   // Sign one row in again in the person's browser (an MCP server whose
   // sign-in ended); the cancel below ends its wait too.

@@ -2191,6 +2191,30 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+integrationsAgentRegistryAuthGcloudIdToken		
+integrationsAgentRegistryAuthGoogleOAuth		
+integrationsAgentRegistryAuthStandard		
+integrationsAgentRegistryChip		
+integrationsAgentRegistryDefaultOffCount	count	
+integrationsAgentRegistryDefaultOffToggle		
+integrationsAgentRegistryDiscover		
+integrationsAgentRegistryDiscovering		
+integrationsAgentRegistryEmpty	location,project	
+integrationsAgentRegistryEngine		
+integrationsAgentRegistryFound	count,location,project	
+integrationsAgentRegistryLead		
+integrationsAgentRegistryLocation		
+integrationsAgentRegistryOAuthHint		
+integrationsAgentRegistryProject		
+integrationsAgentRegistryQuotaProject		
+integrationsAgentRegistryResult	added,failed,skipped	
+integrationsAgentRegistryStatusBuiltin		
+integrationsAgentRegistryStatusConnected		
+integrationsAgentRegistryStatusInternal		
+integrationsAgentRegistryStatusReady		
+integrationsAgentRegistrySync	count	
+integrationsAgentRegistrySyncing		
+integrationsAgentRegistryTitle		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		

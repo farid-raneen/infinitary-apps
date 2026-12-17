@@ -174,6 +174,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
   ],
+  "inf:integrations:agent-registry-sync": [
+    "credential",
+    "Captain-driven Vertex AI Agent Registry batch import and OAuth sign-in from Settings; may open browser OAuth sign-ins and carry client credentials",
+  ],
   "inf:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
   "inf:integrations:forget-place": [
     "consent",

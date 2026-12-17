@@ -684,6 +684,8 @@ describe("ipc contract", () => {
       "inf:home-update:later",
       "inf:home-update:status",
       "inf:integrations:add",
+      "inf:integrations:agent-registry-discover",
+      "inf:integrations:agent-registry-sync",
       "inf:integrations:check",
       "inf:integrations:client",
       "inf:integrations:configure",

@@ -361,6 +361,14 @@ Remote MCP servers that authenticate with Google OAuth or Cloud Run IAM keep the
 - **Cloud Run OIDC (`gcloud-id-token`):** mints an OIDC ID token via `gcloud auth print-identity-token` under `hostEnv()` (passing `--audiences` only when configured), caches it in memory for 45 minutes (`OIDC_TOKEN_TTL_MS`), re-mints on expiry, 401, or Check now, injects an optional `x-goog-user-project` header, and redacts every minted token in `redact()`.
 - Both modes stay kind `mcp` and keep `mcp-data` fencing on every answer and event summary.
 
+### Vertex AI Agent Registry
+
+Settings -> Integrations includes an **Agent Registry** chip (`AgentRegistrySync.tsx`) backed by `inf:integrations:agent-registry-discover` and `inf:integrations:agent-registry-sync` (`src/shared/agentRegistry.ts`, `agentRegistry.ts`, `agentRegistrySync.ts`).
+
+- **Discovery and normalization:** queries `agentregistry.googleapis.com/v1alpha/projects/{project}/locations/{location}/mcpServers` (and optionally `discoveryengine.googleapis.com` to filter to an engine's attached `dataStoreIds`) using an access token from `gcloud auth print-access-token` and `x-goog-user-project`.
+  Known built-in integrations (GitHub, Gmail, Calendar, Drive, Docs, Sheets) are marked built-in so no duplicate rows are created; internal-only Discovery Engine `dataConnector/mcp` URLs are dropped or mapped to their public direct endpoints (such as Linear, Notion, Atlassian, and Google Chat); regional URL lists are collapsed to one preferred endpoint per server; and Cloud Run servers are probed to distinguish 3-legged Google OAuth (`/.well-known/oauth-protected-resource`) from Cloud Run IAM (`gcloud-id-token`).
+- **Idempotent sync and default-Off gating:** syncing skips endpoints already connected as MCP rows, passes the classified Google auth mode into `mcpIntegration`, and turns destructive or live-send tools (`destructiveHint` or outbound live-send/bulk-delete action names) Off on initial sync via `IntegrationsService.configure` when the toggle is enabled.
+
 ## Slack
 
 Slack's own MCP server, `https://mcp.slack.com/mcp`, lets no app register itself and serves only a workspace's internal apps and Marketplace apps, so each team connects through an app it makes in its own workspace (`src/shared/slack.ts`, `src/core/integrations/providers/mcp/slack.ts`).

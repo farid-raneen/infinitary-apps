@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "mcp-agent-registry-sync",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Import remote MCP servers from Vertex AI Agent Registry",
+      "body": "Settings → Integrations now includes an Agent Registry chip that discovers remote MCP servers in a Google Cloud project, maps their endpoints and authentication modes, skips built-in or already-connected rows, and turns destructive or live-send tools Off by default on initial sync.",
+      "picture": {
+        "dark": "mcp-agent-registry-sync-dark.webp",
+        "light": "mcp-agent-registry-sync-light.webp",
+        "alt": "Settings, Integrations: the Connections section with the Agent Registry chip and the Import from Vertex AI Agent Registry form open below it"
+      },
+      "noDocsSite": "The Integrations docs page already explains adding remote MCP servers and Google sign-ins; Agent Registry discovery is documented in docs/integrations.md.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

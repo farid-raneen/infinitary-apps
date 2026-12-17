@@ -2197,6 +2197,30 @@ public enum PhoneMessages {
     public static func `handoverStoppingTitle`(`from`: String) -> String { PhoneWords.format("handoverStoppingTitle", [`from`]) }
     public static func `handoverWontStopText`(`to`: String) -> String { PhoneWords.format("handoverWontStopText", [`to`]) }
     public static func `handoverWontStopTitle`(`from`: String) -> String { PhoneWords.format("handoverWontStopTitle", [`from`]) }
+    public static func `integrationsAgentRegistryAuthGcloudIdToken`() -> String { PhoneWords.format("integrationsAgentRegistryAuthGcloudIdToken", []) }
+    public static func `integrationsAgentRegistryAuthGoogleOAuth`() -> String { PhoneWords.format("integrationsAgentRegistryAuthGoogleOAuth", []) }
+    public static func `integrationsAgentRegistryAuthStandard`() -> String { PhoneWords.format("integrationsAgentRegistryAuthStandard", []) }
+    public static func `integrationsAgentRegistryChip`() -> String { PhoneWords.format("integrationsAgentRegistryChip", []) }
+    public static func `integrationsAgentRegistryDefaultOffCount`(`count`: String) -> String { PhoneWords.format("integrationsAgentRegistryDefaultOffCount", [`count`]) }
+    public static func `integrationsAgentRegistryDefaultOffToggle`() -> String { PhoneWords.format("integrationsAgentRegistryDefaultOffToggle", []) }
+    public static func `integrationsAgentRegistryDiscover`() -> String { PhoneWords.format("integrationsAgentRegistryDiscover", []) }
+    public static func `integrationsAgentRegistryDiscovering`() -> String { PhoneWords.format("integrationsAgentRegistryDiscovering", []) }
+    public static func `integrationsAgentRegistryEmpty`(`location`: String, `project`: String) -> String { PhoneWords.format("integrationsAgentRegistryEmpty", [`location`, `project`]) }
+    public static func `integrationsAgentRegistryEngine`() -> String { PhoneWords.format("integrationsAgentRegistryEngine", []) }
+    public static func `integrationsAgentRegistryFound`(`count`: String, `location`: String, `project`: String) -> String { PhoneWords.format("integrationsAgentRegistryFound", [`count`, `location`, `project`]) }
+    public static func `integrationsAgentRegistryLead`() -> String { PhoneWords.format("integrationsAgentRegistryLead", []) }
+    public static func `integrationsAgentRegistryLocation`() -> String { PhoneWords.format("integrationsAgentRegistryLocation", []) }
+    public static func `integrationsAgentRegistryOAuthHint`() -> String { PhoneWords.format("integrationsAgentRegistryOAuthHint", []) }
+    public static func `integrationsAgentRegistryProject`() -> String { PhoneWords.format("integrationsAgentRegistryProject", []) }
+    public static func `integrationsAgentRegistryQuotaProject`() -> String { PhoneWords.format("integrationsAgentRegistryQuotaProject", []) }
+    public static func `integrationsAgentRegistryResult`(`added`: String, `failed`: String, `skipped`: String) -> String { PhoneWords.format("integrationsAgentRegistryResult", [`added`, `failed`, `skipped`]) }
+    public static func `integrationsAgentRegistryStatusBuiltin`() -> String { PhoneWords.format("integrationsAgentRegistryStatusBuiltin", []) }
+    public static func `integrationsAgentRegistryStatusConnected`() -> String { PhoneWords.format("integrationsAgentRegistryStatusConnected", []) }
+    public static func `integrationsAgentRegistryStatusInternal`() -> String { PhoneWords.format("integrationsAgentRegistryStatusInternal", []) }
+    public static func `integrationsAgentRegistryStatusReady`() -> String { PhoneWords.format("integrationsAgentRegistryStatusReady", []) }
+    public static func `integrationsAgentRegistrySync`(`count`: String) -> String { PhoneWords.format("integrationsAgentRegistrySync", [`count`]) }
+    public static func `integrationsAgentRegistrySyncing`() -> String { PhoneWords.format("integrationsAgentRegistrySyncing", []) }
+    public static func `integrationsAgentRegistryTitle`() -> String { PhoneWords.format("integrationsAgentRegistryTitle", []) }
     public static func `integrationsAheadAllow`() -> String { PhoneWords.format("integrationsAheadAllow", []) }
     public static func `integrationsAheadExact`(`path`: String) -> String { PhoneWords.format("integrationsAheadExact", [`path`]) }
     public static func `integrationsAheadExample`() -> String { PhoneWords.format("integrationsAheadExample", []) }
@@ -9911,6 +9935,30 @@ extension PhoneWords {
         "handoverStoppingTitle": ["from"],
         "handoverWontStopText": ["to"],
         "handoverWontStopTitle": ["from"],
+        "integrationsAgentRegistryAuthGcloudIdToken": [],
+        "integrationsAgentRegistryAuthGoogleOAuth": [],
+        "integrationsAgentRegistryAuthStandard": [],
+        "integrationsAgentRegistryChip": [],
+        "integrationsAgentRegistryDefaultOffCount": ["count"],
+        "integrationsAgentRegistryDefaultOffToggle": [],
+        "integrationsAgentRegistryDiscover": [],
+        "integrationsAgentRegistryDiscovering": [],
+        "integrationsAgentRegistryEmpty": ["location", "project"],
+        "integrationsAgentRegistryEngine": [],
+        "integrationsAgentRegistryFound": ["count", "location", "project"],
+        "integrationsAgentRegistryLead": [],
+        "integrationsAgentRegistryLocation": [],
+        "integrationsAgentRegistryOAuthHint": [],
+        "integrationsAgentRegistryProject": [],
+        "integrationsAgentRegistryQuotaProject": [],
+        "integrationsAgentRegistryResult": ["added", "failed", "skipped"],
+        "integrationsAgentRegistryStatusBuiltin": [],
+        "integrationsAgentRegistryStatusConnected": [],
+        "integrationsAgentRegistryStatusInternal": [],
+        "integrationsAgentRegistryStatusReady": [],
+        "integrationsAgentRegistrySync": ["count"],
+        "integrationsAgentRegistrySyncing": [],
+        "integrationsAgentRegistryTitle": [],
         "integrationsAheadAllow": [],
         "integrationsAheadExact": ["path"],
         "integrationsAheadExample": [],
