@@ -97,13 +97,7 @@ export function AgentRegistrySync({
         ...(quotaProject.trim() ? { quotaProject: quotaProject.trim() } : {}),
       });
       setDiscovered(result);
-      setSelected(
-        new Set(
-          result.servers
-            .filter((server) => server.status === "ready" && server.runs !== null)
-            .map((server) => server.id),
-        ),
-      );
+      setSelected(new Set());
     } catch (caught) {
       setProblem(caught instanceof Error ? caught.message : String(caught));
     } finally {
