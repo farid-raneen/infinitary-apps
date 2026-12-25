@@ -304,6 +304,15 @@ describe("Antigravity token isolation between personal HOME and Gemini Enterpris
     expect(enterprise.hasExplicitProfileHome).toBe(true);
     expect(enterprise.env.HOME).toBe(profileHome);
     expect(enterprise.env.DBUS_SESSION_BUS_ADDRESS).toBe("disabled:");
+    expect(enterprise.env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE).toBe("1");
+
+    const macEnterprise = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      { project: "gemini-enterprise-subscription", profileHome },
+      { platform: "darwin", isExecutable: () => false },
+    );
+    expect(macEnterprise.env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE).toBe("1");
+    expect(macEnterprise.env.DBUS_SESSION_BUS_ADDRESS).toBeUndefined();
   });
 
   it("stays compatible with Mise GOOGLE_APPLICATION_CREDENTIALS / CLOUDSDK_ACTIVE_CONFIG_NAME without env clashes", () => {

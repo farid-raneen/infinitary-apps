@@ -7897,9 +7897,9 @@
     <string name="settingsSubscriptionsRetry">Повторить</string>
     <string name="settingsSubscriptionsRetrying">Повтор…</string>
     <string name="settingsSubscriptionsRoleCrewmateTag">ТОЛЬКО ЭКИПАЖ</string>
-    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Эта учётная запись используется только экипажем</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Этот аккаунт используется только экипажем</string>
     <string name="settingsSubscriptionsRoleFirstmateTag">ТОЛЬКО СТАРПОМ</string>
-    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Эта учётная запись используется только старпомом</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Этот аккаунт используется только старпомом</string>
     <string name="settingsSubscriptionsRowActions">Действия с аккаунтом %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="one">%1$s сохранённый сброс · используйте его на сайте %2$s</item>

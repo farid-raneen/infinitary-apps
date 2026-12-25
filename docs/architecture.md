@@ -741,15 +741,12 @@ Re-read when the captain amended the one-Antigravity-login decision (`MachineLog
   The earlier 2026-11-30 FAQ sentence that called wrapping `agy` or automating account rotation unsupported is no longer present.
 
 Before this amendment the decision was one Antigravity login at most per computer, because `agy` kept one Keychain sign-in per user and Google's earlier FAQ called automated account rotation unsupported.
-With per-account folders (`accounts/google-antigravity/<id>/home/.gemini` with `--gemini-dir` and `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, `docs/antigravity-client.md`), each account signs in through the unmodified `agy` program into its own folder and Infinitary never reads, copies, or sends a token.
-Because Google has not stated a policy on one person running multiple accounts concurrently, Antigravity runs in one-active mode (`accountMode: "one_active"`): only the active account runs sessions, working allowance reads, and background offer checks; inactive accounts are read only on the person's press and once when the active account runs out so the switch card can name one with room; and nothing rotates between accounts by itself.
-`docs/antigravity-client.md` states that each account must be the person's own, one runs at a time, and nothing rotates by itself.
+With per-account folders (`accounts/google-antigravity/<id>/home/.gemini` with `--gemini-dir` and `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1`, `docs/antigravity-client.md`), isolated `profileHome` directories, and headless GCP ADC (`authMode: "adc"`), each account signs in through the unmodified `agy` program and Infinitary never reads, copies, or sends a token.
+In this fork, Antigravity runs with `accountMode: "spread"` and `antigravityMultiAccountRuns = true` so multiple accounts serve concurrently (strictly separated by `allowedRoles`, with automatic crewmate fallback off spent accounts onto a sibling with a fresh conversation).
 
-#### One Antigravity account on agy's own sign-in (amended 2026-12-10)
-Google told us the integration should use whatever sign-in lives with the Antigravity program and that Infinitary should not manage sign-ins of its own; the captain chose to turn the several-account path off and keep its code for a later answer.
-Each computer keeps one Antigravity account, and every `agy` run uses the program's own sign-in, with no account folder, no link into one and no `AGY_CLI_FORCE_FILE_TOKEN_STORAGE` (`keepsOneAccount`, `antigravityMultiAccount` in `src/shared/providers.ts`, off in every build; `docs/antigravity-client.md`, "One account on agy's own sign-in").
-A signed-out program is signed in by its own `agy acp --login`, the app passing Google's link and code; the folder sign-ins earlier versions saved are emptied and deleted at start, the extra rows removed, and the active account kept.
-The per-account folder decision above stays recorded for the path behind the switch, which every test process turns on so it stays tested.
+#### One Antigravity account on agy's own sign-in (amended 2026-12-10; superseded on this fork by spread mode)
+Upstream keeps one Antigravity account on `agy`'s own sign-in behind `keepsOneAccount` (`antigravityMultiAccountRuns = false`, `one_active` mode).
+This fork enables `antigravityMultiAccountRuns = true` and `accountMode: "spread"` by default while keeping the one-account and `one_active` paths testable via `runAntigravityMultiAccount(false)` and `setAntigravityAccountModeForTests("one_active")` (`docs/antigravity-client.md`).
 
 ### 16.2 The Cursor backend
 

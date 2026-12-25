@@ -1422,7 +1422,7 @@
 "crewSummaryRunning" = "En ejecución";
 "crewUnavailableComputer" = "Computadora no disponible";
 "crewWorkComputers" = "Computadoras de trabajo";
-"crewmateAccountRanOutMovedNewConversation" = "%2$@ se quedó sin cuota, así que esta tarea pasó automáticamente a %1$@; allí comienza una conversación nueva.";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ se quedó sin asignación, así que esta tarea pasó automáticamente a %1$@; allí comienza una conversación nueva.";
 "crewmateAccountSwitchFailed" = "No se pudo cambiar la cuenta de %2$@: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Moviste esta tarea a %1$@; comienza una nueva conversación allí.";
 "crewmateApp" = "De la app";

@@ -1422,7 +1422,7 @@
 "crewSummaryRunning" = "실행 중";
 "crewUnavailableComputer" = "쓸 수 없는 컴퓨터";
 "crewWorkComputers" = "작업 컴퓨터";
-"crewmateAccountRanOutMovedNewConversation" = "%2$@의 허용량이 소진되어 이 작업이 자동으로 %1$@로 이동했습니다. 그곳에서 새 대화를 시작합니다.";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@의 사용 한도가 다 찼어요. 이 작업은 자동으로 %1$@로 이동했고, 거기서 새 대화를 시작해요.";
 "crewmateAccountSwitchFailed" = "%2$@의 계정을 전환하지 못했습니다: %1$@";
 "crewmateAccountSwitchedNewConversation" = "이 작업을 %1$@(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.";
 "crewmateApp" = "앱에서";

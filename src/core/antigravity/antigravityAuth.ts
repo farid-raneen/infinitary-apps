@@ -372,15 +372,13 @@ export class AntigravityAuthBackend implements AccountBackend {
   }
 
   /**
-   * Connects an account on agy's own sign-in, the only sign-in while
-   * Antigravity keeps one account: asks agy, in a scratch folder of the
-   * account's own, whether it is signed in, and if a session opens keeps its
-   * plan tier and models with no Google page. Otherwise it runs agy's own
-   * sign-in, `agy acp --login` with no folder and no file-token switch, so
-   * the sign-in lands where agy keeps its own, as the terminal's would; the
-   * app opens Google's link and passes the code back, then asks agy the same
-   * way what it offers the new sign-in. No account folder is made, read or
-   * written.
+   * Connects an account on `agy`'s own sign-in (when `keepsOneAccount` holds)
+   * or an explicit `profileHome` (where `buildAntigravityLaunchContext` sets
+   * `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` and isolates Linux D-Bus): asks `agy`
+   * in a scratch folder whether it is already signed in (skipped when
+   * `request.another` is true), and otherwise runs `agy acp --login` with
+   * `launch.env`, passing Google's link and code, then reads what it offers.
+   * No vault account folder (`antigravity-folder.json`) is made, read or written.
    */
   private async loginOnAgy(
     request: AccountLoginRequest,

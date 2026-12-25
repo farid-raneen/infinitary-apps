@@ -141,15 +141,11 @@ The program does not emit the protocol's `refusal` stop on plan limits: instead 
 Background work runs inside the program, out of the host's sight.
 The program cuts a tool answer longer than about 10,000 bytes to its two ends and saves the whole in its own folder, and it has no setting for that limit for an MCP server.
 
-## One account on agy's own sign-in
+## One account on agy's own sign-in (when `keepsOneAccount` holds)
 
-Google asked that the integration use the sign-in the program keeps for itself, and that Infinitary manage no sign-in of its own.
-So each computer keeps one Antigravity account, and every run of the program uses the program's own sign-in, in the system keyring or, on a computer with none, the file the program writes at `~/.gemini/antigravity-cli/antigravity-oauth-token` (agy #1336).
-Infinitary never reads, copies or moves that sign-in, makes no account folder and never passes `AGY_CLI_FORCE_FILE_TOKEN_STORAGE`.
-
-The several-account path, with each account's sign-in in a folder of its own, a second account, Make active and "Sign in with another Google account", stays in the code behind one switch, `antigravityMultiAccount` in `src/shared/providers.ts`, off in every build (docs/architecture.md §16.1).
-Every test process turns it on (`tests/helpers/antigravityMultiAccountRuns.ts`), and a launched app's core does when a journey names `INFINITARY_ANTIGRAVITY_MULTI_ACCOUNT=1` (`ANTIGRAVITY_ON`, `tests/e2e/agyStandIn.ts`), so that code stays tested; a test of the shipped path turns it off itself, and a journey of it launches with `ANTIGRAVITY_ONE_ACCOUNT`.
-While it is off, `keepsOneAccount` holds for Antigravity: the backend binds every account to `antigravity-login`, a second account is refused (`MachineLogins.refuseSecond`), and so is a sign-in with another Google account (`refuseAnother`).
+Upstream keeps one Antigravity account per computer on `agy`'s own sign-in behind `antigravityMultiAccount` (`src/shared/providers.ts`).
+In this fork, `antigravityMultiAccountRuns` is `true` and `accountMode` is `"spread"` by default so multiple Antigravity accounts serve concurrently; turning `runAntigravityMultiAccount(false)` restores the single-account path described below (`docs/architecture.md` §16.1).
+While `keepsOneAccount` holds, `accountModeForProvider` returns `"one_active"`, the backend binds every account to `antigravity-login`, a second account is refused (`MachineLogins.refuseSecond`), and so is a sign-in with another Google account (`refuseAnother`).
 The window never reads the switch: the core's provider view says `oneAccount`, so the chip, once a row is there, is off with "Antigravity uses Antigravity CLI's sign-in on this computer", and the row offers no Make active and no other Google account.
 
 Connecting shows Google's terms first, whose second sentence says Infinitary uses the Google account Antigravity CLI is signed in to and saves no sign-in of its own.
@@ -177,7 +173,7 @@ A setup already on one account with no folder changes nothing, so the move runs 
 
 ## Signing in
 
-The rest of this section and the folder steps in the sections below describe the several-account path, which runs only while `antigravityMultiAccount` is on; what they share with the shipped path, the terms, the version question, the link and the code, holds for both.
+The rest of this section and the folder steps in the sections below describe the multi-account path (active by default in this fork while `antigravityMultiAccount` is on); what they share with the single-account path, the terms, the version question, the link and the code, holds for both.
 
 
 Antigravity serves crewmates only in the default catalog (`google-antigravity`, `src/shared/providers.ts`), backed by `AntigravityAuthBackend` (`antigravityAuth.ts`); its bindings, `antigravity-folder` and `antigravity-login`, seat the first mate only when the account is Gemini Enterprise / Google Cloud-backed (`SEAT_BINDINGS`, `antigravityAccountServesFirstmate`).
@@ -230,7 +226,7 @@ When the offer changes, record the program's new `session/new` answer into the f
 
 The program's print-mode usage report, `agy -p /usage --output-format json --print-timeout 20s`, answers without starting a turn, spending any of the plan or leaving a conversation behind (`antigravityUsage.ts`).
 It runs every five minutes per actively running non-ADC account while turns run on the program, and once when a turn starts more than five minutes after that account's last reading (`AntigravityAllowance.onTurn`, fed by the session's `onTurn`).
-Other enabled signed-in Antigravity accounts are read only on the person's press—opening Settings → Intelligence (`inf:quota:opened`), pressing Refresh / Recheck allowance, or finishing a sign-in—and once when the active account runs out (`no_headroom`) so the switch card can name one with room, sequentially one `agy` process at a time.
+Other enabled signed-in non-ADC Antigravity accounts are read on the person's press—opening Settings → Intelligence (`inf:quota:opened`), pressing Refresh / Recheck allowance, or finishing a sign-in—and once when any Antigravity account runs out (`no_headroom`) so fallback and switch cards can name one with room, sequentially one `agy` process at a time.
 It never runs while no turn runs and nobody pressed, or for an account with a `signed_out` cut-off.
 It never reads the program's saved sign-in.
 A read starts nothing of the person's: the program starts every tool server its home's `~/.gemini/config/mcp_config.json` names, leaves them running after it exits, and in print mode opens Google's sign-in in the browser when its sign-in is missing or no longer works (#716, reproduced on `agy` 1.5.25).

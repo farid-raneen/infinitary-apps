@@ -373,10 +373,10 @@ export class AccountSelector {
     model?: string,
     placed?: PlacedWorkData,
   ): boolean {
-    const all = this.options.pool
-      .list(piProviderId)
-      .filter((account) => this.allowsCrewRole(account.id));
-    if (all.length === 0) return true;
+    const poolAll = this.options.pool.list(piProviderId);
+    if (poolAll.length === 0) return true;
+    const all = poolAll.filter((account) => this.allowsCrewRole(account.id));
+    if (all.length === 0) return false;
     const project = this.projectOf(taskId);
     const lists = model ? this.modelLists(placed) : undefined;
     const on = (accounts: typeof all) =>

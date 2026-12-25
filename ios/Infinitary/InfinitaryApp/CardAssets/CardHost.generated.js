@@ -52217,15 +52217,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Das Kontingent von ${from} ist aufgebraucht, daher wurde diese Aufgabe automatisch auf ${account} verschoben; dort beginnt eine neue Unterhaltung.`;
       case "es":
-        return `${from} se quedó sin cuota, así que esta tarea pasó automáticamente a ${account}; allí comienza una conversación nueva.`;
+        return `${from} se quedó sin asignación, así que esta tarea pasó automáticamente a ${account}; allí comienza una conversación nueva.`;
       case "fr":
-        return `${from} a épuisé son quota, cette tâche a donc basculé automatiquement sur ${account} ; une nouvelle conversation y démarre.`;
+        return `${from} a épuisé son allocation, cette tâche a donc basculé automatiquement sur ${account} ; une nouvelle conversation y démarre.`;
       case "ja":
         return `${from} の利用枠が尽きたため、このタスクは自動的に ${account} へ移動しました。そこで新しい会話を開始します。`;
       case "ko":
-        return `${from}의 허용량이 소진되어 이 작업이 자동으로 ${account}로 이동했습니다. 그곳에서 새 대화를 시작합니다.`;
+        return `${from}의 사용 한도가 다 찼어요. 이 작업은 자동으로 ${account}로 이동했고, 거기서 새 대화를 시작해요.`;
       case "pt-BR":
-        return `A cota de ${from} acabou, então esta tarefa foi movida automaticamente para ${account}; uma nova conversa começa lá.`;
+        return `A franquia de ${from} acabou, então esta tarefa foi movida automaticamente para ${account}; uma nova conversa começa lá.`;
       case "ru":
         return `У ${from} закончился лимит, поэтому задача автоматически перешла на ${account}; там начинается новый разговор.`;
       case "vi":
@@ -188570,7 +188570,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Esta conta atende somente à tripulação`;
       case "ru":
-        return `Эта учётная запись используется только экипажем`;
+        return `Этот аккаунт используется только экипажем`;
       case "vi":
         return `Tài khoản này chỉ phục vụ thủy thủ`;
       case "zh-Hans":
@@ -188632,7 +188632,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Esta conta atende somente ao seu imediato`;
       case "ru":
-        return `Эта учётная запись используется только старпомом`;
+        return `Этот аккаунт используется только старпомом`;
       case "vi":
         return `Tài khoản này chỉ phục vụ thuyền phó của bạn`;
       case "zh-Hans":

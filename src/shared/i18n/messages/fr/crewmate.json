@@ -1,5 +1,5 @@
 {
-  "crewmateAccountRanOutMovedNewConversation": "{from} a épuisé son quota, cette tâche a donc basculé automatiquement sur {account} ; une nouvelle conversation y démarre.",
+  "crewmateAccountRanOutMovedNewConversation": "{from} a épuisé son allocation, cette tâche a donc basculé automatiquement sur {account} ; une nouvelle conversation y démarre.",
   "crewmateAccountSwitchFailed": "Impossible de changer le compte de {task} : {detail}",
   "crewmateAccountSwitchedNewConversation": "Vous avez déplacé cette tâche vers {account} ; elle y commence une nouvelle conversation.",
   "crewmateApp": "De la part de l’app",

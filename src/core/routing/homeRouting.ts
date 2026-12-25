@@ -265,12 +265,27 @@ export function startHomeRouting(options: {
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
   const accounts = selectors.at(null);
+  const crewAvailableModels = () => {
+    const seen = new Set<string>();
+    const models: { provider: string; id: string }[] = [];
+    const crewAccountModels = vault
+      .availableModelsByAccount()
+      .filter((row) => accountAllowsRole(vault.allowedRolesSync(row.accountId), "crewmate"))
+      .flatMap((row) => row.models);
+    for (const model of [...crewAccountModels, ...auth.customProviderModels()]) {
+      const key = `${model.provider}/${model.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      models.push(model);
+    }
+    return models;
+  };
   const router = new Router({
     quota,
     placedWork,
     settings,
     decisions: ledger,
-    availableModels,
+    availableModels: crewAvailableModels,
     poolRead: () => vault.poolRead(),
     slots,
     capabilityFor,

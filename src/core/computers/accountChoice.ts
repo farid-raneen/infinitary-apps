@@ -155,7 +155,12 @@ export function withheldModelsOf(
 ): { provider: string; id: string; reason: string }[] {
   if (!facts) return [];
   return facts.accounts.flatMap((account) => {
-    if (!account.enabled || backendForProvider(account.providerId) === "pi") return [];
+    if (
+      !account.enabled ||
+      backendForProvider(account.providerId) === "pi" ||
+      !accountAllowsRole(account.allowedRoles, "crewmate")
+    )
+      return [];
     const reason = withheldReasonOf(account, nowMs);
     if (!reason) return [];
     return listed(account).map((model) => ({ provider: model.provider, id: model.id, reason }));

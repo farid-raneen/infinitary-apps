@@ -2401,9 +2401,9 @@
   "settingsSubscriptionsRetry": "Повторить",
   "settingsSubscriptionsRetrying": "Повтор…",
   "settingsSubscriptionsRoleCrewmateTag": "ТОЛЬКО ЭКИПАЖ",
-  "settingsSubscriptionsRoleCrewmateTagTitle": "Эта учётная запись используется только экипажем",
+  "settingsSubscriptionsRoleCrewmateTagTitle": "Этот аккаунт используется только экипажем",
   "settingsSubscriptionsRoleFirstmateTag": "ТОЛЬКО СТАРПОМ",
-  "settingsSubscriptionsRoleFirstmateTagTitle": "Эта учётная запись используется только старпомом",
+  "settingsSubscriptionsRoleFirstmateTagTitle": "Этот аккаунт используется только старпомом",
   "settingsSubscriptionsRowActions": "Действия с аккаунтом {account}",
   "settingsSubscriptionsSavedResets": {
     "plural": "count",

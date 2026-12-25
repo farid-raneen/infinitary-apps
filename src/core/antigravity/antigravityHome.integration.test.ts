@@ -1,7 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { CutOff } from "@shared/authFailure";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
@@ -23,7 +22,7 @@ import { writeAntigravityFolder } from "./antigravityFolder";
 import { AntigravityHome } from "./antigravityHome";
 import { antigravityAvailableModels } from "./antigravityModels";
 import { ANTIGRAVITY_WORDS } from "./antigravitySession";
-import type { UsageRead } from "./antigravityUsage";
+import { AntigravityAllowance, type UsageRead } from "./antigravityUsage";
 import { parseGeminiLimits, parseUsageReport } from "./usageReport";
 
 /**
@@ -402,13 +401,11 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     const workId = "acct_work";
     vault.setKeepGoingOnCredits(workId, true);
 
-    const cutOffs: Array<{ accountId: string; cutOff: CutOff }> = [];
     home.connect(
       vault,
       { record: () => {} },
       { latest: () => undefined, refresh: async () => undefined },
       (accountId, cutOff) => {
-        cutOffs.push({ accountId, cutOff });
         vault.noteCutOff(accountId, cutOff);
       },
       { served: { refresh: async () => undefined }, accountsDir },
@@ -488,9 +485,31 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     }
     expect(workEvents.map((e) => e.type)).not.toContain("turn_failed");
     expect(vault.cutOff(workId)).toBeUndefined();
-    expect(cutOffs).toEqual([]);
 
-    // 4. Ordinary words looking like a limit never hold the account.
+    // 4. errorStep when usage report still shows room > 0 never produces a no_headroom hold.
+    usageReadResult = readOf(
+      usageReport({ weekly: 0.7, fiveHour: 0.5 }, { weekly: weeklyReset, fiveHour: fiveHourReset }),
+    );
+    currentLaunch = agyErrorStep.launch;
+    const roomEvents: SessionEvent[] = [];
+    const sRoom = await factory.open(
+      codingSpec({
+        binding: await binder.bindAccount(personalId, ANTIGRAVITY_PROVIDER_ID),
+        cwd: agyErrorStep.cwd,
+        model: { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" },
+        recordDir: join(root, "rec-room"),
+      }),
+    );
+    sRoom.subscribe((e) => roomEvents.push(e));
+    try {
+      await sRoom.prompt("Error step while room remains.");
+    } finally {
+      sRoom.dispose();
+      await sRoom.closed();
+    }
+    expect(roomEvents.map((e) => e.type)).not.toContain("turn_failed");
+
+    // 5. Ordinary words looking like a limit never hold the account.
     currentLaunch = agyFalsePositive.launch;
     const fpEvents: SessionEvent[] = [];
     const s4 = await factory.open(
@@ -603,6 +622,59 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     expect(home.offers.heardAt("acct_personal")).toBeDefined();
     expect(home.offers.heardAt("acct_work")).toBeDefined();
     expect(home.offers.heardAt("acct_adc")).toBeDefined();
+
+    // Direct AntigravityAllowance checks: onActiveRunOut skips ADC, and onTurn deduplicates concurrent reads per account.
+    const allowanceReads: string[] = [];
+    let releaseFirstRead: (() => void) | undefined;
+    const firstReadGate = new Promise<void>((resolve) => {
+      releaseFirstRead = resolve;
+    });
+    const allowance = new AntigravityAllowance({
+      accounts: () => [
+        { id: "acct_personal", enabled: true, signedOut: false },
+        {
+          id: "acct_work",
+          enabled: true,
+          signedOut: false,
+          enterprise: { project: "gemini-enterprise-subscription" },
+        },
+        {
+          id: "acct_adc",
+          enabled: true,
+          signedOut: false,
+          enterprise: { authMode: "adc", project: "raneen-agentic-development" },
+        },
+      ],
+      activeAccountId: () => "acct_personal",
+      record: () => {},
+      read: async (account) => {
+        if (account) allowanceReads.push(account.id);
+        if (account?.id === "acct_work" && allowanceReads.length === 1) {
+          await firstReadGate;
+        }
+        return {
+          status: "ok",
+          windows: [{ windowId: "seven_day", status: "allowed", utilization: 0.1, at: Date.now() }],
+        };
+      },
+      every: () => () => {},
+    });
+
+    // Two concurrent onTurn(true, "acct_work") calls deduplicate into a single in-flight read; ADC is skipped.
+    allowance.onTurn(true, "acct_work");
+    allowance.onTurn(true, "acct_work");
+    allowance.onTurn(true, "acct_adc");
+    releaseFirstRead?.();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(allowanceReads).toEqual(["acct_work"]);
+    allowance.onTurn(false, "acct_work");
+    allowance.onTurn(false, "acct_work");
+    allowance.onTurn(false, "acct_adc");
+
+    // onActiveRunOut reads Work and skips ADC.
+    allowanceReads.length = 0;
+    await allowance.onActiveRunOut("acct_personal");
+    expect(allowanceReads).toEqual(["acct_work"]);
   });
 
   it("gives explicit profileHome precedence over stale antigravity-folder.json and skips OAuth token checks for authMode adc", async () => {

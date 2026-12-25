@@ -1422,7 +1422,7 @@
 "crewSummaryRunning" = "En cours";
 "crewUnavailableComputer" = "Ordinateur indisponible";
 "crewWorkComputers" = "Ordinateurs de travail";
-"crewmateAccountRanOutMovedNewConversation" = "%2$@ a épuisé son quota, cette tâche a donc basculé automatiquement sur %1$@ ; une nouvelle conversation y démarre.";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ a épuisé son allocation, cette tâche a donc basculé automatiquement sur %1$@ ; une nouvelle conversation y démarre.";
 "crewmateAccountSwitchFailed" = "Impossible de changer le compte de %2$@ : %1$@";
 "crewmateAccountSwitchedNewConversation" = "Vous avez déplacé cette tâche vers %1$@ ; elle y commence une nouvelle conversation.";
 "crewmateApp" = "De la part de l’app";

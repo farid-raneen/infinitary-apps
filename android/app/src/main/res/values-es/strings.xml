@@ -1765,7 +1765,7 @@
     <string name="crewSummaryRunning">En ejecución</string>
     <string name="crewUnavailableComputer">Computadora no disponible</string>
     <string name="crewWorkComputers">Computadoras de trabajo</string>
-    <string name="crewmateAccountRanOutMovedNewConversation">%2$s se quedó sin cuota, así que esta tarea pasó automáticamente a %1$s; allí comienza una conversación nueva.</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">%2$s se quedó sin asignación, así que esta tarea pasó automáticamente a %1$s; allí comienza una conversación nueva.</string>
     <string name="crewmateAccountSwitchFailed">No se pudo cambiar la cuenta de %2$s: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Moviste esta tarea a %1$s; comienza una nueva conversación allí.</string>
     <string name="crewmateApp">De la app</string>
