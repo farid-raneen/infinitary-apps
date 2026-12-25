@@ -527,7 +527,7 @@ describe("the Claude switch card's Move", () => {
     setAntigravityAccountModeForTests("spread");
     const gemini = { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" };
     const crewmate = fakeCrewmate({ model: gemini });
-    const { supervisor, tasks, sessionSpecs } = setup(crewmate, {
+    const { supervisor, tasks, specs } = setup(crewmate, {
       routedModel: gemini,
       accounts: {
         selectForSpawn: () => "acct_ag1",
@@ -552,7 +552,7 @@ describe("the Claude switch card's Move", () => {
     expect(answer.ok).toBe(true);
     await vi.waitFor(() => expect(tasks.get(taskId)?.accountId).toBe("acct_ag2"));
     // The resumed session opened on Work with fresh: true (no resume token carried from Personal).
-    expect(sessionSpecs.at(-1)?.resume).toBeUndefined();
+    expect(specs.at(-1)?.resumeToken).toBeUndefined();
     const moveText = tasks
       .timeline(taskId)
       .find((entry) => entry.kind === "note" && entry.text.includes("Work"))?.text;
