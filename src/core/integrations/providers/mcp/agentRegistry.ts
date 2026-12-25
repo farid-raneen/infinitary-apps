@@ -408,50 +408,86 @@ function classifyKnownService(
   return undefined;
 }
 
+type OAuthProtectedResourceMetadata = {
+  authorization_servers?: unknown;
+  scopes_supported?: unknown;
+};
+
 /**
- * Probes a Cloud Run MCP server to distinguish per-user 3LO Google OAuth
- * (RFC 9728 `/.well-known/oauth-protected-resource`) from Cloud Run IAM
- * (HTTP 401/403 without RFC 9728 OAuth metadata).
+ * Fetches an RFC 9728 OAuth Protected Resource Metadata document and classifies
+ * whether it advertises Google OAuth (`google-oauth`) or a third-party OAuth
+ * server (`none`). Returns `null` when the URL does not return usable metadata.
+ */
+async function probeProtectedResourceMetadata(
+  metadataUrl: string,
+  fetchImpl: AgentRegistryFetch,
+): Promise<{ authMode: AgentRegistryAuthMode; scopes?: string[] } | null> {
+  try {
+    const metaResp = await fetchImpl(metadataUrl, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+    });
+    if (!metaResp.ok) return null;
+    const data = (await metaResp.json().catch(() => null)) as OAuthProtectedResourceMetadata | null;
+    const servers = Array.isArray(data?.authorization_servers)
+      ? data.authorization_servers.filter((v): v is string => typeof v === "string")
+      : [];
+    const scopes = Array.isArray(data?.scopes_supported)
+      ? data.scopes_supported.filter(
+          (v): v is string => typeof v === "string" && v.trim().length > 0,
+        )
+      : [];
+    if (
+      servers.some((s) => s.startsWith(GOOGLE_ACCOUNTS_ISSUER)) ||
+      scopes.some((s) => s.startsWith("https://www.googleapis.com/auth/"))
+    ) {
+      return {
+        authMode: "google-oauth",
+        ...(scopes.length > 0 ? { scopes } : {}),
+      };
+    }
+    if (servers.length > 0) {
+      return { authMode: "none" };
+    }
+  } catch {
+    // Fall through to the next metadata URL or endpoint probe.
+  }
+  return null;
+}
+
+/** Extracts an RFC 9728 `resource_metadata` URL from a `WWW-Authenticate` header, if present. */
+function extractResourceMetadataUrl(wwwAuthenticate: string | null): string | null {
+  if (!wwwAuthenticate) return null;
+  const match = /\bresource_metadata=(?:"([^"]+)"|([^\s,;]+))/i.exec(wwwAuthenticate);
+  return match?.[1] ?? match?.[2] ?? null;
+}
+
+/**
+ * Probes an HTTPS MCP server (direct `*.run.app` or custom-domain) to
+ * distinguish per-user 3LO Google OAuth (RFC 9728 protected resource metadata)
+ * from Cloud Run IAM (HTTP 401/403 without third-party RFC 9728 OAuth metadata).
  */
 async function probeCloudRunAuth(
   endpointUrl: string,
   fetchImpl: AgentRegistryFetch,
 ): Promise<{ authMode: AgentRegistryAuthMode; scopes?: string[] }> {
-  const origin = new URL(endpointUrl).origin;
-  try {
-    const metaResp = await fetchImpl(`${origin}/.well-known/oauth-protected-resource`, {
-      method: "GET",
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
-    });
-    if (metaResp.ok) {
-      const data = (await metaResp.json().catch(() => null)) as {
-        authorization_servers?: unknown;
-        scopes_supported?: unknown;
-      } | null;
-      const servers = Array.isArray(data?.authorization_servers)
-        ? data.authorization_servers.filter((v): v is string => typeof v === "string")
-        : [];
-      const scopes = Array.isArray(data?.scopes_supported)
-        ? data.scopes_supported.filter(
-            (v): v is string => typeof v === "string" && v.trim().length > 0,
-          )
-        : [];
-      if (
-        servers.some((s) => s.startsWith(GOOGLE_ACCOUNTS_ISSUER)) ||
-        scopes.some((s) => s.startsWith("https://www.googleapis.com/auth/"))
-      ) {
-        return {
-          authMode: "google-oauth",
-          ...(scopes.length > 0 ? { scopes } : {}),
-        };
-      }
-      if (servers.length > 0) {
-        return { authMode: "none" };
-      }
-    }
-  } catch {
-    // Fall through to endpoint probe.
+  const parsedUrl = new URL(endpointUrl);
+  const origin = parsedUrl.origin;
+  const pathname = parsedUrl.pathname.replace(/\/+$/, "");
+  // Check path-scoped metadata first (RFC 9728 §3.1) so multiple MCP services
+  // behind one shared custom-domain load balancer can advertise distinct auth.
+  const metadataUrls =
+    pathname && pathname !== "/"
+      ? [
+          `${origin}/.well-known/oauth-protected-resource${pathname}`,
+          `${origin}/.well-known/oauth-protected-resource`,
+        ]
+      : [`${origin}/.well-known/oauth-protected-resource`];
+
+  for (const metadataUrl of metadataUrls) {
+    const metadataResult = await probeProtectedResourceMetadata(metadataUrl, fetchImpl);
+    if (metadataResult) return metadataResult;
   }
 
   try {
@@ -475,6 +511,22 @@ async function probeCloudRunAuth(
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
     if (probeResp.status === 401 || probeResp.status === 403) {
+      const resourceMetadata = extractResourceMetadataUrl(
+        probeResp.headers.get("www-authenticate"),
+      );
+      if (resourceMetadata) {
+        try {
+          const resolved = new URL(resourceMetadata, origin);
+          if (resolved.protocol === "https:" && resolved.origin === origin) {
+            const challengeMeta = await probeProtectedResourceMetadata(resolved.href, fetchImpl);
+            if (challengeMeta) return challengeMeta;
+          }
+        } catch {
+          // Invalid metadata URL; fall through to standard MCP OAuth handling.
+        }
+        // Advertising RFC 9728 resource_metadata indicates OAuth, not Cloud Run IAM.
+        return { authMode: "none" };
+      }
       return { authMode: "gcloud-id-token" };
     }
   } catch {
@@ -496,7 +548,8 @@ async function classifyEndpointAuth(
   scopes?: string[];
   quotaProject?: string;
 }> {
-  const host = new URL(endpointUrl).hostname.toLowerCase();
+  const parsed = new URL(endpointUrl);
+  const host = parsed.hostname.toLowerCase();
   if (host.endsWith(".googleapis.com")) {
     const scopes = GOOGLE_CLOUD_API_SCOPES.get(host) ?? [
       "https://www.googleapis.com/auth/cloud-platform",
@@ -512,6 +565,9 @@ async function classifyEndpointAuth(
       return probeCloudRunAuth(endpointUrl, fetchImpl);
     }
     return { authMode: "gcloud-id-token" };
+  }
+  if (probe && parsed.protocol === "https:") {
+    return probeCloudRunAuth(endpointUrl, fetchImpl);
   }
   return { authMode: "none" };
 }

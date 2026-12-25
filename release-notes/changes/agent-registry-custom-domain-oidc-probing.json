@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "agent-registry-custom-domain-oidc-probing",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Detect Cloud Run OIDC authentication on custom-domain MCP servers in Agent Registry sync",
+      "body": "Agent Registry discovery now probes custom-domain HTTPS MCP endpoints as well as *.run.app hosts for RFC 9728 OAuth metadata and Cloud Run IAM 401/403 responses, so custom-domain Cloud Run MCP servers behind a load balancer sync with gcloud-id-token authentication without manual reconfiguration.",
+      "noPicture": "No view changes: Agent Registry discovery already shows each server's detected authentication mode in the existing sync list.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
