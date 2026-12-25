@@ -95,7 +95,7 @@ Les modèles Orchestrator d’Antigravity sont écartés, car les réglages prop
 Les modèles Claude de votre forfait démarrent dans **Inutilisés** dans **Modèles**, donc votre équipage ne dépense l’allocation Claude de votre forfait qu’une fois que vous en placez vous-même un à un niveau.
 Sur le tableau **Modèles**, le menu de raisonnement de chaque modèle Antigravity liste les niveaux qu’Antigravity propose pour ce modèle, **Très élevé** et **Max.** compris, et un modèle qui n’en propose aucun affiche **Celui du modèle**.
 Son quota est lu toutes les cinq minutes pendant que votre équipage travaille dessus, et quand vous ouvrez **Intelligence** ou appuyez sur **Actualiser**.
-Google donne à chaque groupe de modèles sa propre allocation hebdomadaire, donc la ligne affiche une jauge pour les modèles Gemini et une pour les modèles Claude et GPT.
+Google donne à chaque groupe de modèles ses propres limites — une allocation hebdomadaire et, pour les forfaits qui en incluent une, une allocation de session de cinq heures —, de sorte que la ligne affiche les jauges de session et hebdomadaires pour les modèles Gemini et pour les modèles Claude et GPT.
 Quand un groupe est épuisé, seuls les équipiers sur les modèles de ce groupe se mettent en pause jusqu’à sa réinitialisation, et l’autre groupe continue de travailler.
 
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}

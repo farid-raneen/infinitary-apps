@@ -95,7 +95,7 @@ Các mô hình Orchestrator của Antigravity không được đưa vào, vì ch
 Các mô hình Claude trong gói của bạn bắt đầu ở **Không dùng** trong **Mô hình**, nên thủy thủ đoàn chỉ dùng hạn mức Claude trong gói của bạn sau khi bạn tự xếp một mô hình vào một mức.
 Trên bảng **Mô hình**, menu suy luận của mỗi mô hình Antigravity liệt kê các mức Antigravity cung cấp cho mô hình đó, gồm cả **Rất cao** và **Tối đa**, còn mô hình không cung cấp mức nào hiển thị **Mặc định của mô hình**.
 Hạn mức của nó được đọc mỗi năm phút khi đội của bạn làm việc trên đó, và khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**.
-Google cho mỗi nhóm mô hình một hạn mức hằng tuần riêng, nên hàng hiển thị một đồng hồ cho các mô hình Gemini và một đồng hồ cho các mô hình Claude và GPT.
+Google đặt hạn mức riêng cho từng nhóm mô hình — gồm hạn mức hằng tuần và, với các gói có áp dụng, hạn mức phiên năm giờ — nên hàng hiển thị các đồng hồ phiên và hằng tuần cho các mô hình Gemini cũng như cho các mô hình Claude và GPT.
 Khi một nhóm hết hạn mức, chỉ những thủy thủ đang dùng mô hình của nhóm đó tạm dừng cho đến khi hạn mức được đặt lại, còn nhóm kia vẫn tiếp tục làm việc.
 
 ## Xem hạn mức gói của bạn {#read-your-plans-allowance}

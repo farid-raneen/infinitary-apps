@@ -95,7 +95,7 @@ Antigravity's Orchestrator models are left out, because Antigravity's own settin
 Claude models your plan offers start under **Not in use** in **Models**, so your crew spends your plan's Claude allowance only after you place one in a level yourself.
 On the **Models** board, each Antigravity model's reasoning menu lists the levels Antigravity offers that model, **Extra high** and **Max** included, and a model that offers none shows **Model's own**.
 Its allowance is read every five minutes while your crew works on it, and when you open **Intelligence** or press **Refresh**.
-Google gives each group of models its own weekly limit, so the row shows one meter for the Gemini models and one for the Claude and GPT models.
+Google gives each group of models its own limits—a weekly limit and, on plans that include one, a five-hour session limit—so the row shows each group's session and weekly meters for the Gemini models and for the Claude and GPT models.
 When one group runs out, only the crewmates on that group's models pause until it resets, and the other group keeps working.
 
 ## Read your plan's allowance

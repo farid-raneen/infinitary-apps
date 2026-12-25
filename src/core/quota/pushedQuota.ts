@@ -61,9 +61,12 @@ const WINDOW_LABELS: Record<string, string> = {
 function windowLabel(windowId: string): string {
   const known = WINDOW_LABELS[windowId];
   if (known) return known;
-  // A model group's weekly limit (`groupWindowId`, Antigravity) by the families it names.
-  const group = /^model:([a-z0-9+]+):7d$/.exec(windowId)?.[1];
-  if (group) return `${WINDOW_LABELS.seven_day} (${group.split("+").map(familyName).join(", ")})`;
+  // A model group's session or weekly limit (`groupWindowId`, Antigravity) by the families it names.
+  const match = /^model:([a-z0-9+]+):(5h|7d)$/.exec(windowId);
+  if (match?.[1] && match[2]) {
+    const kind = match[2] === "5h" ? WINDOW_LABELS.five_hour : WINDOW_LABELS.seven_day;
+    return `${kind} (${match[1].split("+").map(familyName).join(", ")})`;
+  }
   return windowId.replace(/_/g, " ");
 }
 

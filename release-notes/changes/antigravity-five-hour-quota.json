@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-five-hour-quota",
+      "kind": "improvement",
+      "area": "subscriptions",
+      "title": "Antigravity accounts now show five-hour session limits beside weekly limits",
+      "body": "On Google AI plans that include a five-hour limit alongside the weekly limit, your Antigravity row in Settings now shows both the session and weekly meters for each model group. Routing and pace warnings read both windows, so a nearly empty five-hour window moves work before a turn fails. If a plan stops reporting a five-hour window, the next reading clears it automatically.",
+      "picture": {
+        "dark": "antigravity-five-hour-quota-dark.webp",
+        "light": "antigravity-five-hour-quota-light.webp",
+        "alt": "Settings, AI subscriptions: an Antigravity row showing session and weekly meters for Claude and GPT (100% each) and for Gemini (88% session, 90% weekly)."
+      },
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

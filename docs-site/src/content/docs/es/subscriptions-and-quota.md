@@ -95,7 +95,7 @@ Los modelos Orchestrator de Antigravity se omiten porque la propia configuració
 Los modelos de Claude que ofrece tu plan empiezan en **Sin usar** dentro de **Modelos**, así que tu tripulación gasta la asignación de Claude de tu plan solo cuando tú mismo colocas uno en un nivel.
 En el tablero **Modelos**, el menú de razonamiento de cada modelo de Antigravity muestra los niveles que Antigravity ofrece para ese modelo, incluidos **Muy alto** y **Máximo**, y un modelo que no ofrece ninguno muestra **El del modelo**.
 Su cuota se lee cada cinco minutos mientras tu tripulación trabaja con ella, y cuando abres **Inteligencia** o pulsas **Actualizar**.
-Google da a cada grupo de modelos su propia asignación semanal, así que la fila muestra un medidor para los modelos Gemini y otro para los modelos Claude y GPT.
+Google da a cada grupo de modelos sus propios límites —una asignación semanal y, en los planes que la incluyen, una asignación de sesión de cinco horas—, así que la fila muestra los medidores de sesión y semanales para los modelos Gemini y para los modelos Claude y GPT.
 Cuando un grupo se agota, solo se pausan los tripulantes que usan los modelos de ese grupo hasta que se renueva, y el otro grupo sigue trabajando.
 
 ## Leer la asignación de tu plan {#read-your-plans-allowance}

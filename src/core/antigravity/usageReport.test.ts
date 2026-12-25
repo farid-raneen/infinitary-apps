@@ -12,6 +12,7 @@ import { familyOf, groupOf, parseUsageGroups, parseUsageReport, spentHold } from
  */
 
 const REPORT = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8");
+const REPORT_5H = readFileSync("tests/fixtures/antigravity/usage-report-5h.json", "utf8");
 const NOW = Date.parse("2026-11-12T05:40:00Z");
 
 describe("the Antigravity usage report", () => {
@@ -60,6 +61,57 @@ describe("the Antigravity usage report", () => {
     expect(familyOf({ id: "Claude-Sonnet-5-5" })).toBe("claude");
   });
 
+  it("reads each group's five-hour and weekly limits when the plan reports both", () => {
+    const now = Date.parse("2026-12-25T15:27:00Z");
+    const windows = parseUsageReport(REPORT_5H, now);
+
+    expect(windows).toEqual([
+      {
+        windowId: "model:gemini:7d",
+        status: "allowed",
+        utilization: expect.closeTo(1 - 0.8990135192871094),
+        resetsAt: Date.parse("2026-12-28T07:58:22Z"),
+        at: now,
+      },
+      {
+        windowId: "model:gemini:5h",
+        status: "allowed",
+        utilization: expect.closeTo(1 - 0.8835504055023193),
+        resetsAt: Date.parse("2026-12-25T19:17:36Z"),
+        at: now,
+      },
+      {
+        windowId: "model:claude+gpt:7d",
+        status: "allowed",
+        utilization: 0,
+        at: now,
+      },
+      {
+        windowId: "model:claude+gpt:5h",
+        status: "allowed",
+        utilization: 0,
+        at: now,
+      },
+    ]);
+  });
+
+  it("reads a spent five-hour limit as refused while keeping the weekly window", () => {
+    const now = Date.parse("2026-12-25T15:27:00Z");
+    const spent = REPORT_5H.replace("0.8835504055023193", "0");
+
+    expect(parseUsageReport(spent, now)).toContainEqual(
+      expect.objectContaining({
+        windowId: "model:gemini:5h",
+        status: "rejected",
+        utilization: 1,
+        resetsAt: Date.parse("2026-12-25T19:17:36Z"),
+      }),
+    );
+    expect(parseUsageReport(spent, now)).toContainEqual(
+      expect.objectContaining({ windowId: "model:gemini:7d", status: "allowed" }),
+    );
+  });
+
   it("reads a spent group's limit as refused, leaving the other group's", () => {
     const spent = REPORT.replace("0.9783080220222473", "0");
 
@@ -89,7 +141,7 @@ describe("the Antigravity usage report", () => {
   });
 
   it("leaves out a window whose name it does not know, even one an object carries itself", () => {
-    // A window id goes to the quota store as text; only "weekly" is known.
+    // A window id goes to the quota store as text; only "5h" and "weekly" are known.
     const unknown = JSON.parse(REPORT);
     for (const group of unknown.command.data.groups) {
       group.buckets = ["constructor", "toString", "five_hour"].map((window) => ({

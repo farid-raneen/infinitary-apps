@@ -150,6 +150,80 @@ describe("AccountSelector", () => {
     ).toBe("acct_a");
   });
 
+  // INA-30: a five-hour session limit (`model:<families>:5h`) bounds its own
+  // model group beside the weekly window, so a low 5h window moves Gemini
+  // work to an account with headroom without affecting Claude or GPT models.
+  it("ranks a model by the tighter of its group's five-hour and weekly limits", async () => {
+    const now = Date.now();
+    const session = { resetsAtMs: now + 3 * 3_600_000, windowSeconds: 5 * 3_600 };
+    const week = { resetsAtMs: now + 4 * 86_400_000, windowSeconds: 7 * 86_400 };
+    const view: QuotaSnapshotView = {
+      ...snapshot([]),
+      providers: [
+        {
+          provider: "codex",
+          label: "Codex",
+          accountId: "acct_a",
+          accountLabel: "acct_a",
+          status: "ok",
+          stale: false,
+          windows: [
+            { id: "model:gemini:5h", label: "session (Gemini)", percentRemaining: 4, ...session },
+            { id: "model:gemini:7d", label: "weekly (Gemini)", percentRemaining: 90, ...week },
+            {
+              id: "model:claude+gpt:5h",
+              label: "session (Claude, GPT)",
+              percentRemaining: 95,
+              ...session,
+            },
+            {
+              id: "model:claude+gpt:7d",
+              label: "weekly (Claude, GPT)",
+              percentRemaining: 95,
+              ...week,
+            },
+          ],
+        },
+        {
+          provider: "codex",
+          label: "Codex",
+          accountId: "acct_b",
+          accountLabel: "acct_b",
+          status: "ok",
+          stale: false,
+          windows: [
+            { id: "model:gemini:5h", label: "session (Gemini)", percentRemaining: 85, ...session },
+            { id: "model:gemini:7d", label: "weekly (Gemini)", percentRemaining: 75, ...week },
+            {
+              id: "model:claude+gpt:5h",
+              label: "session (Claude, GPT)",
+              percentRemaining: 40,
+              ...session,
+            },
+            {
+              id: "model:claude+gpt:7d",
+              label: "weekly (Claude, GPT)",
+              percentRemaining: 40,
+              ...week,
+            },
+          ],
+        },
+      ],
+    };
+    const selector = new AccountSelector({
+      pool: pool([{ id: "acct_a" }, { id: "acct_b" }]),
+      quota: { latest: () => view },
+      flagshipAccountId: () => null,
+      decisions: new DecisionStore(openInMemoryDatabase()),
+    });
+    expect(
+      await selector.selectForSpawn("task-1", "openai-codex", { model: "gemini-4-hydrogen" }),
+    ).toBe("acct_b");
+    expect(
+      await selector.selectForSpawn("task-2", "openai-codex", { model: "claude-opus-5-5" }),
+    ).toBe("acct_a");
+  });
+
   it("selects the best-headroom account at spawn and records the decision", async () => {
     const db = openInMemoryDatabase();
     const accounts = pool([{ id: "acct_a" }, { id: "acct_b" }]);

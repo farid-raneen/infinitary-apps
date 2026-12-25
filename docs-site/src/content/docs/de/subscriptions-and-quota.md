@@ -95,7 +95,7 @@ Die Orchestrator-Modelle von Antigravity werden ausgelassen, weil Antigravitys e
 Die Claude-Modelle deines Tarifs starten unter **Nicht in Gebrauch** in **Modelle**, sodass deine Crew das Claude-Kontingent deines Tarifs erst verbraucht, wenn du selbst eines einer Stufe zuordnest.
 Auf der **Modelltafel** listet das Denkaufwand-Menü jedes Antigravity-Modells die Stufen auf, die Antigravity diesem Modell anbietet, einschließlich **Sehr hoch** und **Max.**; ein Modell ohne Stufen zeigt **Modellstandard**.
 Sein Kontingent wird alle fünf Minuten gelesen, solange deine Crew damit arbeitet, und wenn du **Intelligenz** öffnest oder auf **Aktualisieren** drückst.
-Google gibt jeder Gruppe von Modellen ein eigenes Wochenkontingent, deshalb zeigt die Zeile eine Anzeige für die Gemini-Modelle und eine für die Claude- und GPT-Modelle.
+Google gibt jeder Gruppe von Modellen eigene Kontingente – ein Wochenkontingent und, in Tarifen mit einem solchen, ein Fünf-Stunden-Sitzungskontingent –, sodass die Zeile die Sitzungs- und Wochenanzeigen für die Gemini-Modelle sowie für die Claude- und GPT-Modelle zeigt.
 Ist eine Gruppe aufgebraucht, pausieren nur die Crewmitglieder auf den Modellen dieser Gruppe, bis ihr Kontingent zurückgesetzt wird, und die andere Gruppe arbeitet weiter.
 
 ## Das Kontingent deines Tarifs ablesen {#read-your-plans-allowance}

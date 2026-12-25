@@ -81,6 +81,16 @@ describe("PushedQuotaStore", () => {
       "model:gemini:7d",
     ]);
     expect(ids(new PushedQuotaStore(db), "acct_b")).toEqual(["seven_day"]);
+
+    // Switching from a two-window plan (5h + 7d) to a weekly-only plan drops
+    // the vanished 5h rows so no stale ghost meter remains after a restart.
+    store.replace("acct_a", [
+      { windowId: "model:gemini:5h", utilization: 0.2, at: NOW + 120 },
+      { windowId: "model:gemini:7d", utilization: 0.1, at: NOW + 120 },
+    ]);
+    expect(ids(new PushedQuotaStore(db), "acct_a")).toEqual(["model:gemini:5h", "model:gemini:7d"]);
+    store.replace("acct_a", [{ windowId: "model:gemini:7d", utilization: 0.1, at: NOW + 180 }]);
+    expect(ids(new PushedQuotaStore(db), "acct_a")).toEqual(["model:gemini:7d"]);
   });
 
   it("never lets one account's reading colour a sibling's", () => {
@@ -161,19 +171,24 @@ describe("pushedProviderViews", () => {
     expect(row?.windows[0]?.label).toBe("weekly");
   });
 
-  // #982: one meter per Antigravity model group, named by the families it bounds.
-  it("names a model group's weekly window by the families it bounds", () => {
+  // #982 + INA-30: one session and/or weekly meter per Antigravity model group,
+  // named by the families it bounds and ordered session before weekly per group.
+  it("names a model group's session and weekly windows by the families it bounds", () => {
     const [row] = pushedProviderViews(
       accounts,
       () => [
-        { windowId: "model:gemini:7d", utilization: 0, at: NOW },
+        { windowId: "model:gemini:7d", utilization: 0.1, at: NOW },
+        { windowId: "model:gemini:5h", utilization: 0.12, at: NOW },
         { windowId: "model:claude+gpt:7d", utilization: 0, at: NOW },
+        { windowId: "model:claude+gpt:5h", utilization: 0, at: NOW },
       ],
       NOW,
     );
-    expect(row?.windows.map((window) => window.label)).toEqual([
-      "weekly (Claude, GPT)",
-      "weekly (Gemini)",
+    expect(row?.windows.map((window) => [window.id, window.label, window.windowSeconds])).toEqual([
+      ["model:claude+gpt:5h", "session (Claude, GPT)", 18_000],
+      ["model:claude+gpt:7d", "weekly (Claude, GPT)", 604_800],
+      ["model:gemini:5h", "session (Gemini)", 18_000],
+      ["model:gemini:7d", "weekly (Gemini)", 604_800],
     ]);
   });
 
