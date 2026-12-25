@@ -11,6 +11,7 @@ import { parseGeminiLimits, parseUsageReport, spentUntil } from "./usageReport";
  */
 
 const REPORT = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8");
+const REPORT_5H = readFileSync("tests/fixtures/antigravity/usage-report-5h.json", "utf8");
 const NOW = Date.parse("2026-11-12T05:40:00Z");
 
 describe("the Antigravity usage report", () => {
@@ -24,6 +25,30 @@ describe("the Antigravity usage report", () => {
     expect(weekly?.utilization).toBeCloseTo(1 - 0.9783080220222473);
     expect(weekly?.resetsAt).toBe(Date.parse("2026-11-19T02:32:13Z"));
     expect(weekly?.at).toBe(NOW);
+  });
+
+  it("reads both Gemini 5-hour and weekly limits when present, leaving Claude and GPT out", () => {
+    const windows = parseUsageReport(REPORT_5H, NOW);
+
+    expect(windows).toHaveLength(2);
+    expect(windows?.find((w) => w.windowId === "seven_day")).toMatchObject({
+      windowId: "seven_day",
+      status: "allowed",
+      resetsAt: Date.parse("2026-12-28T07:58:22Z"),
+      at: NOW,
+    });
+    expect(windows?.find((w) => w.windowId === "five_hour")).toMatchObject({
+      windowId: "five_hour",
+      status: "allowed",
+      resetsAt: Date.parse("2026-12-25T19:17:36Z"),
+      at: NOW,
+    });
+    expect(windows?.find((w) => w.windowId === "seven_day")?.utilization).toBeCloseTo(
+      1 - 0.8990135192871094,
+    );
+    expect(windows?.find((w) => w.windowId === "five_hour")?.utilization).toBeCloseTo(
+      1 - 0.8835504055023193,
+    );
   });
 
   it("reads a spent Gemini limit as refused", () => {

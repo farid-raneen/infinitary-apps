@@ -150,7 +150,7 @@ export class AntigravityHome {
 
   connect(
     vault: AccountVault,
-    pushed: Pick<PushedQuotaStore, "record">,
+    pushed: Pick<PushedQuotaStore, "record"> & Partial<Pick<PushedQuotaStore, "replace">>,
     quota: {
       latest: () => QuotaSnapshotView | undefined;
       refresh: Pick<QuotaService, "refresh">["refresh"];
@@ -186,6 +186,9 @@ export class AntigravityHome {
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
       keepsGoingOnCredits: (accountId) => vault.keepsGoingOnCredits(accountId),
       record: (accountId, window) => pushed.record(accountId, window),
+      ...(pushed.replace
+        ? { replace: (accountId, windows) => pushed.replace?.(accountId, windows) }
+        : {}),
       onReading: (accountId, windows, limits) => {
         // Every Gemini limit counts, the five-hour one the meter does not
         // show too: a hold on it must not end on the weekly window's room.

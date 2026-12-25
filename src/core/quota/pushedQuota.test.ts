@@ -242,6 +242,22 @@ describe("extra usage a session pushed (INF-4104 piece 1)", () => {
     ]);
   });
 
+  it("drops vanished windows on replace across a restart", () => {
+    const db = openInMemoryDatabase();
+    const store = new PushedQuotaStore(db);
+    store.replace("acct_a", [
+      { windowId: "five_hour", status: "allowed", utilization: 0.12, at: NOW },
+      { windowId: "seven_day", status: "allowed", utilization: 0.1, at: NOW },
+    ]);
+    store.replace("acct_a", [
+      { windowId: "seven_day", status: "allowed", utilization: 0.15, at: NOW + 60_000 },
+    ]);
+
+    expect(new PushedQuotaStore(db).windowsFor("acct_a")).toEqual([
+      { windowId: "seven_day", status: "allowed", utilization: 0.15, at: NOW + 60_000 },
+    ]);
+  });
+
   it("reads the newest reading that spoke of extra usage", () => {
     expect(pushedCredits([onExtra], NOW)?.credits).toEqual({ state: "available", inUse: true });
     // Answering on it now is a claim only a current reading makes.

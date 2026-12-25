@@ -101,6 +101,24 @@ export class PushedQuotaStore {
       );
   }
 
+  /**
+   * Keeps a reading that names every window the account has, such as an
+   * Antigravity usage report: a window it no longer names is dropped, so a
+   * window an older reading kept under another id leaves the meter.
+   */
+  replace(accountId: string, windows: readonly PushedWindow[]): void {
+    const kept = new Set(windows.map((window) => window.windowId));
+    for (const windowId of this.readings.get(accountId)?.keys() ?? []) {
+      if (kept.has(windowId)) continue;
+      this.readings.get(accountId)?.delete(windowId);
+      // i18n-exempt: a statement, never shown
+      this.db
+        ?.prepare("DELETE FROM pushed_quota WHERE account_id = ? AND window_id = ?")
+        .run(accountId, windowId);
+    }
+    for (const window of windows) this.record(accountId, window);
+  }
+
   forget(accountId: string): void {
     this.readings.delete(accountId);
     this.db?.prepare("DELETE FROM pushed_quota WHERE account_id = ?").run(accountId);

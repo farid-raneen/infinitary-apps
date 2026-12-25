@@ -346,6 +346,8 @@ export type AntigravityAllowanceDeps = {
   activeAccountId?: () => string | undefined;
   /** Keeps one window's reading for the account (`PushedQuotaStore.record`). */
   record: (accountId: string, window: PushedWindow) => void;
+  /** Replaces all windows for the account (`PushedQuotaStore.replace`), pruning vanished ones. */
+  replace?: (accountId: string, windows: readonly PushedWindow[]) => void;
   /**
    * Whether the account keeps going on credits / PAYG overage past its
    * included quota (`AccountVault.keepsGoingOnCredits`): when true, `spentUntil`
@@ -672,7 +674,11 @@ export class AntigravityAllowance {
       (): UsageRead => ({ status: "unreadable", detail: "the read failed" }),
     );
     if (read.status !== "ok") return undefined;
-    for (const window of read.windows) this.deps.record(account.id, window);
+    if (this.deps.replace) {
+      this.deps.replace(account.id, read.windows);
+    } else {
+      for (const window of read.windows) this.deps.record(account.id, window);
+    }
     this.deps.onReading?.(account.id, read.windows, read.limits);
     return read;
   }
