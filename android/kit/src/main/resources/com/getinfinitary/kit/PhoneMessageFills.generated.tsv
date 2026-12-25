@@ -4611,6 +4611,9 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
+settingsAntigravityEnterpriseAuthAdc		
+settingsAntigravityEnterpriseAuthMode		
+settingsAntigravityEnterpriseAuthOauth		
 settingsAntigravityEnterpriseCancel		
 settingsAntigravityEnterpriseCommand		
 settingsAntigravityEnterpriseCredentials		
@@ -6637,7 +6640,9 @@ settingsSubscriptionsMenuAntigravityEnterprise
 settingsSubscriptionsMenuAntigravityEnterpriseDetail		
 settingsSubscriptionsMenuCheckModels		
 settingsSubscriptionsMenuCheckModelsDetail		
+settingsSubscriptionsMenuCrewmateOnly		
 settingsSubscriptionsMenuDisconnect		
+settingsSubscriptionsMenuFirstmateOnly		
 settingsSubscriptionsMenuKeepGoing		
 settingsSubscriptionsMenuKeepGoingDetail		
 settingsSubscriptionsMenuKeepGoingOffClaude	site	
@@ -6700,6 +6705,10 @@ settingsSubscriptionsResetSlotsConfirm
 settingsSubscriptionsResetSlotsNote		
 settingsSubscriptionsRetry		
 settingsSubscriptionsRetrying		
+settingsSubscriptionsRoleCrewmateTag		
+settingsSubscriptionsRoleCrewmateTagTitle		
+settingsSubscriptionsRoleFirstmateTag		
+settingsSubscriptionsRoleFirstmateTagTitle		
 settingsSubscriptionsRowActions	account	
 settingsSubscriptionsSavedResets	count,site	count
 settingsSubscriptionsSentThrough	host	

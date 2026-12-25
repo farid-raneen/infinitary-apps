@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "مستودع جديد";
 "settingsAddRepositoryNext" = "ينضم المستودع الذي تضيفه هنا إلى %2$@، وتأخذ مهامه رمز المهام %1$@.";
 "settingsAddRepositoryTitle" = "إضافة مستودع";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "وضع المصادقة";
+"settingsAntigravityEnterpriseAuthOauth" = "ملف OAuth";
 "settingsAntigravityEnterpriseCancel" = "إلغاء";
 "settingsAntigravityEnterpriseCommand" = "أمر Antigravity";
 "settingsAntigravityEnterpriseCredentials" = "ملف بيانات الاعتماد";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "شغّل نائب القبطان والطاقم على مشروع Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "التحقق من نماذج جديدة";
 "settingsSubscriptionsMenuCheckModelsDetail" = "لا يستهلك من الرصيد";
+"settingsSubscriptionsMenuCrewmateOnly" = "لأفراد الطاقم فقط";
 "settingsSubscriptionsMenuDisconnect" = "قطع الاتصال";
+"settingsSubscriptionsMenuFirstmateOnly" = "للضابط الأول فقط";
 "settingsSubscriptionsMenuKeepGoing" = "مواصلة العمل على الاعتمادات";
 "settingsSubscriptionsMenuKeepGoingDetail" = "فقط بعد نفاد كل رصيد مضمّن في باقاتك";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "الاستخدام الإضافي متوقف على %1$@";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "استعد مستويات المزوّد الأولية. تبقى النماذج المثبّتة كما هي.";
 "settingsSubscriptionsRetry" = "إعادة المحاولة";
 "settingsSubscriptionsRetrying" = "جارٍ إعادة المحاولة...";
+"settingsSubscriptionsRoleCrewmateTag" = "للطاقم فقط";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "يخدم هذا الحساب أفراد الطاقم فقط";
+"settingsSubscriptionsRoleFirstmateTag" = "للضابط الأول فقط";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "يخدم هذا الحساب الضابط الأول فقط";
 "settingsSubscriptionsRowActions" = "إجراءات %1$@";
 "settingsSubscriptionsSentThrough" = "مُرسَل عبر %1$@";
 "settingsSubscriptionsSignIn" = "تسجيل الدخول";

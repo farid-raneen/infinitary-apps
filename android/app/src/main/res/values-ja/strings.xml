@@ -5005,6 +5005,9 @@
     <string name="settingsAddRepositoryNew">新しいリポジトリ</string>
     <string name="settingsAddRepositoryNext">ここで追加したリポジトリは %2$s に加わり、そのタスクはタスクキー %1$s を使います。</string>
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">認証方式</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">OAuth プロファイル</string>
     <string name="settingsAntigravityEnterpriseCancel">キャンセル</string>
     <string name="settingsAntigravityEnterpriseCommand">Antigravity コマンド</string>
     <string name="settingsAntigravityEnterpriseCredentials">認証情報ファイル</string>
@@ -7115,7 +7118,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Google Cloud プロジェクトで一等航海士と乗組員を動かす</string>
     <string name="settingsSubscriptionsMenuCheckModels">新しいモデルを確認</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">利用枠を使いません</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">クルーのみ</string>
     <string name="settingsSubscriptionsMenuDisconnect">接続を解除</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">一等航海士のみ</string>
     <string name="settingsSubscriptionsMenuKeepGoing">クレジットで続ける</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">含まれる利用枠をすべて使った後のみ</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">%1$s で追加使用量がオフです</string>
@@ -7178,6 +7183,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">プロバイダーのレベルを初期設定に戻します。モデルの固定は変更されません。</string>
     <string name="settingsSubscriptionsRetry">再試行</string>
     <string name="settingsSubscriptionsRetrying">再試行中...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">クルーのみ</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">このアカウントはクルーのみに使用されます</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">一等航海士のみ</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">このアカウントは一等航海士のみに使用されます</string>
     <string name="settingsSubscriptionsRowActions">%1$s の操作</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="other">保存済みのリセット %1$s 回分 · %2$s で使用</item>

@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "Neues Repository";
 "settingsAddRepositoryNext" = "Ein hier hinzugefügtes Repository gehört zu %2$@, und seine Aufgaben tragen das Aufgabenkürzel %1$@.";
 "settingsAddRepositoryTitle" = "Ein Repository hinzufügen";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "Authentifizierungsmodus";
+"settingsAntigravityEnterpriseAuthOauth" = "OAuth-Profil";
 "settingsAntigravityEnterpriseCancel" = "Abbrechen";
 "settingsAntigravityEnterpriseCommand" = "Antigravity-Befehl";
 "settingsAntigravityEnterpriseCredentials" = "Anmeldedatei";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Ersten Offizier und Crew über ein Google-Cloud-Projekt ausführen";
 "settingsSubscriptionsMenuCheckModels" = "Nach neuen Modellen suchen";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Verbraucht kein Kontingent";
+"settingsSubscriptionsMenuCrewmateOnly" = "Nur für Crew";
 "settingsSubscriptionsMenuDisconnect" = "Trennen";
+"settingsSubscriptionsMenuFirstmateOnly" = "Nur für Ersten Offizier";
 "settingsSubscriptionsMenuKeepGoing" = "Mit Guthaben weitermachen";
 "settingsSubscriptionsMenuKeepGoingDetail" = "Erst nach jedem enthaltenen Kontingent";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "Zusätzliche Nutzung ist auf %1$@ aus";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "Setzt die Stufen dieses Anbieters auf die Anfangsverteilung zurück. Angeheftete Modelle bleiben unverändert.";
 "settingsSubscriptionsRetry" = "Erneut versuchen";
 "settingsSubscriptionsRetrying" = "Neuer Versuch …";
+"settingsSubscriptionsRoleCrewmateTag" = "NUR CREW";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Dieses Konto dient nur der Crew";
+"settingsSubscriptionsRoleFirstmateTag" = "NUR ERSTER OFFIZIER";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "Dieses Konto dient nur dem Ersten Offizier";
 "settingsSubscriptionsRowActions" = "Aktionen für %1$@";
 "settingsSubscriptionsSentThrough" = "gesendet über %1$@";
 "settingsSubscriptionsSignIn" = "Anmelden";

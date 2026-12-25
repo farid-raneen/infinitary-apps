@@ -53,6 +53,14 @@ export type AgyStep =
   | { exit: number }
   /** It answers the prompt with the protocol's sign-in error, as when the sign-in lapsed mid-turn. */
   | { signedOut: true }
+  /**
+   * A failed step's message, as agy 1.5's ACP server sends it: one message
+   * chunk of a newline, a warning sign, a space and the message
+   * (`sendStepUpdatesForGen`); the turn still ends `end_turn`.
+   */
+  | { errorStep: string }
+  /** It answers the prompt with JSON-RPC's internal error (-32603) carrying the message, as agy 1.5 answers a failed prompt. */
+  | { promptError: string }
   | { stop: string }
   | { usage: Record<string, number> }
   /** The program reports its context use, as 1.5.23 does once in each model request. */
@@ -528,6 +536,15 @@ async function runTurn(id: number | string, sessionId: string, steps: AgyStep[])
       });
       stopReason = "cancelled";
       break;
+    } else if ("errorStep" in step) {
+      update(sessionId, {
+        sessionUpdate: "agent_message_chunk",
+        content: { type: "text", text: `\n\u26a0 ${step.errorStep}` },
+      });
+    } else if ("promptError" in step) {
+      running = undefined;
+      send({ id: turn.id, error: { code: -32603, message: step.promptError } });
+      return;
     } else if ("signedOut" in step) {
       running = undefined;
       send({ id: turn.id, error: { code: -32000, message: "Authentication required" } });

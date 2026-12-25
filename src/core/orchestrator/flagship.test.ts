@@ -795,3 +795,50 @@ describe("a seat whose allowance is spent but whose provider has credits", () =>
     });
   });
 });
+
+// INA-21 settled strict role isolation: crewmate-only accounts never seat the
+// First Mate, while firstmate-only accounts remain seatable and derivable.
+describe("Flagship enforces strict allowedRoles", () => {
+  it("excludes crewmate-only accounts from seatable, deriveForProvider, and sibling", () => {
+    const accounts: FakeAccount[] = [
+      {
+        id: "payg",
+        providerId: "google-antigravity",
+        label: "First Mate PAYG",
+        enabled: true,
+        connected: true,
+        via: "antigravity-login",
+      },
+      {
+        id: "work",
+        providerId: "google-antigravity",
+        label: "Work GE",
+        enabled: true,
+        connected: true,
+        via: "antigravity-login",
+      },
+    ];
+    const baseVault = vaultOf(accounts);
+    const flagship = new Flagship({
+      vault: {
+        ...baseVault,
+        antigravityEnterprise: () => ({ project: "raneen-agentic-development", authMode: "adc" }),
+        allowedRolesSync: (id) => (id === "payg" ? ["firstmate"] : ["crewmate"]),
+      },
+      settings: settingsOf(),
+      quota: {
+        latest: () =>
+          snapshot([
+            { accountId: "payg", percent: 50 },
+            { accountId: "work", percent: 100 },
+          ]),
+      },
+      baseRuntime,
+    });
+
+    expect(flagship.seatable("payg")).toBe(true);
+    expect(flagship.seatable("work")).toBe(false);
+    expect(flagship.deriveForProvider("google-antigravity")).toBe("payg");
+    expect(flagship.sibling("payg")).toBeUndefined();
+  });
+});

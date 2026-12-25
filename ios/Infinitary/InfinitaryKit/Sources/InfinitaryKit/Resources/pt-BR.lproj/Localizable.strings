@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "Novo repositório";
 "settingsAddRepositoryNext" = "Um repositório adicionado aqui entra em %2$@, e as tarefas dele usam a chave das tarefas %1$@.";
 "settingsAddRepositoryTitle" = "Adicionar um repositório";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "Modo de autenticação";
+"settingsAntigravityEnterpriseAuthOauth" = "Perfil OAuth";
 "settingsAntigravityEnterpriseCancel" = "Cancelar";
 "settingsAntigravityEnterpriseCommand" = "Comando do Antigravity";
 "settingsAntigravityEnterpriseCredentials" = "Arquivo de credenciais";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Executar o imediato e a tripulação em um projeto do Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "Verificar novos modelos";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Não usa a franquia";
+"settingsSubscriptionsMenuCrewmateOnly" = "Somente tripulação";
 "settingsSubscriptionsMenuDisconnect" = "Desconectar";
+"settingsSubscriptionsMenuFirstmateOnly" = "Somente imediato";
 "settingsSubscriptionsMenuKeepGoing" = "Continuar com créditos";
 "settingsSubscriptionsMenuKeepGoingDetail" = "Só depois de toda a franquia incluída";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "O uso extra está desativado em %1$@";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "Restaura os níveis iniciais do provedor. Os modelos fixados não mudam.";
 "settingsSubscriptionsRetry" = "Tentar de novo";
 "settingsSubscriptionsRetrying" = "Tentando de novo...";
+"settingsSubscriptionsRoleCrewmateTag" = "SOMENTE TRIPULAÇÃO";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Esta conta atende somente à tripulação";
+"settingsSubscriptionsRoleFirstmateTag" = "SOMENTE IMEDIATO";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "Esta conta atende somente ao seu imediato";
 "settingsSubscriptionsRowActions" = "Ações de %1$@";
 "settingsSubscriptionsSentThrough" = "enviado por %1$@";
 "settingsSubscriptionsSignIn" = "Fazer login";

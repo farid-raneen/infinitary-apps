@@ -1,4 +1,4 @@
-import type { AccountView } from "@shared/accounts";
+import type { AccountRole, AccountView } from "@shared/accounts";
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID, type AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
@@ -87,6 +87,11 @@ export type AccountActions = {
     account: AccountView,
     config: AntigravityEnterpriseConfig | null,
   ) => Promise<unknown>;
+  /**
+   * Saves or clears strict role restrictions (`["firstmate"]` or `["crewmate"]`)
+   * on one of the first mate's computer's own accounts.
+   */
+  saveAllowedRoles?: (account: AccountView, roles: AccountRole[] | null) => Promise<unknown>;
   /** The Use GitHub Enterprise row of a new Copilot account's code step, where it offers one. */
   enterprise?: (flow: SignInView) => EnterpriseChoice | undefined;
 };
@@ -407,6 +412,12 @@ export function AccountGroup({
                 ? {
                     antigravityEnterprise: (config: AntigravityEnterpriseConfig | null) =>
                       actions.saveAntigravityEnterprise?.(account, config) ?? Promise.resolve(),
+                  }
+                : {})}
+              {...(actions.saveAllowedRoles && !place
+                ? {
+                    onSetAllowedRoles: (roles: AccountRole[] | null) =>
+                      actions.saveAllowedRoles?.(account, roles) ?? Promise.resolve(),
                   }
                 : {})}
               off={off}

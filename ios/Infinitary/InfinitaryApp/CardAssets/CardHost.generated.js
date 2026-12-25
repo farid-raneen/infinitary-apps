@@ -119538,6 +119538,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a repository`;
   }
+  function settingsAntigravityEnterpriseAuthAdc() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "de":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "es":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "fr":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "ja":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "ko":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "pt-BR":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "ru":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "vi":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "zh-Hans":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "zh-Hant":
+        return `Google Cloud ADC (AGY_ADC_AUTH)`;
+      case "en-XA":
+        return `[Ĝööĝļé Çļöûð ÅÐÇ (ÅĜÝ_ÅÐÇ_ÅÛŢĤ) ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Google Cloud ADC (AGY_ADC_AUTH)‬`;
+    }
+    return `Google Cloud ADC (AGY_ADC_AUTH)`;
+  }
+  function settingsAntigravityEnterpriseAuthMode() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `وضع المصادقة`;
+      case "de":
+        return `Authentifizierungsmodus`;
+      case "es":
+        return `Modo de autenticación`;
+      case "fr":
+        return `Mode d’authentification`;
+      case "ja":
+        return `認証方式`;
+      case "ko":
+        return `인증 모드`;
+      case "pt-BR":
+        return `Modo de autenticação`;
+      case "ru":
+        return `Режим аутентификации`;
+      case "vi":
+        return `Chế độ xác thực`;
+      case "zh-Hans":
+        return `身份验证模式`;
+      case "zh-Hant":
+        return `驗證模式`;
+      case "en-XA":
+        return `[Åûţĥéñţîçáţîöñ ɱöðé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Authentication mode‬`;
+    }
+    return `Authentication mode`;
+  }
+  function settingsAntigravityEnterpriseAuthOauth() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملف OAuth`;
+      case "de":
+        return `OAuth-Profil`;
+      case "es":
+        return `Perfil OAuth`;
+      case "fr":
+        return `Profil OAuth`;
+      case "ja":
+        return `OAuth プロファイル`;
+      case "ko":
+        return `OAuth 프로필`;
+      case "pt-BR":
+        return `Perfil OAuth`;
+      case "ru":
+        return `Профиль OAuth`;
+      case "vi":
+        return `Hồ sơ OAuth`;
+      case "zh-Hans":
+        return `OAuth 配置文件`;
+      case "zh-Hant":
+        return `OAuth 設定檔`;
+      case "en-XA":
+        return `[ÖÅûţĥ þŕöƒîļé ~~~~~]`;
+      case "ar-XB":
+        return `‮OAuth profile‬`;
+    }
+    return `OAuth profile`;
+  }
   function settingsAntigravityEnterpriseCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -186340,6 +186433,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Uses no allowance`;
   }
+  function settingsSubscriptionsMenuCrewmateOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لأفراد الطاقم فقط`;
+      case "de":
+        return `Nur für Crew`;
+      case "es":
+        return `Solo tripulación`;
+      case "fr":
+        return `Équipage uniquement`;
+      case "ja":
+        return `クルーのみ`;
+      case "ko":
+        return `승무원 전용`;
+      case "pt-BR":
+        return `Somente tripulação`;
+      case "ru":
+        return `Только команда`;
+      case "vi":
+        return `Chỉ thuyền viên`;
+      case "zh-Hans":
+        return `仅限船员`;
+      case "zh-Hant":
+        return `僅限船員`;
+      case "en-XA":
+        return `[Çŕéŵɱáţéš öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮Crewmates only‬`;
+    }
+    return `Crewmates only`;
+  }
   function settingsSubscriptionsMenuDisconnect() {
     switch (currentLanguage()) {
       case "ar":
@@ -186370,6 +186494,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Disconnect‬`;
     }
     return `Disconnect`;
+  }
+  function settingsSubscriptionsMenuFirstmateOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للضابط الأول فقط`;
+      case "de":
+        return `Nur für Ersten Offizier`;
+      case "es":
+        return `Solo primer oficial`;
+      case "fr":
+        return `Second uniquement`;
+      case "ja":
+        return `一等航海士のみ`;
+      case "ko":
+        return `일등항해사 전용`;
+      case "pt-BR":
+        return `Somente imediato`;
+      case "ru":
+        return `Только старпом`;
+      case "vi":
+        return `Chỉ đại phó`;
+      case "zh-Hans":
+        return `仅限大副`;
+      case "zh-Hant":
+        return `僅限大副`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮First mate only‬`;
+    }
+    return `First mate only`;
   }
   function settingsSubscriptionsMenuKeepGoing() {
     switch (currentLanguage()) {
@@ -188300,6 +188455,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Retrying...‬`;
     }
     return `Retrying...`;
+  }
+  function settingsSubscriptionsRoleCrewmateTag() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للطاقم فقط`;
+      case "de":
+        return `NUR CREW`;
+      case "es":
+        return `SOLO TRIPULACIÓN`;
+      case "fr":
+        return `ÉQUIPAGE UNIQUEMENT`;
+      case "ja":
+        return `クルーのみ`;
+      case "ko":
+        return `승무원 전용`;
+      case "pt-BR":
+        return `SOMENTE TRIPULAÇÃO`;
+      case "ru":
+        return `ТОЛЬКО КОМАНДА`;
+      case "vi":
+        return `CHỈ THUYỀN VIÊN`;
+      case "zh-Hans":
+        return `仅限船员`;
+      case "zh-Hant":
+        return `僅限船員`;
+      case "en-XA":
+        return `[ÇŔÉŴ ÖÑĻÝ ~~~]`;
+      case "ar-XB":
+        return `‮CREW ONLY‬`;
+    }
+    return `CREW ONLY`;
+  }
+  function settingsSubscriptionsRoleCrewmateTagTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يخدم هذا الحساب أفراد الطاقم فقط`;
+      case "de":
+        return `Dieses Konto dient nur der Crew`;
+      case "es":
+        return `Esta cuenta sirve solo a la tripulación`;
+      case "fr":
+        return `Ce compte ne sert qu’à l’équipage`;
+      case "ja":
+        return `このアカウントはクルーのみに使用されます`;
+      case "ko":
+        return `이 계정은 승무원 작업에만 사용됩니다`;
+      case "pt-BR":
+        return `Esta conta atende somente à tripulação`;
+      case "ru":
+        return `Эта учётная запись используется только командой`;
+      case "vi":
+        return `Tài khoản này chỉ phục vụ thuyền viên`;
+      case "zh-Hans":
+        return `此账户仅用于船员`;
+      case "zh-Hant":
+        return `此帳戶僅用於船員`;
+      case "en-XA":
+        return `[Ţĥîš áççöûñţ šéŕṽéš öñļý çŕéŵɱáţéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This account serves only crewmates‬`;
+    }
+    return `This account serves only crewmates`;
+  }
+  function settingsSubscriptionsRoleFirstmateTag() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للضابط الأول فقط`;
+      case "de":
+        return `NUR ERSTER OFFIZIER`;
+      case "es":
+        return `SOLO PRIMER OFICIAL`;
+      case "fr":
+        return `SECOND UNIQUEMENT`;
+      case "ja":
+        return `一等航海士のみ`;
+      case "ko":
+        return `일등항해사 전용`;
+      case "pt-BR":
+        return `SOMENTE IMEDIATO`;
+      case "ru":
+        return `ТОЛЬКО СТАРПОМ`;
+      case "vi":
+        return `CHỈ ĐẠI PHÓ`;
+      case "zh-Hans":
+        return `仅限大副`;
+      case "zh-Hant":
+        return `僅限大副`;
+      case "en-XA":
+        return `[ƑÎŔŠŢ ṀÅŢÉ ÖÑĻÝ ~~~~~]`;
+      case "ar-XB":
+        return `‮FIRST MATE ONLY‬`;
+    }
+    return `FIRST MATE ONLY`;
+  }
+  function settingsSubscriptionsRoleFirstmateTagTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يخدم هذا الحساب الضابط الأول فقط`;
+      case "de":
+        return `Dieses Konto dient nur dem Ersten Offizier`;
+      case "es":
+        return `Esta cuenta sirve solo a tu primer oficial`;
+      case "fr":
+        return `Ce compte ne sert qu’à votre second`;
+      case "ja":
+        return `このアカウントは一等航海士のみに使用されます`;
+      case "ko":
+        return `이 계정은 일등항해사에만 사용됩니다`;
+      case "pt-BR":
+        return `Esta conta atende somente ao seu imediato`;
+      case "ru":
+        return `Эта учётная запись используется только старпомом`;
+      case "vi":
+        return `Tài khoản này chỉ phục vụ đại phó của bạn`;
+      case "zh-Hans":
+        return `此账户仅用于你的大副`;
+      case "zh-Hant":
+        return `此帳戶僅用於你的大副`;
+      case "en-XA":
+        return `[Ţĥîš áççöûñţ šéŕṽéš öñļý ýöûŕ ƒîŕšţ ɱáţé ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This account serves only your first mate‬`;
+    }
+    return `This account serves only your first mate`;
   }
   function settingsSubscriptionsRowActions(input2) {
     const account = input2.account;
@@ -226884,6 +227163,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAntigravityEnterpriseAuthAdc,
+    settingsAntigravityEnterpriseAuthMode,
+    settingsAntigravityEnterpriseAuthOauth,
     settingsAntigravityEnterpriseCancel,
     settingsAntigravityEnterpriseCommand,
     settingsAntigravityEnterpriseCredentials,
@@ -228910,7 +229192,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsMenuAntigravityEnterpriseDetail,
     settingsSubscriptionsMenuCheckModels,
     settingsSubscriptionsMenuCheckModelsDetail,
+    settingsSubscriptionsMenuCrewmateOnly,
     settingsSubscriptionsMenuDisconnect,
+    settingsSubscriptionsMenuFirstmateOnly,
     settingsSubscriptionsMenuKeepGoing,
     settingsSubscriptionsMenuKeepGoingDetail,
     settingsSubscriptionsMenuKeepGoingOffClaude,
@@ -228973,6 +229257,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSubscriptionsResetSlotsNote,
     settingsSubscriptionsRetry,
     settingsSubscriptionsRetrying,
+    settingsSubscriptionsRoleCrewmateTag,
+    settingsSubscriptionsRoleCrewmateTagTitle,
+    settingsSubscriptionsRoleFirstmateTag,
+    settingsSubscriptionsRoleFirstmateTagTitle,
     settingsSubscriptionsRowActions,
     settingsSubscriptionsSavedResets,
     settingsSubscriptionsSentThrough,
@@ -233324,6 +233612,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAntigravityEnterpriseAuthAdc": [],
+    "settingsAntigravityEnterpriseAuthMode": [],
+    "settingsAntigravityEnterpriseAuthOauth": [],
     "settingsAntigravityEnterpriseCancel": [],
     "settingsAntigravityEnterpriseCommand": [],
     "settingsAntigravityEnterpriseCredentials": [],
@@ -235350,7 +235641,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsMenuAntigravityEnterpriseDetail": [],
     "settingsSubscriptionsMenuCheckModels": [],
     "settingsSubscriptionsMenuCheckModelsDetail": [],
+    "settingsSubscriptionsMenuCrewmateOnly": [],
     "settingsSubscriptionsMenuDisconnect": [],
+    "settingsSubscriptionsMenuFirstmateOnly": [],
     "settingsSubscriptionsMenuKeepGoing": [],
     "settingsSubscriptionsMenuKeepGoingDetail": [],
     "settingsSubscriptionsMenuKeepGoingOffClaude": ["site"],
@@ -235413,6 +235706,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSubscriptionsResetSlotsNote": [],
     "settingsSubscriptionsRetry": [],
     "settingsSubscriptionsRetrying": [],
+    "settingsSubscriptionsRoleCrewmateTag": [],
+    "settingsSubscriptionsRoleCrewmateTagTitle": [],
+    "settingsSubscriptionsRoleFirstmateTag": [],
+    "settingsSubscriptionsRoleFirstmateTagTitle": [],
     "settingsSubscriptionsRowActions": ["account"],
     "settingsSubscriptionsSavedResets": ["count", "site"],
     "settingsSubscriptionsSentThrough": ["host"],
@@ -250570,7 +250867,9 @@ ${startersHtml()}`;
   };
   const ANTIGRAVITY_ENTERPRISE_NAME_MAX = 128;
   const ANTIGRAVITY_ENTERPRISE_PATH_MAX = 4096;
+  const antigravityAuthModeSchema = _enum(["oauth", "adc"]);
   const antigravityEnterpriseSchema = strictObject({
+    authMode: antigravityAuthModeSchema.optional(),
     project: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
     location: string().trim().min(1).max(64).optional(),
     credentialsPath: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
@@ -250702,6 +251001,8 @@ ${startersHtml()}`;
   const CLAUDE_ACCESS_SOURCES = ["organization", "claude-settings"];
   const ACCOUNT_LABEL_MAX = 64;
   const credentialKindSchema = _enum(["subscription_oauth", "api_key"]);
+  const ACCOUNT_ROLES = ["firstmate", "crewmate"];
+  const allowedRolesSchema = array(_enum(ACCOUNT_ROLES)).min(1).max(2);
   const accountViewSchema = object({
     id: string(),
     providerId: string(),
@@ -250746,6 +251047,11 @@ ${startersHtml()}`;
      * serve, by id. Absent is All projects.
      */
     useOn: useOnSchema.optional(),
+    /**
+     * Strict role restriction (`firstmate` and/or `crewmate`). Absent means both
+     * roles (subject to the provider's own eligibility).
+     */
+    allowedRoles: allowedRolesSchema.optional(),
     createdAt: number(),
     lastConnectedAt: number().optional(),
     /**

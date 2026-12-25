@@ -359,7 +359,7 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
     tier: "subscription",
     backend: "antigravity",
     roles: ["crewmate"],
-    accountMode: "one_active",
+    accountMode: "spread",
     signInWarning: ANTIGRAVITY_SIGN_IN_WARNING,
     // The program's own search tool (INF-10079).
     crewSearch: { tool: "search_web" }, // i18n-exempt: a tool's own name
@@ -430,7 +430,7 @@ export function runComingSoonProviders(on: boolean): void {
   comingSoonRuns = on;
 }
 
-let antigravityMultiAccountRuns = false;
+let antigravityMultiAccountRuns = true;
 
 /**
  * Whether Antigravity may hold more than one account on a computer, each

@@ -5395,6 +5395,9 @@
     <string name="settingsAddRepositoryNew">Nouveau dépôt</string>
     <string name="settingsAddRepositoryNext">Un dépôt ajouté ici rejoint %2$s, et ses tâches prennent la clé des tâches %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ajouter un dépôt</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">Mode d’authentification</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">Profil OAuth</string>
     <string name="settingsAntigravityEnterpriseCancel">Annuler</string>
     <string name="settingsAntigravityEnterpriseCommand">Commande Antigravity</string>
     <string name="settingsAntigravityEnterpriseCredentials">Fichier d’identifiants</string>
@@ -7589,7 +7592,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Faire tourner votre second et l’équipage sur un projet Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Rechercher de nouveaux modèles</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">N’utilise pas l’allocation</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Équipage uniquement</string>
     <string name="settingsSubscriptionsMenuDisconnect">Déconnecter</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">Second uniquement</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Continuer avec les crédits</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Seulement une fois toutes les allocations incluses épuisées</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">L’utilisation supplémentaire est désactivée sur %1$s</string>
@@ -7652,6 +7657,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Rétablit les niveaux de départ du fournisseur. Les modèles épinglés ne changent pas.</string>
     <string name="settingsSubscriptionsRetry">Réessayer</string>
     <string name="settingsSubscriptionsRetrying">Nouvel essai...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">ÉQUIPAGE UNIQUEMENT</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Ce compte ne sert qu’à l’équipage</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">SECOND UNIQUEMENT</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Ce compte ne sert qu’à votre second</string>
     <string name="settingsSubscriptionsRowActions">Actions pour %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="one">%1$s réinitialisation enregistrée · à utiliser sur %2$s</item>

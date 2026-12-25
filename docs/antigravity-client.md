@@ -251,6 +251,22 @@ A report whose groups or limits are not lists reads as nothing, so the last read
 A running session is never asked: the report is a separate run of the program.
 A spent plan stops work through the typed `refusal` stop, above.
 
+## Direct multi-account routing, ADC auth, and limit holds
+
+In this fork, Antigravity runs with `accountMode: "spread"` and `antigravityMultiAccountRuns = true` (`src/shared/providers.ts`), allowing multiple Antigravity accounts to serve simultaneously:
+
+- **Google Cloud ADC (`authMode: "adc"`):** `antigravityEnterpriseSchema` supports `authMode: "oauth" | "adc"` (default `"oauth"`).
+  When `authMode === "adc"`, `buildAntigravityLaunchContext` sets `AGY_ADC_AUTH="true"`, `GOOGLE_APPLICATION_CREDENTIALS`, `GOOGLE_CLOUD_QUOTA_PROJECT`, and `GOOGLE_CLOUD_LOCATION` (default `"global"`).
+  ADC accounts skip OAuth token file checks and browser login, verify via `checkSignIn` (`session/new`), and treat empty quota buckets as unmeasured rather than signed out.
+- **`profileHome` precedence and Linux D-Bus isolation:** When an account configures an explicit `antigravityEnterprise.profileHome` (or `authMode: "adc"`), it takes precedence over any stale `antigravity-folder.json` in the vault directory.
+  On Linux, ADC, `profileHome`, and `own-folder` runs set `DBUS_SESSION_BUS_ADDRESS="disabled:"` so `agy` reads only its isolated credentials instead of the desktop keyring.
+  Consumer accounts without Enterprise config pin `AGY_PROFILE="personal"` when unset.
+- **Per-account polling and spread offer checks:** `AntigravityAllowance.onTurn(running, accountId)` tracks active turns per account id (skipping ADC accounts with no quota buckets), and `AntigravityHome.checkOffers` checks all enabled non-signed-out Antigravity accounts under `spread` mode.
+- **Reached-limit holds and PAYG overage:** Because `agy` never emits ACP `stopReason: "refusal"` (reporting a failed step starting with `\n⚠ ` then `end_turn`, or JSON-RPC `-32603`), `AntigravitySession` reads the account's usage report on either form and records `no_headroom` until `spentUntil` across all Gemini buckets (including five-hour limits) via `parseGeminiLimits`.
+  An Antigravity Enterprise account with `keepGoingOnCredits: true` skips `spentUntil` holds and stays eligible on `onCredits` for PAYG overage.
+- **Strict role isolation (`allowedRoles`) and run-out fallback:** Accounts may set `allowedRoles` (`["firstmate"]` or `["crewmate"]`), enforced by `Flagship` and `AccountSelector` (including `runOutTarget`).
+  Under `spread` mode, `ClaudeRunoutMoves` and `claudeRunOutTarget` move active waiting `google-antigravity` crew tasks off a spent account at turn boundary with `fresh: true` in `switchTaskAccount` so the target account starts a clean `agy` conversation with the restart notice and brief.
+
 ## On a computer that runs work
 
 A paired computer that runs work offers Antigravity under its own Add account controls when both computers support it.

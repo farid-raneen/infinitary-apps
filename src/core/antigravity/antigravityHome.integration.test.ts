@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import type { CutOff } from "@shared/authFailure";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
@@ -18,10 +19,12 @@ import type { SessionEvent } from "../session/session";
 import { openInMemoryDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
 import { SettingsStore } from "../storage/settingsStore";
+import { writeAntigravityFolder } from "./antigravityFolder";
 import { AntigravityHome } from "./antigravityHome";
 import { antigravityAvailableModels } from "./antigravityModels";
 import { ANTIGRAVITY_WORDS } from "./antigravitySession";
 import type { UsageRead } from "./antigravityUsage";
+import { parseGeminiLimits, parseUsageReport } from "./usageReport";
 
 /**
  * Intent: INF-7957's approved plan restores Antigravity crewmates "so saved
@@ -290,5 +293,259 @@ describe("a new Antigravity account on this computer", () => {
     });
     expect(events.map((event) => event.type)).not.toContain("turn_failed");
     expect(events.at(-1)).toEqual({ type: "turn_closed", text: "Tidied the notes." });
+  });
+});
+
+/**
+ * Intent: INA-21 direct multi-account agy routing & upstream 4b543d48ae port:
+ * - 5h/weekly limits reported via errorStep or -32603 hold consumer accounts via spentUntil.
+ * - Antigravity Enterprise accounts with keepGoingOnCredits=true skip spentUntil holds on PAYG overage.
+ * - Explicit profileHome takes precedence over stale antigravity-folder.json.
+ * - authMode="adc" skips OAuth token checks and treats empty quota buckets as unmeasured.
+ */
+describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC", () => {
+  const HOUR = 3_600_000;
+  const ahead = (ms: number) => Math.floor(Date.now() / 1000) * 1000 + ms;
+  const printed = (at: number) => new Date(at).toISOString().replace(".000Z", "Z");
+
+  function usageReport(
+    left: { weekly: number; fiveHour?: number },
+    resets: { weekly: number; fiveHour?: number },
+  ) {
+    const report = JSON.parse(readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8"));
+    const [gemini] = report.command.data.groups;
+    gemini.buckets[0].remaining_fraction = left.weekly;
+    gemini.buckets[0].reset_time = printed(resets.weekly);
+    if (left.fiveHour !== undefined) {
+      gemini.buckets.push({
+        id: "gemini-five-hour",
+        name: "Five Hour Limit Remaining",
+        window: "five-hour-as-yet-unseen",
+        remaining_fraction: left.fiveHour,
+        reset_time: printed(resets.fiveHour ?? 0),
+      });
+    }
+    return JSON.stringify(report);
+  }
+
+  function readOf(stdout: string): UsageRead {
+    const windows = parseUsageReport(stdout, Date.now());
+    const limits = parseGeminiLimits(stdout);
+    if (!windows) return { status: "unreadable", detail: "no plan windows" };
+    return { status: "ok", windows, ...(limits ? { limits } : {}) };
+  }
+
+  it("holds a consumer account via spentUntil on errorStep and -32603, and skips the hold when keepGoingOnCredits is on", async () => {
+    const fiveHourReset = ahead(4 * HOUR);
+    const weeklyReset = ahead(72 * HOUR);
+    const spentReport = readOf(
+      usageReport({ weekly: 0.4, fiveHour: 0 }, { weekly: weeklyReset, fiveHour: fiveHourReset }),
+    );
+    const agyErrorStep = program({
+      models: [{ id: "gemini-4-neon", name: "Gemini 4 Neon" }],
+      currentModel: "gemini-4-neon",
+      turns: [[{ errorStep: "Five hour limit reached." }]],
+    });
+    const agyPromptError = program({
+      models: [{ id: "gemini-4-neon", name: "Gemini 4 Neon" }],
+      currentModel: "gemini-4-neon",
+      turns: [[{ promptError: "Internal error: quota exhausted" }]],
+    });
+    const agyWorkOverage = program({
+      models: [{ id: "gemini-4-neon", name: "Gemini 4 Neon" }],
+      currentModel: "gemini-4-neon",
+      turns: [[{ errorStep: "Included quota reached, continuing on PAYG." }]],
+    });
+    let currentLaunch = agyErrorStep.launch;
+    const home = new AntigravityHome({
+      launch: () => currentLaunch(),
+      home: agyErrorStep.person,
+      readUsage: async () => spentReport,
+    });
+    const root = scratchDir("infinitary-agy-limit-");
+    const accountsDir = join(root, "accounts");
+    mkdirSync(accountsDir, { recursive: true });
+    writeFileSync(
+      join(accountsDir, "registry.json"),
+      JSON.stringify({
+        version: 1,
+        accounts: [
+          {
+            id: "acct_personal",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "Personal",
+            enabled: true,
+            createdAt: 1,
+          },
+          {
+            id: "acct_work",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "Work",
+            enabled: true,
+            createdAt: 2,
+            antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+          },
+        ],
+        pins: { [ANTIGRAVITY_PROVIDER_ID]: "acct_personal" },
+      }),
+    );
+    const vault = AccountVault.create({ accountsDir }, { backends: [home.backend] });
+    const personalId = "acct_personal";
+    const workId = "acct_work";
+    vault.setKeepGoingOnCredits(workId, true);
+
+    const cutOffs: Array<{ accountId: string; cutOff: CutOff }> = [];
+    home.connect(
+      vault,
+      { record: () => {} },
+      { latest: () => undefined, refresh: async () => undefined },
+      (accountId, cutOff) => {
+        cutOffs.push({ accountId, cutOff });
+        vault.noteCutOff(accountId, cutOff);
+      },
+      { served: { refresh: async () => undefined }, accountsDir },
+    );
+
+    const factory = home.sessions("9.9.9-test", { refresh: async () => undefined });
+    const binder = new SessionBinder({
+      runtimeFor: () => Promise.reject(new Error("no Pi runtime")),
+    });
+
+    // 1. Personal hits errorStep -> spentUntil reads 5h 0% -> no_headroom with fiveHourReset
+    const personalEvents: SessionEvent[] = [];
+    const s1 = await factory.open(
+      codingSpec({
+        binding: await binder.bindAccount(personalId, ANTIGRAVITY_PROVIDER_ID),
+        cwd: agyErrorStep.cwd,
+        model: { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" },
+        recordDir: join(root, "rec-1"),
+      }),
+    );
+    s1.subscribe((e) => personalEvents.push(e));
+    try {
+      await s1.prompt("Do work.");
+    } finally {
+      s1.dispose();
+      await s1.closed();
+    }
+    expect(personalEvents).toContainEqual(
+      expect.objectContaining({
+        type: "turn_failed",
+        cutOff: { class: "no_headroom", resetsAt: fiveHourReset },
+      }),
+    );
+
+    // 2. Personal hits -32603 -> also records no_headroom with fiveHourReset
+    currentLaunch = agyPromptError.launch;
+    const personalErrEvents: SessionEvent[] = [];
+    const s2 = await factory.open(
+      codingSpec({
+        binding: await binder.bindAccount(personalId, ANTIGRAVITY_PROVIDER_ID),
+        cwd: agyPromptError.cwd,
+        model: { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" },
+        recordDir: join(root, "rec-2"),
+      }),
+    );
+    s2.subscribe((e) => personalErrEvents.push(e));
+    try {
+      await s2.prompt("Do more work.");
+    } finally {
+      s2.dispose();
+      await s2.closed();
+    }
+    expect(personalErrEvents).toContainEqual(
+      expect.objectContaining({
+        type: "turn_failed",
+        cutOff: { class: "no_headroom", resetsAt: fiveHourReset },
+      }),
+    );
+
+    // 3. Work has keepGoingOnCredits=true -> spentUntil returns undefined, so no no_headroom hold!
+    currentLaunch = agyWorkOverage.launch;
+    const workEvents: SessionEvent[] = [];
+    const s3 = await factory.open(
+      codingSpec({
+        binding: await binder.bindAccount(workId, ANTIGRAVITY_PROVIDER_ID),
+        cwd: agyWorkOverage.cwd,
+        model: { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" },
+        recordDir: join(root, "rec-3"),
+      }),
+    );
+    s3.subscribe((e) => workEvents.push(e));
+    try {
+      await s3.prompt("Run on PAYG overage.");
+    } finally {
+      s3.dispose();
+      await s3.closed();
+    }
+    expect(workEvents.map((e) => e.type)).not.toContain("turn_failed");
+    expect(vault.cutOff(workId)).toBeUndefined();
+  });
+
+  it("gives explicit profileHome precedence over stale antigravity-folder.json and skips OAuth token checks for authMode adc", async () => {
+    const root = scratchDir("infinitary-agy-precedence-");
+    const accountsDir = join(root, "accounts");
+    const profileHome = join(root, "profiles", "raneen");
+    mkdirSync(accountsDir, { recursive: true });
+    mkdirSync(profileHome, { recursive: true });
+    writeFileSync(
+      join(accountsDir, "registry.json"),
+      JSON.stringify({
+        version: 1,
+        accounts: [
+          {
+            id: "acct_work",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "Work",
+            enabled: true,
+            createdAt: 1,
+            antigravityEnterprise: {
+              project: "gemini-enterprise-subscription",
+              profileHome,
+            },
+          },
+          {
+            id: "acct_adc",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "First Mate ADC",
+            enabled: true,
+            createdAt: 2,
+            antigravityEnterprise: {
+              authMode: "adc",
+              project: "raneen-agentic-development",
+              credentialsPath: join(root, "adc.json"),
+            },
+          },
+        ],
+        pins: {},
+      }),
+    );
+
+    const agy = program({ turns: [] });
+    const home = new AntigravityHome({
+      program: agy.launch,
+      home: agy.person,
+      readUsage: async () => ({ status: "unreadable", detail: "no plan windows" }),
+    });
+    const vault = AccountVault.create({ accountsDir }, { backends: [home.backend] });
+    home.bindVault(vault, accountsDir);
+
+    const workId = "acct_work";
+    // Write a stale antigravity-folder.json with NO token file inside it.
+    const workDir = join(accountsDir, ANTIGRAVITY_PROVIDER_ID, workId);
+    writeAntigravityFolder(workDir);
+
+    const adcId = "acct_adc";
+
+    // Neither Work (explicit profileHome) nor First Mate (authMode adc) should bind to antigravity-folder
+    // or fail health due to missing OAuth folder tokens.
+    expect(vault.binding(workId)).toEqual({ via: "antigravity-login" });
+    expect(vault.binding(adcId)).toEqual({ via: "antigravity-login" });
+    expect((await vault.health(workId, { refresh: true })).state).toBe("healthy");
+    expect((await vault.health(adcId, { refresh: true })).state).toBe("healthy");
   });
 });

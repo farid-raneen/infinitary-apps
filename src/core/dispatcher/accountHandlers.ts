@@ -16,6 +16,7 @@ type AccountHandlers = {
     | "inf:accounts:allowance-reader"
     | "inf:accounts:allowance-reader-check"
     | "inf:accounts:antigravity-enterprise"
+    | "inf:accounts:allowed-roles"
     | "inf:accounts:budget"
     | "inf:accounts:allowance-reader-offers"
     | "inf:accounts:allowance-reader-offer"
@@ -78,6 +79,10 @@ export function accountHandlers(services: CoreServices): AccountHandlers {
     },
     "inf:accounts:antigravity-enterprise": async (accountId, config) => {
       await services.setAntigravityEnterprise(accountId, config);
+      return { ok: true as const };
+    },
+    "inf:accounts:allowed-roles": async (accountId, roles) => {
+      await services.setAllowedRoles(accountId, roles);
       return { ok: true as const };
     },
     "inf:accounts:use-on": async (accountId, projects, deviceId) => {

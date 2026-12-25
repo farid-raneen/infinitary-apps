@@ -1,4 +1,4 @@
-import type { CredentialKind } from "@shared/accounts";
+import type { AccountRole, CredentialKind } from "@shared/accounts";
 import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import { CUT_OFF_CLASSES, type CutOffClass } from "@shared/authFailure";
 import type { AccountBudget } from "@shared/budget";
@@ -50,6 +50,11 @@ export type AccountRecord = {
    * existed.
    */
   useOn?: string[];
+  /**
+   * Strict role restriction (`"firstmate"` and/or `"crewmate"`). Absent means
+   * unrestricted (both roles, subject to provider eligibility).
+   */
+  allowedRoles?: AccountRole[];
   /**
    * The captain tried a spent allowance anyway (`tryPastSpent`): the
    * account goes by its provider's answers, not its allowance reading,

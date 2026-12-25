@@ -5980,6 +5980,9 @@
     <string name="settingsAddRepositoryNew">مستودع جديد</string>
     <string name="settingsAddRepositoryNext">ينضم المستودع الذي تضيفه هنا إلى %2$s، وتأخذ مهامه رمز المهام %1$s.</string>
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">وضع المصادقة</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">ملف OAuth</string>
     <string name="settingsAntigravityEnterpriseCancel">إلغاء</string>
     <string name="settingsAntigravityEnterpriseCommand">أمر Antigravity</string>
     <string name="settingsAntigravityEnterpriseCredentials">ملف بيانات الاعتماد</string>
@@ -8300,7 +8303,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">شغّل نائب القبطان والطاقم على مشروع Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">التحقق من نماذج جديدة</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">لا يستهلك من الرصيد</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">لأفراد الطاقم فقط</string>
     <string name="settingsSubscriptionsMenuDisconnect">قطع الاتصال</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">للضابط الأول فقط</string>
     <string name="settingsSubscriptionsMenuKeepGoing">مواصلة العمل على الاعتمادات</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">فقط بعد نفاد كل رصيد مضمّن في باقاتك</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">الاستخدام الإضافي متوقف على %1$s</string>
@@ -8363,6 +8368,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">استعد مستويات المزوّد الأولية. تبقى النماذج المثبّتة كما هي.</string>
     <string name="settingsSubscriptionsRetry">إعادة المحاولة</string>
     <string name="settingsSubscriptionsRetrying">جارٍ إعادة المحاولة...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">للطاقم فقط</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">يخدم هذا الحساب أفراد الطاقم فقط</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">للضابط الأول فقط</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">يخدم هذا الحساب الضابط الأول فقط</string>
     <string name="settingsSubscriptionsRowActions">إجراءات %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="zero">إعادات تعيين محفوظة: %1$s · استخدم واحدة على %2$s</item>

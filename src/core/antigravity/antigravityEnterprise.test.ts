@@ -244,4 +244,65 @@ describe("Antigravity token isolation between personal HOME and Gemini Enterpris
     expect(wrapperManaged.skipDefaultTokenLink).toBe(true);
     expect(existsSync(antigravityTokenFile(uncreatedProfileDir))).toBe(false);
   });
+
+  it("sets AGY_ADC_AUTH, GCP env vars, skipDefaultTokenLink, and Linux D-Bus isolation for authMode adc", () => {
+    const root = scratchDir("infinitary-agy-adc-");
+    const userHome = join(root, "home");
+    const adcFile = join(userHome, ".config", "gcloud", "adc-raneen-agentic-dev.json");
+    const realAgy = join(
+      userHome,
+      ".local",
+      "share",
+      "mise",
+      "installs",
+      "antigravity-cli",
+      "latest",
+      "agy",
+    );
+
+    const context = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      {
+        authMode: "adc",
+        project: "raneen-agentic-development",
+        credentialsPath: "~/.config/gcloud/adc-raneen-agentic-dev.json",
+        command: realAgy,
+      },
+      { platform: "linux", isExecutable: (candidate) => candidate === realAgy },
+    );
+
+    expect(context.authMode).toBe("adc");
+    expect(context.enterpriseBacked).toBe(true);
+    expect(context.skipDefaultTokenLink).toBe(true);
+    expect(context.executable).toBe(realAgy);
+    expect(context.env.AGY_ADC_AUTH).toBe("true");
+    expect(context.env.GOOGLE_APPLICATION_CREDENTIALS).toBe(adcFile);
+    expect(context.env.GOOGLE_CLOUD_PROJECT).toBe("raneen-agentic-development");
+    expect(context.env.GOOGLE_CLOUD_QUOTA_PROJECT).toBe("raneen-agentic-development");
+    expect(context.env.GOOGLE_CLOUD_LOCATION).toBe("global");
+    expect(context.env.DBUS_SESSION_BUS_ADDRESS).toBe("disabled:");
+  });
+
+  it("pins AGY_PROFILE=personal for consumer accounts and isolates Linux D-Bus for explicit profileHome", () => {
+    const root = scratchDir("infinitary-agy-consumer-dbus-");
+    const userHome = join(root, "home");
+    const profileHome = join(userHome, ".gemini-profiles", "raneen");
+
+    const consumer = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      undefined,
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(consumer.enterpriseBacked).toBe(false);
+    expect(consumer.env.AGY_PROFILE).toBe("personal");
+
+    const enterprise = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      { project: "gemini-enterprise-subscription", profileHome },
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(enterprise.hasExplicitProfileHome).toBe(true);
+    expect(enterprise.env.HOME).toBe(profileHome);
+    expect(enterprise.env.DBUS_SESSION_BUS_ADDRESS).toBe("disabled:");
+  });
 });

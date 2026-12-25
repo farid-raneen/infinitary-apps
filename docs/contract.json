@@ -27424,6 +27424,18 @@
                               "maxLength": 128
                             }
                           },
+                          "allowedRoles": {
+                            "minItems": 1,
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "firstmate",
+                                "crewmate"
+                              ]
+                            }
+                          },
                           "createdAt": {
                             "type": "number"
                           },
@@ -27456,6 +27468,13 @@
                           "antigravityEnterprise": {
                             "type": "object",
                             "properties": {
+                              "authMode": {
+                                "type": "string",
+                                "enum": [
+                                  "oauth",
+                                  "adc"
+                                ]
+                              },
                               "project": {
                                 "type": "string",
                                 "minLength": 1,
@@ -52027,6 +52046,18 @@
                 "maxLength": 128
               }
             },
+            "allowedRoles": {
+              "minItems": 1,
+              "maxItems": 2,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "firstmate",
+                  "crewmate"
+                ]
+              }
+            },
             "createdAt": {
               "type": "number"
             },
@@ -52059,6 +52090,13 @@
             "antigravityEnterprise": {
               "type": "object",
               "properties": {
+                "authMode": {
+                  "type": "string",
+                  "enum": [
+                    "oauth",
+                    "adc"
+                  ]
+                },
                 "project": {
                   "type": "string",
                   "minLength": 1,
@@ -52296,6 +52334,18 @@
                   "maxLength": 128
                 }
               },
+              "allowedRoles": {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "firstmate",
+                    "crewmate"
+                  ]
+                }
+              },
               "createdAt": {
                 "type": "number"
               },
@@ -52328,6 +52378,13 @@
               "antigravityEnterprise": {
                 "type": "object",
                 "properties": {
+                  "authMode": {
+                    "type": "string",
+                    "enum": [
+                      "oauth",
+                      "adc"
+                    ]
+                  },
                   "project": {
                     "type": "string",
                     "minLength": 1,
@@ -52570,6 +52627,18 @@
                   "maxLength": 128
                 }
               },
+              "allowedRoles": {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "firstmate",
+                    "crewmate"
+                  ]
+                }
+              },
               "createdAt": {
                 "type": "number"
               },
@@ -52602,6 +52671,13 @@
               "antigravityEnterprise": {
                 "type": "object",
                 "properties": {
+                  "authMode": {
+                    "type": "string",
+                    "enum": [
+                      "oauth",
+                      "adc"
+                    ]
+                  },
                   "project": {
                     "type": "string",
                     "minLength": 1,
@@ -52998,6 +53074,13 @@
               {
                 "type": "object",
                 "properties": {
+                  "authMode": {
+                    "type": "string",
+                    "enum": [
+                      "oauth",
+                      "adc"
+                    ]
+                  },
                   "project": {
                     "type": "string",
                     "minLength": 1,
@@ -53035,6 +53118,54 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:accounts:allowed-roles": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          {
+            "anyOf": [
+              {
+                "minItems": 1,
+                "maxItems": 2,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "firstmate",
+                    "crewmate"
+                  ]
+                }
               },
               {
                 "type": "null"
@@ -62346,6 +62477,22 @@
                                 ]
                               }
                             },
+                            "allOff": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets",
+                                  "chat"
+                                ]
+                              }
+                            },
                             "link": {
                               "type": "string",
                               "maxLength": 2048
@@ -62357,6 +62504,10 @@
                           ]
                         },
                         "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "withoutChat": {
                           "type": "boolean",
                           "const": true
                         }
@@ -62489,6 +62640,22 @@
                                 ]
                               }
                             },
+                            "allOff": {
+                              "minItems": 1,
+                              "maxItems": 6,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "gmail",
+                                  "calendar",
+                                  "drive",
+                                  "docs",
+                                  "sheets",
+                                  "chat"
+                                ]
+                              }
+                            },
                             "link": {
                               "type": "string",
                               "maxLength": 2048
@@ -62500,6 +62667,10 @@
                           ]
                         },
                         "withoutDrive": {
+                          "type": "boolean",
+                          "const": true
+                        },
+                        "withoutChat": {
                           "type": "boolean",
                           "const": true
                         }
@@ -160448,6 +160619,18 @@
                         "maxLength": 128
                       }
                     },
+                    "allowedRoles": {
+                      "minItems": 1,
+                      "maxItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "firstmate",
+                          "crewmate"
+                        ]
+                      }
+                    },
                     "createdAt": {
                       "type": "number"
                     },
@@ -160480,6 +160663,13 @@
                     "antigravityEnterprise": {
                       "type": "object",
                       "properties": {
+                        "authMode": {
+                          "type": "string",
+                          "enum": [
+                            "oauth",
+                            "adc"
+                          ]
+                        },
                         "project": {
                           "type": "string",
                           "minLength": 1,
@@ -181449,6 +181639,18 @@
                               "maxLength": 128
                             }
                           },
+                          "allowedRoles": {
+                            "minItems": 1,
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "firstmate",
+                                "crewmate"
+                              ]
+                            }
+                          },
                           "createdAt": {
                             "type": "number"
                           },
@@ -181481,6 +181683,13 @@
                           "antigravityEnterprise": {
                             "type": "object",
                             "properties": {
+                              "authMode": {
+                                "type": "string",
+                                "enum": [
+                                  "oauth",
+                                  "adc"
+                                ]
+                              },
                               "project": {
                                 "type": "string",
                                 "minLength": 1,
@@ -184103,6 +184312,18 @@
                               "maxLength": 128
                             }
                           },
+                          "allowedRoles": {
+                            "minItems": 1,
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "firstmate",
+                                "crewmate"
+                              ]
+                            }
+                          },
                           "createdAt": {
                             "type": "number"
                           },
@@ -184135,6 +184356,13 @@
                           "antigravityEnterprise": {
                             "type": "object",
                             "properties": {
+                              "authMode": {
+                                "type": "string",
+                                "enum": [
+                                  "oauth",
+                                  "adc"
+                                ]
+                              },
                               "project": {
                                 "type": "string",
                                 "minLength": 1,
@@ -189921,6 +190149,18 @@
                       "maxLength": 128
                     }
                   },
+                  "allowedRoles": {
+                    "minItems": 1,
+                    "maxItems": 2,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "firstmate",
+                        "crewmate"
+                      ]
+                    }
+                  },
                   "createdAt": {
                     "type": "number"
                   },
@@ -189953,6 +190193,13 @@
                   "antigravityEnterprise": {
                     "type": "object",
                     "properties": {
+                      "authMode": {
+                        "type": "string",
+                        "enum": [
+                          "oauth",
+                          "adc"
+                        ]
+                      },
                       "project": {
                         "type": "string",
                         "minLength": 1,

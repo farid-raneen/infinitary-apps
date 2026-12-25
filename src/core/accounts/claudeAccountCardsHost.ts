@@ -36,21 +36,22 @@ function cardAccountsAt(computers: ClaudeComputers, computer: string | null) {
     .map((account) => ({ ...account, id: accountKeyOn(computer, account.id) }));
 }
 
-function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
+function spreadRunoutAccountsAt(computers: ClaudeComputers, computer: string | null) {
   return (
     cardAccountsAt(computers, computer)?.filter(
-      (account) => account.providerId === CLAUDE_PROVIDER_ID,
+      (account) => !isOneActiveProvider(account.providerId),
     ) ?? null
   );
 }
 
 /**
- * The Claude account a task moves to by itself, by `accountKeyOn`, or
- * undefined while it stays: only off an account a spent allowance cut off,
- * only for a task served a Claude model, and only to another Claude
- * account of the same computer that the one run-out rule picks there
+ * The sibling account a task moves to by itself, by `accountKeyOn`, or
+ * undefined while it stays: only off a spread-mode account (such as Claude or
+ * Antigravity in spread mode) a spent allowance cut off, only for a task
+ * served a model of that provider, and only to another account of the same
+ * provider on the same computer that the one run-out rule picks there
  * (`AccountSelector.runOutTarget` on that computer's selector): one whose
- * Use on allows the task's project, with the most room, serving its model.
+ * Use on and allowedRoles allow the task, with the most room, serving its model.
  * The run-out moves and the first mate's cut-off wake read this one rule,
  * so the wake never tells the first mate a task waits that is moving.
  */
@@ -61,13 +62,15 @@ export function claudeRunOutTarget(deps: {
 }): (taskId: string, fromKey: string) => string | undefined {
   return (taskId, fromKey) => {
     const { deviceId: computer, accountId } = accountOnKey(fromKey);
-    const account = claudeAccountsAt(deps.computers(), computer)?.find((row) => row.id === fromKey);
+    const account = spreadRunoutAccountsAt(deps.computers(), computer)?.find(
+      (row) => row.id === fromKey,
+    );
     if (!account?.spent) return undefined;
     const model = deps.servedModel(taskId);
-    if (model?.provider !== CLAUDE_PROVIDER_ID) return undefined;
+    if (model?.provider !== account.providerId) return undefined;
     const selector = deps.selectors().at(computer);
     const to = selector.runOutTarget(
-      CLAUDE_PROVIDER_ID,
+      account.providerId,
       accountId,
       model.id,
       selector.projectOf(taskId),
@@ -157,7 +160,7 @@ export function startClaudeAccountCards(deps: {
   const target = claudeRunOutTarget({ ...deps, computers });
   const kept = new Map<string | null, ClaudeAccountsAt>();
   const open = (computer: string | null): ClaudeAccountsAt => {
-    const claudeAccounts = () => claudeAccountsAt(computers(), computer) ?? [];
+    const spreadAccounts = () => spreadRunoutAccountsAt(computers(), computer) ?? [];
     const cardAccounts = () => cardAccountsAt(computers(), computer) ?? [];
     const account = (key: string) => cardAccounts().find((row) => row.id === key);
     const startedOn = (key: string) =>
@@ -167,7 +170,7 @@ export function startClaudeAccountCards(deps: {
           (record) => (record.deviceId ?? null) === computer && deps.boundAccount(record) === key,
         );
     const moves = new ClaudeRunoutMoves({
-      accounts: claudeAccounts,
+      accounts: spreadAccounts,
       spent: (key) => account(key)?.spent === true,
       tasksOn: startedOn,
       target,

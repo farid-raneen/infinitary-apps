@@ -8,6 +8,7 @@ import {
   antigravityChipInstallNote,
   antigravityInstallLink,
   antigravityMissingText,
+  isAntigravityAdcConfig,
 } from "@shared/antigravity";
 import { CLIENT_MISSING } from "@shared/claudeClient";
 import * as m from "@shared/i18n/messages.generated";
@@ -287,13 +288,33 @@ export class AntigravityAuthBackend implements AccountBackend {
     if (!program) throw new Error(antigravityMissingText());
     this.signingIn += 1;
     try {
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) await this.loginOnAgy(request, launch, program);
-      else await this.loginInFolder(request, launch, program);
+      if (launch.authMode === "adc") {
+        await this.loginWithAdc(request, launch, program);
+      } else if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID) || launch.hasExplicitProfileHome) {
+        await this.loginOnAgy(request, launch, program);
+      } else {
+        await this.loginInFolder(request, launch, program);
+      }
       // Inside the sign-in, so a background check that the sign-in skipped is forgotten too.
       this.options.onSignedIn?.(request.accountId);
     } finally {
       this.signingIn -= 1;
     }
+  }
+
+  /**
+   * Verifies a headless GCP ADC account via `checkSignIn` (`session/new`) without
+   * checking OAuth token files or launching browser login.
+   */
+  private async loginWithAdc(
+    request: AccountLoginRequest,
+    launch: AntigravityLaunchContext,
+    program: { command: string; args: string[] },
+  ): Promise<void> {
+    const scratch = join(request.dir, SIGN_IN_CHECK_FOLDER);
+    const where: SignInFolder = { folder: scratch };
+    if (await this.signedInAlready(request, launch, program, where)) return;
+    throw new Error(ANTIGRAVITY_LOGIN_WORDS.unfinished);
   }
 
   /**
@@ -478,9 +499,19 @@ export class AntigravityAuthBackend implements AccountBackend {
     );
   }
 
-  /** The account's own folder, which no run reads while Antigravity keeps one account. */
-  private ownFolder(accountDir: string): string | undefined {
-    return keepsOneAccount(ANTIGRAVITY_PROVIDER_ID) ? undefined : readAntigravityFolder(accountDir);
+  /**
+   * The account's own folder, which no run reads while Antigravity keeps one
+   * account or when the account explicitly uses ADC or a configured `profileHome`.
+   */
+  private ownFolder(
+    accountDir: string,
+    enterprise?: AntigravityEnterpriseConfig,
+  ): string | undefined {
+    if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) return undefined;
+    if (isAntigravityAdcConfig(enterprise) || Boolean(enterprise?.profileHome?.trim())) {
+      return undefined;
+    }
+    return readAntigravityFolder(accountDir);
   }
 
   /**
@@ -501,7 +532,7 @@ export class AntigravityAuthBackend implements AccountBackend {
     const { program } = launch;
     if (!program) return { outcome: "skipped", why: "missing" };
     if (this.signingIn > 0) return { outcome: "skipped", why: "signing-in" };
-    const ownGeminiDir = this.ownFolder(account.dir);
+    const ownGeminiDir = this.ownFolder(account.dir, launch.config);
     const checked = await checkSignIn({
       program,
       env: usageEnv(launch.env),
@@ -511,9 +542,9 @@ export class AntigravityAuthBackend implements AccountBackend {
       folder: ownGeminiDir ?? join(account.dir, OFFER_CHECK_FOLDER),
       ...(ownGeminiDir
         ? { ownFolder: true, keepFolder: true, launcherKind: "offer-check" as const }
-        : keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)
-          ? { agyOwnSignIn: true }
-          : {}),
+        : launch.authMode === "adc"
+          ? {}
+          : { agyOwnSignIn: true }),
       clientVersion: this.options.clientVersion ?? "0.0.0",
       ...(this.options.checkTimeoutMs !== undefined ? { waitMs: this.options.checkTimeoutMs } : {}),
     });
@@ -533,7 +564,6 @@ export class AntigravityAuthBackend implements AccountBackend {
     }
     return { outcome: "opened", offered: checked.offered, tierChanged };
   }
-
 
   /**
    * Runs the program's own sign-in with the launch the caller built: into
@@ -666,14 +696,18 @@ export class AntigravityAuthBackend implements AccountBackend {
    * facts read here.
    */
   async health(account: AccountRef): Promise<CredentialHealth> {
-    const geminiDir = this.ownFolder(account.dir);
-    // While Antigravity keeps one account, every account is on agy's own
-    // sign-in and names no login: a row named `terminal` would ask to move
-    // into a folder of its own (`asksOwnFolderSignIn`), which no longer exists.
-    const login = keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)
-      ? {}
-      : { antigravityLogin: geminiDir ? ("own-folder" as const) : ("terminal" as const) };
-    const { program } = await this.resolveLaunch(account.accountId);
+    const launch = await this.resolveLaunch(account.accountId);
+    const { program } = launch;
+    const geminiDir = this.ownFolder(account.dir, launch.config);
+    // While Antigravity keeps one account, or for explicit ADC / profileHome
+    // accounts, omit `antigravityLogin` so no card asks to move the account
+    // into an own-folder OAuth sign-in.
+    const login =
+      keepsOneAccount(ANTIGRAVITY_PROVIDER_ID) ||
+      launch.authMode === "adc" ||
+      launch.hasExplicitProfileHome
+        ? {}
+        : { antigravityLogin: geminiDir ? ("own-folder" as const) : ("terminal" as const) };
     if (!program) {
       return {
         state: "degraded",
@@ -682,7 +716,7 @@ export class AntigravityAuthBackend implements AccountBackend {
         ...login,
       };
     }
-    if (geminiDir && !hasAntigravityTokenFile(geminiDir)) {
+    if (launch.authMode !== "adc" && geminiDir && !hasAntigravityTokenFile(geminiDir)) {
       return { state: "unsigned", ...login };
     }
     const tier = readTier(account.dir);
@@ -704,7 +738,8 @@ export class AntigravityAuthBackend implements AccountBackend {
   }
 
   binding(account: AccountRef): AccountBinding {
-    const geminiDir = this.ownFolder(account.dir);
+    const enterprise = this.enterpriseGetter?.(account.accountId);
+    const geminiDir = this.ownFolder(account.dir, enterprise);
     return geminiDir ? { via: "antigravity-folder", geminiDir } : { via: "antigravity-login" };
   }
 }

@@ -4617,6 +4617,9 @@ public enum PhoneMessages {
     public static func `settingsAddRepositoryNew`() -> String { PhoneWords.format("settingsAddRepositoryNew", []) }
     public static func `settingsAddRepositoryNext`(`key`: String, `project`: String) -> String { PhoneWords.format("settingsAddRepositoryNext", [`key`, `project`]) }
     public static func `settingsAddRepositoryTitle`() -> String { PhoneWords.format("settingsAddRepositoryTitle", []) }
+    public static func `settingsAntigravityEnterpriseAuthAdc`() -> String { PhoneWords.format("settingsAntigravityEnterpriseAuthAdc", []) }
+    public static func `settingsAntigravityEnterpriseAuthMode`() -> String { PhoneWords.format("settingsAntigravityEnterpriseAuthMode", []) }
+    public static func `settingsAntigravityEnterpriseAuthOauth`() -> String { PhoneWords.format("settingsAntigravityEnterpriseAuthOauth", []) }
     public static func `settingsAntigravityEnterpriseCancel`() -> String { PhoneWords.format("settingsAntigravityEnterpriseCancel", []) }
     public static func `settingsAntigravityEnterpriseCommand`() -> String { PhoneWords.format("settingsAntigravityEnterpriseCommand", []) }
     public static func `settingsAntigravityEnterpriseCredentials`() -> String { PhoneWords.format("settingsAntigravityEnterpriseCredentials", []) }
@@ -6643,7 +6646,9 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsMenuAntigravityEnterpriseDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuAntigravityEnterpriseDetail", []) }
     public static func `settingsSubscriptionsMenuCheckModels`() -> String { PhoneWords.format("settingsSubscriptionsMenuCheckModels", []) }
     public static func `settingsSubscriptionsMenuCheckModelsDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuCheckModelsDetail", []) }
+    public static func `settingsSubscriptionsMenuCrewmateOnly`() -> String { PhoneWords.format("settingsSubscriptionsMenuCrewmateOnly", []) }
     public static func `settingsSubscriptionsMenuDisconnect`() -> String { PhoneWords.format("settingsSubscriptionsMenuDisconnect", []) }
+    public static func `settingsSubscriptionsMenuFirstmateOnly`() -> String { PhoneWords.format("settingsSubscriptionsMenuFirstmateOnly", []) }
     public static func `settingsSubscriptionsMenuKeepGoing`() -> String { PhoneWords.format("settingsSubscriptionsMenuKeepGoing", []) }
     public static func `settingsSubscriptionsMenuKeepGoingDetail`() -> String { PhoneWords.format("settingsSubscriptionsMenuKeepGoingDetail", []) }
     public static func `settingsSubscriptionsMenuKeepGoingOffClaude`(`site`: String) -> String { PhoneWords.format("settingsSubscriptionsMenuKeepGoingOffClaude", [`site`]) }
@@ -6706,6 +6711,10 @@ public enum PhoneMessages {
     public static func `settingsSubscriptionsResetSlotsNote`() -> String { PhoneWords.format("settingsSubscriptionsResetSlotsNote", []) }
     public static func `settingsSubscriptionsRetry`() -> String { PhoneWords.format("settingsSubscriptionsRetry", []) }
     public static func `settingsSubscriptionsRetrying`() -> String { PhoneWords.format("settingsSubscriptionsRetrying", []) }
+    public static func `settingsSubscriptionsRoleCrewmateTag`() -> String { PhoneWords.format("settingsSubscriptionsRoleCrewmateTag", []) }
+    public static func `settingsSubscriptionsRoleCrewmateTagTitle`() -> String { PhoneWords.format("settingsSubscriptionsRoleCrewmateTagTitle", []) }
+    public static func `settingsSubscriptionsRoleFirstmateTag`() -> String { PhoneWords.format("settingsSubscriptionsRoleFirstmateTag", []) }
+    public static func `settingsSubscriptionsRoleFirstmateTagTitle`() -> String { PhoneWords.format("settingsSubscriptionsRoleFirstmateTagTitle", []) }
     public static func `settingsSubscriptionsRowActions`(`account`: String) -> String { PhoneWords.format("settingsSubscriptionsRowActions", [`account`]) }
     public static func `settingsSubscriptionsSavedResets`(`count`: Int, `site`: String) -> String { PhoneWords.format("settingsSubscriptionsSavedResets", [`count`, `site`]) }
     public static func `settingsSubscriptionsSentThrough`(`host`: String) -> String { PhoneWords.format("settingsSubscriptionsSentThrough", [`host`]) }
@@ -12383,6 +12392,9 @@ extension PhoneWords {
         "settingsAddRepositoryNew": [],
         "settingsAddRepositoryNext": ["key", "project"],
         "settingsAddRepositoryTitle": [],
+        "settingsAntigravityEnterpriseAuthAdc": [],
+        "settingsAntigravityEnterpriseAuthMode": [],
+        "settingsAntigravityEnterpriseAuthOauth": [],
         "settingsAntigravityEnterpriseCancel": [],
         "settingsAntigravityEnterpriseCommand": [],
         "settingsAntigravityEnterpriseCredentials": [],
@@ -14409,7 +14421,9 @@ extension PhoneWords {
         "settingsSubscriptionsMenuAntigravityEnterpriseDetail": [],
         "settingsSubscriptionsMenuCheckModels": [],
         "settingsSubscriptionsMenuCheckModelsDetail": [],
+        "settingsSubscriptionsMenuCrewmateOnly": [],
         "settingsSubscriptionsMenuDisconnect": [],
+        "settingsSubscriptionsMenuFirstmateOnly": [],
         "settingsSubscriptionsMenuKeepGoing": [],
         "settingsSubscriptionsMenuKeepGoingDetail": [],
         "settingsSubscriptionsMenuKeepGoingOffClaude": ["site"],
@@ -14472,6 +14486,10 @@ extension PhoneWords {
         "settingsSubscriptionsResetSlotsNote": [],
         "settingsSubscriptionsRetry": [],
         "settingsSubscriptionsRetrying": [],
+        "settingsSubscriptionsRoleCrewmateTag": [],
+        "settingsSubscriptionsRoleCrewmateTagTitle": [],
+        "settingsSubscriptionsRoleFirstmateTag": [],
+        "settingsSubscriptionsRoleFirstmateTagTitle": [],
         "settingsSubscriptionsRowActions": ["account"],
         "settingsSubscriptionsSavedResets": ["count", "site"],
         "settingsSubscriptionsSentThrough": ["host"],

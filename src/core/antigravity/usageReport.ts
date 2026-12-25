@@ -27,6 +27,57 @@ export function parseUsageReport(stdout: string, now: number): PushedWindow[] | 
   return windows.size > 0 ? [...windows.values()] : undefined;
 }
 
+/**
+ * One Gemini limit the report names, whatever its window: how much of it is
+ * left, as a percent, and when it resets. Paid Google AI plans add a
+ * five-hour limit beside the weekly one, under a window name no report this
+ * app has seen yet, so a limit is kept here by its numbers alone.
+ */
+export type GeminiLimit = { leftPercent: number; resetsAt?: number };
+
+/**
+ * Every limit in the report's Gemini group, of any window, or undefined when
+ * the report names none (as `parseUsageReport` reads nothing from it).
+ */
+export function parseGeminiLimits(stdout: string): GeminiLimit[] | undefined {
+  const report = parse(stdout);
+  if (report?.command?.name !== "usage") return undefined;
+  const limits: GeminiLimit[] = [];
+  const groups = report.command.data?.groups;
+  for (const group of (Array.isArray(groups) ? groups : []) as (Group | null)[]) {
+    if (typeof group?.name !== "string" || !/gemini/i.test(group.name)) continue;
+    for (const value of Array.isArray(group.buckets) ? group.buckets : []) {
+      if (typeof value !== "object" || value === null) continue;
+      const bucket = value as Bucket;
+      const remaining = bucket.remaining_fraction;
+      if (typeof remaining !== "number" || !Number.isFinite(remaining)) continue;
+      const resetsAt =
+        typeof bucket.reset_time === "string" ? Date.parse(bucket.reset_time) : Number.NaN;
+      limits.push({
+        leftPercent: 100 * Math.min(1, Math.max(0, remaining)),
+        ...(Number.isNaN(resetsAt) ? {} : { resetsAt }),
+      });
+    }
+  }
+  return limits.length > 0 ? limits : undefined;
+}
+
+/**
+ * When the account's Gemini allowance comes back, by its own report: the
+ * latest reset among the limits with nothing left whose reset is still
+ * ahead, since work runs again only once each spent limit has reset.
+ * Undefined while every limit has room, or a spent one names no reset ahead,
+ * so there is nothing to end a hold.
+ */
+export function spentUntil(limits: readonly GeminiLimit[], now: number): number | undefined {
+  let until: number | undefined;
+  for (const limit of limits) {
+    if (limit.leftPercent > 0 || limit.resetsAt === undefined || limit.resetsAt <= now) continue;
+    until = Math.max(until ?? 0, limit.resetsAt);
+  }
+  return until;
+}
+
 type Group = { name?: unknown; buckets?: unknown };
 
 type Bucket = { window?: unknown; remaining_fraction?: unknown; reset_time?: unknown };

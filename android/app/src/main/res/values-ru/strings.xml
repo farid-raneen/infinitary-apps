@@ -5590,6 +5590,9 @@
     <string name="settingsAddRepositoryNew">Новый репозиторий</string>
     <string name="settingsAddRepositoryNext">Репозиторий, добавленный здесь, войдёт в проект %2$s, а его задачи получат префикс %1$s.</string>
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">Режим аутентификации</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">Профиль OAuth</string>
     <string name="settingsAntigravityEnterpriseCancel">Отмена</string>
     <string name="settingsAntigravityEnterpriseCommand">Команда Antigravity</string>
     <string name="settingsAntigravityEnterpriseCredentials">Файл учётных данных</string>
@@ -7826,7 +7829,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Запускать старпома и экипаж через проект Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Проверить новые модели</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Не расходует лимит</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Только команда</string>
     <string name="settingsSubscriptionsMenuDisconnect">Отключить</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">Только старпом</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Продолжать за счёт кредитов</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Только когда исчерпаны все включённые лимиты</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">Дополнительное использование выключено на сайте %1$s</string>
@@ -7889,6 +7894,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Уровни этого провайдера вернутся к начальной схеме. Закреплённые модели не изменятся.</string>
     <string name="settingsSubscriptionsRetry">Повторить</string>
     <string name="settingsSubscriptionsRetrying">Повтор…</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">ТОЛЬКО КОМАНДА</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Эта учётная запись используется только командой</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">ТОЛЬКО СТАРПОМ</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Эта учётная запись используется только старпомом</string>
     <string name="settingsSubscriptionsRowActions">Действия с аккаунтом %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="one">%1$s сохранённый сброс · используйте его на сайте %2$s</item>

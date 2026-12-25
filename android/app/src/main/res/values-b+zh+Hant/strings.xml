@@ -5005,6 +5005,9 @@
     <string name="settingsAddRepositoryNew">新增存放庫</string>
     <string name="settingsAddRepositoryNext">在這裡加入的存放庫會成為 %2$s 的一部分，它的任務使用任務編號前綴 %1$s。</string>
     <string name="settingsAddRepositoryTitle">加入存放庫</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">驗證模式</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">OAuth 設定檔</string>
     <string name="settingsAntigravityEnterpriseCancel">取消</string>
     <string name="settingsAntigravityEnterpriseCommand">Antigravity 指令</string>
     <string name="settingsAntigravityEnterpriseCredentials">憑證檔案</string>
@@ -7115,7 +7118,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">在 Google Cloud 專案上執行大副與船員</string>
     <string name="settingsSubscriptionsMenuCheckModels">檢查新模型</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">不佔用額度</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">僅限船員</string>
     <string name="settingsSubscriptionsMenuDisconnect">中斷連結</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">僅限大副</string>
     <string name="settingsSubscriptionsMenuKeepGoing">用點數繼續</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">僅在所有包含的額度用完之後</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">%1$s 上的額外用量已關閉</string>
@@ -7178,6 +7183,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">將此供應商的等級還原為初始設定。已釘選的模型維持不變。</string>
     <string name="settingsSubscriptionsRetry">重試</string>
     <string name="settingsSubscriptionsRetrying">重試中...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">僅限船員</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">此帳戶僅用於船員</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">僅限大副</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">此帳戶僅用於你的大副</string>
     <string name="settingsSubscriptionsRowActions">%1$s 動作</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="other">%1$s 次已儲存的重設 · 在 %2$s 使用</item>

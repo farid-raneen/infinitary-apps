@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "Nuevo repositorio";
 "settingsAddRepositoryNext" = "Un repositorio agregado aquí se une a %2$@, y sus tareas llevan la clave de tareas %1$@.";
 "settingsAddRepositoryTitle" = "Agregar un repositorio";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "Modo de autenticación";
+"settingsAntigravityEnterpriseAuthOauth" = "Perfil OAuth";
 "settingsAntigravityEnterpriseCancel" = "Cancelar";
 "settingsAntigravityEnterpriseCommand" = "Comando de Antigravity";
 "settingsAntigravityEnterpriseCredentials" = "Archivo de credenciales";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Ejecuta a tu primer oficial y a la tripulación en un proyecto de Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "Buscar modelos nuevos";
 "settingsSubscriptionsMenuCheckModelsDetail" = "No usa asignación";
+"settingsSubscriptionsMenuCrewmateOnly" = "Solo tripulación";
 "settingsSubscriptionsMenuDisconnect" = "Desconectar";
+"settingsSubscriptionsMenuFirstmateOnly" = "Solo primer oficial";
 "settingsSubscriptionsMenuKeepGoing" = "Seguir con créditos";
 "settingsSubscriptionsMenuKeepGoingDetail" = "Solo después de toda la asignación incluida";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "El uso adicional está desactivado en %1$@";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "Restablece los niveles de este proveedor a la distribución inicial. Los modelos fijados no cambian.";
 "settingsSubscriptionsRetry" = "Reintentar";
 "settingsSubscriptionsRetrying" = "Reintentando...";
+"settingsSubscriptionsRoleCrewmateTag" = "SOLO TRIPULACIÓN";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Esta cuenta sirve solo a la tripulación";
+"settingsSubscriptionsRoleFirstmateTag" = "SOLO PRIMER OFICIAL";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "Esta cuenta sirve solo a tu primer oficial";
 "settingsSubscriptionsRowActions" = "Acciones de %1$@";
 "settingsSubscriptionsSentThrough" = "enviado a través de %1$@";
 "settingsSubscriptionsSignIn" = "Iniciar sesión";

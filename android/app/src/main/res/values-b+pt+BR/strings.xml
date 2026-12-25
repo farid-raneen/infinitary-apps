@@ -5395,6 +5395,9 @@
     <string name="settingsAddRepositoryNew">Novo repositório</string>
     <string name="settingsAddRepositoryNext">Um repositório adicionado aqui entra em %2$s, e as tarefas dele usam a chave das tarefas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Adicionar um repositório</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">Modo de autenticação</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">Perfil OAuth</string>
     <string name="settingsAntigravityEnterpriseCancel">Cancelar</string>
     <string name="settingsAntigravityEnterpriseCommand">Comando do Antigravity</string>
     <string name="settingsAntigravityEnterpriseCredentials">Arquivo de credenciais</string>
@@ -7589,7 +7592,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Executar o imediato e a tripulação em um projeto do Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Verificar novos modelos</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Não usa a franquia</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Somente tripulação</string>
     <string name="settingsSubscriptionsMenuDisconnect">Desconectar</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">Somente imediato</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Continuar com créditos</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Só depois de toda a franquia incluída</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">O uso extra está desativado em %1$s</string>
@@ -7652,6 +7657,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Restaura os níveis iniciais do provedor. Os modelos fixados não mudam.</string>
     <string name="settingsSubscriptionsRetry">Tentar de novo</string>
     <string name="settingsSubscriptionsRetrying">Tentando de novo...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">SOMENTE TRIPULAÇÃO</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Esta conta atende somente à tripulação</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">SOMENTE IMEDIATO</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Esta conta atende somente ao seu imediato</string>
     <string name="settingsSubscriptionsRowActions">Ações de %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="one">%1$s redefinição salva · use em %2$s</item>

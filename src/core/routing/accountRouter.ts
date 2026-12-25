@@ -1,3 +1,4 @@
+import { type AccountRole, accountAllowsRole } from "@shared/accounts";
 import { usedOn } from "@shared/accountUseOn";
 import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
@@ -42,6 +43,7 @@ export type AccountPool = {
     label: string;
     enabled: boolean;
     lastSelectedAt?: number;
+    allowedRoles?: readonly AccountRole[];
   }[];
   pinnedAccount(providerId: string): string | undefined;
   connectedSync(accountId: string): boolean | undefined;
@@ -50,6 +52,8 @@ export type AccountPool = {
   markSelected(accountId: string): void;
   /** The account's Use on list; undefined is All projects (`AccountVault.limitedToSync`). */
   limitedToSync?(accountId: string): readonly string[] | undefined;
+  /** The account's strict role restriction; undefined allows both roles (`AccountVault.allowedRolesSync`). */
+  allowedRolesSync?(accountId: string): readonly AccountRole[] | undefined;
   /**
    * A spent allowance held on the account that its own reading does not
    * show (a standing `no_headroom` cut-off): the vault holds it as a typed
@@ -138,6 +142,7 @@ export class AccountSelector {
           pool.connectedSync(account.id) ?? null,
           pool.withheldReason(account.id) ?? null,
           pool.limitedToSync?.(account.id) ?? null,
+          pool.allowedRolesSync?.(account.id) ?? account.allowedRoles ?? null,
           pool.heldSpent?.(account.id) ?? null,
           rows
             .filter((row) => row.accountId === account.id)
@@ -296,7 +301,8 @@ export class AccountSelector {
       activeAllowed &&
       serves &&
       this.options.pool.connectedSync(accountId) !== false &&
-      this.allows(accountId, project);
+      this.allows(accountId, project) &&
+      this.allowsCrewRole(accountId);
     return { keeps, ...(account ? { providerId: account.providerId } : {}) };
   }
 
@@ -378,6 +384,14 @@ export class AccountSelector {
   /** Whether the account's Use on allows `project` (`usedOn`). */
   allows(accountId: string, project: string | null): boolean {
     return usedOn(this.options.pool.limitedToSync?.(accountId), project);
+  }
+
+  /** Whether the account's strict `allowedRoles` permits crewmate work. */
+  allowsCrewRole(accountId: string): boolean {
+    const roles =
+      this.options.pool.allowedRolesSync?.(accountId) ??
+      this.options.pool.list().find((row) => row.id === accountId)?.allowedRoles;
+    return accountAllowsRole(roles, "crewmate");
   }
 
   /** The project a task is in, or null for work tied to no project. */
@@ -474,6 +488,7 @@ export class AccountSelector {
         row.enabled &&
         row.connected !== false &&
         row.withheld === undefined &&
+        accountAllowsRole(row.allowedRoles, "crewmate") &&
         !isExhausted(row),
     );
     const best = candidates.sort(compareRunOutRoom)[0];
@@ -565,6 +580,7 @@ export class AccountSelector {
     const pool = this.options.pool;
     const account = pool.list().find((row) => row.id === accountId);
     if (!account?.enabled || pool.connectedSync(accountId) === false) return false;
+    if (!this.allowsCrewRole(accountId)) return false;
     if (
       isOneActiveProvider(account.providerId) &&
       pool.pinnedAccount(account.providerId) !== accountId
@@ -664,11 +680,11 @@ export class AccountSelector {
     const placedWork = this.options.placedWork;
     const data = placed;
     const lists = model ? this.modelLists(placed) : undefined;
-    // Use on comes first: an account the project may not use never stands
-    // in for, or is stood in for by, one it may.
+    // Use on and role restriction come first: an account the project or crew
+    // role may not use never stands in for, or is stood in for by, one it may.
     const accounts = this.options.pool
       .list(piProviderId)
-      .filter((account) => this.allows(account.id, project));
+      .filter((account) => this.allows(account.id, project) && this.allowsCrewRole(account.id));
     return this.offering(accounts, piProviderId, model, lists).map((account) => {
       const row = rows?.find(
         (provider) => provider.accountId === account.id && provider.provider === quotaId,
@@ -681,10 +697,12 @@ export class AccountSelector {
       const connected = this.options.pool.connectedSync(account.id);
       const withheld = this.options.pool.withheldReason(account.id);
       const useOn = this.options.pool.limitedToSync?.(account.id);
+      const allowedRoles = this.options.pool.allowedRolesSync?.(account.id) ?? account.allowedRoles;
       // A held spent allowance reads as no room left, whatever the reading says.
       const held = this.options.pool.heldSpent?.(account.id) === true;
       return {
         ...(useOn ? { useOn } : {}),
+        ...(allowedRoles ? { allowedRoles } : {}),
         accountId: account.id,
         label: account.label,
         enabled: account.enabled,

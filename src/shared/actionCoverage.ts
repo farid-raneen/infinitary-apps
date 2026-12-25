@@ -79,6 +79,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "Configures Gemini Enterprise / Google Cloud project, credentials, working folder and Antigravity executable paths on an Antigravity account; only the person's own Save in Settings sets it",
   ],
+  "inf:accounts:allowed-roles": [
+    "consent",
+    "Restricts which roles (first mate or crewmates) an account may serve; only the person's own Save in Settings sets it",
+  ],
   "inf:settings:hooks:change": [
     "consent",
     "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the first mate never turns one on",

@@ -228,4 +228,40 @@ describe("the account the first mate's cut-off wake reads as moving there", () =
     const accounts = [claude("max", { cutOff: reset }), claude("pro")];
     expect(target(accounts)("t1", `max@${MINI}`)).toBeUndefined();
   });
+
+  it("moves spread-mode Antigravity tasks to a crewmate-allowed sibling and skips firstmate-only accounts", () => {
+    const agyModel = { provider: "google-antigravity", id: "gemini-4-neon" };
+    const personal: AccountView = {
+      ...claude("personal", { cutOff: SPENT }),
+      providerId: "google-antigravity",
+      label: "Personal",
+      allowedRoles: ["crewmate"],
+    };
+    const payg: AccountView = {
+      ...claude("payg"),
+      providerId: "google-antigravity",
+      label: "First Mate PAYG",
+      allowedRoles: ["firstmate"],
+    };
+    const work: AccountView = {
+      ...claude("work"),
+      providerId: "google-antigravity",
+      label: "Work GE",
+      allowedRoles: ["crewmate"],
+    };
+    const said: ComputerSignIns = {
+      ...signIns([personal, payg, work]),
+      served: [
+        { accountId: "personal", models: [agyModel] },
+        { accountId: "payg", models: [agyModel] },
+        { accountId: "work", models: [agyModel] },
+      ],
+    };
+    const agyTarget = claudeRunOutTarget({
+      computers: () => computersSaying(() => said, { now: () => NOW }),
+      selectors: () => computerSelectors(() => said, { now: () => NOW, projectOf: () => "site" }),
+      servedModel: () => agyModel,
+    });
+    expect(agyTarget("t1", `personal@${MINI}`)).toBe(`work@${MINI}`);
+  });
 });

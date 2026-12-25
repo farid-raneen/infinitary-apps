@@ -5005,6 +5005,9 @@
     <string name="settingsAddRepositoryNew">Kho lưu trữ mới</string>
     <string name="settingsAddRepositoryNext">Kho lưu trữ được thêm ở đây sẽ thuộc về %2$s, và các tác vụ của nó dùng mã tác vụ %1$s.</string>
     <string name="settingsAddRepositoryTitle">Thêm kho lưu trữ</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">Chế độ xác thực</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">Hồ sơ OAuth</string>
     <string name="settingsAntigravityEnterpriseCancel">Hủy</string>
     <string name="settingsAntigravityEnterpriseCommand">Lệnh Antigravity</string>
     <string name="settingsAntigravityEnterpriseCredentials">Tệp thông tin xác thực</string>
@@ -7115,7 +7118,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Chạy thuyền phó và thủy thủ trên dự án Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Kiểm tra mô hình mới</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Không tốn hạn mức</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Chỉ thuyền viên</string>
     <string name="settingsSubscriptionsMenuDisconnect">Ngắt kết nối</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">Chỉ đại phó</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Tiếp tục dùng tín dụng</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Chỉ sau khi hết mọi hạn mức kèm theo</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">Mức dùng thêm đang tắt trên %1$s</string>
@@ -7178,6 +7183,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Đặt lại các mức của nhà cung cấp này về bảng mặc định ban đầu. Các mô hình đã ghim vẫn giữ nguyên.</string>
     <string name="settingsSubscriptionsRetry">Thử lại</string>
     <string name="settingsSubscriptionsRetrying">Đang thử lại...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">CHỈ THUYỀN VIÊN</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Tài khoản này chỉ phục vụ thuyền viên</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">CHỈ ĐẠI PHÓ</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Tài khoản này chỉ phục vụ đại phó của bạn</string>
     <string name="settingsSubscriptionsRowActions">Thao tác cho %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="other">%1$s lượt đặt lại đã lưu · dùng trên %2$s</item>

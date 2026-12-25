@@ -680,6 +680,10 @@ export function SubscriptionsTab() {
       window.infinitary.accounts
         .setAntigravityEnterprise(account.id, config)
         .then(() => accountsSave.refresh()),
+    saveAllowedRoles: (account, roles) =>
+      window.infinitary.accounts
+        .setAllowedRoles(account.id, roles)
+        .then(() => accountsSave.refresh()),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;

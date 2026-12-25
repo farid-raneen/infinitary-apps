@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "Новый репозиторий";
 "settingsAddRepositoryNext" = "Репозиторий, добавленный здесь, войдёт в проект %2$@, а его задачи получат префикс %1$@.";
 "settingsAddRepositoryTitle" = "Добавить репозиторий";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "Режим аутентификации";
+"settingsAntigravityEnterpriseAuthOauth" = "Профиль OAuth";
 "settingsAntigravityEnterpriseCancel" = "Отмена";
 "settingsAntigravityEnterpriseCommand" = "Команда Antigravity";
 "settingsAntigravityEnterpriseCredentials" = "Файл учётных данных";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Запускать старпома и экипаж через проект Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "Проверить новые модели";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Не расходует лимит";
+"settingsSubscriptionsMenuCrewmateOnly" = "Только команда";
 "settingsSubscriptionsMenuDisconnect" = "Отключить";
+"settingsSubscriptionsMenuFirstmateOnly" = "Только старпом";
 "settingsSubscriptionsMenuKeepGoing" = "Продолжать за счёт кредитов";
 "settingsSubscriptionsMenuKeepGoingDetail" = "Только когда исчерпаны все включённые лимиты";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "Дополнительное использование выключено на сайте %1$@";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "Уровни этого провайдера вернутся к начальной схеме. Закреплённые модели не изменятся.";
 "settingsSubscriptionsRetry" = "Повторить";
 "settingsSubscriptionsRetrying" = "Повтор…";
+"settingsSubscriptionsRoleCrewmateTag" = "ТОЛЬКО КОМАНДА";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Эта учётная запись используется только командой";
+"settingsSubscriptionsRoleFirstmateTag" = "ТОЛЬКО СТАРПОМ";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "Эта учётная запись используется только старпомом";
 "settingsSubscriptionsRowActions" = "Действия с аккаунтом %1$@";
 "settingsSubscriptionsSentThrough" = "отправляется через %1$@";
 "settingsSubscriptionsSignIn" = "Войти";

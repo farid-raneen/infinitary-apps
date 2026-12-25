@@ -148,10 +148,10 @@ export function savedResetsNow(
 /**
  * The quota providers whose accounts offer the Keep going on credits switch
  * (INF-4104 piece 2, docs/quota.md "Keep going on credits"): Claude's extra
- * usage and ChatGPT's Codex credits. Copilot waits until its refusal can be
- * read.
+ * usage, ChatGPT's Codex credits, and Antigravity Enterprise PAYG overage.
+ * Copilot waits until its refusal can be read.
  */
-export const CREDITS_SWITCH_PROVIDERS: readonly string[] = ["claude", "codex"];
+export const CREDITS_SWITCH_PROVIDERS: readonly string[] = ["claude", "codex", "antigravity"];
 
 /**
  * What a run-out card offers of an account's credits: the provider is one

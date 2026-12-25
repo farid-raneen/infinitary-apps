@@ -1,7 +1,10 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
-import { ANTIGRAVITY_PROVIDER_ID, type AntigravityEnterpriseConfig } from "@shared/antigravity";
-import { keepsOneAccount } from "@shared/providers";
+import {
+  ANTIGRAVITY_PROVIDER_ID,
+  type AntigravityEnterpriseConfig,
+  isAntigravityAdcConfig,
+} from "@shared/antigravity";
 import { hostEnv } from "../hostEnv";
 import { killGroup } from "../jobs/jobManager";
 import { windowsJobs } from "../placed/windowsProcesses";
@@ -19,7 +22,7 @@ import {
   removeAntigravityReadHome,
   usageEnv,
 } from "./antigravityFolder";
-import { parseUsageReport } from "./usageReport";
+import { type GeminiLimit, parseGeminiLimits, parseUsageReport, spentUntil } from "./usageReport";
 
 export { usageEnv };
 
@@ -85,7 +88,8 @@ export const defaultAgyUsageLaunch: AgyUsageLaunch = (env) => {
 
 /** What one read found: the plan's windows, or why there are none. */
 export type UsageRead =
-  | { status: "ok"; windows: PushedWindow[] }
+  /** `limits`: every Gemini limit the report names, of any window (`parseGeminiLimits`). */
+  | { status: "ok"; windows: PushedWindow[]; limits?: GeminiLimit[] }
   | { status: "missing" }
   | { status: "unreadable"; detail: string };
 
@@ -121,7 +125,9 @@ export async function readUsageReport(options: {
       : undefined;
   if (!program) return { status: "missing" };
   let env: NodeJS.ProcessEnv;
-  if (options.geminiDir) {
+  const useFolder =
+    Boolean(options.geminiDir) && resolved.authMode !== "adc" && !resolved.hasExplicitProfileHome;
+  if (useFolder && options.geminiDir) {
     env = buildAgyFolderLaunch({
       kind: "usage",
       baseArgs: [],
@@ -136,12 +142,10 @@ export async function readUsageReport(options: {
         resolved.tokenEnv.HOME ?? resolved.userHome,
         platform,
       );
-      // On agy's own sign-in, a sign-in agy keeps as a file is linked in, never read.
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
-        const readGeminiDir = join(options.readHome, ".gemini");
-        if (resolved.skipDefaultTokenLink) cleanAntigravityOwnSignInSlot(readGeminiDir);
-        else linkAgyOwnSignIn(readGeminiDir, resolved.tokenEnv, platform);
-      }
+      // On agy's own sign-in (or Enterprise profileHome), link tokenEnv's file token if present.
+      const readGeminiDir = join(options.readHome, ".gemini");
+      if (resolved.skipDefaultTokenLink) cleanAntigravityOwnSignInSlot(readGeminiDir);
+      else linkAgyOwnSignIn(readGeminiDir, resolved.tokenEnv, platform);
     } catch (caught) {
       // i18n-exempt: a log detail for developers
       return { status: "unreadable", detail: `read home: ${(caught as Error).message}` };
@@ -156,17 +160,19 @@ export async function readUsageReport(options: {
     return { status: "unreadable", detail: "no home of the app's own to read in" };
   }
   try {
-    const checked = await runAgy(
-      program.command,
-      [...program.args, ...USAGE_CHECK_ARGS],
-      env,
-      CHECK_WAIT_MS,
-      resolved.processCwd,
-    );
-    if (checked instanceof Error) return { status: "unreadable", detail: checked.message };
-    if (checked.code !== 0) {
-      // i18n-exempt: a log detail for developers
-      return { status: "unreadable", detail: `sign-in check exit ${checked.code ?? "signal"}` };
+    if (resolved.authMode !== "adc") {
+      const checked = await runAgy(
+        program.command,
+        [...program.args, ...USAGE_CHECK_ARGS],
+        env,
+        CHECK_WAIT_MS,
+        resolved.processCwd,
+      );
+      if (checked instanceof Error) return { status: "unreadable", detail: checked.message };
+      if (checked.code !== 0) {
+        // i18n-exempt: a log detail for developers
+        return { status: "unreadable", detail: `sign-in check exit ${checked.code ?? "signal"}` };
+      }
     }
     const output = await runAgy(
       program.command,
@@ -180,12 +186,13 @@ export async function readUsageReport(options: {
     if (output.code !== 0)
       return { status: "unreadable", detail: `exit ${output.code ?? "signal"}` };
     const windows = parseUsageReport(output.stdout, (options.now ?? Date.now)());
+    const limits = parseGeminiLimits(output.stdout);
     // i18n-exempt: a log detail for developers
     return windows
-      ? { status: "ok", windows }
+      ? { status: "ok", windows, ...(limits ? { limits } : {}) }
       : { status: "unreadable", detail: "no plan windows" };
   } finally {
-    if (!options.geminiDir && options.readHome) {
+    if (!useFolder && options.readHome) {
       dropAgyOwnSignInLink(join(options.readHome, ".gemini"));
       try {
         removeAntigravityReadHome(options.readHome);
@@ -339,8 +346,22 @@ export type AntigravityAllowanceDeps = {
   activeAccountId?: () => string | undefined;
   /** Keeps one window's reading for the account (`PushedQuotaStore.record`). */
   record: (accountId: string, window: PushedWindow) => void;
-  /** Called once per successful reading after its windows are recorded, so a hold can end when room returns. */
-  onReading?: (accountId: string, windows: readonly PushedWindow[]) => void;
+  /**
+   * Whether the account keeps going on credits / PAYG overage past its
+   * included quota (`AccountVault.keepsGoingOnCredits`): when true, `spentUntil`
+   * returns undefined so 0% included quota does not trip a `no_headroom` hold.
+   */
+  keepsGoingOnCredits?: (accountId: string) => boolean;
+  /**
+   * Called once per successful reading after its windows are recorded, so a
+   * hold can end when room returns: `limits` holds every Gemini limit the
+   * report named, the five-hour one too, when the read gave them.
+   */
+  onReading?: (
+    accountId: string,
+    windows: readonly PushedWindow[],
+    limits?: readonly GeminiLimit[],
+  ) => void;
   /** A background read (working turn or active run-out) kept a new reading, so the shown allowance can move. */
   onWorkingRead?: () => void;
   /** Called when a folder account's token file is missing before a usage read starts. */
@@ -375,7 +396,9 @@ export class AntigravityAllowance {
   private activeInFlight: Promise<boolean> | undefined;
   private queue: Promise<void> | undefined;
   private lastReadAt: number | undefined;
+  private readonly lastReadAtByAccount = new Map<string, number>();
   private running = 0;
+  private readonly runningByAccount = new Map<string, number>();
   private stopTimer: (() => void) | undefined;
   /** Active account ids whose current run-out episode already read other accounts. */
   private readonly runOutRead = new Set<string>();
@@ -398,8 +421,10 @@ export class AntigravityAllowance {
         const kept = await this.readOne(account);
         if (kept) {
           keptAny = true;
+          const now = (this.deps.now ?? Date.now)();
+          this.lastReadAtByAccount.set(account.id, now);
           if (activeId === undefined || account.id === activeId) {
-            this.lastReadAt = (this.deps.now ?? Date.now)();
+            this.lastReadAt = now;
           }
         }
       }
@@ -437,19 +462,49 @@ export class AntigravityAllowance {
     });
   }
 
+  /**
+   * A turn on the account ended the way the program ends a failed one: read
+   * that account now and answer when its spent Gemini allowance resets
+   * (`spentUntil`), or undefined when the reading shows room, names no reset
+   * ahead, cannot be taken, or the account keeps going on credits/PAYG overage.
+   * Only the reading decides, never the turn's words.
+   */
+  spentUntil(accountId: string): Promise<number | undefined> {
+    if (this.deps.keepsGoingOnCredits?.(accountId)) return Promise.resolve(undefined);
+    const account = this.deps
+      .accounts()
+      .find((candidate) => candidate.id === accountId && candidate.enabled && !candidate.signedOut);
+    if (!account || isAntigravityAdcConfig(account.enterprise)) return Promise.resolve(undefined);
+    return this.enqueue(async () => {
+      const read = await this.readOnce(account);
+      if (!read) return undefined;
+      const now = (this.deps.now ?? Date.now)();
+      this.lastReadAtByAccount.set(account.id, now);
+      if (this.activeCandidate()?.id === accountId) this.lastReadAt = now;
+      this.deps.onWorkingRead?.();
+      return spentUntil(read.limits ?? limitsOf(read.windows), now);
+    });
+  }
+
   /** Clears the run-out read guard once an account is no longer cut off with `no_headroom`. */
   clearRunOut(accountId: string): void {
     this.runOutRead.delete(accountId);
   }
 
   /**
-   * A crewmate's turn on the program started (true) or ended (false). While
-   * any turn runs the active account's allowance is read every five minutes,
-   * and a turn that starts more than five minutes after the last reading reads
-   * at once. Inactive accounts are never read here.
+   * A turn on the program started (true) or ended (false), optionally naming
+   * the account running it. While any turn runs, each running non-ADC account's
+   * allowance is read every five minutes (and at turn start when five minutes
+   * have passed since its last read). When `accountId` is omitted, falls back
+   * to the active account for single-account callers.
    */
-  onTurn(running: boolean): void {
+  onTurn(running: boolean, accountId?: string): void {
     if (!running) {
+      if (accountId) {
+        const next = Math.max(0, (this.runningByAccount.get(accountId) ?? 0) - 1);
+        if (next === 0) this.runningByAccount.delete(accountId);
+        else this.runningByAccount.set(accountId, next);
+      }
       this.running = Math.max(0, this.running - 1);
       if (this.running === 0) {
         this.stopTimer?.();
@@ -458,16 +513,57 @@ export class AntigravityAllowance {
       return;
     }
     this.running += 1;
-    if (this.running > 1) return;
-    this.stopTimer = (this.deps.every ?? defaultEvery)(() => this.workingRead(), WORKING_READ_MS);
+    if (accountId) {
+      this.runningByAccount.set(accountId, (this.runningByAccount.get(accountId) ?? 0) + 1);
+    }
+    if (this.running === 1) {
+      this.stopTimer = (this.deps.every ?? defaultEvery)(() => this.workingRead(), WORKING_READ_MS);
+    }
     const now = (this.deps.now ?? Date.now)();
-    if (this.lastReadAt === undefined || now - this.lastReadAt >= WORKING_READ_MS) {
-      this.workingRead();
+    if (accountId) {
+      const last = this.lastReadAtByAccount.get(accountId);
+      if (last === undefined || now - last >= WORKING_READ_MS) {
+        this.workingReadAccount(accountId);
+      }
+    } else if (this.running === 1) {
+      if (this.lastReadAt === undefined || now - this.lastReadAt >= WORKING_READ_MS) {
+        this.workingRead();
+      }
     }
   }
 
   private workingRead(): void {
+    if (this.runningByAccount.size > 0) {
+      for (const accountId of this.runningByAccount.keys()) {
+        this.workingReadAccount(accountId);
+      }
+      return;
+    }
     void this.readActive().then((kept) => {
+      if (kept) this.deps.onWorkingRead?.();
+    });
+  }
+
+  private workingReadAccount(accountId: string): void {
+    const account = this.deps
+      .accounts()
+      .find(
+        (candidate) =>
+          candidate.id === accountId &&
+          candidate.enabled &&
+          !candidate.signedOut &&
+          !isAntigravityAdcConfig(candidate.enterprise),
+      );
+    if (!account) return;
+    void this.enqueue(async () => {
+      const kept = await this.readOne(account);
+      if (kept) {
+        const now = (this.deps.now ?? Date.now)();
+        this.lastReadAtByAccount.set(account.id, now);
+        if (this.activeCandidate()?.id === account.id) this.lastReadAt = now;
+      }
+      return kept;
+    }).then((kept) => {
       if (kept) this.deps.onWorkingRead?.();
     });
   }
@@ -526,15 +622,29 @@ export class AntigravityAllowance {
   }
 
   private async readOne(account: AntigravityAccount): Promise<boolean> {
-    if (account.geminiDir && !hasAntigravityTokenFile(account.geminiDir)) {
+    return (await this.readOnce(account)) !== undefined;
+  }
+
+  /** One read of the account, its windows recorded and told; undefined when it kept nothing. */
+  private async readOnce(
+    account: AntigravityAccount,
+  ): Promise<Extract<UsageRead, { status: "ok" }> | undefined> {
+    const isAdc = isAntigravityAdcConfig(account.enterprise);
+    const hasProfileHome = Boolean(account.enterprise?.profileHome?.trim());
+    if (
+      !isAdc &&
+      !hasProfileHome &&
+      account.geminiDir &&
+      !hasAntigravityTokenFile(account.geminiDir)
+    ) {
       this.deps.onSignedOut?.(account.id);
-      return false;
+      return undefined;
     }
     const read = await (
       this.deps.read ??
       (() =>
         readUsageReport({
-          geminiDir: account.geminiDir,
+          geminiDir: !isAdc && !hasProfileHome ? account.geminiDir : undefined,
           readHome: account.readHome,
           ...(account.enterprise ? { enterprise: account.enterprise } : {}),
           ...(this.deps.launch ? { launch: this.deps.launch } : {}),
@@ -543,10 +653,10 @@ export class AntigravityAllowance {
       // i18n-exempt: a log detail for developers
       (): UsageRead => ({ status: "unreadable", detail: "the read failed" }),
     );
-    if (read.status !== "ok") return false;
+    if (read.status !== "ok") return undefined;
     for (const window of read.windows) this.deps.record(account.id, window);
-    this.deps.onReading?.(account.id, read.windows);
-    return true;
+    this.deps.onReading?.(account.id, read.windows, read.limits);
+    return read;
   }
 }
 
@@ -562,9 +672,12 @@ export function antigravityAccounts(
     list()
       .filter((account) => account.providerId === ANTIGRAVITY_PROVIDER_ID)
       .map((account) => {
-        const dir = geminiDir?.(account.id);
-        const home = dir ? undefined : readHome?.(account.id);
         const ent = enterprise?.(account.id);
+        const dir =
+          isAntigravityAdcConfig(ent) || Boolean(ent?.profileHome?.trim())
+            ? undefined
+            : geminiDir?.(account.id);
+        const home = dir ? undefined : readHome?.(account.id);
         return {
           id: account.id,
           enabled: account.enabled,
@@ -574,4 +687,18 @@ export function antigravityAccounts(
           ...(ent ? { enterprise: ent } : {}),
         };
       });
+}
+
+/** A reading's limits when its read named none of its own: its windows' own left and reset. */
+function limitsOf(windows: readonly PushedWindow[]): GeminiLimit[] {
+  return windows.flatMap((window) =>
+    window.utilization === undefined
+      ? []
+      : [
+          {
+            leftPercent: Math.max(0, Math.min(100, 100 * (1 - window.utilization))),
+            ...(window.resetsAt !== undefined ? { resetsAt: window.resetsAt } : {}),
+          },
+        ],
+  );
 }

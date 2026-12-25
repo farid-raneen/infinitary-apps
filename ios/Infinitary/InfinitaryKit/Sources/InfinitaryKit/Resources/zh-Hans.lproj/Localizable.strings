@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "新建仓库";
 "settingsAddRepositoryNext" = "在这里添加的仓库会加入 %2$@，它的任务使用任务编号前缀 %1$@。";
 "settingsAddRepositoryTitle" = "添加仓库";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "身份验证模式";
+"settingsAntigravityEnterpriseAuthOauth" = "OAuth 配置文件";
 "settingsAntigravityEnterpriseCancel" = "取消";
 "settingsAntigravityEnterpriseCommand" = "Antigravity 命令";
 "settingsAntigravityEnterpriseCredentials" = "凭据文件";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "在 Google Cloud 项目上运行大副和船员";
 "settingsSubscriptionsMenuCheckModels" = "检查新模型";
 "settingsSubscriptionsMenuCheckModelsDetail" = "不占用额度";
+"settingsSubscriptionsMenuCrewmateOnly" = "仅限船员";
 "settingsSubscriptionsMenuDisconnect" = "断开连接";
+"settingsSubscriptionsMenuFirstmateOnly" = "仅限大副";
 "settingsSubscriptionsMenuKeepGoing" = "用点数继续";
 "settingsSubscriptionsMenuKeepGoingDetail" = "仅在所有包含的额度用完之后";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "%1$@ 上的额外用量已关闭";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "将这个服务商的级别恢复为初始分配。已固定的模型保持不变。";
 "settingsSubscriptionsRetry" = "重试";
 "settingsSubscriptionsRetrying" = "正在重试...";
+"settingsSubscriptionsRoleCrewmateTag" = "仅限船员";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "此账户仅用于船员";
+"settingsSubscriptionsRoleFirstmateTag" = "仅限大副";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "此账户仅用于你的大副";
 "settingsSubscriptionsRowActions" = "%1$@ 操作";
 "settingsSubscriptionsSentThrough" = "经由 %1$@ 发送";
 "settingsSubscriptionsSignIn" = "登录";

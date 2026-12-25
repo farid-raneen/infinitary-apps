@@ -140,6 +140,18 @@ const SEAT_PROGRAM_TOOLS: ReadonlySet<string> = new Set([
 ]);
 
 const CHARS_PER_OUTPUT_TOKEN = 4;
+
+/**
+ * How the program words a failed turn's error step, as agy 1.5's ACP server
+ * sends it (`sendStepUpdatesForGen`: a newline, a warning sign, a space and
+ * the step's message, in one message chunk). Only a trigger to read the
+ * usage report: the words never hold an account.
+ */
+const PROGRAM_ERROR_STEP = "\n\u26a0 ";
+
+/** JSON-RPC's internal error, which the program answers a failed prompt with, carrying its message. */
+const ACP_INTERNAL_ERROR = -32603;
+
 const ACP_PROTOCOL_VERSION = 1;
 const CANCEL_GRACE_MS = 10_000;
 
@@ -191,9 +203,16 @@ export type AntigravitySessionDeps = {
   /** The plan tier `session/new` named, when it named one. */
   onTier?: (accountId: string, tier: string) => void;
   /** A turn started (true) or ended (false), once each, so the allowance is read while work runs. */
-  onTurn?: (running: boolean) => void;
+  onTurn?: (running: boolean, accountId?: string) => void;
   /** Opening the conversation met a typed cut-off, such as a signed-out program. */
   onCutOff?: (accountId: string, cutOff: CutOff) => void;
+  /**
+   * A turn on the account ended as the program ends a failed one: read the
+   * account's usage report now and answer when its spent Gemini allowance
+   * resets, or undefined when the report shows room or cannot be read
+   * (`AntigravityAllowance.spentUntil`). Absent, no turn is held on it.
+   */
+  spentUntil?: (accountId: string) => Promise<number | undefined>;
   /** Platform override for tests; defaults to `hostPlatform()`. */
   platform?: NodeJS.Platform;
 };
@@ -239,6 +258,8 @@ type Running = {
   requests: number;
   afterTool: boolean;
   streamed: number;
+  /** The program sent a failed step's message (`PROGRAM_ERROR_STEP`). */
+  programError?: boolean;
 };
 type Turn = { kind: "idle" } | Running;
 
@@ -411,7 +432,10 @@ export class AntigravitySession implements ModelSession {
         streamed: 0,
       };
       this.turn = turn;
-      this.deps.onTurn?.(true);
+      this.deps.onTurn?.(
+        true,
+        this.spec.binding.backend === "antigravity" ? this.spec.binding.accountId : undefined,
+      );
       void this.run(turn, text, images);
     });
   }
@@ -532,7 +556,10 @@ export class AntigravitySession implements ModelSession {
         ? { command: resolved.executable, args: ["acp"] }
         : undefined;
     if (!found) throw new Error(ANTIGRAVITY_WORDS.missing);
-    const accountGeminiDir = accountId ? this.deps.accountFolder?.(accountId) : undefined;
+    const accountGeminiDir =
+      accountId && resolved.authMode !== "adc" && !resolved.hasExplicitProfileHome
+        ? this.deps.accountFolder?.(accountId)
+        : undefined;
     let launch = found;
     let launchEnv = resolved.env;
     let ownSignInLink: string | undefined;
@@ -576,15 +603,11 @@ export class AntigravitySession implements ModelSession {
         this.toolServer,
         this.spec,
       );
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
-        if (resolved.skipDefaultTokenLink) {
-          cleanAntigravityOwnSignInSlot(seatHome);
-        } else {
-          linkAgyOwnSignIn(seatHome, resolved.tokenEnv, this.deps.platform);
-          ownSignInLink = seatHome;
-        }
+      if (resolved.skipDefaultTokenLink) {
+        cleanAntigravityOwnSignInSlot(seatHome);
       } else {
-        unlinkAntigravityToken(seatHome, this.deps.platform);
+        linkAgyOwnSignIn(seatHome, resolved.tokenEnv, this.deps.platform);
+        ownSignInLink = seatHome;
       }
       launch = {
         ...found,
@@ -592,17 +615,14 @@ export class AntigravitySession implements ModelSession {
       };
     } else {
       const crewHome = await this.crewHome();
-      // On agy's own sign-in: a link to an account folder from before, or a
-      // token agy's fallback wrote into the task's folder, goes first.
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
-        if (resolved.skipDefaultTokenLink) {
-          cleanAntigravityOwnSignInSlot(crewHome);
-        } else {
-          linkAgyOwnSignIn(crewHome, resolved.tokenEnv, this.deps.platform);
-          ownSignInLink = crewHome;
-        }
+      // On agy's own sign-in (or an Enterprise profileHome without a per-account
+      // folder): a stale link from before goes first, then tokenEnv's file token
+      // (if any) is linked in.
+      if (resolved.skipDefaultTokenLink) {
+        cleanAntigravityOwnSignInSlot(crewHome);
       } else {
-        unlinkAntigravityToken(crewHome, this.deps.platform);
+        linkAgyOwnSignIn(crewHome, resolved.tokenEnv, this.deps.platform);
+        ownSignInLink = crewHome;
       }
       launch = { ...found, args: [...found.args, "--gemini-dir", crewHome] };
     }
@@ -1010,6 +1030,7 @@ export class AntigravitySession implements ModelSession {
       case "agent_message_chunk": {
         const text = contentText(update.content);
         if (!text) return;
+        if (text.startsWith(PROGRAM_ERROR_STEP)) turn.programError = true;
         this.read(turn);
         this.readTakenSteers(turn);
         this.record.text(text);
@@ -1192,6 +1213,16 @@ export class AntigravitySession implements ModelSession {
         this.finish(turn, { error: live.acp.stoppedText(), cut: cutOf(turn) });
         return false;
       }
+      if (caught instanceof AcpError && caught.code === ACP_INTERNAL_ERROR) {
+        const resetsAt = await this.spentUntil(turn);
+        if (resetsAt !== undefined) {
+          this.finish(turn, {
+            error: ANTIGRAVITY_WORDS.spent,
+            cutOff: { class: "no_headroom", resetsAt },
+          });
+          return false;
+        }
+      }
       const ended = turn.sent.findLast((other) => other.taken && usageOf(other.answer));
       if (ended) this.settle(turn, ended.answer);
       else this.fail(turn, caught);
@@ -1203,8 +1234,33 @@ export class AntigravitySession implements ModelSession {
     if (this.turn !== turn) return true;
     turn.usage = addedUsage(turn.usage, usageOf(answer));
     if (turn.sent.slice(turn.sent.indexOf(sent) + 1).some((other) => !other.answered)) return true;
+    const stop = isRecord(answer) ? answer.stopReason : undefined;
+    if (stop === "end_turn" && turn.programError) {
+      const resetsAt = await this.spentUntil(turn);
+      if (resetsAt !== undefined) {
+        this.read(turn);
+        this.finish(turn, {
+          usage: turn.usage,
+          error: ANTIGRAVITY_WORDS.spent,
+          cutOff: { class: "no_headroom", resetsAt },
+        });
+        return true;
+      }
+    }
     this.settle(turn, answer);
     return true;
+  }
+
+  /**
+   * When the turn's account comes back, by a usage report read now, for a
+   * turn that ended as the program ends a failed one; undefined when the
+   * report shows room or cannot be read, or the turn was cancelled meanwhile.
+   */
+  private async spentUntil(turn: Running): Promise<number | undefined> {
+    const binding = this.spec.binding;
+    if (binding.backend !== "antigravity" || !this.deps.spentUntil) return undefined;
+    const resetsAt = await this.deps.spentUntil(binding.accountId).catch(() => undefined);
+    return this.turn === turn && !turn.cancel ? resetsAt : undefined;
   }
 
   private settle(turn: Running, answer: unknown): void {
@@ -1276,7 +1332,10 @@ export class AntigravitySession implements ModelSession {
     const cut = cutOf(turn);
     const end = cut !== undefined ? { usage: ending.usage, cancelled: true, cut } : ending;
     this.turn = { kind: "idle" };
-    this.deps.onTurn?.(false);
+    this.deps.onTurn?.(
+      false,
+      this.spec.binding.backend === "antigravity" ? this.spec.binding.accountId : undefined,
+    );
     for (const sent of turn.sent)
       if (sent.steer && !sent.steer.read) this.held.push(sent.steer.text);
     for (const steer of turn.queued) this.held.push(steer.text);

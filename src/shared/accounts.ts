@@ -21,6 +21,37 @@ export const ACCOUNT_LABEL_MAX = 64;
 export const credentialKindSchema = z.enum(["subscription_oauth", "api_key"]);
 export type CredentialKind = z.infer<typeof credentialKindSchema>;
 
+/** The roles an account may serve when restricted (`AccountView.allowedRoles`). */
+export const ACCOUNT_ROLES = ["firstmate", "crewmate"] as const;
+export type AccountRole = (typeof ACCOUNT_ROLES)[number];
+export const allowedRolesSchema = z.array(z.enum(ACCOUNT_ROLES)).min(1).max(2);
+
+/**
+ * Normalizes an `allowedRoles` list to canonical order (`["firstmate"]` or
+ * `["crewmate"]`), returning `undefined` when unrestricted (empty, absent, or
+ * both roles allowed).
+ */
+export function normalizeAllowedRoles(
+  roles: readonly AccountRole[] | null | undefined,
+): AccountRole[] | undefined {
+  if (!roles || roles.length === 0) return undefined;
+  const set = new Set<AccountRole>();
+  for (const role of roles) {
+    if (role === "firstmate" || role === "crewmate") set.add(role);
+  }
+  if (set.size === 0 || set.size === ACCOUNT_ROLES.length) return undefined;
+  return ACCOUNT_ROLES.filter((role) => set.has(role));
+}
+
+/** Whether an account's `allowedRoles` allows `role`. Absent or empty allows both roles. */
+export function accountAllowsRole(
+  allowedRoles: readonly AccountRole[] | null | undefined,
+  role: AccountRole,
+): boolean {
+  if (!allowedRoles || allowedRoles.length === 0) return true;
+  return allowedRoles.includes(role);
+}
+
 export const accountViewSchema = z.object({
   id: z.string(),
   providerId: z.string(),
@@ -65,6 +96,11 @@ export const accountViewSchema = z.object({
    * serve, by id. Absent is All projects.
    */
   useOn: useOnSchema.optional(),
+  /**
+   * Strict role restriction (`firstmate` and/or `crewmate`). Absent means both
+   * roles (subject to the provider's own eligibility).
+   */
+  allowedRoles: allowedRolesSchema.optional(),
   createdAt: z.number(),
   lastConnectedAt: z.number().optional(),
   /**

@@ -5200,6 +5200,9 @@
     <string name="settingsAddRepositoryNew">New repository</string>
     <string name="settingsAddRepositoryNext">A repository added here joins %2$s, and its tasks take the task key %1$s.</string>
     <string name="settingsAddRepositoryTitle">Add a repository</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">Authentication mode</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">OAuth profile</string>
     <string name="settingsAntigravityEnterpriseCancel">Cancel</string>
     <string name="settingsAntigravityEnterpriseCommand">Antigravity command</string>
     <string name="settingsAntigravityEnterpriseCredentials">Credentials file</string>
@@ -7352,7 +7355,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Run your first mate and crew on a Google Cloud project</string>
     <string name="settingsSubscriptionsMenuCheckModels">Check for new models</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Uses no allowance</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Crewmates only</string>
     <string name="settingsSubscriptionsMenuDisconnect">Disconnect</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">First mate only</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Keep going on credits</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Only after every included allowance</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">Extra usage is off on %1$s</string>
@@ -7415,6 +7420,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Reset this provider’s levels to the starter map. Model pins stay as they are.</string>
     <string name="settingsSubscriptionsRetry">Retry</string>
     <string name="settingsSubscriptionsRetrying">Retrying...</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">CREW ONLY</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">This account serves only crewmates</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">FIRST MATE ONLY</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">This account serves only your first mate</string>
     <string name="settingsSubscriptionsRowActions">%1$s actions</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="one">%1$s saved reset · use it on %2$s</item>

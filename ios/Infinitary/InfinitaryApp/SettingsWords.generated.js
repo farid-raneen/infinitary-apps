@@ -20898,7 +20898,9 @@ ${events}` : prompt;
   const ANTIGRAVITY_PROVIDER_ID = "google-antigravity";
   const ANTIGRAVITY_ENTERPRISE_NAME_MAX = 128;
   const ANTIGRAVITY_ENTERPRISE_PATH_MAX = 4096;
+  const antigravityAuthModeSchema = _enum(["oauth", "adc"]);
   const antigravityEnterpriseSchema = strictObject({
+    authMode: antigravityAuthModeSchema.optional(),
     project: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
     location: string().trim().min(1).max(64).optional(),
     credentialsPath: string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
@@ -21165,7 +21167,7 @@ ${events}` : prompt;
       tier: "subscription",
       backend: "antigravity",
       roles: ["crewmate"],
-      accountMode: "one_active",
+      accountMode: "spread",
       signInWarning: ANTIGRAVITY_SIGN_IN_WARNING,
       // The program's own search tool (INF-10079).
       crewSearch: { tool: "search_web" }
@@ -24361,6 +24363,8 @@ ${events}` : prompt;
   const CLAUDE_ACCESS_TRY_AGAIN_LABEL = "Try again";
   const ACCOUNT_LABEL_MAX = 64;
   const credentialKindSchema = _enum(["subscription_oauth", "api_key"]);
+  const ACCOUNT_ROLES = ["firstmate", "crewmate"];
+  const allowedRolesSchema = array(_enum(ACCOUNT_ROLES)).min(1).max(2);
   const accountViewSchema = object({
     id: string(),
     providerId: string(),
@@ -24405,6 +24409,11 @@ ${events}` : prompt;
      * serve, by id. Absent is All projects.
      */
     useOn: useOnSchema.optional(),
+    /**
+     * Strict role restriction (`firstmate` and/or `crewmate`). Absent means both
+     * roles (subject to the provider's own eligibility).
+     */
+    allowedRoles: allowedRolesSchema.optional(),
     createdAt: number(),
     lastConnectedAt: number().optional(),
     /**

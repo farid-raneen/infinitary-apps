@@ -1,3 +1,4 @@
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import { offeringKey, type Slot } from "@shared/modelSlots";
 import { isOneActiveProvider } from "@shared/providers";
@@ -167,10 +168,11 @@ export async function switchTaskAccount(
       host.forgetRuntime(taskId);
     }
     const oneActive = isOneActiveProvider(targetModel.provider);
+    const freshSession = oneActive || targetModel.provider === ANTIGRAVITY_PROVIDER_ID;
     const line = saidLine(
       ranOut?.fromLabel
         ? said("crewmateClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
-        : oneActive
+        : freshSession
           ? said("crewmateAccountSwitchedNewConversation", { account: label })
           : said("crewmateClaudeSwitched", { account: label }),
     );
@@ -196,7 +198,7 @@ export async function switchTaskAccount(
       accountId: there?.accountId ?? accountId,
       thinkingLevel: deps.effortFor(record, targetModel, targetSlot),
       providerName: deps.providerName(targetModel.provider),
-      ...(oneActive ? { fresh: true as const } : {}),
+      ...(freshSession ? { fresh: true as const } : {}),
     });
     host.deliverPendingToTask(resumed);
     return { ok: true, said: said("crewmateSwitchDone", { task, account: label }) };

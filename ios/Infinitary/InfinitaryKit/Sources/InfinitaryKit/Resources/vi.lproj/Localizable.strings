@@ -4417,6 +4417,9 @@
 "settingsAddRepositoryNew" = "Kho lưu trữ mới";
 "settingsAddRepositoryNext" = "Kho lưu trữ được thêm ở đây sẽ thuộc về %2$@, và các tác vụ của nó dùng mã tác vụ %1$@.";
 "settingsAddRepositoryTitle" = "Thêm kho lưu trữ";
+"settingsAntigravityEnterpriseAuthAdc" = "Google Cloud ADC (AGY_ADC_AUTH)";
+"settingsAntigravityEnterpriseAuthMode" = "Chế độ xác thực";
+"settingsAntigravityEnterpriseAuthOauth" = "Hồ sơ OAuth";
 "settingsAntigravityEnterpriseCancel" = "Hủy";
 "settingsAntigravityEnterpriseCommand" = "Lệnh Antigravity";
 "settingsAntigravityEnterpriseCredentials" = "Tệp thông tin xác thực";
@@ -6401,7 +6404,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Chạy thuyền phó và thủy thủ trên dự án Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "Kiểm tra mô hình mới";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Không tốn hạn mức";
+"settingsSubscriptionsMenuCrewmateOnly" = "Chỉ thuyền viên";
 "settingsSubscriptionsMenuDisconnect" = "Ngắt kết nối";
+"settingsSubscriptionsMenuFirstmateOnly" = "Chỉ đại phó";
 "settingsSubscriptionsMenuKeepGoing" = "Tiếp tục dùng tín dụng";
 "settingsSubscriptionsMenuKeepGoingDetail" = "Chỉ sau khi hết mọi hạn mức kèm theo";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "Mức dùng thêm đang tắt trên %1$@";
@@ -6464,6 +6469,10 @@
 "settingsSubscriptionsResetSlotsNote" = "Đặt lại các mức của nhà cung cấp này về bảng mặc định ban đầu. Các mô hình đã ghim vẫn giữ nguyên.";
 "settingsSubscriptionsRetry" = "Thử lại";
 "settingsSubscriptionsRetrying" = "Đang thử lại...";
+"settingsSubscriptionsRoleCrewmateTag" = "CHỈ THUYỀN VIÊN";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Tài khoản này chỉ phục vụ thuyền viên";
+"settingsSubscriptionsRoleFirstmateTag" = "CHỈ ĐẠI PHÓ";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "Tài khoản này chỉ phục vụ đại phó của bạn";
 "settingsSubscriptionsRowActions" = "Thao tác cho %1$@";
 "settingsSubscriptionsSentThrough" = "gửi qua %1$@";
 "settingsSubscriptionsSignIn" = "Đăng nhập";

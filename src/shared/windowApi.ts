@@ -1,4 +1,4 @@
-import type { AccountView } from "./accounts";
+import type { AccountRole, AccountView } from "./accounts";
 import type {
   AgentRegistryDiscoverInput,
   AgentRegistryDiscoverResult,
@@ -1376,6 +1376,11 @@ export type FirstmateApi = {
       accountId: string,
       config: AntigravityEnterpriseConfig | null,
     ) => Promise<{ ok: true }>;
+    /**
+     * Restricts an account to specific roles (`["firstmate"]` or `["crewmate"]`),
+     * or null to allow both roles.
+     */
+    setAllowedRoles: (accountId: string, roles: AccountRole[] | null) => Promise<{ ok: true }>;
     /** Check now: runs a reader once on the computer the account is on, saving nothing. */
     checkAllowanceReader: (command: string, deviceId?: string) => Promise<AllowanceReaderCheck>;
     /**

@@ -5200,6 +5200,9 @@
     <string name="settingsAddRepositoryNew">Neues Repository</string>
     <string name="settingsAddRepositoryNext">Ein hier hinzugefügtes Repository gehört zu %2$s, und seine Aufgaben tragen das Aufgabenkürzel %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ein Repository hinzufügen</string>
+    <string name="settingsAntigravityEnterpriseAuthAdc">Google Cloud ADC (AGY_ADC_AUTH)</string>
+    <string name="settingsAntigravityEnterpriseAuthMode">Authentifizierungsmodus</string>
+    <string name="settingsAntigravityEnterpriseAuthOauth">OAuth-Profil</string>
     <string name="settingsAntigravityEnterpriseCancel">Abbrechen</string>
     <string name="settingsAntigravityEnterpriseCommand">Antigravity-Befehl</string>
     <string name="settingsAntigravityEnterpriseCredentials">Anmeldedatei</string>
@@ -7352,7 +7355,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Ersten Offizier und Crew über ein Google-Cloud-Projekt ausführen</string>
     <string name="settingsSubscriptionsMenuCheckModels">Nach neuen Modellen suchen</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Verbraucht kein Kontingent</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Nur für Crew</string>
     <string name="settingsSubscriptionsMenuDisconnect">Trennen</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">Nur für Ersten Offizier</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Mit Guthaben weitermachen</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Erst nach jedem enthaltenen Kontingent</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">Zusätzliche Nutzung ist auf %1$s aus</string>
@@ -7415,6 +7420,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Setzt die Stufen dieses Anbieters auf die Anfangsverteilung zurück. Angeheftete Modelle bleiben unverändert.</string>
     <string name="settingsSubscriptionsRetry">Erneut versuchen</string>
     <string name="settingsSubscriptionsRetrying">Neuer Versuch …</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">NUR CREW</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Dieses Konto dient nur der Crew</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">NUR ERSTER OFFIZIER</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Dieses Konto dient nur dem Ersten Offizier</string>
     <string name="settingsSubscriptionsRowActions">Aktionen für %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="one">%1$s gespeicherter Reset · einlösbar auf %2$s</item>

@@ -106,6 +106,7 @@ export function reportedAccountPool(
     },
     markSelected: (accountId) => marks.mark(accountKeyOn(deviceId, accountId)),
     limitedToSync: (accountId) => row(accountId)?.useOn,
+    allowedRolesSync: (accountId) => row(accountId)?.allowedRoles,
     quota: { latest: () => readingNow(facts()?.quota, now()) },
     accountModels: () => {
       // A computer too old to list what it serves lists nothing: every

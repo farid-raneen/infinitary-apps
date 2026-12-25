@@ -1,7 +1,12 @@
 import { join } from "node:path";
-import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
+import {
+  ANTIGRAVITY_PROVIDER_ID,
+  antigravityAccountServesFirstmate,
+  isAntigravityAdcConfig,
+} from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { ModelCheckOutcome } from "@shared/modelCheck";
+import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved } from "@shared/signIns";
 import type { ServedModels } from "../models/servedModels";
@@ -177,10 +182,16 @@ export class AntigravityHome {
         (accountId) => vault.antigravityEnterprise(accountId),
       ),
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
+      keepsGoingOnCredits: (accountId) => vault.keepsGoingOnCredits(accountId),
       record: (accountId, window) => pushed.record(accountId, window),
-      onReading: (accountId, windows) => {
+      onReading: (accountId, windows, limits) => {
+        // Every Gemini limit counts, the five-hour one the meter does not
+        // show too: a hold on it must not end on the weekly window's room.
         let lowest: number | undefined;
-        for (const window of windows) {
+        for (const limit of limits ?? []) {
+          if (lowest === undefined || limit.leftPercent < lowest) lowest = limit.leftPercent;
+        }
+        for (const window of limits ? [] : windows) {
           if (window.utilization === undefined) continue;
           const left = Math.max(0, Math.min(100, 100 * (1 - window.utilization)));
           if (lowest === undefined || left < lowest) lowest = left;
@@ -195,7 +206,10 @@ export class AntigravityHome {
     this.stopCutOffWatch = vault.onCutOffChange((accountId) => {
       if (vault.get(accountId)?.providerId !== ANTIGRAVITY_PROVIDER_ID) return;
       if (vault.cutOff(accountId)?.class === "no_headroom") {
-        if (vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID) === accountId) {
+        if (
+          !isOneActiveProvider(ANTIGRAVITY_PROVIDER_ID) ||
+          vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID) === accountId
+        ) {
           void this.allowance?.onActiveRunOut(accountId);
         }
       } else {
@@ -260,7 +274,8 @@ export class AntigravityHome {
       onOffered: (accountId: string, models: readonly OfferedModel[]) => {
         if (this.offers.note(accountId, models)) void served.refresh(accountId);
       },
-      onTurn: (running) => this.allowance?.onTurn(running),
+      onTurn: (running, accountId) => this.allowance?.onTurn(running, accountId),
+      spentUntil: async (accountId) => this.allowance?.spentUntil(accountId),
       onCutOff: (accountId, cutOff) => this.noteCutOff?.(accountId, cutOff),
     });
   }
@@ -360,6 +375,15 @@ export class AntigravityHome {
 
   private async runChecks(staleOnly: boolean): Promise<void> {
     await this.settling;
+    if (!isOneActiveProvider(ANTIGRAVITY_PROVIDER_ID)) {
+      const accounts =
+        this.vault?.list(ANTIGRAVITY_PROVIDER_ID).filter((account) => account.enabled) ?? [];
+      for (const account of accounts) {
+        if (staleOnly && this.fresh(account.id)) continue;
+        await this.checkOne(account.id);
+      }
+      return;
+    }
     const activeId = this.vault?.pinnedAccount(ANTIGRAVITY_PROVIDER_ID);
     if (!activeId) return;
     if (staleOnly && this.fresh(activeId)) return;
@@ -401,6 +425,10 @@ export class AntigravityHome {
 
   private folderOf(accountId: string): string | undefined {
     try {
+      const enterprise = this.vault?.antigravityEnterprise?.(accountId);
+      if (isAntigravityAdcConfig(enterprise) || Boolean(enterprise?.profileHome?.trim())) {
+        return undefined;
+      }
       const binding = this.vault?.binding(accountId);
       return binding?.via === "antigravity-folder" ? binding.geminiDir : undefined;
     } catch {

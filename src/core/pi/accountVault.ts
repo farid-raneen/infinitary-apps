@@ -10,7 +10,12 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
-import type { AccountView } from "@shared/accounts";
+import {
+  type AccountRole,
+  type AccountView,
+  allowedRolesSchema,
+  normalizeAllowedRoles,
+} from "@shared/accounts";
 import { savedUseOn } from "@shared/accountUseOn";
 import {
   ANTIGRAVITY_PROVIDER_ID,
@@ -295,6 +300,7 @@ export class AccountVault {
       ...(this.budget(account.id) ? { budget: this.budget(account.id) } : {}),
       ...(antigravityEnterprise ? { antigravityEnterprise } : {}),
       ...(account.useOn ? { useOn: [...account.useOn] } : {}),
+      ...(account.allowedRoles ? { allowedRoles: [...account.allowedRoles] } : {}),
       createdAt: account.createdAt,
       ...(account.lastConnectedAt ? { lastConnectedAt: account.lastConnectedAt } : {}),
       ...(status ? accountViewStatusFields(status) : {}),
@@ -1405,6 +1411,24 @@ export class AccountVault {
   /** The account's Use on list; undefined is All projects. */
   limitedToSync(accountId: string): readonly string[] | undefined {
     return this.get(accountId)?.useOn;
+  }
+
+  /**
+   * Restricts an account to specific roles (`["firstmate"]` or `["crewmate"]`),
+   * or clears the restriction (`undefined` / both roles).
+   */
+  setAllowedRoles(accountId: string, roles: readonly AccountRole[] | undefined): void {
+    const account = this.requireRegistryAccount(accountId);
+    const parsed = roles === undefined ? undefined : allowedRolesSchema.parse(roles);
+    const normalized = normalizeAllowedRoles(parsed);
+    if (normalized) account.allowedRoles = normalized;
+    else delete account.allowedRoles;
+    this.saveRegistry();
+  }
+
+  /** The account's strict role restriction; undefined means both roles allowed. */
+  allowedRolesSync(accountId: string): readonly AccountRole[] | undefined {
+    return this.get(accountId)?.allowedRoles;
   }
 
   /** Whether the account's Use saved resets on their own switch is on. */

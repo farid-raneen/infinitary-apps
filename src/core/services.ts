@@ -1492,6 +1492,12 @@ export async function createServices(
       firstLaunch.reconcile();
       emit("inf:models:changed", { ok: true });
     },
+    setAllowedRoles: async (accountId, roles) => {
+      vault.setAllowedRoles(accountId, roles ?? undefined);
+      await firstmate.applyAccountSetting();
+      firstLaunch.reconcile();
+      emit("inf:models:changed", { ok: true });
+    },
     claudeSignInEnded: claudeCards.signInEnded,
     ...lateSavedResetCalls(() => savedResets),
     codexSignedIn: (accountId) => vault.codexSignedIn(accountId),
