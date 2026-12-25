@@ -1,4 +1,4 @@
-import { accountAllowsRole, type AccountView, standingCutOff } from "@shared/accounts";
+import { type AccountView, accountAllowsRole, standingCutOff } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING, CLIENT_OUTDATED } from "@shared/claudeClient";
 import { backendForProvider } from "@shared/providers";

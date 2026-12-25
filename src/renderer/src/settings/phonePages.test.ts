@@ -24,6 +24,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 beforeEach(() => setAntigravityAccountModeForTests("one_active"));
 afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import {
   automationPage,
   automationRulePage,

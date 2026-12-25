@@ -7,6 +7,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 
 beforeEach(() => setAntigravityAccountModeForTests("one_active"));
 afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import { appPathsFor } from "../paths";
 import { AccountVault } from "../pi/accountVault";
 import type { AuthInteractionBridge } from "../pi/piAuth";

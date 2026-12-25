@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 beforeEach(() => setAntigravityAccountModeForTests("one_active"));
 afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import { Flagship, type FlagshipVaultView } from "../orchestrator/flagship";
 import type { ModelRuntime } from "../pi/types";
 import { openInMemoryDatabase } from "../storage/db";

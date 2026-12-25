@@ -1,4 +1,4 @@
-import { accountAllowsRole, type AccountView } from "@shared/accounts";
+import { type AccountView, accountAllowsRole } from "@shared/accounts";
 import { readerSheetAccount } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";

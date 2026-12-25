@@ -6,6 +6,7 @@ import { page, userEvent } from "vitest/browser";
 
 beforeEach(() => setAntigravityAccountModeForTests("one_active"));
 afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import { shown } from "./devicesTab";
 import { account, openIntelligence, question } from "./oneActiveHome";
 
