@@ -7544,6 +7544,8 @@
     <string name="settingsSteppedDownSayNone">Este Mac executou seu imediato até %1$s assumir. O que este Mac salvou e nunca chegou a %1$s:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s não é a conta ativa do %2$s.</string>
     <string name="settingsSubscriptionsAddAccount">Adicionar conta</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">Cobrança no Google Cloud · cota acompanhada no Cloud Console.</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">Cobrança por uso no Google Cloud.</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">o login do Antigravity que seu terminal usa</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s definida</string>
     <string name="settingsSubscriptionsAsOfDays">há %1$s d</string>

@@ -7070,6 +7070,8 @@
     <string name="settingsSteppedDownSayNone">この Mac は、%1$s が引き継ぐまで一等航海士を実行していました。この Mac が保存して %1$s に届いていない内容:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s はアクティブな %2$s アカウントではありません。</string>
     <string name="settingsSubscriptionsAddAccount">アカウントを追加</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">Google Cloud で請求 · 利用枠は Cloud Console で確認できます。</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">Google Cloud で従量課金されます。</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">ターミナルで使っている Antigravity サインイン</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s 設定済み</string>
     <string name="settingsSubscriptionsAsOfDays">%1$s日前の時点</string>

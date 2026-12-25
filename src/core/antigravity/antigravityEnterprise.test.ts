@@ -6,6 +6,7 @@ import {
   hasAntigravityEnterpriseConfig,
   isConsumerAntigravityTier,
   isEnterpriseAntigravityTier,
+  isUnmeteredAntigravityAccount,
   normalizeAntigravityEnterprise,
 } from "@shared/antigravity";
 import { describe, expect, it } from "vitest";
@@ -69,7 +70,25 @@ describe("Antigravity Gemini Enterprise eligibility & ToS boundary", () => {
       }),
     ).toBe(true);
     expect(isEnterpriseAntigravityTier("Gemini Enterprise")).toBe(true);
+    expect(isEnterpriseAntigravityTier("gcp-ge-standard-tier")).toBe(true);
+    expect(isEnterpriseAntigravityTier("gcp-ge-plus-tier")).toBe(true);
+    expect(isEnterpriseAntigravityTier("gcp-ge-payg")).toBe(true);
     expect(isConsumerAntigravityTier("Gemini Enterprise")).toBe(false);
+    expect(isConsumerAntigravityTier("gcp-ge-standard-tier")).toBe(false);
+
+    // Unmetered classification covers ADC, OAuth Enterprise, and gcp-ge-* tiers,
+    // while leaving consumer personal accounts metered.
+    expect(isUnmeteredAntigravityAccount({ antigravityEnterprise: { authMode: "adc" } })).toBe(
+      true,
+    );
+    expect(
+      isUnmeteredAntigravityAccount({
+        antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+      }),
+    ).toBe(true);
+    expect(isUnmeteredAntigravityAccount({ plan: "gcp-ge-standard-tier" })).toBe(true);
+    expect(isUnmeteredAntigravityAccount({ plan: "Google AI Ultra" })).toBe(false);
+    expect(isUnmeteredAntigravityAccount({})).toBe(false);
   });
 
   it("vetoes First Mate eligibility when a live consumer tier is reported despite Enterprise settings", () => {

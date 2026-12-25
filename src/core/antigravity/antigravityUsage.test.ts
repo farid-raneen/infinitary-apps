@@ -5,6 +5,7 @@ import {
   AntigravityAllowance,
   type AntigravityAllowanceDeps,
   antigravityAccounts,
+  isNoQuotaSummaryOutput,
   type UsageRead,
 } from "./antigravityUsage";
 
@@ -210,5 +211,29 @@ describe("the Antigravity allowance", () => {
     expect(await subject.onPress()).toBe(true);
     expect(called).toEqual(["acct_b", "acct_a"]);
     expect(recorded.filter(([id]) => id === "acct_c")).toEqual([]);
+  });
+
+  it("detects 'no quota summary is available for this account' and forgets stale windows on unmetered reads", async () => {
+    expect(
+      isNoQuotaSummaryOutput(
+        '{"status":"ERROR","error":"/usage failed: no quota summary is available for this account"}',
+      ),
+    ).toBe(true);
+    expect(isNoQuotaSummaryOutput('{"command":{"name":"usage","data":{"groups":[]}}}')).toBe(false);
+
+    const forgotten: string[] = [];
+    const onWorkingRead = vi.fn();
+    const subject = new AntigravityAllowance({
+      accounts: () => [{ id: "acct_a", enabled: true, signedOut: false }],
+      record: () => {},
+      forget: (id) => forgotten.push(id),
+      onWorkingRead,
+      read: async () => ({ status: "unmetered" }),
+      every: () => () => {},
+    });
+
+    expect(await subject.onPress()).toBe(false);
+    expect(forgotten).toEqual(["acct_a"]);
+    expect(onWorkingRead).toHaveBeenCalledTimes(1);
   });
 });

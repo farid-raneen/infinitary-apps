@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-enterprise-unmetered-allowance",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Hide allowance bars on Google Cloud and Gemini Enterprise Antigravity accounts",
+      "body": "Google Cloud ADC and Gemini Enterprise Antigravity accounts now skip failing /usage polls, purge stale pushed quota rows, and display a localized Google Cloud billing line instead of a stale weekly allowance bar or missing-reading message, while consumer Antigravity accounts keep their live session and weekly meters.",
+      "noPicture": "Fork-local Enterprise Antigravity billing copy replaces stale allowance meters on Settings -> Intelligence rows; before and after screenshots are attached to the completion note.",
+      "noDocsSite": "Fork-local Gemini Enterprise Antigravity behavior is documented in docs/antigravity-client.md and docs/quota.md; the public docs site describes the upstream consumer build.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

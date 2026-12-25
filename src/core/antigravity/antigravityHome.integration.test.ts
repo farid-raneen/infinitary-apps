@@ -544,7 +544,7 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     expect(vault.cutOff(personalId)).toBeUndefined();
   });
 
-  it("checks all enabled Antigravity accounts in spread mode, skips ADC in press/runout polling, and deduplicates per-account onTurn reads", async () => {
+  it("checks all enabled Antigravity accounts in spread mode, skips Enterprise and ADC in press/runout polling, purges stale Enterprise rows on connect, and deduplicates per-account onTurn reads", async () => {
     const root = scratchDir("infinitary-agy-spread-poll-");
     const accountsDir = join(root, "accounts");
     mkdirSync(accountsDir, { recursive: true });
@@ -588,6 +588,7 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
       }),
     );
     const readIds: string[] = [];
+    const forgottenIds: string[] = [];
     const agy = program({
       models: [{ id: "gemini-4-neon", name: "Gemini 4 Neon" }],
       currentModel: "gemini-4-neon",
@@ -607,15 +608,18 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     const vault = AccountVault.create({ accountsDir }, { backends: [home.backend] });
     home.connect(
       vault,
-      { record: () => {} },
+      { record: () => {}, forget: (accountId) => forgottenIds.push(accountId) },
       { latest: () => undefined, refresh: async () => undefined },
       (accountId, cutOff) => vault.noteCutOff(accountId, cutOff),
       { served: { refresh: async () => undefined }, accountsDir },
     );
 
-    // onPress skips ADC accounts and reads both Personal and Work.
+    // connect purges stale pushed_quota rows for unmetered Enterprise and ADC accounts only.
+    expect(forgottenIds).toEqual(["acct_work", "acct_adc"]);
+
+    // onPress skips Enterprise and ADC accounts and reads only Personal.
     await home.press();
-    expect(readIds).toEqual(["acct_personal", "acct_work"]);
+    expect(readIds).toEqual(["acct_personal"]);
 
     // Spread-mode checkOffers checks every enabled Antigravity account (not only the pinned one).
     await home.checkOffers();
@@ -623,7 +627,7 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     expect(home.offers.heardAt("acct_work")).toBeDefined();
     expect(home.offers.heardAt("acct_adc")).toBeDefined();
 
-    // Direct AntigravityAllowance checks: onActiveRunOut skips ADC, and onTurn deduplicates concurrent reads per account.
+    // Direct AntigravityAllowance checks: onActiveRunOut skips Enterprise/ADC, and onTurn deduplicates concurrent reads per consumer account.
     const allowanceReads: string[] = [];
     let releaseFirstRead: (() => void) | undefined;
     const firstReadGate = new Promise<void>((resolve) => {
@@ -632,6 +636,7 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     const allowance = new AntigravityAllowance({
       accounts: () => [
         { id: "acct_personal", enabled: true, signedOut: false },
+        { id: "acct_personal_2", enabled: true, signedOut: false },
         {
           id: "acct_work",
           enabled: true,
@@ -649,7 +654,7 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
       record: () => {},
       read: async (account) => {
         if (account) allowanceReads.push(account.id);
-        if (account?.id === "acct_work" && allowanceReads.length === 1) {
+        if (account?.id === "acct_personal_2" && allowanceReads.length === 1) {
           await firstReadGate;
         }
         return {
@@ -660,21 +665,23 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
       every: () => () => {},
     });
 
-    // Two concurrent onTurn(true, "acct_work") calls deduplicate into a single in-flight read; ADC is skipped.
-    allowance.onTurn(true, "acct_work");
+    // Two concurrent onTurn(true, "acct_personal_2") calls deduplicate into a single in-flight read; Enterprise and ADC are skipped.
+    allowance.onTurn(true, "acct_personal_2");
+    allowance.onTurn(true, "acct_personal_2");
     allowance.onTurn(true, "acct_work");
     allowance.onTurn(true, "acct_adc");
     releaseFirstRead?.();
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(allowanceReads).toEqual(["acct_work"]);
-    allowance.onTurn(false, "acct_work");
+    expect(allowanceReads).toEqual(["acct_personal_2"]);
+    allowance.onTurn(false, "acct_personal_2");
+    allowance.onTurn(false, "acct_personal_2");
     allowance.onTurn(false, "acct_work");
     allowance.onTurn(false, "acct_adc");
 
-    // onActiveRunOut reads Work and skips ADC.
+    // onActiveRunOut reads the other consumer account and skips Enterprise and ADC.
     allowanceReads.length = 0;
     await allowance.onActiveRunOut("acct_personal");
-    expect(allowanceReads).toEqual(["acct_work"]);
+    expect(allowanceReads).toEqual(["acct_personal_2"]);
   });
 
   it("gives explicit profileHome precedence over stale antigravity-folder.json and skips OAuth token checks for authMode adc", async () => {

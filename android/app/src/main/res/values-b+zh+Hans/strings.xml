@@ -7070,6 +7070,8 @@
     <string name="settingsSteppedDownSayNone">在 %1$s 接手之前，这台 Mac 一直运行你的大副。这台 Mac 保存但从未到达 %1$s 的内容：</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s 不是当前的 %2$s 账户。</string>
     <string name="settingsSubscriptionsAddAccount">添加账户</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">由 Google Cloud 计费 · 额度在 Cloud Console 中查看。</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">在 Google Cloud 上按使用量计费。</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">终端使用的 Antigravity 登录</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s 已设置</string>
     <string name="settingsSubscriptionsAsOfDays">截至 %1$s 天前</string>

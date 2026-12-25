@@ -8255,6 +8255,8 @@
     <string name="settingsSteppedDownSayNone">كان هذا الـ Mac يشغّل نائب القبطان حتى تولى %1$s. ما حفظه هذا الـ Mac ولم يصل إلى %1$s قط:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s ليس حساب %2$s النشط.</string>
     <string name="settingsSubscriptionsAddAccount">إضافة حساب</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">تُحتسب الفوترة عبر Google Cloud · تُتابع الحصة في Cloud Console.</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">تُحتسب الفوترة حسب الاستخدام على Google Cloud.</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">تسجيل دخول Antigravity الذي تستخدمه الطرفية</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s مضبوط</string>
     <string name="settingsSubscriptionsAsOfDays">قبل %1$s ي</string>

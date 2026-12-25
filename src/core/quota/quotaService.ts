@@ -1,3 +1,4 @@
+import { ANTIGRAVITY_UNMETERED_REASON } from "@shared/antigravity";
 import {
   type ModelsCatalogView,
   modelsCatalogViewSchema,
@@ -235,10 +236,16 @@ export function mergeStaleProviders(
     providers: next.providers.map((provider) => {
       if (provider.status === "ok" || provider.status === "auth_required") return provider;
       if (provider.windows.length > 0) return provider;
-      // A Claude account now on access set up for Claude Code is not
-      // measured by decision, not for want of a reading: the subscription's
-      // last windows are no longer its allowance.
-      if (provider.reason === CLAUDE_ACCESS_REASON) return provider;
+      // A Claude account on access set up for Claude Code, or an unmetered
+      // Google Cloud / Gemini Enterprise Antigravity account, is not measured
+      // by decision rather than for want of a reading: old windows are no
+      // longer its allowance.
+      if (
+        provider.reason === CLAUDE_ACCESS_REASON ||
+        provider.reason === ANTIGRAVITY_UNMETERED_REASON
+      ) {
+        return provider;
+      }
       const last = prior.get(keyOf(provider));
       if (!last || last.windows.length === 0) return provider;
       const windows = last.windows.filter((window) => stillApplies(window, now));

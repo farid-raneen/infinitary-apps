@@ -6592,6 +6592,8 @@ settingsSteppedDownSay	name,when
 settingsSteppedDownSayNone	name	
 settingsSubscriptionsAccountNotActive	label,provider	
 settingsSubscriptionsAddAccount		
+settingsSubscriptionsAntigravityEnterpriseBilled		
+settingsSubscriptionsAntigravityGcpPayg		
 settingsSubscriptionsAntigravityTerminalLogin		
 settingsSubscriptionsApiKeySet	apiKey	
 settingsSubscriptionsAsOfDays	days	

@@ -2153,6 +2153,8 @@
   "settingsSteppedDownSayNone": "Máy Mac này đã chạy thuyền phó cho đến khi {name} tiếp quản. Những gì máy Mac này lưu nhưng chưa bao giờ tới {name}:",
   "settingsSubscriptionsAccountNotActive": "{label} không phải là tài khoản {provider} đang dùng.",
   "settingsSubscriptionsAddAccount": "Thêm tài khoản",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "Thanh toán trên Google Cloud · theo dõi hạn mức trong Cloud Console.",
+  "settingsSubscriptionsAntigravityGcpPayg": "Thanh toán theo mức sử dụng trên Google Cloud.",
   "settingsSubscriptionsAntigravityTerminalLogin": "đăng nhập Antigravity mà Terminal của bạn sử dụng",
   "settingsSubscriptionsApiKeySet": "Đã đặt {apiKey}",
   "settingsSubscriptionsAsOfDays": "tính đến {days} ng trước",

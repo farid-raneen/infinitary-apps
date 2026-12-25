@@ -6356,6 +6356,8 @@
 "settingsSteppedDownSayNone" = "この Mac は、%1$@ が引き継ぐまで一等航海士を実行していました。この Mac が保存して %1$@ に届いていない内容:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ はアクティブな %2$@ アカウントではありません。";
 "settingsSubscriptionsAddAccount" = "アカウントを追加";
+"settingsSubscriptionsAntigravityEnterpriseBilled" = "Google Cloud で請求 · 利用枠は Cloud Console で確認できます。";
+"settingsSubscriptionsAntigravityGcpPayg" = "Google Cloud で従量課金されます。";
 "settingsSubscriptionsAntigravityTerminalLogin" = "ターミナルで使っている Antigravity サインイン";
 "settingsSubscriptionsApiKeySet" = "%1$@ 設定済み";
 "settingsSubscriptionsAsOfDays" = "%1$@日前の時点";

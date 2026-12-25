@@ -99,7 +99,15 @@ export function hasAntigravityEnterpriseConfig(
 }
 
 const CONSUMER_TIER_RE = /\b(google ai (pro|ultra|plus)|antigravity starter|free[- ]tier)\b/i;
-const ENTERPRISE_TIER_RE = /\b(gemini.*enterprise|code assist enterprise|google cloud)\b/i;
+const ENTERPRISE_TIER_RE =
+  /\b(gemini.*enterprise|code assist enterprise|google cloud|gcp-ge-[a-z0-9-]+)\b/i;
+
+/**
+ * Quota row reason for Google Cloud / Gemini Enterprise Antigravity accounts
+ * where `agy /usage` exposes no per-model quota summary. Distinct from
+ * `CLAUDE_ACCESS_REASON` so the Claude allowance-reader offer never triggers.
+ */
+export const ANTIGRAVITY_UNMETERED_REASON = "antigravity_gcp_unmetered";
 
 /** Whether a plan tier `agy` reported in `session/new` is a consumer personal plan. */
 export function isConsumerAntigravityTier(tier: string | undefined): boolean {
@@ -109,6 +117,35 @@ export function isConsumerAntigravityTier(tier: string | undefined): boolean {
 /** Whether a plan tier `agy` reported in `session/new` explicitly names Gemini Enterprise. */
 export function isEnterpriseAntigravityTier(tier: string | undefined): boolean {
   return Boolean(tier && ENTERPRISE_TIER_RE.test(tier));
+}
+
+/**
+ * Whether an Antigravity account is backed by Google Cloud / Gemini Enterprise
+ * (Vertex AI ADC or OAuth Gemini Enterprise) where `agy /usage` returns no
+ * per-model quota summary. Consumer personal accounts keep live meters even
+ * when `keepGoingOnCredits` is enabled.
+ */
+export function isUnmeteredAntigravityAccount(account: {
+  antigravityEnterprise?: AntigravityEnterpriseConfig | null | undefined;
+  plan?: string | undefined;
+}): boolean {
+  return (
+    isAntigravityAdcConfig(account.antigravityEnterprise) ||
+    hasAntigravityEnterpriseConfig(account.antigravityEnterprise) ||
+    isEnterpriseAntigravityTier(account.plan)
+  );
+}
+
+/**
+ * Localized billing line shown on the account row for an unmetered Google Cloud
+ * or Gemini Enterprise Antigravity account.
+ */
+export function antigravityUnmeteredDetail(
+  enterprise?: AntigravityEnterpriseConfig | null,
+): string {
+  return isAntigravityAdcConfig(enterprise)
+    ? m.settingsSubscriptionsAntigravityGcpPayg()
+    : m.settingsSubscriptionsAntigravityEnterpriseBilled();
 }
 
 /**

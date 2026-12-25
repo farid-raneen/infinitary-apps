@@ -6356,6 +6356,8 @@
 "settingsSteppedDownSayNone" = "Este Mac executou seu imediato até %1$@ assumir. O que este Mac salvou e nunca chegou a %1$@:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ não é a conta ativa do %2$@.";
 "settingsSubscriptionsAddAccount" = "Adicionar conta";
+"settingsSubscriptionsAntigravityEnterpriseBilled" = "Cobrança no Google Cloud · cota acompanhada no Cloud Console.";
+"settingsSubscriptionsAntigravityGcpPayg" = "Cobrança por uso no Google Cloud.";
 "settingsSubscriptionsAntigravityTerminalLogin" = "o login do Antigravity que seu terminal usa";
 "settingsSubscriptionsApiKeySet" = "%1$@ definida";
 "settingsSubscriptionsAsOfDays" = "há %1$@ d";

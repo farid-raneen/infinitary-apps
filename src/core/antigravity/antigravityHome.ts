@@ -4,6 +4,7 @@ import {
   ANTIGRAVITY_PROVIDER_ID,
   antigravityAccountServesFirstmate,
   isAntigravityAdcConfig,
+  isUnmeteredAntigravityAccount,
 } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { ModelCheckOutcome } from "@shared/modelCheck";
@@ -59,6 +60,9 @@ export class AntigravityHome {
   /** A sign-in check that opened a session hands over its models, as a session does. */
   readonly backend: AntigravityAuthBackend;
   private allowance: AntigravityAllowance | undefined;
+  private pushed:
+    | (Pick<PushedQuotaStore, "record"> & Partial<Pick<PushedQuotaStore, "replace" | "forget">>)
+    | undefined;
   private quota:
     | {
         latest: () => QuotaSnapshotView | undefined;
@@ -150,7 +154,8 @@ export class AntigravityHome {
 
   connect(
     vault: AccountVault,
-    pushed: Pick<PushedQuotaStore, "record"> & Partial<Pick<PushedQuotaStore, "replace">>,
+    pushed: Pick<PushedQuotaStore, "record"> &
+      Partial<Pick<PushedQuotaStore, "replace" | "forget">>,
     quota: {
       latest: () => QuotaSnapshotView | undefined;
       refresh: Pick<QuotaService, "refresh">["refresh"];
@@ -159,7 +164,20 @@ export class AntigravityHome {
     offers: { served: Pick<ServedModels, "refresh">; accountsDir: string },
   ): void {
     this.bindVault(vault, offers.accountsDir);
+    this.pushed = pushed;
     this.served = offers.served;
+    // Purge any stale pushed_quota rows left over from before an account moved
+    // to Google Cloud / Gemini Enterprise, where agy /usage returns no summary.
+    for (const account of vault.list(ANTIGRAVITY_PROVIDER_ID)) {
+      if (
+        isUnmeteredAntigravityAccount({
+          antigravityEnterprise: vault.antigravityEnterprise(account.id),
+          plan: this.planOf(account.id),
+        })
+      ) {
+        pushed.forget?.(account.id);
+      }
+    }
     // Before any allowance read or offer check below can start: those wait for it.
     this.settling = settleAntigravityAccounts(vault, offers.accountsDir).catch((caught) => {
       this.log(
@@ -182,6 +200,7 @@ export class AntigravityHome {
         (accountId) =>
           join(offers.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId, ANTIGRAVITY_READ_HOME),
         (accountId) => vault.antigravityEnterprise(accountId),
+        (accountId) => this.planOf(accountId),
       ),
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
       keepsGoingOnCredits: (accountId) => vault.keepsGoingOnCredits(accountId),
@@ -189,6 +208,7 @@ export class AntigravityHome {
       ...(pushed.replace
         ? { replace: (accountId, windows) => pushed.replace?.(accountId, windows) }
         : {}),
+      ...(pushed.forget ? { forget: (accountId) => pushed.forget?.(accountId) } : {}),
       onReading: (accountId, windows, limits) => {
         // Every Gemini limit counts, the five-hour one the meter does not
         // show too: a hold on it must not end on the weekly window's room.
@@ -271,6 +291,15 @@ export class AntigravityHome {
           writeAntigravityTier(dir, tier);
         } catch {
           return;
+        }
+        if (
+          isUnmeteredAntigravityAccount({
+            antigravityEnterprise: this.vault?.antigravityEnterprise?.(accountId),
+            plan: tier,
+          })
+        ) {
+          this.pushed?.forget?.(accountId);
+          void this.quota?.refresh("pushed");
         }
         void this.vault?.health(accountId, { refresh: true }).catch(() => {});
       },
@@ -427,6 +456,15 @@ export class AntigravityHome {
     if (this.offers.note(id, checked.offered)) await this.served?.refresh(id).catch(() => {});
     if (checked.tierChanged) await vault.health(id, { refresh: true }).catch(() => {});
     return checked;
+  }
+
+  private planOf(accountId: string): string | undefined {
+    return (
+      this.vault?.planSync?.(accountId) ??
+      (this.accountsDir
+        ? readAntigravityTier(join(this.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId))
+        : undefined)
+    );
   }
 
   private folderOf(accountId: string): string | undefined {

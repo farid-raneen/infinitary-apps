@@ -7307,6 +7307,8 @@
     <string name="settingsSteppedDownSayNone">This Mac ran your first mate until %1$s took over. What this Mac saved that never reached %1$s:</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s is not the active %2$s account.</string>
     <string name="settingsSubscriptionsAddAccount">Add account</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">Billed on Google Cloud · quota tracked in Cloud Console.</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">Billed by use on Google Cloud.</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">the Antigravity sign-in your terminal uses</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s set</string>
     <string name="settingsSubscriptionsAsOfDays">as of %1$sd ago</string>

@@ -7781,6 +7781,8 @@
     <string name="settingsSteppedDownSayNone">Этот компьютер запускал вашего старпома, пока компьютер %1$s не принял роль. То, что этот компьютер сохранил и что так и не попало на компьютер %1$s:</string>
     <string name="settingsSubscriptionsAccountNotActive">Аккаунт %1$s — не активный аккаунт провайдера %2$s.</string>
     <string name="settingsSubscriptionsAddAccount">Добавить аккаунт</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">Оплата в Google Cloud · лимит отслеживается в Cloud Console.</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">Оплата по факту использования в Google Cloud.</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">вход в Antigravity, которым пользуется ваш терминал</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s задан</string>
     <string name="settingsSubscriptionsAsOfDays">данные на %1$s дн. назад</string>

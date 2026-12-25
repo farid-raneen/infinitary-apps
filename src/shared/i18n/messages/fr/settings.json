@@ -2241,6 +2241,8 @@
   "settingsSteppedDownSayNone": "Ce Mac a fait tourner votre second jusqu’à ce que {name} prenne le relais. Ce que ce Mac a enregistré sans que cela atteigne {name} :",
   "settingsSubscriptionsAccountNotActive": "{label} n'est pas le compte {provider} actif.",
   "settingsSubscriptionsAddAccount": "Ajouter un compte",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "Facturé sur Google Cloud · quota suivi dans Cloud Console.",
+  "settingsSubscriptionsAntigravityGcpPayg": "Facturé à l’usage sur Google Cloud.",
   "settingsSubscriptionsAntigravityTerminalLogin": "la connexion Antigravity de votre terminal",
   "settingsSubscriptionsApiKeySet": "{apiKey} définie",
   "settingsSubscriptionsAsOfDays": "il y a {days} j",

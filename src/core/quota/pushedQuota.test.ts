@@ -1,8 +1,10 @@
+import { ANTIGRAVITY_UNMETERED_REASON } from "@shared/antigravity";
 import type { QuotaProviderView } from "@shared/quota";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { effectiveFromProvider } from "./catalog";
 import {
+  antigravityProviderViews,
   PUSHED_STALE_AFTER_MS,
   PushedQuotaStore,
   pushedCredits,
@@ -128,6 +130,77 @@ describe("pushedProviderViews", () => {
       NOW,
     );
     expect(row?.windows[0]?.label).toBe("some new window");
+  });
+});
+
+describe("antigravityProviderViews", () => {
+  it("emits not_measured with Google Cloud billing details for ADC and OAuth Enterprise while keeping consumer meters", () => {
+    const rows = antigravityProviderViews(
+      [
+        {
+          accountId: "acct_work",
+          accountLabel: "Crewmate (Work)",
+          quotaId: "antigravity",
+          providerLabel: "Antigravity",
+          enterprise: { project: "gemini-enterprise-subscription" },
+          plan: "gcp-ge-standard-tier",
+        },
+        {
+          accountId: "acct_adc",
+          accountLabel: "Firstmate",
+          quotaId: "antigravity",
+          providerLabel: "Antigravity",
+          enterprise: { authMode: "adc", project: "raneen-agentic-development" },
+        },
+        {
+          accountId: "acct_personal",
+          accountLabel: "Crewmate (Personal)",
+          quotaId: "antigravity",
+          providerLabel: "Antigravity",
+          plan: "Google AI Ultra",
+        },
+      ],
+      (id) =>
+        id === "acct_work"
+          ? [{ windowId: "seven_day", utilization: 0, resetsAt: NOW + 86_400_000, at: NOW - 1 }]
+          : id === "acct_personal"
+            ? [{ windowId: "five_hour", utilization: 0.2, resetsAt: NOW + 3_600_000, at: NOW }]
+            : [],
+      NOW,
+    );
+
+    expect(rows[0]).toEqual({
+      provider: "antigravity",
+      label: "Antigravity",
+      accountId: "acct_work",
+      accountLabel: "Crewmate (Work)",
+      status: "not_measured",
+      stale: false,
+      windows: [],
+      reason: ANTIGRAVITY_UNMETERED_REASON,
+      detail: "Billed on Google Cloud · quota tracked in Cloud Console.",
+    });
+    expect(rows[1]).toEqual({
+      provider: "antigravity",
+      label: "Antigravity",
+      accountId: "acct_adc",
+      accountLabel: "Firstmate",
+      status: "not_measured",
+      stale: false,
+      windows: [],
+      reason: ANTIGRAVITY_UNMETERED_REASON,
+      detail: "Billed by use on Google Cloud.",
+    });
+    expect(rows[2]).toMatchObject({
+      provider: "antigravity",
+      accountId: "acct_personal",
+      status: "ok",
+      stale: false,
+    });
+    expect(rows[2]?.windows[0]).toMatchObject({
+      id: "five_hour",
+      percentRemaining: 80,
+    });
   });
 });
 

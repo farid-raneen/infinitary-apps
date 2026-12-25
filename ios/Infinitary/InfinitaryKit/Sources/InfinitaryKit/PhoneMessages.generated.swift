@@ -6598,6 +6598,8 @@ public enum PhoneMessages {
     public static func `settingsSteppedDownSayNone`(`name`: String) -> String { PhoneWords.format("settingsSteppedDownSayNone", [`name`]) }
     public static func `settingsSubscriptionsAccountNotActive`(`label`: String, `provider`: String) -> String { PhoneWords.format("settingsSubscriptionsAccountNotActive", [`label`, `provider`]) }
     public static func `settingsSubscriptionsAddAccount`() -> String { PhoneWords.format("settingsSubscriptionsAddAccount", []) }
+    public static func `settingsSubscriptionsAntigravityEnterpriseBilled`() -> String { PhoneWords.format("settingsSubscriptionsAntigravityEnterpriseBilled", []) }
+    public static func `settingsSubscriptionsAntigravityGcpPayg`() -> String { PhoneWords.format("settingsSubscriptionsAntigravityGcpPayg", []) }
     public static func `settingsSubscriptionsAntigravityTerminalLogin`() -> String { PhoneWords.format("settingsSubscriptionsAntigravityTerminalLogin", []) }
     public static func `settingsSubscriptionsApiKeySet`(`apiKey`: String) -> String { PhoneWords.format("settingsSubscriptionsApiKeySet", [`apiKey`]) }
     public static func `settingsSubscriptionsAsOfDays`(`days`: String) -> String { PhoneWords.format("settingsSubscriptionsAsOfDays", [`days`]) }
@@ -14375,6 +14377,8 @@ extension PhoneWords {
         "settingsSteppedDownSayNone": ["name"],
         "settingsSubscriptionsAccountNotActive": ["label", "provider"],
         "settingsSubscriptionsAddAccount": [],
+        "settingsSubscriptionsAntigravityEnterpriseBilled": [],
+        "settingsSubscriptionsAntigravityGcpPayg": [],
         "settingsSubscriptionsAntigravityTerminalLogin": [],
         "settingsSubscriptionsApiKeySet": ["apiKey"],
         "settingsSubscriptionsAsOfDays": ["days"],

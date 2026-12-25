@@ -5756,6 +5756,8 @@
   {"said":{"m":"settingsSteppedDownSayNone","a":{"name":"‹name›"}},"words":"This Mac ran your first mate until ‹name› took over. What this Mac saved that never reached ‹name›:"},
   {"said":{"m":"settingsSubscriptionsAccountNotActive","a":{"label":"‹label›","provider":"‹provider›"}},"words":"‹label› is not the active ‹provider› account."},
   {"said":{"m":"settingsSubscriptionsAddAccount"},"words":"Add account"},
+  {"said":{"m":"settingsSubscriptionsAntigravityEnterpriseBilled"},"words":"Billed on Google Cloud · quota tracked in Cloud Console."},
+  {"said":{"m":"settingsSubscriptionsAntigravityGcpPayg"},"words":"Billed by use on Google Cloud."},
   {"said":{"m":"settingsSubscriptionsAntigravityTerminalLogin"},"words":"the Antigravity sign-in your terminal uses"},
   {"said":{"m":"settingsSubscriptionsApiKeySet","a":{"apiKey":"‹apiKey›"}},"words":"‹apiKey› set"},
   {"said":{"m":"settingsSubscriptionsAsOfDays","a":{"days":"‹days›"}},"words":"as of ‹days›d ago"},

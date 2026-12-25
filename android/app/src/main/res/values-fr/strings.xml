@@ -7544,6 +7544,8 @@
     <string name="settingsSteppedDownSayNone">Ce Mac a fait tourner votre second jusqu’à ce que %1$s prenne le relais. Ce que ce Mac a enregistré sans que cela atteigne %1$s :</string>
     <string name="settingsSubscriptionsAccountNotActive">%1$s n\'est pas le compte %2$s actif.</string>
     <string name="settingsSubscriptionsAddAccount">Ajouter un compte</string>
+    <string name="settingsSubscriptionsAntigravityEnterpriseBilled">Facturé sur Google Cloud · quota suivi dans Cloud Console.</string>
+    <string name="settingsSubscriptionsAntigravityGcpPayg">Facturé à l’usage sur Google Cloud.</string>
     <string name="settingsSubscriptionsAntigravityTerminalLogin">la connexion Antigravity de votre terminal</string>
     <string name="settingsSubscriptionsApiKeySet">%1$s définie</string>
     <string name="settingsSubscriptionsAsOfDays">il y a %1$s j</string>

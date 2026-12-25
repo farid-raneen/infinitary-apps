@@ -2153,6 +2153,8 @@
   "settingsSteppedDownSayNone": "在 {name} 接手之前，这台 Mac 一直运行你的大副。这台 Mac 保存但从未到达 {name} 的内容：",
   "settingsSubscriptionsAccountNotActive": "{label} 不是当前的 {provider} 账户。",
   "settingsSubscriptionsAddAccount": "添加账户",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "由 Google Cloud 计费 · 额度在 Cloud Console 中查看。",
+  "settingsSubscriptionsAntigravityGcpPayg": "在 Google Cloud 上按使用量计费。",
   "settingsSubscriptionsAntigravityTerminalLogin": "终端使用的 Antigravity 登录",
   "settingsSubscriptionsApiKeySet": "{apiKey} 已设置",
   "settingsSubscriptionsAsOfDays": "截至 {days} 天前",

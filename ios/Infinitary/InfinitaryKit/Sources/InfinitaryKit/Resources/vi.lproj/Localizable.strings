@@ -6356,6 +6356,8 @@
 "settingsSteppedDownSayNone" = "Máy Mac này đã chạy thuyền phó cho đến khi %1$@ tiếp quản. Những gì máy Mac này lưu nhưng chưa bao giờ tới %1$@:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ không phải là tài khoản %2$@ đang dùng.";
 "settingsSubscriptionsAddAccount" = "Thêm tài khoản";
+"settingsSubscriptionsAntigravityEnterpriseBilled" = "Thanh toán trên Google Cloud · theo dõi hạn mức trong Cloud Console.";
+"settingsSubscriptionsAntigravityGcpPayg" = "Thanh toán theo mức sử dụng trên Google Cloud.";
 "settingsSubscriptionsAntigravityTerminalLogin" = "đăng nhập Antigravity mà Terminal của bạn sử dụng";
 "settingsSubscriptionsApiKeySet" = "Đã đặt %1$@";
 "settingsSubscriptionsAsOfDays" = "tính đến %1$@ ng trước";

@@ -6356,6 +6356,8 @@
 "settingsSteppedDownSayNone" = "Этот компьютер запускал вашего старпома, пока компьютер %1$@ не принял роль. То, что этот компьютер сохранил и что так и не попало на компьютер %1$@:";
 "settingsSubscriptionsAccountNotActive" = "Аккаунт %1$@ — не активный аккаунт провайдера %2$@.";
 "settingsSubscriptionsAddAccount" = "Добавить аккаунт";
+"settingsSubscriptionsAntigravityEnterpriseBilled" = "Оплата в Google Cloud · лимит отслеживается в Cloud Console.";
+"settingsSubscriptionsAntigravityGcpPayg" = "Оплата по факту использования в Google Cloud.";
 "settingsSubscriptionsAntigravityTerminalLogin" = "вход в Antigravity, которым пользуется ваш терминал";
 "settingsSubscriptionsApiKeySet" = "%1$@ задан";
 "settingsSubscriptionsAsOfDays" = "данные на %1$@ дн. назад";

@@ -1,4 +1,10 @@
 import {
+  ANTIGRAVITY_UNMETERED_REASON,
+  type AntigravityEnterpriseConfig,
+  antigravityUnmeteredDetail,
+  isUnmeteredAntigravityAccount,
+} from "@shared/antigravity";
+import {
   type QuotaCreditsView,
   type QuotaProviderView,
   READING_STALE_AFTER_MS,
@@ -165,6 +171,84 @@ export class PushedQuotaStore {
   }
 }
 
+export type AntigravityQuotaAccount = {
+  accountId: string;
+  accountLabel: string;
+  quotaId: string;
+  providerLabel: string;
+  enterprise?: AntigravityEnterpriseConfig;
+  plan?: string;
+};
+
+/**
+ * Shared Antigravity quota row builder for both the home and work computers:
+ * Google Cloud and Gemini Enterprise accounts (ADC PAYG and OAuth Enterprise)
+ * emit `not_measured` with a localized billing line and no meter bars, while
+ * consumer accounts keep their pushed plan windows (even when
+ * `keepGoingOnCredits` is enabled).
+ */
+export function antigravityProviderViews(
+  accounts: readonly AntigravityQuotaAccount[],
+  windowsFor: (accountId: string) => PushedWindow[],
+  now: number,
+): QuotaProviderView[] {
+  return accounts.map((account) => {
+    if (
+      isUnmeteredAntigravityAccount({
+        antigravityEnterprise: account.enterprise,
+        plan: account.plan,
+      })
+    ) {
+      return {
+        provider: account.quotaId,
+        label: account.providerLabel,
+        accountId: account.accountId,
+        accountLabel: account.accountLabel,
+        status: "not_measured",
+        stale: false,
+        windows: [],
+        reason: ANTIGRAVITY_UNMETERED_REASON,
+        detail: antigravityUnmeteredDetail(account.enterprise),
+      };
+    }
+    return pushedProviderView(account, windowsFor, now);
+  });
+}
+
+function pushedProviderView(
+  account: { accountId: string; accountLabel: string; quotaId: string; providerLabel: string },
+  windowsFor: (accountId: string) => PushedWindow[],
+  now: number,
+): QuotaProviderView {
+  const readings = windowsFor(account.accountId);
+  const stale = readings.some((reading) => now - reading.at > PUSHED_STALE_AFTER_MS);
+  const credits = pushedCredits(readings, now)?.credits;
+  return {
+    provider: account.quotaId,
+    label: account.providerLabel,
+    accountId: account.accountId,
+    accountLabel: account.accountLabel,
+    // No reading yet is unknown quota, not zero: the account stays
+    // eligible and the card says "no data" rather than inventing a meter.
+    status: "ok",
+    stale: readings.length > 0 ? stale : false,
+    windows: readings
+      .map((reading) =>
+        buildWindow({
+          id: reading.windowId,
+          label: windowLabel(reading.windowId),
+          ...(reading.utilization !== undefined
+            ? { percentRemaining: clampPercent(100 * (1 - reading.utilization)) }
+            : {}),
+          ...(reading.resetsAt !== undefined ? { resetsAtMs: reading.resetsAt } : {}),
+          now,
+        }),
+      )
+      .sort((a, b) => a.id.localeCompare(b.id)),
+    ...(credits ? { credits } : {}),
+  };
+}
+
 /**
  * Render pushed readings as the same QuotaProviderView the sensor produces,
  * so one account row looks the same whichever way its quota was measured.
@@ -174,35 +258,7 @@ export function pushedProviderViews(
   windowsFor: (accountId: string) => PushedWindow[],
   now: number,
 ): QuotaProviderView[] {
-  return accounts.map((account) => {
-    const readings = windowsFor(account.accountId);
-    const stale = readings.some((reading) => now - reading.at > PUSHED_STALE_AFTER_MS);
-    const credits = pushedCredits(readings, now)?.credits;
-    return {
-      provider: account.quotaId,
-      label: account.providerLabel,
-      accountId: account.accountId,
-      accountLabel: account.accountLabel,
-      // No reading yet is unknown quota, not zero: the account stays
-      // eligible and the card says "no data" rather than inventing a meter.
-      status: "ok",
-      stale: readings.length > 0 ? stale : false,
-      windows: readings
-        .map((reading) =>
-          buildWindow({
-            id: reading.windowId,
-            label: windowLabel(reading.windowId),
-            ...(reading.utilization !== undefined
-              ? { percentRemaining: clampPercent(100 * (1 - reading.utilization)) }
-              : {}),
-            ...(reading.resetsAt !== undefined ? { resetsAtMs: reading.resetsAt } : {}),
-            now,
-          }),
-        )
-        .sort((a, b) => a.id.localeCompare(b.id)),
-      ...(credits ? { credits } : {}),
-    };
-  });
+  return accounts.map((account) => pushedProviderView(account, windowsFor, now));
 }
 
 /**

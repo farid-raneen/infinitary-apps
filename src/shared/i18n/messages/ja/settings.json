@@ -2153,6 +2153,8 @@
   "settingsSteppedDownSayNone": "この Mac は、{name} が引き継ぐまで一等航海士を実行していました。この Mac が保存して {name} に届いていない内容:",
   "settingsSubscriptionsAccountNotActive": "{label} はアクティブな {provider} アカウントではありません。",
   "settingsSubscriptionsAddAccount": "アカウントを追加",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "Google Cloud で請求 · 利用枠は Cloud Console で確認できます。",
+  "settingsSubscriptionsAntigravityGcpPayg": "Google Cloud で従量課金されます。",
   "settingsSubscriptionsAntigravityTerminalLogin": "ターミナルで使っている Antigravity サインイン",
   "settingsSubscriptionsApiKeySet": "{apiKey} 設定済み",
   "settingsSubscriptionsAsOfDays": "{days}日前の時点",

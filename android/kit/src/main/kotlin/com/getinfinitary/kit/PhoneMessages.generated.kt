@@ -6598,6 +6598,8 @@ object PhoneMessages {
     fun `settingsSteppedDownSayNone`(`name`: String): String = PhoneWords.format("settingsSteppedDownSayNone", listOf(`name`))
     fun `settingsSubscriptionsAccountNotActive`(`label`: String, `provider`: String): String = PhoneWords.format("settingsSubscriptionsAccountNotActive", listOf(`label`, `provider`))
     fun `settingsSubscriptionsAddAccount`(): String = PhoneWords.format("settingsSubscriptionsAddAccount", listOf())
+    fun `settingsSubscriptionsAntigravityEnterpriseBilled`(): String = PhoneWords.format("settingsSubscriptionsAntigravityEnterpriseBilled", listOf())
+    fun `settingsSubscriptionsAntigravityGcpPayg`(): String = PhoneWords.format("settingsSubscriptionsAntigravityGcpPayg", listOf())
     fun `settingsSubscriptionsAntigravityTerminalLogin`(): String = PhoneWords.format("settingsSubscriptionsAntigravityTerminalLogin", listOf())
     fun `settingsSubscriptionsApiKeySet`(`apiKey`: String): String = PhoneWords.format("settingsSubscriptionsApiKeySet", listOf(`apiKey`))
     fun `settingsSubscriptionsAsOfDays`(`days`: String): String = PhoneWords.format("settingsSubscriptionsAsOfDays", listOf(`days`))

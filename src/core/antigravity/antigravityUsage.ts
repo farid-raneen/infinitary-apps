@@ -4,6 +4,7 @@ import {
   ANTIGRAVITY_PROVIDER_ID,
   type AntigravityEnterpriseConfig,
   isAntigravityAdcConfig,
+  isUnmeteredAntigravityAccount,
 } from "@shared/antigravity";
 import { hostEnv } from "../hostEnv";
 import { killGroup } from "../jobs/jobManager";
@@ -90,8 +91,17 @@ export const defaultAgyUsageLaunch: AgyUsageLaunch = (env) => {
 export type UsageRead =
   /** `limits`: every Gemini limit the report names, of any window (`parseGeminiLimits`). */
   | { status: "ok"; windows: PushedWindow[]; limits?: GeminiLimit[] }
+  /** Google Cloud / Gemini Enterprise accounts expose no quota summary in `agy /usage`. */
+  | { status: "unmetered" }
   | { status: "missing" }
   | { status: "unreadable"; detail: string };
+
+const NO_QUOTA_SUMMARY_RE = /no quota summary is available for this account/i;
+
+/** Whether `agy -p /usage` answered that this account exposes no quota summary. */
+export function isNoQuotaSummaryOutput(stdout: string): boolean {
+  return NO_QUOTA_SUMMARY_RE.test(stdout);
+}
 
 /**
  * Runs the program's sign-in check and then its usage report once, in a
@@ -182,6 +192,7 @@ export async function readUsageReport(options: {
       resolved.processCwd,
     );
     if (output instanceof Error) return { status: "unreadable", detail: output.message };
+    if (isNoQuotaSummaryOutput(output.stdout)) return { status: "unmetered" };
     // i18n-exempt: a log detail for developers
     if (output.code !== 0)
       return { status: "unreadable", detail: `exit ${output.code ?? "signal"}` };
@@ -329,7 +340,15 @@ export type AntigravityAccount = {
   geminiDir?: string;
   readHome?: string;
   enterprise?: AntigravityEnterpriseConfig;
+  plan?: string;
 };
+
+function isUnmetered(account: AntigravityAccount): boolean {
+  return isUnmeteredAntigravityAccount({
+    antigravityEnterprise: account.enterprise,
+    plan: account.plan,
+  });
+}
 
 export type AntigravityAllowanceDeps = {
   /**
@@ -348,6 +367,8 @@ export type AntigravityAllowanceDeps = {
   record: (accountId: string, window: PushedWindow) => void;
   /** Replaces all windows for the account (`PushedQuotaStore.replace`), pruning vanished ones. */
   replace?: (accountId: string, windows: readonly PushedWindow[]) => void;
+  /** Clears any stale windows for an account when `/usage` reports no quota summary (`PushedQuotaStore.forget`). */
+  forget?: (accountId: string) => void;
   /**
    * Whether the account keeps going on credits / PAYG overage past its
    * included quota (`AccountVault.keepsGoingOnCredits`): when true, `spentUntil`
@@ -456,7 +477,7 @@ export class AntigravityAllowance {
         (candidate) =>
           candidate.enabled &&
           !candidate.signedOut &&
-          !isAntigravityAdcConfig(candidate.enterprise) &&
+          !isUnmetered(candidate) &&
           candidate.id !== activeAccountId,
       );
     if (others.length === 0) return Promise.resolve(false);
@@ -482,7 +503,7 @@ export class AntigravityAllowance {
     const account = this.deps
       .accounts()
       .find((candidate) => candidate.id === accountId && candidate.enabled && !candidate.signedOut);
-    if (!account || isAntigravityAdcConfig(account.enterprise)) return Promise.resolve(undefined);
+    if (!account || isUnmetered(account)) return Promise.resolve(undefined);
     return this.enqueue(async () => {
       const read = await this.readOnce(account);
       if (!read) return undefined;
@@ -561,7 +582,7 @@ export class AntigravityAllowance {
           candidate.id === accountId &&
           candidate.enabled &&
           !candidate.signedOut &&
-          !isAntigravityAdcConfig(candidate.enterprise),
+          !isUnmetered(candidate),
       );
     if (!account) return;
     const run = this.enqueue(async () => {
@@ -599,12 +620,7 @@ export class AntigravityAllowance {
   private orderedCandidates(): AntigravityAccount[] {
     const enabled = this.deps
       .accounts()
-      .filter(
-        (candidate) =>
-          candidate.enabled &&
-          !candidate.signedOut &&
-          !isAntigravityAdcConfig(candidate.enterprise),
-      );
+      .filter((candidate) => candidate.enabled && !candidate.signedOut && !isUnmetered(candidate));
     const active = this.activeId();
     if (!active) return enabled;
     return [
@@ -616,7 +632,7 @@ export class AntigravityAllowance {
   private readActive(): Promise<boolean> {
     if (this.activeInFlight) return this.activeInFlight;
     const account = this.activeCandidate();
-    if (!account) return Promise.resolve(false);
+    if (!account || isUnmetered(account)) return Promise.resolve(false);
     const run = this.enqueue(async () => {
       const kept = await this.readOne(account);
       if (kept) this.lastReadAt = (this.deps.now ?? Date.now)();
@@ -673,6 +689,11 @@ export class AntigravityAllowance {
       // i18n-exempt: a log detail for developers
       (): UsageRead => ({ status: "unreadable", detail: "the read failed" }),
     );
+    if (read.status === "unmetered") {
+      this.deps.forget?.(account.id);
+      this.deps.onWorkingRead?.();
+      return undefined;
+    }
     if (read.status !== "ok") return undefined;
     if (this.deps.replace) {
       this.deps.replace(account.id, read.windows);
@@ -691,12 +712,14 @@ export function antigravityAccounts(
   geminiDir?: (accountId: string) => string | undefined,
   readHome?: (accountId: string) => string | undefined,
   enterprise?: (accountId: string) => AntigravityEnterpriseConfig | undefined,
+  plan?: (accountId: string) => string | undefined,
 ): () => AntigravityAccount[] {
   return () =>
     list()
       .filter((account) => account.providerId === ANTIGRAVITY_PROVIDER_ID)
       .map((account) => {
         const ent = enterprise?.(account.id);
+        const tier = plan?.(account.id);
         const dir =
           isAntigravityAdcConfig(ent) || ent?.profileHome?.trim()
             ? undefined
@@ -709,6 +732,7 @@ export function antigravityAccounts(
           ...(dir ? { geminiDir: dir } : {}),
           ...(home ? { readHome: home } : {}),
           ...(ent ? { enterprise: ent } : {}),
+          ...(tier ? { plan: tier } : {}),
         };
       });
 }

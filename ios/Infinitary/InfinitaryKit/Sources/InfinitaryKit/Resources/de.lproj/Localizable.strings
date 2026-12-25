@@ -6356,6 +6356,8 @@
 "settingsSteppedDownSayNone" = "Dieser Mac führte deinen ersten Offizier aus, bis %1$@ übernahm. Was dieser Mac speicherte und %1$@ nie erreichte:";
 "settingsSubscriptionsAccountNotActive" = "%1$@ ist nicht das aktive %2$@-Konto.";
 "settingsSubscriptionsAddAccount" = "Konto hinzufügen";
+"settingsSubscriptionsAntigravityEnterpriseBilled" = "Abrechnung über Google Cloud · Kontingent in der Cloud Console.";
+"settingsSubscriptionsAntigravityGcpPayg" = "Abrechnung nach Nutzung über Google Cloud.";
 "settingsSubscriptionsAntigravityTerminalLogin" = "die Antigravity-Anmeldung deines Terminals";
 "settingsSubscriptionsApiKeySet" = "%1$@ gesetzt";
 "settingsSubscriptionsAsOfDays" = "Stand: vor %1$@ T.";

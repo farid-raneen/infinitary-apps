@@ -2197,6 +2197,8 @@
   "settingsSteppedDownSayNone": "This Mac ran your first mate until {name} took over. What this Mac saved that never reached {name}:",
   "settingsSubscriptionsAccountNotActive": "{label} is not the active {provider} account.",
   "settingsSubscriptionsAddAccount": "Add account",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "Billed on Google Cloud · quota tracked in Cloud Console.",
+  "settingsSubscriptionsAntigravityGcpPayg": "Billed by use on Google Cloud.",
   "settingsSubscriptionsAntigravityTerminalLogin": "the Antigravity sign-in your terminal uses",
   "settingsSubscriptionsApiKeySet": "{apiKey} set",
   "settingsSubscriptionsAsOfDays": "as of {days}d ago",

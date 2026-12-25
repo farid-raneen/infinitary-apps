@@ -2373,6 +2373,8 @@
   "settingsSteppedDownSayNone": "كان هذا الـ Mac يشغّل نائب القبطان حتى تولى {name}. ما حفظه هذا الـ Mac ولم يصل إلى {name} قط:",
   "settingsSubscriptionsAccountNotActive": "{label} ليس حساب {provider} النشط.",
   "settingsSubscriptionsAddAccount": "إضافة حساب",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "تُحتسب الفوترة عبر Google Cloud · تُتابع الحصة في Cloud Console.",
+  "settingsSubscriptionsAntigravityGcpPayg": "تُحتسب الفوترة حسب الاستخدام على Google Cloud.",
   "settingsSubscriptionsAntigravityTerminalLogin": "تسجيل دخول Antigravity الذي تستخدمه الطرفية",
   "settingsSubscriptionsApiKeySet": "{apiKey} مضبوط",
   "settingsSubscriptionsAsOfDays": "قبل {days} ي",

@@ -1,4 +1,5 @@
 import { join, resolve } from "node:path";
+import { isUnmeteredAntigravityAccount } from "@shared/antigravity";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
 import { speakChoice } from "@shared/i18n/start";
@@ -1484,10 +1485,20 @@ export async function createServices(
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     setAntigravityEnterprise: async (accountId, config) => {
       vault.setAntigravityEnterprise(accountId, config ?? undefined);
+      if (
+        isUnmeteredAntigravityAccount({
+          antigravityEnterprise: config ?? undefined,
+          plan: vault.planSync(accountId),
+        })
+      ) {
+        homeQuota.pushed.forget(accountId);
+        homeQuota.quota.forgetAccount(accountId);
+      }
       await vault.status(accountId, { refresh: true }).catch(() => undefined);
       await served.refresh(accountId).catch(() => undefined);
       void antigravity.checkAccount(accountId);
       void antigravity.press();
+      void homeQuota.quota.refresh("account-changed");
       await firstmate.applyAccountSetting();
       firstLaunch.reconcile();
       emit("inf:models:changed", { ok: true });

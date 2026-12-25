@@ -2285,6 +2285,8 @@
   "settingsSteppedDownSayNone": "Этот компьютер запускал вашего старпома, пока компьютер {name} не принял роль. То, что этот компьютер сохранил и что так и не попало на компьютер {name}:",
   "settingsSubscriptionsAccountNotActive": "Аккаунт {label} — не активный аккаунт провайдера {provider}.",
   "settingsSubscriptionsAddAccount": "Добавить аккаунт",
+  "settingsSubscriptionsAntigravityEnterpriseBilled": "Оплата в Google Cloud · лимит отслеживается в Cloud Console.",
+  "settingsSubscriptionsAntigravityGcpPayg": "Оплата по факту использования в Google Cloud.",
   "settingsSubscriptionsAntigravityTerminalLogin": "вход в Antigravity, которым пользуется ваш терминал",
   "settingsSubscriptionsApiKeySet": "{apiKey} задан",
   "settingsSubscriptionsAsOfDays": "данные на {days} дн. назад",

@@ -1,5 +1,5 @@
 import type { AccountView } from "@shared/accounts";
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { ANTIGRAVITY_PROVIDER_ID, ANTIGRAVITY_UNMETERED_REASON } from "@shared/antigravity";
 import {
   CLAUDE_ACCESS_ALLOWANCE_TEXT,
   CLAUDE_ACCESS_LABEL,
@@ -934,5 +934,43 @@ describe("a Claude row still on the Terminal's login", () => {
     expect(rowView({ ...terminal, claudeLogin: "own-folder" }, undefined, now).signIn).toBeFalsy();
     expect(rowView({ ...terminal, enabled: false }, undefined, now).signIn).toBeFalsy();
     expect(rowView({ ...terminal, access: "organization" }, undefined, now).signIn).toBeFalsy();
+  });
+});
+
+describe("Subscriptions rowView: unmetered Google Cloud / Gemini Enterprise Antigravity", () => {
+  it("hides allowance bars, shows the Google Cloud billing line, and never offers the Claude reader line", () => {
+    const work: AccountView = {
+      id: "acct_work",
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+      kind: "subscription_oauth",
+      label: "Crewmate (Work)",
+      enabled: true,
+      connected: true,
+      pinned: false,
+      createdAt: 1,
+      plan: "gcp-ge-standard-tier",
+      keepGoingOnCredits: true,
+      antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+    };
+    const view = rowView(
+      work,
+      {
+        provider: "antigravity",
+        label: "Antigravity",
+        accountId: "acct_work",
+        accountLabel: "Crewmate (Work)",
+        status: "not_measured",
+        stale: false,
+        windows: [],
+        reason: ANTIGRAVITY_UNMETERED_REASON,
+        detail: "Billed on Google Cloud · quota tracked in Cloud Console.",
+      },
+      Date.now(),
+    );
+    expect(view.dot).toBe("ring");
+    expect(view.meters).toEqual([]);
+    expect(view.stateText).toBe("Billed on Google Cloud · quota tracked in Cloud Console.");
+    expect(view.signIn).toBe(false);
+    expect(view.retry).toBe(false);
   });
 });
