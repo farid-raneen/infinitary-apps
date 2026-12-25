@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "لدى {to} رصيد متاح الآن. سيستمر العمل المنتظر عليه.",
   "cardAccountSwitchActiveRoom": "لدى {to} حصة الآن. تبدأ المهام المنقولة محادثة جديدة هناك.",
   "cardAccountSwitchActiveTitle": "هل تجعل {to} حساب {provider} النشط؟",
+  "cardAccountSwitchFreshTitle": "نقل أعمال {provider} المنتظرة إلى {to}؟",
   "cardAccountSwitchNoneActiveBody": "لا يوجد حساب {provider} نشط، لذا فإن هذا العمل بانتظار التفعيل:",
   "cardAccountSwitchPausedBody": "{from} متوقف مؤقتًا، لذا هذا العمل في الانتظار:",
   "cardAccountSwitchRemovedBody": "تمت إزالة حساب {provider} النشط، لذا هذا العمل في الانتظار:",

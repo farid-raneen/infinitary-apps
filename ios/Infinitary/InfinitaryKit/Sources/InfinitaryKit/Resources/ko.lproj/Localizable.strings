@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@에 사용 가능한 한도가 있습니다. 대기 중인 작업이 거기서 계속됩니다.";
 "cardAccountSwitchActiveRoom" = "%1$@에는 지금 사용 한도가 남아 있어요. 옮긴 작업은 그곳에서 새 대화를 시작해요.";
 "cardAccountSwitchActiveTitle" = "%2$@을(를) 활성 %1$@ 계정으로 설정할까요?";
+"cardAccountSwitchFreshTitle" = "대기 중인 %1$@ 작업을 %2$@로 옮길까요?";
 "cardAccountSwitchNoneActiveBody" = "활성 %1$@ 계정이 없어 이 작업이 대기 중입니다:";
 "cardAccountSwitchPausedBody" = "%1$@이(가) 일시 중지되어 이 작업이 기다리고 있어요:";
 "cardAccountSwitchRemovedBody" = "활성 %1$@ 계정이 삭제되어 이 작업이 기다리고 있어요:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "실행 중";
 "crewUnavailableComputer" = "쓸 수 없는 컴퓨터";
 "crewWorkComputers" = "작업 컴퓨터";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@의 허용량이 소진되어 이 작업이 자동으로 %1$@로 이동했습니다. 그곳에서 새 대화를 시작합니다.";
 "crewmateAccountSwitchFailed" = "%2$@의 계정을 전환하지 못했습니다: %1$@";
 "crewmateAccountSwitchedNewConversation" = "이 작업을 %1$@(으)로 옮겼어요. 그곳에서 새 대화를 시작해요.";
 "crewmateApp" = "앱에서";
@@ -6406,7 +6408,7 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Google Cloud 프로젝트에서 일등항해사와 선원을 실행합니다";
 "settingsSubscriptionsMenuCheckModels" = "새 모델 확인";
 "settingsSubscriptionsMenuCheckModelsDetail" = "사용 한도를 쓰지 않음";
-"settingsSubscriptionsMenuCrewmateOnly" = "승무원 전용";
+"settingsSubscriptionsMenuCrewmateOnly" = "선원 전용";
 "settingsSubscriptionsMenuDisconnect" = "연결 해제";
 "settingsSubscriptionsMenuFirstmateOnly" = "일등항해사 전용";
 "settingsSubscriptionsMenuKeepGoing" = "크레딧으로 계속하기";
@@ -6471,8 +6473,8 @@
 "settingsSubscriptionsResetSlotsNote" = "이 제공자의 수준을 초기 설정으로 되돌려요. 모델 고정은 그대로 유지돼요.";
 "settingsSubscriptionsRetry" = "다시 시도";
 "settingsSubscriptionsRetrying" = "다시 시도 중...";
-"settingsSubscriptionsRoleCrewmateTag" = "승무원 전용";
-"settingsSubscriptionsRoleCrewmateTagTitle" = "이 계정은 승무원 작업에만 사용됩니다";
+"settingsSubscriptionsRoleCrewmateTag" = "선원 전용";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "이 계정은 선원 작업에만 사용됩니다";
 "settingsSubscriptionsRoleFirstmateTag" = "일등항해사 전용";
 "settingsSubscriptionsRoleFirstmateTagTitle" = "이 계정은 일등항해사에만 사용됩니다";
 "settingsSubscriptionsRowActions" = "%1$@ 동작";

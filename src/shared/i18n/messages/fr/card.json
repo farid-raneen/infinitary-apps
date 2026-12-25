@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} dispose de quota maintenant. Le travail en attente y reprend.",
   "cardAccountSwitchActiveRoom": "{to} a de l'allocation maintenant. Les tâches déplacées commencent une nouvelle conversation là-bas.",
   "cardAccountSwitchActiveTitle": "Faire de {to} le compte {provider} actif ?",
+  "cardAccountSwitchFreshTitle": "Déplacer le travail {provider} en attente vers {to} ?",
   "cardAccountSwitchNoneActiveBody": "Aucun compte {provider} n'est actif, ce travail est donc en attente :",
   "cardAccountSwitchPausedBody": "{from} est en pause, donc ce travail attend :",
   "cardAccountSwitchRemovedBody": "Le compte {provider} actif a été supprimé, donc ce travail attend :",

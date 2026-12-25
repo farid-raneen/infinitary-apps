@@ -373,8 +373,13 @@ export function startHomeCrew({
       ...selectorsAttachment(selectors),
       // An account a computer that runs work holds is named by its key there.
       accessOf: (accountId) => placed.accessOf(accountId) ?? vault.accessSync(accountId),
-      allowsTask: (accountId, taskId) =>
-        limits.allows(accountId, selectors.at(null).projectOf(taskId)),
+      allowsTask: (accountId, taskId) => {
+        const { deviceId: computer, accountId: localId } = accountOnKey(accountId);
+        return (
+          limits.allows(accountId, selectors.at(null).projectOf(taskId)) &&
+          selectors.at(computer).allowsCrewRole(localId)
+        );
+      },
       activateOneActive: (toAccountKey, fromAccountKey) =>
         activateOneActiveAndMoveTasks({
           toAccountKey,

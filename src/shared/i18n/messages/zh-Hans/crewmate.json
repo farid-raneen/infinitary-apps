@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "{from} 的额度已用尽，因此此任务已自动移至 {account}；将在那里开始新对话。",
   "crewmateAccountSwitchFailed": "无法切换 {task} 的账户：{detail}",
   "crewmateAccountSwitchedNewConversation": "你已将此任务移到 {account}；它会在那里开始新对话。",
   "crewmateApp": "来自应用",

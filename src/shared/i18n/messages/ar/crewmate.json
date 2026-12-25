@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "نفد رصيد {from}، فانتقلت هذه المهمة تلقائياً إلى {account}؛ وتبدأ محادثة جديدة هناك.",
   "crewmateAccountSwitchFailed": "تعذّر تبديل الحساب للمهمة {task}: {detail}",
   "crewmateAccountSwitchedNewConversation": "نقلت هذه المهمة إلى {account}؛ وتبدأ محادثة جديدة هناك.",
   "crewmateApp": "من التطبيق",

@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "{from} の利用枠が尽きたため、このタスクは自動的に {account} へ移動しました。そこで新しい会話を開始します。",
   "crewmateAccountSwitchFailed": "{task} のアカウントを切り替えられませんでした: {detail}",
   "crewmateAccountSwitchedNewConversation": "このタスクを {account} に移動しました。そこで新しい会話を始めます。",
   "crewmateApp": "アプリから",

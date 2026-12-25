@@ -11,7 +11,7 @@ import {
 import type { AccountBudget } from "@shared/budget";
 import { hereAs } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
-import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, isOneActiveProvider, providerServesRole } from "@shared/providers";
 import { allowanceProviderOf, type QuotaProviderView, savedResetsNow } from "@shared/quota";
 import type React from "react";
 import { useEffect, useState } from "react";
@@ -363,7 +363,7 @@ export function AccountRow({
    * Restricts this account to first mate or crewmates only, or null for both roles:
    * absent where the row offers none.
    */
-  onSetAllowedRoles?: (roles: AccountRole[] | null) => Promise<unknown>;
+  onSetAllowedRoles?: (roles: AccountRole[] | null) => void;
   /**
    * Why an item is dim while the computer the account is on cannot take it
    * yet, saying so in its place: its sign-in, its own settings (Prefer,
@@ -452,16 +452,20 @@ export function AccountRow({
   const onlyFirstmate =
     account.allowedRoles?.length === 1 && account.allowedRoles[0] === "firstmate";
   const onlyCrewmate = account.allowedRoles?.length === 1 && account.allowedRoles[0] === "crewmate";
+  const canServeFirstmate =
+    onlyFirstmate ||
+    providerServesRole(account.providerId, "firstmate") ||
+    antigravityAccountServesFirstmate(account);
   const items: RowMenuItem[] = accountMenu(
     [
       oneAccount ? null : own.prefer,
       useOn ? menuItemForUseOn(account.useOn, () => setUseOnOpen(true), useOn.off) : null,
-      onSetAllowedRoles
+      onSetAllowedRoles && canServeFirstmate
         ? {
             id: "role-firstmate-only",
             label: m.settingsSubscriptionsMenuFirstmateOnly(),
             checked: onlyFirstmate,
-            onSelect: () => void onSetAllowedRoles(onlyFirstmate ? null : ["firstmate"]),
+            onSelect: () => onSetAllowedRoles(onlyFirstmate ? null : ["firstmate"]),
           }
         : null,
       onSetAllowedRoles
@@ -469,7 +473,7 @@ export function AccountRow({
             id: "role-crewmate-only",
             label: m.settingsSubscriptionsMenuCrewmateOnly(),
             checked: onlyCrewmate,
-            onSelect: () => void onSetAllowedRoles(onlyCrewmate ? null : ["crewmate"]),
+            onSelect: () => onSetAllowedRoles(onlyCrewmate ? null : ["crewmate"]),
           }
         : null,
       onKeepGoing ? keepGoingItem(account, quotaRow, onKeepGoing, off.keepGoing) : null,

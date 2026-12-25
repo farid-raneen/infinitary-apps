@@ -637,6 +637,7 @@ public enum PhoneMessages {
     public static func `cardAccountSwitchActiveResumeRoom`(`to`: String) -> String { PhoneWords.format("cardAccountSwitchActiveResumeRoom", [`to`]) }
     public static func `cardAccountSwitchActiveRoom`(`to`: String) -> String { PhoneWords.format("cardAccountSwitchActiveRoom", [`to`]) }
     public static func `cardAccountSwitchActiveTitle`(`provider`: String, `to`: String) -> String { PhoneWords.format("cardAccountSwitchActiveTitle", [`provider`, `to`]) }
+    public static func `cardAccountSwitchFreshTitle`(`provider`: String, `to`: String) -> String { PhoneWords.format("cardAccountSwitchFreshTitle", [`provider`, `to`]) }
     public static func `cardAccountSwitchNoneActiveBody`(`provider`: String) -> String { PhoneWords.format("cardAccountSwitchNoneActiveBody", [`provider`]) }
     public static func `cardAccountSwitchPausedBody`(`from`: String) -> String { PhoneWords.format("cardAccountSwitchPausedBody", [`from`]) }
     public static func `cardAccountSwitchRemovedBody`(`provider`: String) -> String { PhoneWords.format("cardAccountSwitchRemovedBody", [`provider`]) }
@@ -1494,6 +1495,7 @@ public enum PhoneMessages {
     public static func `crewSummaryRunning`() -> String { PhoneWords.format("crewSummaryRunning", []) }
     public static func `crewUnavailableComputer`() -> String { PhoneWords.format("crewUnavailableComputer", []) }
     public static func `crewWorkComputers`() -> String { PhoneWords.format("crewWorkComputers", []) }
+    public static func `crewmateAccountRanOutMovedNewConversation`(`account`: String, `from`: String) -> String { PhoneWords.format("crewmateAccountRanOutMovedNewConversation", [`account`, `from`]) }
     public static func `crewmateAccountSwitchFailed`(`detail`: String, `task`: String) -> String { PhoneWords.format("crewmateAccountSwitchFailed", [`detail`, `task`]) }
     public static func `crewmateAccountSwitchedNewConversation`(`account`: String) -> String { PhoneWords.format("crewmateAccountSwitchedNewConversation", [`account`]) }
     public static func `crewmateApp`() -> String { PhoneWords.format("crewmateApp", []) }
@@ -8412,6 +8414,7 @@ extension PhoneWords {
         "cardAccountSwitchActiveResumeRoom": ["to"],
         "cardAccountSwitchActiveRoom": ["to"],
         "cardAccountSwitchActiveTitle": ["provider", "to"],
+        "cardAccountSwitchFreshTitle": ["provider", "to"],
         "cardAccountSwitchNoneActiveBody": ["provider"],
         "cardAccountSwitchPausedBody": ["from"],
         "cardAccountSwitchRemovedBody": ["provider"],
@@ -9269,6 +9272,7 @@ extension PhoneWords {
         "crewSummaryRunning": [],
         "crewUnavailableComputer": [],
         "crewWorkComputers": [],
+        "crewmateAccountRanOutMovedNewConversation": ["account", "from"],
         "crewmateAccountSwitchFailed": ["detail", "task"],
         "crewmateAccountSwitchedNewConversation": ["account"],
         "crewmateApp": [],

@@ -56,9 +56,10 @@ export type SwitchMove = [
  * Move an idle task to another account of the provider it runs on
  * (docs/claude-client.md, "Moving work between Claude accounts"). A task on a
  * computer that runs work moves only to another of that computer's own
- * accounts, named by its key (`accountKey`). For spread providers (Claude),
- * the conversation carries on; for one-active providers (Antigravity), a new
- * conversation opens on the target account, and if the target's model list
+ * accounts, named by its key (`accountKey`). For spread providers that share
+ * conversation history (Claude), the conversation carries on; for one-active
+ * providers and Antigravity (`google-antigravity`), a new conversation opens
+ * on the target account (`fresh: true`), and if the target's model list
  * lacks the task's current model, the task routes again at its level (handing
  * cross-provider replacements to `TaskMoves.runMove` rather than binding a
  * foreign model to the target account).
@@ -171,7 +172,12 @@ export async function switchTaskAccount(
     const freshSession = oneActive || targetModel.provider === ANTIGRAVITY_PROVIDER_ID;
     const line = saidLine(
       ranOut?.fromLabel
-        ? said("crewmateClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
+        ? freshSession
+          ? said("crewmateAccountRanOutMovedNewConversation", {
+              from: ranOut.fromLabel,
+              account: label,
+            })
+          : said("crewmateClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
         : freshSession
           ? said("crewmateAccountSwitchedNewConversation", { account: label })
           : said("crewmateClaudeSwitched", { account: label }),

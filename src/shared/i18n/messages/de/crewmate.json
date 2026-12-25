@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "Das Kontingent von {from} ist aufgebraucht, daher wurde diese Aufgabe automatisch auf {account} verschoben; dort beginnt eine neue Unterhaltung.",
   "crewmateAccountSwitchFailed": "Das Konto für {task} konnte nicht gewechselt werden: {detail}",
   "crewmateAccountSwitchedNewConversation": "Du hast diese Aufgabe zu {account} verschoben; sie beginnt dort eine neue Unterhaltung.",
   "crewmateApp": "Von der App",

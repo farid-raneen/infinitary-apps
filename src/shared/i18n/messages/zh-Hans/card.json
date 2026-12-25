@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} 当前有可用额度，等待中的工作将在那里继续。",
   "cardAccountSwitchActiveRoom": "{to} 现在有额度。移过去的任务会在那里开始新对话。",
   "cardAccountSwitchActiveTitle": "要将 {to} 设为当前 {provider} 账户吗？",
+  "cardAccountSwitchFreshTitle": "将等待中的 {provider} 工作移至 {to}？",
   "cardAccountSwitchNoneActiveBody": "当前没有活跃的 {provider} 账户，因此以下工作正在等待：",
   "cardAccountSwitchPausedBody": "{from} 已暂停，因此这些工作正在等待：",
   "cardAccountSwitchRemovedBody": "当前的 {provider} 账户已被移除，因此这些工作正在等待：",

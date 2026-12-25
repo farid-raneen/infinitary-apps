@@ -755,6 +755,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s tem cota disponível agora. O trabalho em espera continua lá.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s tem franquia agora. As tarefas movidas começam uma nova conversa lá.</string>
     <string name="cardAccountSwitchActiveTitle">Tornar %2$s a conta ativa do %1$s?</string>
+    <string name="cardAccountSwitchFreshTitle">Mover o trabalho de %1$s em espera para %2$s?</string>
     <string name="cardAccountSwitchNoneActiveBody">Nenhuma conta %1$s está ativa, então este trabalho está aguardando:</string>
     <string name="cardAccountSwitchPausedBody">%1$s está em pausa, então este trabalho está aguardando:</string>
     <string name="cardAccountSwitchRemovedBody">A conta ativa do %1$s foi removida, então este trabalho está aguardando:</string>
@@ -1764,6 +1765,7 @@
     <string name="crewSummaryRunning">Em execução</string>
     <string name="crewUnavailableComputer">Computador indisponível</string>
     <string name="crewWorkComputers">Computadores de trabalho</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">A cota de %2$s acabou, então esta tarefa foi movida automaticamente para %1$s; uma nova conversa começa lá.</string>
     <string name="crewmateAccountSwitchFailed">Não foi possível trocar a conta de %2$s: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Você moveu esta tarefa para %1$s; ela começa uma nova conversa lá.</string>
     <string name="crewmateApp">Do app</string>

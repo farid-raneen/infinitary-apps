@@ -695,6 +695,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s に利用枠があります。待機中の作業はそこで続行します。</string>
     <string name="cardAccountSwitchActiveRoom">%1$s には利用枠があります。移動したタスクはそこで新しい会話を始めます。</string>
     <string name="cardAccountSwitchActiveTitle">%2$s をアクティブな %1$s アカウントにしますか？</string>
+    <string name="cardAccountSwitchFreshTitle">待機中の %1$s の作業を %2$s に移動しますか？</string>
     <string name="cardAccountSwitchNoneActiveBody">アクティブな %1$s アカウントがないため、この作業は待機しています：</string>
     <string name="cardAccountSwitchPausedBody">%1$s は一時停止中のため、この作業は待機しています:</string>
     <string name="cardAccountSwitchRemovedBody">アクティブな %1$s アカウントが削除されたため、この作業は待機しています:</string>
@@ -1628,6 +1629,7 @@
     <string name="crewSummaryRunning">実行中</string>
     <string name="crewUnavailableComputer">利用できないコンピューター</string>
     <string name="crewWorkComputers">作業コンピューター</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">%2$s の利用枠が尽きたため、このタスクは自動的に %1$s へ移動しました。そこで新しい会話を開始します。</string>
     <string name="crewmateAccountSwitchFailed">%2$s のアカウントを切り替えられませんでした: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">このタスクを %1$s に移動しました。そこで新しい会話を始めます。</string>
     <string name="crewmateApp">アプリから</string>
@@ -7118,7 +7120,7 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Google Cloud プロジェクトで一等航海士と乗組員を動かす</string>
     <string name="settingsSubscriptionsMenuCheckModels">新しいモデルを確認</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">利用枠を使いません</string>
-    <string name="settingsSubscriptionsMenuCrewmateOnly">クルーのみ</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">乗組員のみ</string>
     <string name="settingsSubscriptionsMenuDisconnect">接続を解除</string>
     <string name="settingsSubscriptionsMenuFirstmateOnly">一等航海士のみ</string>
     <string name="settingsSubscriptionsMenuKeepGoing">クレジットで続ける</string>
@@ -7183,8 +7185,8 @@
     <string name="settingsSubscriptionsResetSlotsNote">プロバイダーのレベルを初期設定に戻します。モデルの固定は変更されません。</string>
     <string name="settingsSubscriptionsRetry">再試行</string>
     <string name="settingsSubscriptionsRetrying">再試行中...</string>
-    <string name="settingsSubscriptionsRoleCrewmateTag">クルーのみ</string>
-    <string name="settingsSubscriptionsRoleCrewmateTagTitle">このアカウントはクルーのみに使用されます</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">乗組員のみ</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">このアカウントは乗組員のみに使用されます</string>
     <string name="settingsSubscriptionsRoleFirstmateTag">一等航海士のみ</string>
     <string name="settingsSubscriptionsRoleFirstmateTagTitle">このアカウントは一等航海士のみに使用されます</string>
     <string name="settingsSubscriptionsRowActions">%1$s の操作</string>

@@ -1,3 +1,4 @@
+import { accountAllowsRole } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import { backendForProvider, CLAUDE_PROVIDER_ID, providerServesRole } from "@shared/providers";
 import { servedProviderOf } from "@shared/quota";
@@ -184,18 +185,29 @@ export function startHomeRouting(options: {
       if (!account || backendForProvider(account.providerId) === "pi") return true;
       return served.read(accountId) !== undefined;
     },
-    servesFirstmate: (providerId) =>
-      providerServesRole(providerId, "firstmate") ||
-      (providerId === ANTIGRAVITY_PROVIDER_ID &&
-        vault.list(providerId).some(
+    servesFirstmate: (providerId) => {
+      if (providerId === ANTIGRAVITY_PROVIDER_ID) {
+        return vault.list(providerId).some(
           (account) =>
             account.enabled &&
+            accountAllowsRole(vault.allowedRolesSync(account.id), "firstmate") &&
             antigravityAccountServesFirstmate({
               providerId,
               antigravityEnterprise: vault.antigravityEnterprise(account.id),
               plan: vault.planSync(account.id),
             }),
-        )),
+        );
+      }
+      if (!providerServesRole(providerId, "firstmate")) return false;
+      const accounts = vault.list(providerId);
+      return (
+        accounts.length === 0 ||
+        accounts.some(
+          (account) =>
+            account.enabled && accountAllowsRole(vault.allowedRolesSync(account.id), "firstmate"),
+        )
+      );
+    },
     now: ticker.now,
   });
   // The served starter list moves the starting levels with no release

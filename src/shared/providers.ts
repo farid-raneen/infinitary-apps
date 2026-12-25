@@ -434,15 +434,10 @@ let antigravityMultiAccountRuns = true;
 
 /**
  * Whether Antigravity may hold more than one account on a computer, each
- * with a sign-in Infinitary saves in a folder of its own (docs/antigravity-client.md,
- * "One account on agy's own sign-in"). Off in every build: Google asked that
- * the integration use the sign-in the agy program keeps and that Infinitary
- * manage no sign-in of its own (docs/architecture.md §16.1). The
- * per-account folder, second-account and Make active code stays behind it
- * for a later answer, and stays tested: every test process turns it on
- * (tests/helpers/antigravityMultiAccountRuns.ts), and an unpackaged run's
- * core when a journey names it (`readStandIns`). A packaged app never
- * turns it on. The window never reads it: it reads `ProviderView.oneAccount`.
+ * with its own sign-in or profile (docs/antigravity-client.md). On by default
+ * in this fork so multi-account spread routing runs; tests of the one-account
+ * path turn it off via `runAntigravityMultiAccount(false)`. The window never
+ * reads it directly: it reads `ProviderView.oneAccount`.
  */
 export function antigravityMultiAccount(): boolean {
   return antigravityMultiAccountRuns;
@@ -573,7 +568,18 @@ export function backendForProvider(id: string): BackendId {
   return catalogEntry(id)?.backend ?? "pi";
 }
 
+let antigravityAccountModeOverride: AccountMode | undefined;
+
+/** Test-only override for Antigravity's account mode (`"one_active"` or `"spread"`). */
+export function setAntigravityAccountModeForTests(mode: AccountMode | undefined): void {
+  antigravityAccountModeOverride = mode;
+}
+
 export function accountModeForProvider(id: string): AccountMode {
+  if (id === ANTIGRAVITY_PROVIDER_ID) {
+    if (keepsOneAccount(id)) return "one_active";
+    if (antigravityAccountModeOverride !== undefined) return antigravityAccountModeOverride;
+  }
   return catalogEntry(id)?.accountMode ?? "spread";
 }
 

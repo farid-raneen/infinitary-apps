@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} hat jetzt Kontingent. Wartende Arbeit läuft dort weiter.",
   "cardAccountSwitchActiveRoom": "{to} hat jetzt Kontingent. Verschobene Aufgaben beginnen dort eine neue Unterhaltung.",
   "cardAccountSwitchActiveTitle": "{to} zum aktiven {provider}-Konto machen?",
+  "cardAccountSwitchFreshTitle": "Wartende {provider}-Aufgaben auf {to} verschieben?",
   "cardAccountSwitchNoneActiveBody": "Kein {provider}-Konto ist aktiv, daher wartet diese Arbeit:",
   "cardAccountSwitchPausedBody": "{from} ist pausiert, daher wartet diese Arbeit:",
   "cardAccountSwitchRemovedBody": "Das aktive {provider}-Konto wurde entfernt, daher wartet diese Arbeit:",

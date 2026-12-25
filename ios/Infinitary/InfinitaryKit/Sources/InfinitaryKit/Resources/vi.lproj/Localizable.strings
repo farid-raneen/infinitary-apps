@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ hiện còn hạn mức. Công việc đang chờ sẽ tiếp tục tại đó.";
 "cardAccountSwitchActiveRoom" = "%1$@ hiện còn hạn mức. Các tác vụ được chuyển sẽ bắt đầu một cuộc trò chuyện mới tại đó.";
 "cardAccountSwitchActiveTitle" = "Đặt %2$@ làm tài khoản %1$@ đang dùng?";
+"cardAccountSwitchFreshTitle" = "Chuyển công việc %1$@ đang chờ sang %2$@?";
 "cardAccountSwitchNoneActiveBody" = "Chưa có tài khoản %1$@ nào đang dùng, nên công việc này đang chờ:";
 "cardAccountSwitchPausedBody" = "%1$@ đang tạm dừng, nên công việc này đang chờ:";
 "cardAccountSwitchRemovedBody" = "Tài khoản %1$@ đang dùng đã bị xóa, nên công việc này đang chờ:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "Đang chạy";
 "crewUnavailableComputer" = "Máy tính không khả dụng";
 "crewWorkComputers" = "Máy tính làm việc";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ đã hết hạn mức nên tác vụ này tự động chuyển sang %1$@; một cuộc trò chuyện mới bắt đầu tại đó.";
 "crewmateAccountSwitchFailed" = "%2$@ không thể chuyển tài khoản: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Bạn đã chuyển tác vụ này sang %1$@; nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.";
 "crewmateApp" = "Từ ứng dụng";
@@ -6404,9 +6406,9 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Chạy thuyền phó và thủy thủ trên dự án Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "Kiểm tra mô hình mới";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Không tốn hạn mức";
-"settingsSubscriptionsMenuCrewmateOnly" = "Chỉ thuyền viên";
+"settingsSubscriptionsMenuCrewmateOnly" = "Chỉ thủy thủ";
 "settingsSubscriptionsMenuDisconnect" = "Ngắt kết nối";
-"settingsSubscriptionsMenuFirstmateOnly" = "Chỉ đại phó";
+"settingsSubscriptionsMenuFirstmateOnly" = "Chỉ thuyền phó";
 "settingsSubscriptionsMenuKeepGoing" = "Tiếp tục dùng tín dụng";
 "settingsSubscriptionsMenuKeepGoingDetail" = "Chỉ sau khi hết mọi hạn mức kèm theo";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "Mức dùng thêm đang tắt trên %1$@";
@@ -6469,10 +6471,10 @@
 "settingsSubscriptionsResetSlotsNote" = "Đặt lại các mức của nhà cung cấp này về bảng mặc định ban đầu. Các mô hình đã ghim vẫn giữ nguyên.";
 "settingsSubscriptionsRetry" = "Thử lại";
 "settingsSubscriptionsRetrying" = "Đang thử lại...";
-"settingsSubscriptionsRoleCrewmateTag" = "CHỈ THUYỀN VIÊN";
-"settingsSubscriptionsRoleCrewmateTagTitle" = "Tài khoản này chỉ phục vụ thuyền viên";
-"settingsSubscriptionsRoleFirstmateTag" = "CHỈ ĐẠI PHÓ";
-"settingsSubscriptionsRoleFirstmateTagTitle" = "Tài khoản này chỉ phục vụ đại phó của bạn";
+"settingsSubscriptionsRoleCrewmateTag" = "CHỈ THỦY THỦ";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Tài khoản này chỉ phục vụ thủy thủ";
+"settingsSubscriptionsRoleFirstmateTag" = "CHỈ THUYỀN PHÓ";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "Tài khoản này chỉ phục vụ thuyền phó của bạn";
 "settingsSubscriptionsRowActions" = "Thao tác cho %1$@";
 "settingsSubscriptionsSentThrough" = "gửi qua %1$@";
 "settingsSubscriptionsSignIn" = "Đăng nhập";

@@ -725,6 +725,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s hat jetzt Kontingent. Wartende Arbeit läuft dort weiter.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s hat jetzt Kontingent. Verschobene Aufgaben beginnen dort eine neue Unterhaltung.</string>
     <string name="cardAccountSwitchActiveTitle">%2$s zum aktiven %1$s-Konto machen?</string>
+    <string name="cardAccountSwitchFreshTitle">Wartende %1$s-Aufgaben auf %2$s verschieben?</string>
     <string name="cardAccountSwitchNoneActiveBody">Kein %1$s-Konto ist aktiv, daher wartet diese Arbeit:</string>
     <string name="cardAccountSwitchPausedBody">%1$s ist pausiert, daher wartet diese Arbeit:</string>
     <string name="cardAccountSwitchRemovedBody">Das aktive %1$s-Konto wurde entfernt, daher wartet diese Arbeit:</string>
@@ -1696,6 +1697,7 @@
     <string name="crewSummaryRunning">Läuft</string>
     <string name="crewUnavailableComputer">Nicht verfügbarer Computer</string>
     <string name="crewWorkComputers">Arbeitscomputer</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">Das Kontingent von %2$s ist aufgebraucht, daher wurde diese Aufgabe automatisch auf %1$s verschoben; dort beginnt eine neue Unterhaltung.</string>
     <string name="crewmateAccountSwitchFailed">Das Konto für %2$s konnte nicht gewechselt werden: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Du hast diese Aufgabe zu %1$s verschoben; sie beginnt dort eine neue Unterhaltung.</string>
     <string name="crewmateApp">Von der App</string>

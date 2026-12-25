@@ -382,18 +382,21 @@ const defaultEvery = (run: () => void, ms: number) => {
 
 /**
  * Reads the Antigravity allowance:
- * - While work runs on the active account, reads the active account alone every
- *   five minutes (and at turn start when five minutes have passed).
+ * - While work runs on any non-ADC Antigravity account, reads each actively
+ *   running account every five minutes (and at turn start when five minutes
+ *   have passed since its last read), deduplicated per account.
  * - On the person's press (opening Intelligence, Refresh, or finishing a
- *   sign-in), reads every enabled signed-in Antigravity account, one at a time.
- * - When the active account runs out (`no_headroom`), reads the other enabled
- *   signed-in accounts once for that run-out episode so the switch card can
- *   name one with room.
+ *   sign-in), reads every enabled signed-in non-ADC Antigravity account, active
+ *   first, one at a time.
+ * - When an account runs out (`no_headroom`), reads the other enabled
+ *   signed-in non-ADC accounts once for that run-out episode so fallback and
+ *   switch cards can pick one with room.
  * Only one `agy -p /usage` process runs at a time.
  */
 export class AntigravityAllowance {
   private pressInFlight: Promise<boolean> | undefined;
   private activeInFlight: Promise<boolean> | undefined;
+  private readonly workingInFlight = new Map<string, Promise<boolean>>();
   private queue: Promise<void> | undefined;
   private lastReadAt: number | undefined;
   private readonly lastReadAtByAccount = new Map<string, number>();
@@ -449,7 +452,10 @@ export class AntigravityAllowance {
       .accounts()
       .filter(
         (candidate) =>
-          candidate.enabled && !candidate.signedOut && candidate.id !== activeAccountId,
+          candidate.enabled &&
+          !candidate.signedOut &&
+          !isAntigravityAdcConfig(candidate.enterprise) &&
+          candidate.id !== activeAccountId,
       );
     if (others.length === 0) return Promise.resolve(false);
     return this.enqueue(async () => {
@@ -545,6 +551,7 @@ export class AntigravityAllowance {
   }
 
   private workingReadAccount(accountId: string): void {
+    if (this.workingInFlight.has(accountId)) return;
     const account = this.deps
       .accounts()
       .find(
@@ -555,7 +562,7 @@ export class AntigravityAllowance {
           !isAntigravityAdcConfig(candidate.enterprise),
       );
     if (!account) return;
-    void this.enqueue(async () => {
+    const run = this.enqueue(async () => {
       const kept = await this.readOne(account);
       if (kept) {
         const now = (this.deps.now ?? Date.now)();
@@ -563,9 +570,15 @@ export class AntigravityAllowance {
         if (this.activeCandidate()?.id === account.id) this.lastReadAt = now;
       }
       return kept;
-    }).then((kept) => {
-      if (kept) this.deps.onWorkingRead?.();
-    });
+    })
+      .then((kept) => {
+        if (kept) this.deps.onWorkingRead?.();
+        return kept;
+      })
+      .finally(() => {
+        if (this.workingInFlight.get(accountId) === run) this.workingInFlight.delete(accountId);
+      });
+    this.workingInFlight.set(accountId, run);
   }
 
   private activeId(): string | undefined {
@@ -584,7 +597,12 @@ export class AntigravityAllowance {
   private orderedCandidates(): AntigravityAccount[] {
     const enabled = this.deps
       .accounts()
-      .filter((candidate) => candidate.enabled && !candidate.signedOut);
+      .filter(
+        (candidate) =>
+          candidate.enabled &&
+          !candidate.signedOut &&
+          !isAntigravityAdcConfig(candidate.enterprise),
+      );
     const active = this.activeId();
     if (!active) return enabled;
     return [

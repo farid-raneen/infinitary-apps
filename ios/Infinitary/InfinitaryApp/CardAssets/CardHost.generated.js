@@ -22329,6 +22329,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make ${to} the active ${provider} account?`;
   }
+  function cardAccountSwitchFreshTitle(input2) {
+    const provider = input2.provider;
+    const to = input2.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل أعمال ${provider} المنتظرة إلى ${to}؟`;
+      case "de":
+        return `Wartende ${provider}-Aufgaben auf ${to} verschieben?`;
+      case "es":
+        return `¿Mover el trabajo en espera de ${provider} a ${to}?`;
+      case "fr":
+        return `Déplacer le travail ${provider} en attente vers ${to} ?`;
+      case "ja":
+        return `待機中の ${provider} の作業を ${to} に移動しますか？`;
+      case "ko":
+        return `대기 중인 ${provider} 작업을 ${to}로 옮길까요?`;
+      case "pt-BR":
+        return `Mover o trabalho de ${provider} em espera para ${to}?`;
+      case "ru":
+        return `Перенести ожидающие задачи ${provider} на ${to}?`;
+      case "vi":
+        return `Chuyển công việc ${provider} đang chờ sang ${to}?`;
+      case "zh-Hans":
+        return `将等待中的 ${provider} 工作移至 ${to}？`;
+      case "zh-Hant":
+        return `將等待中的 ${provider} 工作移至 ${to}？`;
+      case "en-XA":
+        return `[Ṁöṽé ŵáîţîñĝ ${provider} ŵöŕķ ţö ${to}? ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move waiting ‬${provider}‮ work to ‬${to}‮?‬`;
+    }
+    return `Move waiting ${provider} work to ${to}?`;
+  }
   function cardAccountSwitchNoneActiveBody(input2) {
     const provider = input2.provider;
     switch (currentLanguage()) {
@@ -52174,6 +52207,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Work computers‬`;
     }
     return `Work computers`;
+  }
+  function crewmateAccountRanOutMovedNewConversation(input2) {
+    const account = input2.account;
+    const from = input2.from;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفد رصيد ${from}، فانتقلت هذه المهمة تلقائياً إلى ${account}؛ وتبدأ محادثة جديدة هناك.`;
+      case "de":
+        return `Das Kontingent von ${from} ist aufgebraucht, daher wurde diese Aufgabe automatisch auf ${account} verschoben; dort beginnt eine neue Unterhaltung.`;
+      case "es":
+        return `${from} se quedó sin cuota, así que esta tarea pasó automáticamente a ${account}; allí comienza una conversación nueva.`;
+      case "fr":
+        return `${from} a épuisé son quota, cette tâche a donc basculé automatiquement sur ${account} ; une nouvelle conversation y démarre.`;
+      case "ja":
+        return `${from} の利用枠が尽きたため、このタスクは自動的に ${account} へ移動しました。そこで新しい会話を開始します。`;
+      case "ko":
+        return `${from}의 허용량이 소진되어 이 작업이 자동으로 ${account}로 이동했습니다. 그곳에서 새 대화를 시작합니다.`;
+      case "pt-BR":
+        return `A cota de ${from} acabou, então esta tarefa foi movida automaticamente para ${account}; uma nova conversa começa lá.`;
+      case "ru":
+        return `У ${from} закончился лимит, поэтому задача автоматически перешла на ${account}; там начинается новый разговор.`;
+      case "vi":
+        return `${from} đã hết hạn mức nên tác vụ này tự động chuyển sang ${account}; một cuộc trò chuyện mới bắt đầu tại đó.`;
+      case "zh-Hans":
+        return `${from} 的额度已用尽，因此此任务已自动移至 ${account}；将在那里开始新对话。`;
+      case "zh-Hant":
+        return `${from} 的額度已用盡，因此此任務已自動移至 ${account}；將在那裡開始新對話。`;
+      case "en-XA":
+        return `[${from} ŕáñ öûţ öƒ áļļöŵáñçé, šö ţĥîš ţášķ ɱöṽéð ƀý îţšéļƒ ţö ${account}; îţ šţáŕţš á ñéŵ çöñṽéŕšáţîöñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${from}‮ ran out of allowance, so this task moved by itself to ‬${account}‮; it starts a new conversation there.‬`;
+    }
+    return `${from} ran out of allowance, so this task moved by itself to ${account}; it starts a new conversation there.`;
   }
   function crewmateAccountSwitchFailed(input2) {
     const detail = input2.detail;
@@ -186444,15 +186510,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "fr":
         return `Équipage uniquement`;
       case "ja":
-        return `クルーのみ`;
+        return `乗組員のみ`;
       case "ko":
-        return `승무원 전용`;
+        return `선원 전용`;
       case "pt-BR":
         return `Somente tripulação`;
       case "ru":
-        return `Только команда`;
+        return `Только экипаж`;
       case "vi":
-        return `Chỉ thuyền viên`;
+        return `Chỉ thủy thủ`;
       case "zh-Hans":
         return `仅限船员`;
       case "zh-Hant":
@@ -186498,7 +186564,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsMenuFirstmateOnly() {
     switch (currentLanguage()) {
       case "ar":
-        return `للضابط الأول فقط`;
+        return `لنائب القبطان فقط`;
       case "de":
         return `Nur für Ersten Offizier`;
       case "es":
@@ -186514,7 +186580,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ru":
         return `Только старпом`;
       case "vi":
-        return `Chỉ đại phó`;
+        return `Chỉ thuyền phó`;
       case "zh-Hans":
         return `仅限大副`;
       case "zh-Hant":
@@ -188467,15 +188533,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "fr":
         return `ÉQUIPAGE UNIQUEMENT`;
       case "ja":
-        return `クルーのみ`;
+        return `乗組員のみ`;
       case "ko":
-        return `승무원 전용`;
+        return `선원 전용`;
       case "pt-BR":
         return `SOMENTE TRIPULAÇÃO`;
       case "ru":
-        return `ТОЛЬКО КОМАНДА`;
+        return `ТОЛЬКО ЭКИПАЖ`;
       case "vi":
-        return `CHỈ THUYỀN VIÊN`;
+        return `CHỈ THỦY THỦ`;
       case "zh-Hans":
         return `仅限船员`;
       case "zh-Hant":
@@ -188498,15 +188564,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "fr":
         return `Ce compte ne sert qu’à l’équipage`;
       case "ja":
-        return `このアカウントはクルーのみに使用されます`;
+        return `このアカウントは乗組員のみに使用されます`;
       case "ko":
-        return `이 계정은 승무원 작업에만 사용됩니다`;
+        return `이 계정은 선원 작업에만 사용됩니다`;
       case "pt-BR":
         return `Esta conta atende somente à tripulação`;
       case "ru":
-        return `Эта учётная запись используется только командой`;
+        return `Эта учётная запись используется только экипажем`;
       case "vi":
-        return `Tài khoản này chỉ phục vụ thuyền viên`;
+        return `Tài khoản này chỉ phục vụ thủy thủ`;
       case "zh-Hans":
         return `此账户仅用于船员`;
       case "zh-Hant":
@@ -188521,7 +188587,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsRoleFirstmateTag() {
     switch (currentLanguage()) {
       case "ar":
-        return `للضابط الأول فقط`;
+        return `لنائب القبطان فقط`;
       case "de":
         return `NUR ERSTER OFFIZIER`;
       case "es":
@@ -188537,7 +188603,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ru":
         return `ТОЛЬКО СТАРПОМ`;
       case "vi":
-        return `CHỈ ĐẠI PHÓ`;
+        return `CHỈ THUYỀN PHÓ`;
       case "zh-Hans":
         return `仅限大副`;
       case "zh-Hant":
@@ -188552,7 +188618,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsSubscriptionsRoleFirstmateTagTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `يخدم هذا الحساب الضابط الأول فقط`;
+        return `يخدم هذا الحساب نائب القبطان فقط`;
       case "de":
         return `Dieses Konto dient nur dem Ersten Offizier`;
       case "es":
@@ -188568,7 +188634,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ru":
         return `Эта учётная запись используется только старпомом`;
       case "vi":
-        return `Tài khoản này chỉ phục vụ đại phó của bạn`;
+        return `Tài khoản này chỉ phục vụ thuyền phó của bạn`;
       case "zh-Hans":
         return `此账户仅用于你的大副`;
       case "zh-Hant":
@@ -224349,6 +224415,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardAccountSwitchActiveResumeRoom,
     cardAccountSwitchActiveRoom,
     cardAccountSwitchActiveTitle,
+    cardAccountSwitchFreshTitle,
     cardAccountSwitchNoneActiveBody,
     cardAccountSwitchPausedBody,
     cardAccountSwitchRemovedBody,
@@ -225206,6 +225273,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewSummaryRunning,
     crewUnavailableComputer,
     crewWorkComputers,
+    crewmateAccountRanOutMovedNewConversation,
     crewmateAccountSwitchFailed,
     crewmateAccountSwitchedNewConversation,
     crewmateApp,
@@ -230798,6 +230866,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardAccountSwitchActiveResumeRoom": ["to"],
     "cardAccountSwitchActiveRoom": ["to"],
     "cardAccountSwitchActiveTitle": ["provider", "to"],
+    "cardAccountSwitchFreshTitle": ["provider", "to"],
     "cardAccountSwitchNoneActiveBody": ["provider"],
     "cardAccountSwitchPausedBody": ["from"],
     "cardAccountSwitchRemovedBody": ["provider"],
@@ -231655,6 +231724,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewSummaryRunning": [],
     "crewUnavailableComputer": [],
     "crewWorkComputers": [],
+    "crewmateAccountRanOutMovedNewConversation": ["account", "from"],
     "crewmateAccountSwitchFailed": ["detail", "task"],
     "crewmateAccountSwitchedNewConversation": ["account"],
     "crewmateApp": [],

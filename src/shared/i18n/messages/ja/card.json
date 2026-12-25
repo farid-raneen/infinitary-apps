@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} に利用枠があります。待機中の作業はそこで続行します。",
   "cardAccountSwitchActiveRoom": "{to} には利用枠があります。移動したタスクはそこで新しい会話を始めます。",
   "cardAccountSwitchActiveTitle": "{to} をアクティブな {provider} アカウントにしますか？",
+  "cardAccountSwitchFreshTitle": "待機中の {provider} の作業を {to} に移動しますか？",
   "cardAccountSwitchNoneActiveBody": "アクティブな {provider} アカウントがないため、この作業は待機しています：",
   "cardAccountSwitchPausedBody": "{from} は一時停止中のため、この作業は待機しています:",
   "cardAccountSwitchRemovedBody": "アクティブな {provider} アカウントが削除されたため、この作業は待機しています:",

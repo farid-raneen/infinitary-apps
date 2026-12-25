@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ に利用枠があります。待機中の作業はそこで続行します。";
 "cardAccountSwitchActiveRoom" = "%1$@ には利用枠があります。移動したタスクはそこで新しい会話を始めます。";
 "cardAccountSwitchActiveTitle" = "%2$@ をアクティブな %1$@ アカウントにしますか？";
+"cardAccountSwitchFreshTitle" = "待機中の %1$@ の作業を %2$@ に移動しますか？";
 "cardAccountSwitchNoneActiveBody" = "アクティブな %1$@ アカウントがないため、この作業は待機しています：";
 "cardAccountSwitchPausedBody" = "%1$@ は一時停止中のため、この作業は待機しています:";
 "cardAccountSwitchRemovedBody" = "アクティブな %1$@ アカウントが削除されたため、この作業は待機しています:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "実行中";
 "crewUnavailableComputer" = "利用できないコンピューター";
 "crewWorkComputers" = "作業コンピューター";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ の利用枠が尽きたため、このタスクは自動的に %1$@ へ移動しました。そこで新しい会話を開始します。";
 "crewmateAccountSwitchFailed" = "%2$@ のアカウントを切り替えられませんでした: %1$@";
 "crewmateAccountSwitchedNewConversation" = "このタスクを %1$@ に移動しました。そこで新しい会話を始めます。";
 "crewmateApp" = "アプリから";
@@ -6404,7 +6406,7 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Google Cloud プロジェクトで一等航海士と乗組員を動かす";
 "settingsSubscriptionsMenuCheckModels" = "新しいモデルを確認";
 "settingsSubscriptionsMenuCheckModelsDetail" = "利用枠を使いません";
-"settingsSubscriptionsMenuCrewmateOnly" = "クルーのみ";
+"settingsSubscriptionsMenuCrewmateOnly" = "乗組員のみ";
 "settingsSubscriptionsMenuDisconnect" = "接続を解除";
 "settingsSubscriptionsMenuFirstmateOnly" = "一等航海士のみ";
 "settingsSubscriptionsMenuKeepGoing" = "クレジットで続ける";
@@ -6469,8 +6471,8 @@
 "settingsSubscriptionsResetSlotsNote" = "プロバイダーのレベルを初期設定に戻します。モデルの固定は変更されません。";
 "settingsSubscriptionsRetry" = "再試行";
 "settingsSubscriptionsRetrying" = "再試行中...";
-"settingsSubscriptionsRoleCrewmateTag" = "クルーのみ";
-"settingsSubscriptionsRoleCrewmateTagTitle" = "このアカウントはクルーのみに使用されます";
+"settingsSubscriptionsRoleCrewmateTag" = "乗組員のみ";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "このアカウントは乗組員のみに使用されます";
 "settingsSubscriptionsRoleFirstmateTag" = "一等航海士のみ";
 "settingsSubscriptionsRoleFirstmateTagTitle" = "このアカウントは一等航海士のみに使用されます";
 "settingsSubscriptionsRowActions" = "%1$@ の操作";

@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "لدى %1$@ رصيد متاح الآن. سيستمر العمل المنتظر عليه.";
 "cardAccountSwitchActiveRoom" = "لدى %1$@ حصة الآن. تبدأ المهام المنقولة محادثة جديدة هناك.";
 "cardAccountSwitchActiveTitle" = "هل تجعل %2$@ حساب %1$@ النشط؟";
+"cardAccountSwitchFreshTitle" = "نقل أعمال %1$@ المنتظرة إلى %2$@؟";
 "cardAccountSwitchNoneActiveBody" = "لا يوجد حساب %1$@ نشط، لذا فإن هذا العمل بانتظار التفعيل:";
 "cardAccountSwitchPausedBody" = "%1$@ متوقف مؤقتًا، لذا هذا العمل في الانتظار:";
 "cardAccountSwitchRemovedBody" = "تمت إزالة حساب %1$@ النشط، لذا هذا العمل في الانتظار:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "قيد التشغيل";
 "crewUnavailableComputer" = "حاسوب غير متاح";
 "crewWorkComputers" = "حواسيب العمل";
+"crewmateAccountRanOutMovedNewConversation" = "نفد رصيد %2$@، فانتقلت هذه المهمة تلقائياً إلى %1$@؛ وتبدأ محادثة جديدة هناك.";
 "crewmateAccountSwitchFailed" = "تعذّر تبديل الحساب للمهمة %2$@: %1$@";
 "crewmateAccountSwitchedNewConversation" = "نقلت هذه المهمة إلى %1$@؛ وتبدأ محادثة جديدة هناك.";
 "crewmateApp" = "من التطبيق";
@@ -6406,7 +6408,7 @@
 "settingsSubscriptionsMenuCheckModelsDetail" = "لا يستهلك من الرصيد";
 "settingsSubscriptionsMenuCrewmateOnly" = "لأفراد الطاقم فقط";
 "settingsSubscriptionsMenuDisconnect" = "قطع الاتصال";
-"settingsSubscriptionsMenuFirstmateOnly" = "للضابط الأول فقط";
+"settingsSubscriptionsMenuFirstmateOnly" = "لنائب القبطان فقط";
 "settingsSubscriptionsMenuKeepGoing" = "مواصلة العمل على الاعتمادات";
 "settingsSubscriptionsMenuKeepGoingDetail" = "فقط بعد نفاد كل رصيد مضمّن في باقاتك";
 "settingsSubscriptionsMenuKeepGoingOffClaude" = "الاستخدام الإضافي متوقف على %1$@";
@@ -6471,8 +6473,8 @@
 "settingsSubscriptionsRetrying" = "جارٍ إعادة المحاولة...";
 "settingsSubscriptionsRoleCrewmateTag" = "للطاقم فقط";
 "settingsSubscriptionsRoleCrewmateTagTitle" = "يخدم هذا الحساب أفراد الطاقم فقط";
-"settingsSubscriptionsRoleFirstmateTag" = "للضابط الأول فقط";
-"settingsSubscriptionsRoleFirstmateTagTitle" = "يخدم هذا الحساب الضابط الأول فقط";
+"settingsSubscriptionsRoleFirstmateTag" = "لنائب القبطان فقط";
+"settingsSubscriptionsRoleFirstmateTagTitle" = "يخدم هذا الحساب نائب القبطان فقط";
 "settingsSubscriptionsRowActions" = "إجراءات %1$@";
 "settingsSubscriptionsSentThrough" = "مُرسَل عبر %1$@";
 "settingsSubscriptionsSignIn" = "تسجيل الدخول";

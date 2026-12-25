@@ -695,6 +695,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s 当前有可用额度，等待中的工作将在那里继续。</string>
     <string name="cardAccountSwitchActiveRoom">%1$s 现在有额度。移过去的任务会在那里开始新对话。</string>
     <string name="cardAccountSwitchActiveTitle">要将 %2$s 设为当前 %1$s 账户吗？</string>
+    <string name="cardAccountSwitchFreshTitle">将等待中的 %1$s 工作移至 %2$s？</string>
     <string name="cardAccountSwitchNoneActiveBody">当前没有活跃的 %1$s 账户，因此以下工作正在等待：</string>
     <string name="cardAccountSwitchPausedBody">%1$s 已暂停，因此这些工作正在等待：</string>
     <string name="cardAccountSwitchRemovedBody">当前的 %1$s 账户已被移除，因此这些工作正在等待：</string>
@@ -1628,6 +1629,7 @@
     <string name="crewSummaryRunning">运行中</string>
     <string name="crewUnavailableComputer">不可用的电脑</string>
     <string name="crewWorkComputers">工作电脑</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">%2$s 的额度已用尽，因此此任务已自动移至 %1$s；将在那里开始新对话。</string>
     <string name="crewmateAccountSwitchFailed">无法切换 %2$s 的账户：%1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">你已将此任务移到 %1$s；它会在那里开始新对话。</string>
     <string name="crewmateApp">来自应用</string>

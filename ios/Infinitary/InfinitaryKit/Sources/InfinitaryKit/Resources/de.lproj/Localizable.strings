@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ hat jetzt Kontingent. Wartende Arbeit läuft dort weiter.";
 "cardAccountSwitchActiveRoom" = "%1$@ hat jetzt Kontingent. Verschobene Aufgaben beginnen dort eine neue Unterhaltung.";
 "cardAccountSwitchActiveTitle" = "%2$@ zum aktiven %1$@-Konto machen?";
+"cardAccountSwitchFreshTitle" = "Wartende %1$@-Aufgaben auf %2$@ verschieben?";
 "cardAccountSwitchNoneActiveBody" = "Kein %1$@-Konto ist aktiv, daher wartet diese Arbeit:";
 "cardAccountSwitchPausedBody" = "%1$@ ist pausiert, daher wartet diese Arbeit:";
 "cardAccountSwitchRemovedBody" = "Das aktive %1$@-Konto wurde entfernt, daher wartet diese Arbeit:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "Läuft";
 "crewUnavailableComputer" = "Nicht verfügbarer Computer";
 "crewWorkComputers" = "Arbeitscomputer";
+"crewmateAccountRanOutMovedNewConversation" = "Das Kontingent von %2$@ ist aufgebraucht, daher wurde diese Aufgabe automatisch auf %1$@ verschoben; dort beginnt eine neue Unterhaltung.";
 "crewmateAccountSwitchFailed" = "Das Konto für %2$@ konnte nicht gewechselt werden: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Du hast diese Aufgabe zu %1$@ verschoben; sie beginnt dort eine neue Unterhaltung.";
 "crewmateApp" = "Von der App";

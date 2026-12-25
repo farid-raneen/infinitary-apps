@@ -695,6 +695,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s hiện còn hạn mức. Công việc đang chờ sẽ tiếp tục tại đó.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s hiện còn hạn mức. Các tác vụ được chuyển sẽ bắt đầu một cuộc trò chuyện mới tại đó.</string>
     <string name="cardAccountSwitchActiveTitle">Đặt %2$s làm tài khoản %1$s đang dùng?</string>
+    <string name="cardAccountSwitchFreshTitle">Chuyển công việc %1$s đang chờ sang %2$s?</string>
     <string name="cardAccountSwitchNoneActiveBody">Chưa có tài khoản %1$s nào đang dùng, nên công việc này đang chờ:</string>
     <string name="cardAccountSwitchPausedBody">%1$s đang tạm dừng, nên công việc này đang chờ:</string>
     <string name="cardAccountSwitchRemovedBody">Tài khoản %1$s đang dùng đã bị xóa, nên công việc này đang chờ:</string>
@@ -1628,6 +1629,7 @@
     <string name="crewSummaryRunning">Đang chạy</string>
     <string name="crewUnavailableComputer">Máy tính không khả dụng</string>
     <string name="crewWorkComputers">Máy tính làm việc</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">%2$s đã hết hạn mức nên tác vụ này tự động chuyển sang %1$s; một cuộc trò chuyện mới bắt đầu tại đó.</string>
     <string name="crewmateAccountSwitchFailed">%2$s không thể chuyển tài khoản: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Bạn đã chuyển tác vụ này sang %1$s; nó sẽ bắt đầu một cuộc trò chuyện mới tại đó.</string>
     <string name="crewmateApp">Từ ứng dụng</string>
@@ -7118,9 +7120,9 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Chạy thuyền phó và thủy thủ trên dự án Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Kiểm tra mô hình mới</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Không tốn hạn mức</string>
-    <string name="settingsSubscriptionsMenuCrewmateOnly">Chỉ thuyền viên</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Chỉ thủy thủ</string>
     <string name="settingsSubscriptionsMenuDisconnect">Ngắt kết nối</string>
-    <string name="settingsSubscriptionsMenuFirstmateOnly">Chỉ đại phó</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">Chỉ thuyền phó</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Tiếp tục dùng tín dụng</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">Chỉ sau khi hết mọi hạn mức kèm theo</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">Mức dùng thêm đang tắt trên %1$s</string>
@@ -7183,10 +7185,10 @@
     <string name="settingsSubscriptionsResetSlotsNote">Đặt lại các mức của nhà cung cấp này về bảng mặc định ban đầu. Các mô hình đã ghim vẫn giữ nguyên.</string>
     <string name="settingsSubscriptionsRetry">Thử lại</string>
     <string name="settingsSubscriptionsRetrying">Đang thử lại...</string>
-    <string name="settingsSubscriptionsRoleCrewmateTag">CHỈ THUYỀN VIÊN</string>
-    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Tài khoản này chỉ phục vụ thuyền viên</string>
-    <string name="settingsSubscriptionsRoleFirstmateTag">CHỈ ĐẠI PHÓ</string>
-    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Tài khoản này chỉ phục vụ đại phó của bạn</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">CHỈ THỦY THỦ</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Tài khoản này chỉ phục vụ thủy thủ</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">CHỈ THUYỀN PHÓ</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">Tài khoản này chỉ phục vụ thuyền phó của bạn</string>
     <string name="settingsSubscriptionsRowActions">Thao tác cho %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="other">%1$s lượt đặt lại đã lưu · dùng trên %2$s</item>

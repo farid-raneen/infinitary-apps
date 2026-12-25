@@ -39,7 +39,7 @@ The first mate, which would run on the app's tools and words alone, never runs o
 A new sign-in starts Gemini 4 Hydrogen, Neon and Carbon in the crewmate levels (`STARTER_SLOTS`, `docs/model-lists.md`), so automatic routing sends unattended crew work there.
 Unattended work is the added risk to a person's Antigravity access that INF-3776 named; a person who wants Antigravity to run only a model they name takes its models out of every level.
 Each Antigravity account connected must be the person's own Google AI plan, never shared or pooled across users.
-Each computer keeps one Antigravity account, on the sign-in the program keeps for itself ("One account on agy's own sign-in"); its catalog entry stays `accountMode: "one_active"`, so the several-account path, when on, still runs one at a time and moves to another only on the person's Make active.
+In this fork, Antigravity runs with `accountMode: "spread"` and `antigravityMultiAccountRuns = true` so multiple Antigravity accounts serve concurrently (a consumer personal plan for crewmates, a Gemini Enterprise profile for crewmate fallback, and an ADC Google Cloud project for the first mate); tests of the single-account path still exercise `one_active` via `runAntigravityMultiAccount(false)` or `setAntigravityAccountModeForTests("one_active")`.
 
 ## What it may and may not do
 
@@ -137,7 +137,7 @@ A steer with no turn running goes back to its owner unread (`takeUndeliveredStee
 The program has no setting for a model request's output or the number of requests in a turn, so the session counts them: a turn stops at `maxModelTurns` model requests, counted from the first words, thinking or context report after each round of tool answers, and at `maxOutputTokens` times four characters of words and thinking in one request.
 The program names one request's calls one by one, each answered before the next, and reports its context use once in each request, so a call opens a request only in a conversation whose program has never reported its context; counting each call can only count too many, never let a turn past its cap.
 Such a stop is the turn's end whatever the program answers while its cancel is on the way, a finished turn or an error included.
-The only typed failure is the `refusal` stop, read as a spent plan; every other failure is prose.
+The program does not emit the protocol's `refusal` stop on plan limits: instead it sends a failed step (`PROGRAM_ERROR_STEP`) then `end_turn`, or JSON-RPC `-32603`, which triggers `AntigravityAllowance.spentUntil` to read all Gemini buckets (`parseGeminiLimits`) and hold the account with `no_headroom` until the latest spent reset (unless `keepGoingOnCredits` is on for PAYG overage).
 Background work runs inside the program, out of the host's sight.
 The program cuts a tool answer longer than about 10,000 bytes to its two ends and saves the whole in its own folder, and it has no setting for that limit for an MCP server.
 
@@ -211,7 +211,7 @@ Each sign-in, once the program's own sign-in ends signed in, asks the program wh
 Each session hands over the models the program offered when its conversation opened, and `AntigravityOffers` keeps the offered Gemini models (excluding any model whose id or name says Orchestrator) as the account's list, read by the served-models catalog (`docs/model-lists.md`); a changed list re-reads the account's served list.
 `AntigravityOffers` holds the list only while the app runs.
 
-The background offer check (`AntigravityAuthBackend.checkOffers`, run by `AntigravityHome.checkOffers`) asks the program without a conversation for the active Antigravity account only, so a model Google adds to the active plan reaches the lists with no session and no press (INF-8664's approved plan, the captain's answer "on its own, plus that menu item", scoped to the active account by INF-9071 part 3); inactive rows check only when the person presses Check for new models.
+The background offer check (`AntigravityAuthBackend.checkOffers`, run by `AntigravityHome.checkOffers`) asks the program without a conversation for every enabled non-signed-out Antigravity account under `spread` mode (or the active account alone under `one_active` mode), so newly offered models reach the lists with no session and no press.
 It runs `agy acp --gemini-dir <folder>` (`initialize`, `session/new` with no tool servers, `session/close`, 20-second limit, no prompt, `usageEnv`): on `<account>/home/.gemini` with `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (keeping the folder intact, and returning `signed-out` without spawning if the token file is missing) for a folder account, or in a temporary `offer-check` folder inside the account's folder (removed afterwards) for a legacy terminal account.
 It runs after the startup sweep, on each catalog pass (`CATALOG_REFRESH_EVERY_MS`, `docs/model-lists.md`), and when the person opens Settings → Intelligence (`inf:quota:opened`) while the account's offers and its last check since the account last signed in are over ten minutes old (`OFFERS_FRESH_MS`); that last trigger is never awaited.
 A sign-in forgets the account's last check (`onSignedIn`), so a check that failed while the program was signed out, such as the one after a signed-out start, no longer holds the next opening for ten minutes; offers the sign-in itself heard still count as fresh.
@@ -229,7 +229,7 @@ When the offer changes, record the program's new `session/new` answer into the f
 ## The allowance
 
 The program's print-mode usage report, `agy -p /usage --output-format json --print-timeout 20s`, answers without starting a turn, spending any of the plan or leaving a conversation behind (`antigravityUsage.ts`).
-It runs every five minutes for the active account alone while any turn runs on the program, and once when a turn starts more than five minutes after the last reading (`AntigravityAllowance.onTurn`, fed by the session's `onTurn`).
+It runs every five minutes per actively running non-ADC account while turns run on the program, and once when a turn starts more than five minutes after that account's last reading (`AntigravityAllowance.onTurn`, fed by the session's `onTurn`).
 Other enabled signed-in Antigravity accounts are read only on the person's press—opening Settings → Intelligence (`inf:quota:opened`), pressing Refresh / Recheck allowance, or finishing a sign-in—and once when the active account runs out (`no_headroom`) so the switch card can name one with room, sequentially one `agy` process at a time.
 It never runs while no turn runs and nobody pressed, or for an account with a `signed_out` cut-off.
 It never reads the program's saved sign-in.
@@ -249,7 +249,7 @@ Its JSON names each model group (`command.data.groups`) with its limits (`bucket
 The Gemini group's weekly limit becomes the account's `seven_day` window in the pushed quota store (`usageReport.ts`, `docs/quota.md`), shown with its age like any pushed reading; the other group (Claude and GPT models) and a limit with any other window name are left out, and with no reading the row says nothing was read rather than drawing a meter.
 A report whose groups or limits are not lists reads as nothing, so the last reading stays.
 A running session is never asked: the report is a separate run of the program.
-A spent plan stops work through the typed `refusal` stop, above.
+A spent plan stops work through `AntigravityAllowance.spentUntil` on `PROGRAM_ERROR_STEP` or `-32603` (or a `refusal` stop if emitted), recording `no_headroom` unless `keepGoingOnCredits` is on for PAYG overage.
 
 ## Direct multi-account routing, ADC auth, and limit holds
 

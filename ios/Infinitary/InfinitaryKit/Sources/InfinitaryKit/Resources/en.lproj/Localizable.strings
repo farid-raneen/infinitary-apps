@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ has allowance now. Waiting work carries on there.";
 "cardAccountSwitchActiveRoom" = "%1$@ has allowance now. Moved tasks start a new conversation there.";
 "cardAccountSwitchActiveTitle" = "Make %2$@ the active %1$@ account?";
+"cardAccountSwitchFreshTitle" = "Move waiting %1$@ work to %2$@?";
 "cardAccountSwitchNoneActiveBody" = "No %1$@ account is active, so this work is waiting:";
 "cardAccountSwitchPausedBody" = "%1$@ is paused, so this work is waiting:";
 "cardAccountSwitchRemovedBody" = "The active %1$@ account was removed, so this work is waiting:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "Running";
 "crewUnavailableComputer" = "Unavailable computer";
 "crewWorkComputers" = "Work computers";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ ran out of allowance, so this task moved by itself to %1$@; it starts a new conversation there.";
 "crewmateAccountSwitchFailed" = "%2$@ could not switch accounts: %1$@";
 "crewmateAccountSwitchedNewConversation" = "You moved this task to %1$@; it starts a new conversation there.";
 "crewmateApp" = "From the app";

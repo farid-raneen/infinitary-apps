@@ -1,9 +1,12 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
-import { runAntigravityMultiAccount } from "@shared/providers";
+import { runAntigravityMultiAccount, setAntigravityAccountModeForTests } from "@shared/providers";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { pinOneActiveOnPause } from "../pi/oneActiveRegistry";
 import { ClaudeAccountCards } from "./claudeAccountCards";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
 
 /**
  * Intent: the captain's words "our antigravity integration should just use

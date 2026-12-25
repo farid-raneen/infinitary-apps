@@ -785,6 +785,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">У аккаунта %1$s теперь есть лимит. Ожидающая работа продолжится там.</string>
     <string name="cardAccountSwitchActiveRoom">У аккаунта %1$s теперь есть лимит. Перенесённые задачи начнут там новый разговор.</string>
     <string name="cardAccountSwitchActiveTitle">Сделать %2$s активным аккаунтом %1$s?</string>
+    <string name="cardAccountSwitchFreshTitle">Перенести ожидающие задачи %1$s на %2$s?</string>
     <string name="cardAccountSwitchNoneActiveBody">Нет активного аккаунта %1$s, поэтому эта работа ждёт:</string>
     <string name="cardAccountSwitchPausedBody">Аккаунт %1$s на паузе, поэтому эта работа ждёт:</string>
     <string name="cardAccountSwitchRemovedBody">Активный аккаунт %1$s удалён, поэтому эта работа ждёт:</string>
@@ -1832,6 +1833,7 @@
     <string name="crewSummaryRunning">Выполняются</string>
     <string name="crewUnavailableComputer">Недоступный компьютер</string>
     <string name="crewWorkComputers">Рабочие компьютеры</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">У %2$s закончился лимит, поэтому задача автоматически перешла на %1$s; там начинается новый разговор.</string>
     <string name="crewmateAccountSwitchFailed">Задаче %2$s не удалось сменить аккаунт: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Вы перенесли эту задачу в аккаунт %1$s; там она начнёт новый разговор.</string>
     <string name="crewmateApp">От приложения</string>
@@ -7829,7 +7831,7 @@
     <string name="settingsSubscriptionsMenuAntigravityEnterpriseDetail">Запускать старпома и экипаж через проект Google Cloud</string>
     <string name="settingsSubscriptionsMenuCheckModels">Проверить новые модели</string>
     <string name="settingsSubscriptionsMenuCheckModelsDetail">Не расходует лимит</string>
-    <string name="settingsSubscriptionsMenuCrewmateOnly">Только команда</string>
+    <string name="settingsSubscriptionsMenuCrewmateOnly">Только экипаж</string>
     <string name="settingsSubscriptionsMenuDisconnect">Отключить</string>
     <string name="settingsSubscriptionsMenuFirstmateOnly">Только старпом</string>
     <string name="settingsSubscriptionsMenuKeepGoing">Продолжать за счёт кредитов</string>
@@ -7894,8 +7896,8 @@
     <string name="settingsSubscriptionsResetSlotsNote">Уровни этого провайдера вернутся к начальной схеме. Закреплённые модели не изменятся.</string>
     <string name="settingsSubscriptionsRetry">Повторить</string>
     <string name="settingsSubscriptionsRetrying">Повтор…</string>
-    <string name="settingsSubscriptionsRoleCrewmateTag">ТОЛЬКО КОМАНДА</string>
-    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Эта учётная запись используется только командой</string>
+    <string name="settingsSubscriptionsRoleCrewmateTag">ТОЛЬКО ЭКИПАЖ</string>
+    <string name="settingsSubscriptionsRoleCrewmateTagTitle">Эта учётная запись используется только экипажем</string>
     <string name="settingsSubscriptionsRoleFirstmateTag">ТОЛЬКО СТАРПОМ</string>
     <string name="settingsSubscriptionsRoleFirstmateTagTitle">Эта учётная запись используется только старпомом</string>
     <string name="settingsSubscriptionsRowActions">Действия с аккаунтом %1$s</string>

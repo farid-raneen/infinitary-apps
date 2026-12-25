@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "У аккаунта {to} теперь есть лимит. Ожидающая работа продолжится там.",
   "cardAccountSwitchActiveRoom": "У аккаунта {to} теперь есть лимит. Перенесённые задачи начнут там новый разговор.",
   "cardAccountSwitchActiveTitle": "Сделать {to} активным аккаунтом {provider}?",
+  "cardAccountSwitchFreshTitle": "Перенести ожидающие задачи {provider} на {to}?",
   "cardAccountSwitchNoneActiveBody": "Нет активного аккаунта {provider}, поэтому эта работа ждёт:",
   "cardAccountSwitchPausedBody": "Аккаунт {from} на паузе, поэтому эта работа ждёт:",
   "cardAccountSwitchRemovedBody": "Активный аккаунт {provider} удалён, поэтому эта работа ждёт:",

@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to}에 사용 가능한 한도가 있습니다. 대기 중인 작업이 거기서 계속됩니다.",
   "cardAccountSwitchActiveRoom": "{to}에는 지금 사용 한도가 남아 있어요. 옮긴 작업은 그곳에서 새 대화를 시작해요.",
   "cardAccountSwitchActiveTitle": "{to}을(를) 활성 {provider} 계정으로 설정할까요?",
+  "cardAccountSwitchFreshTitle": "대기 중인 {provider} 작업을 {to}로 옮길까요?",
   "cardAccountSwitchNoneActiveBody": "활성 {provider} 계정이 없어 이 작업이 대기 중입니다:",
   "cardAccountSwitchPausedBody": "{from}이(가) 일시 중지되어 이 작업이 기다리고 있어요:",
   "cardAccountSwitchRemovedBody": "활성 {provider} 계정이 삭제되어 이 작업이 기다리고 있어요:",

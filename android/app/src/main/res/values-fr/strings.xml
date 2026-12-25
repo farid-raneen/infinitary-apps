@@ -755,6 +755,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s dispose de quota maintenant. Le travail en attente y reprend.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s a de l\'allocation maintenant. Les tâches déplacées commencent une nouvelle conversation là-bas.</string>
     <string name="cardAccountSwitchActiveTitle">Faire de %2$s le compte %1$s actif ?</string>
+    <string name="cardAccountSwitchFreshTitle">Déplacer le travail %1$s en attente vers %2$s ?</string>
     <string name="cardAccountSwitchNoneActiveBody">Aucun compte %1$s n\'est actif, ce travail est donc en attente :</string>
     <string name="cardAccountSwitchPausedBody">%1$s est en pause, donc ce travail attend :</string>
     <string name="cardAccountSwitchRemovedBody">Le compte %1$s actif a été supprimé, donc ce travail attend :</string>
@@ -1764,6 +1765,7 @@
     <string name="crewSummaryRunning">En cours</string>
     <string name="crewUnavailableComputer">Ordinateur indisponible</string>
     <string name="crewWorkComputers">Ordinateurs de travail</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">%2$s a épuisé son quota, cette tâche a donc basculé automatiquement sur %1$s ; une nouvelle conversation y démarre.</string>
     <string name="crewmateAccountSwitchFailed">Impossible de changer le compte de %2$s : %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">Vous avez déplacé cette tâche vers %1$s ; elle y commence une nouvelle conversation.</string>
     <string name="crewmateApp">De la part de l’app</string>

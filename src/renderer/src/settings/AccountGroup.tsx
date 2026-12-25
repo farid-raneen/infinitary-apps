@@ -417,7 +417,10 @@ export function AccountGroup({
               {...(actions.saveAllowedRoles && !place
                 ? {
                     onSetAllowedRoles: (roles: AccountRole[] | null) =>
-                      actions.saveAllowedRoles?.(account, roles) ?? Promise.resolve(),
+                      edit(
+                        account,
+                        () => actions.saveAllowedRoles?.(account, roles) ?? Promise.resolve(),
+                      ),
                   }
                 : {})}
               off={off}

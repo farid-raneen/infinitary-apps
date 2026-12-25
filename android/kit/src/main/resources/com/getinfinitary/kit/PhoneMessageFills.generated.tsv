@@ -631,6 +631,7 @@ cardAccountSwitchActiveMake	to
 cardAccountSwitchActiveResumeRoom	to	
 cardAccountSwitchActiveRoom	to	
 cardAccountSwitchActiveTitle	provider,to	
+cardAccountSwitchFreshTitle	provider,to	
 cardAccountSwitchNoneActiveBody	provider	
 cardAccountSwitchPausedBody	from	
 cardAccountSwitchRemovedBody	provider	
@@ -1488,6 +1489,7 @@ crewSummaryReviewing
 crewSummaryRunning		
 crewUnavailableComputer		
 crewWorkComputers		
+crewmateAccountRanOutMovedNewConversation	account,from	
 crewmateAccountSwitchFailed	detail,task	
 crewmateAccountSwitchedNewConversation	account	
 crewmateApp		

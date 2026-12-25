@@ -1,7 +1,11 @@
 import type { AccountView } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { describe, expect, it } from "vitest";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { oneActiveCaption, oneActiveSeats, saysNotActive } from "./oneActiveGroup";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
 
 // Intent: INF-9589's approved plan, from the captain's ask to make clear that "active" holds within
 // one provider: a one-at-a-time provider with two or more accounts on a computer reads as one group,

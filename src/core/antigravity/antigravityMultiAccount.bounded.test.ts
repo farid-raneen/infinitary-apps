@@ -1,14 +1,18 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createAccountStore } from "../models/accountStore";
 import type { PushedWindow } from "../quota/pushedQuota";
 import { recordCutOff } from "../quota/spentAllowance";
 import { AntigravityHome } from "./antigravityHome";
 import { AntigravityAllowance, antigravityAccounts } from "./antigravityUsage";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
 
 /**
  * Formal verification (bounded check, INF-9071 part 3):

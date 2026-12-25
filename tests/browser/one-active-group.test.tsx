@@ -1,7 +1,11 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
-import { expect, test } from "vitest";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
+import { afterEach, beforeEach, expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
 import { shown } from "./devicesTab";
 import { account, openIntelligence, question } from "./oneActiveHome";
 

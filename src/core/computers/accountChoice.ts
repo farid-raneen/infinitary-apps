@@ -1,4 +1,4 @@
-import { type AccountView, standingCutOff } from "@shared/accounts";
+import { accountAllowsRole, type AccountView, standingCutOff } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING, CLIENT_OUTDATED } from "@shared/claudeClient";
 import { backendForProvider } from "@shared/providers";
@@ -354,7 +354,8 @@ export function heldBySignIn(
       account.enabled &&
       account.connected &&
       account.needsReauth !== true &&
-      account.detail === undefined,
+      account.detail === undefined &&
+      accountAllowsRole(account.allowedRoles, "crewmate"),
   );
   const cutOffs = open.map((account) => standingCutOff(account, nowMs)?.class);
   if (cutOffs.some((cutOff) => cutOff === undefined || cutOff === "no_headroom")) return undefined;

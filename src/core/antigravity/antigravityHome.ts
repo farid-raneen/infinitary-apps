@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { accountAllowsRole } from "@shared/accounts";
 import {
   ANTIGRAVITY_PROVIDER_ID,
   antigravityAccountServesFirstmate,
@@ -50,7 +51,8 @@ export const OFFERS_FRESH_MS = 10 * 60_000;
  * work runs and on the person's press (`sessions`, `press`, `opened`; "The
  * allowance"). `connect` wires the allowance once the quota service exists.
  * The background offer check (`checkOffers`) asks the program what it
- * offers the active account with no conversation ("The model list").
+ * offers each enabled Antigravity account in `spread` mode (or the active
+ * account alone in `one_active` mode) with no conversation ("The model list").
  */
 export class AntigravityHome {
   readonly offers: AntigravityOffers;
@@ -226,6 +228,7 @@ export class AntigravityHome {
   isEnterpriseAccount(accountId: string): boolean {
     const account = this.vault?.get(accountId);
     if (account?.providerId !== ANTIGRAVITY_PROVIDER_ID) return false;
+    if (!accountAllowsRole(account.allowedRoles, "firstmate")) return false;
     const enterprise = this.vault?.antigravityEnterprise?.(accountId);
     const plan =
       this.vault?.planSync?.(accountId) ??
@@ -316,9 +319,9 @@ export class AntigravityHome {
   }
 
   /**
-   * Asks the program what it offers the active Antigravity account, with no
-   * conversation (`AntigravityAuthBackend.checkOffers`). Inactive accounts are
-   * left alone until the person presses Check for new models (`checkAccount`).
+   * Asks the program what it offers each enabled Antigravity account in
+   * `spread` mode (or the active Antigravity account alone in `one_active`
+   * mode), with no conversation (`AntigravityAuthBackend.checkOffers`).
    * A paused account and one a session found signed out are left alone.
    * A changed list re-reads that account's served models; a new plan tier
    * re-reads its row. Any other answer keeps the offers in hand and logs

@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "{from} ran out of allowance, so this task moved by itself to {account}; it starts a new conversation there.",
   "crewmateAccountSwitchFailed": "{task} could not switch accounts: {detail}",
   "crewmateAccountSwitchedNewConversation": "You moved this task to {account}; it starts a new conversation there.",
   "crewmateApp": "From the app",

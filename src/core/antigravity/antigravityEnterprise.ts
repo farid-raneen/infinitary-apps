@@ -12,6 +12,7 @@ import {
 import { settingFrom } from "@shared/envSettings";
 import { hostPlatform } from "../platform";
 import { resolveAgyExecutable } from "./agyExecutable";
+import { ANTIGRAVITY_FILE_TOKEN_ENV, ANTIGRAVITY_FILE_TOKEN_VALUE } from "./antigravityFolder";
 
 /**
  * Resolves the executable, environment, working directory and isolated token
@@ -352,6 +353,10 @@ function buildAntigravityLaunchContext(
   if (effectiveProfileHome) {
     env.HOME = effectiveProfileHome;
     if (isWindows) env.USERPROFILE = effectiveProfileHome;
+    if (!isAdc) {
+      // Keep explicit profileHome isolated on macOS as well as Linux by forcing file-token storage.
+      env[ANTIGRAVITY_FILE_TOKEN_ENV] = ANTIGRAVITY_FILE_TOKEN_VALUE;
+    }
   }
 
   // On Linux, isolate ADC and profileHome runs from the personal desktop D-Bus

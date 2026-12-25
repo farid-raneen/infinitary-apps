@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} hiện còn hạn mức. Công việc đang chờ sẽ tiếp tục tại đó.",
   "cardAccountSwitchActiveRoom": "{to} hiện còn hạn mức. Các tác vụ được chuyển sẽ bắt đầu một cuộc trò chuyện mới tại đó.",
   "cardAccountSwitchActiveTitle": "Đặt {to} làm tài khoản {provider} đang dùng?",
+  "cardAccountSwitchFreshTitle": "Chuyển công việc {provider} đang chờ sang {to}?",
   "cardAccountSwitchNoneActiveBody": "Chưa có tài khoản {provider} nào đang dùng, nên công việc này đang chờ:",
   "cardAccountSwitchPausedBody": "{from} đang tạm dừng, nên công việc này đang chờ:",
   "cardAccountSwitchRemovedBody": "Tài khoản {provider} đang dùng đã bị xóa, nên công việc này đang chờ:",

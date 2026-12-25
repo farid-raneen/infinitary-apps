@@ -10,6 +10,7 @@ import {
 import { CLAUDE_CLIENT_MISSING_TEXT, claudeClientOutdatedText } from "@shared/claudeClient";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
 import type { QuotaProviderView } from "@shared/quota";
 import { KEYCHAIN_VALUE_FAILURE_DETAIL } from "@shared/quota";
 import { describe, expect, it } from "vitest";
@@ -413,31 +414,93 @@ describe("Firstmate account choices", () => {
   // INF-9071 part 1: one-active providers (Antigravity) list only the active account
   // in the First mate account picker, and offer Make active in non-active rows' menus.
   it("lists only the active account for a one-active provider and offers Make active on non-active rows", () => {
-    const ag = (id: string, label: string, extra: Partial<AccountView> = {}): AccountView => ({
-      ...account,
-      id,
-      providerId: ANTIGRAVITY_PROVIDER_ID,
-      label,
-      ...extra,
-    });
-    const active = ag("acct_ag1", "Personal", { pinned: true });
-    const other = ag("acct_ag2", "Work", { pinned: false });
-    const paused = ag("acct_ag3", "Spare", { pinned: false, enabled: false });
-    // Even with multiple enabled Antigravity accounts, only the active one is eligible,
-    // so the multi-account picker returns [].
-    expect(
-      firstmateAccountChoices([active, other], ANTIGRAVITY_PROVIDER_ID, noRow, Date.now()),
-    ).toEqual([]);
+    setAntigravityAccountModeForTests("one_active");
+    try {
+      const ag = (id: string, label: string, extra: Partial<AccountView> = {}): AccountView => ({
+        ...account,
+        id,
+        providerId: ANTIGRAVITY_PROVIDER_ID,
+        label,
+        ...extra,
+      });
+      const active = ag("acct_ag1", "Personal", { pinned: true });
+      const other = ag("acct_ag2", "Work", { pinned: false });
+      const paused = ag("acct_ag3", "Spare", { pinned: false, enabled: false });
+      // Even with multiple enabled Antigravity accounts, only the active one is eligible,
+      // so the multi-account picker returns [].
+      expect(
+        firstmateAccountChoices([active, other], ANTIGRAVITY_PROVIDER_ID, noRow, Date.now()),
+      ).toEqual([]);
 
-    const noop = { onTogglePin: () => {}, onStartRename: () => {}, onSetEnabled: () => {} };
-    expect(accountSettingItems(active, noop).prefer).toBeNull();
-    const makeActive = accountSettingItems(other, noop).prefer;
-    expect(makeActive).toMatchObject({ id: "make-active", label: "Make active" });
-    expect(makeActive && "checked" in makeActive ? makeActive.checked : undefined).toBeUndefined();
-    expect(accountSettingItems(paused, noop).prefer).toMatchObject({
-      id: "make-active",
-      disabled: true,
-    });
+      const noop = { onTogglePin: () => {}, onStartRename: () => {}, onSetEnabled: () => {} };
+      expect(accountSettingItems(active, noop).prefer).toBeNull();
+      const makeActive = accountSettingItems(other, noop).prefer;
+      expect(makeActive).toMatchObject({ id: "make-active", label: "Make active" });
+      expect(
+        makeActive && "checked" in makeActive ? makeActive.checked : undefined,
+      ).toBeUndefined();
+      expect(accountSettingItems(paused, noop).prefer).toMatchObject({
+        id: "make-active",
+        disabled: true,
+      });
+    } finally {
+      setAntigravityAccountModeForTests(undefined);
+    }
+  });
+
+  it("blocks crewmate-only accounts in firstmateAccountChoices", () => {
+    const payg: AccountView = {
+      ...account,
+      id: "acct_payg",
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+      label: "First Mate PAYG",
+      antigravityEnterprise: { authMode: "adc", project: "raneen-agentic-development" },
+      allowedRoles: ["firstmate"],
+    };
+    const backup: AccountView = {
+      ...account,
+      id: "acct_backup",
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+      label: "Backup Enterprise",
+      antigravityEnterprise: { project: "backup-proj" },
+    };
+    const work: AccountView = {
+      ...account,
+      id: "acct_work",
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+      label: "Work GE",
+      antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+      allowedRoles: ["crewmate"],
+    };
+    const choices = firstmateAccountChoices(
+      [payg, backup, work],
+      ANTIGRAVITY_PROVIDER_ID,
+      noRow,
+      Date.now(),
+    );
+    expect(choices.find((c) => c.id === "acct_payg")?.unavailable).toBeUndefined();
+    expect(choices.find((c) => c.id === "acct_backup")?.unavailable).toBeUndefined();
+    expect(choices.find((c) => c.id === "acct_work")?.unavailable).toBe(
+      m.settingsSubscriptionsRoleCrewmateTagTitle(),
+    );
+  });
+
+  it("offers Keep going on credits for Antigravity Enterprise accounts but not consumer Antigravity accounts", () => {
+    const consumer: AccountView = {
+      ...account,
+      id: "acct_personal",
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+      label: "Personal",
+    };
+    const enterprise: AccountView = {
+      ...account,
+      id: "acct_work",
+      providerId: ANTIGRAVITY_PROVIDER_ID,
+      label: "Work",
+      antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+    };
+    expect(offersKeepGoing(consumer)).toBe(false);
+    expect(offersKeepGoing(enterprise)).toBe(true);
   });
 });
 

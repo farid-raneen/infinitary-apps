@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ dispose de quota maintenant. Le travail en attente y reprend.";
 "cardAccountSwitchActiveRoom" = "%1$@ a de l'allocation maintenant. Les tâches déplacées commencent une nouvelle conversation là-bas.";
 "cardAccountSwitchActiveTitle" = "Faire de %2$@ le compte %1$@ actif ?";
+"cardAccountSwitchFreshTitle" = "Déplacer le travail %1$@ en attente vers %2$@ ?";
 "cardAccountSwitchNoneActiveBody" = "Aucun compte %1$@ n'est actif, ce travail est donc en attente :";
 "cardAccountSwitchPausedBody" = "%1$@ est en pause, donc ce travail attend :";
 "cardAccountSwitchRemovedBody" = "Le compte %1$@ actif a été supprimé, donc ce travail attend :";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "En cours";
 "crewUnavailableComputer" = "Ordinateur indisponible";
 "crewWorkComputers" = "Ordinateurs de travail";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ a épuisé son quota, cette tâche a donc basculé automatiquement sur %1$@ ; une nouvelle conversation y démarre.";
 "crewmateAccountSwitchFailed" = "Impossible de changer le compte de %2$@ : %1$@";
 "crewmateAccountSwitchedNewConversation" = "Vous avez déplacé cette tâche vers %1$@ ; elle y commence une nouvelle conversation.";
 "crewmateApp" = "De la part de l’app";

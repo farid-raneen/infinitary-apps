@@ -725,6 +725,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">%1$s has allowance now. Waiting work carries on there.</string>
     <string name="cardAccountSwitchActiveRoom">%1$s has allowance now. Moved tasks start a new conversation there.</string>
     <string name="cardAccountSwitchActiveTitle">Make %2$s the active %1$s account?</string>
+    <string name="cardAccountSwitchFreshTitle">Move waiting %1$s work to %2$s?</string>
     <string name="cardAccountSwitchNoneActiveBody">No %1$s account is active, so this work is waiting:</string>
     <string name="cardAccountSwitchPausedBody">%1$s is paused, so this work is waiting:</string>
     <string name="cardAccountSwitchRemovedBody">The active %1$s account was removed, so this work is waiting:</string>
@@ -1696,6 +1697,7 @@
     <string name="crewSummaryRunning">Running</string>
     <string name="crewUnavailableComputer">Unavailable computer</string>
     <string name="crewWorkComputers">Work computers</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">%2$s ran out of allowance, so this task moved by itself to %1$s; it starts a new conversation there.</string>
     <string name="crewmateAccountSwitchFailed">%2$s could not switch accounts: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">You moved this task to %1$s; it starts a new conversation there.</string>
     <string name="crewmateApp">From the app</string>

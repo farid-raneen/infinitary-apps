@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ tem cota disponível agora. O trabalho em espera continua lá.";
 "cardAccountSwitchActiveRoom" = "%1$@ tem franquia agora. As tarefas movidas começam uma nova conversa lá.";
 "cardAccountSwitchActiveTitle" = "Tornar %2$@ a conta ativa do %1$@?";
+"cardAccountSwitchFreshTitle" = "Mover o trabalho de %1$@ em espera para %2$@?";
 "cardAccountSwitchNoneActiveBody" = "Nenhuma conta %1$@ está ativa, então este trabalho está aguardando:";
 "cardAccountSwitchPausedBody" = "%1$@ está em pausa, então este trabalho está aguardando:";
 "cardAccountSwitchRemovedBody" = "A conta ativa do %1$@ foi removida, então este trabalho está aguardando:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "Em execução";
 "crewUnavailableComputer" = "Computador indisponível";
 "crewWorkComputers" = "Computadores de trabalho";
+"crewmateAccountRanOutMovedNewConversation" = "A cota de %2$@ acabou, então esta tarefa foi movida automaticamente para %1$@; uma nova conversa começa lá.";
 "crewmateAccountSwitchFailed" = "Não foi possível trocar a conta de %2$@: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Você moveu esta tarefa para %1$@; ela começa uma nova conversa lá.";
 "crewmateApp" = "Do app";

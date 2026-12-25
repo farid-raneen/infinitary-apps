@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "{from} se quedó sin cuota, así que esta tarea pasó automáticamente a {account}; allí comienza una conversación nueva.",
   "crewmateAccountSwitchFailed": "No se pudo cambiar la cuenta de {task}: {detail}",
   "crewmateAccountSwitchedNewConversation": "Moviste esta tarea a {account}; comienza una nueva conversación allí.",
   "crewmateApp": "De la app",

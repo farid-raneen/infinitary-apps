@@ -351,7 +351,8 @@ export class AccountSelector {
     // Undefined would rank it by the provider's whole reading, a left-out
     // account's room among it.
     const all = this.options.pool.list(piProviderId);
-    if (all.every((account) => this.allows(account.id, project))) return undefined;
+    if (all.every((account) => this.allows(account.id, project) && this.allowsCrewRole(account.id)))
+      return undefined;
     return this.candidatesFor(piProviderId, model, placed, project)
       .filter((row) => row.enabled && !passing?.includes(row.accountId))
       .sort(compareRunOutRoom)[0]?.accountId;
@@ -372,7 +373,9 @@ export class AccountSelector {
     model?: string,
     placed?: PlacedWorkData,
   ): boolean {
-    const all = this.options.pool.list(piProviderId);
+    const all = this.options.pool
+      .list(piProviderId)
+      .filter((account) => this.allowsCrewRole(account.id));
     if (all.length === 0) return true;
     const project = this.projectOf(taskId);
     const lists = model ? this.modelLists(placed) : undefined;

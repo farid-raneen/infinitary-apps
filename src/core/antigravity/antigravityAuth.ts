@@ -389,7 +389,7 @@ export class AntigravityAuthBackend implements AccountBackend {
   ): Promise<void> {
     const scratch = join(request.dir, SIGN_IN_CHECK_FOLDER);
     const where: SignInFolder = { folder: scratch, agyOwnSignIn: true };
-    if (await this.signedInAlready(request, launch, program, where)) return;
+    if (!request.another && (await this.signedInAlready(request, launch, program, where))) return;
     ensureScratch(scratch);
     try {
       const served = {

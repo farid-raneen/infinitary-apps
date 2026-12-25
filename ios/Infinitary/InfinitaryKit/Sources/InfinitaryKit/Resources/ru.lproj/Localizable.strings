@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "У аккаунта %1$@ теперь есть лимит. Ожидающая работа продолжится там.";
 "cardAccountSwitchActiveRoom" = "У аккаунта %1$@ теперь есть лимит. Перенесённые задачи начнут там новый разговор.";
 "cardAccountSwitchActiveTitle" = "Сделать %2$@ активным аккаунтом %1$@?";
+"cardAccountSwitchFreshTitle" = "Перенести ожидающие задачи %1$@ на %2$@?";
 "cardAccountSwitchNoneActiveBody" = "Нет активного аккаунта %1$@, поэтому эта работа ждёт:";
 "cardAccountSwitchPausedBody" = "Аккаунт %1$@ на паузе, поэтому эта работа ждёт:";
 "cardAccountSwitchRemovedBody" = "Активный аккаунт %1$@ удалён, поэтому эта работа ждёт:";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "Выполняются";
 "crewUnavailableComputer" = "Недоступный компьютер";
 "crewWorkComputers" = "Рабочие компьютеры";
+"crewmateAccountRanOutMovedNewConversation" = "У %2$@ закончился лимит, поэтому задача автоматически перешла на %1$@; там начинается новый разговор.";
 "crewmateAccountSwitchFailed" = "Задаче %2$@ не удалось сменить аккаунт: %1$@";
 "crewmateAccountSwitchedNewConversation" = "Вы перенесли эту задачу в аккаунт %1$@; там она начнёт новый разговор.";
 "crewmateApp" = "От приложения";
@@ -6404,7 +6406,7 @@
 "settingsSubscriptionsMenuAntigravityEnterpriseDetail" = "Запускать старпома и экипаж через проект Google Cloud";
 "settingsSubscriptionsMenuCheckModels" = "Проверить новые модели";
 "settingsSubscriptionsMenuCheckModelsDetail" = "Не расходует лимит";
-"settingsSubscriptionsMenuCrewmateOnly" = "Только команда";
+"settingsSubscriptionsMenuCrewmateOnly" = "Только экипаж";
 "settingsSubscriptionsMenuDisconnect" = "Отключить";
 "settingsSubscriptionsMenuFirstmateOnly" = "Только старпом";
 "settingsSubscriptionsMenuKeepGoing" = "Продолжать за счёт кредитов";
@@ -6469,8 +6471,8 @@
 "settingsSubscriptionsResetSlotsNote" = "Уровни этого провайдера вернутся к начальной схеме. Закреплённые модели не изменятся.";
 "settingsSubscriptionsRetry" = "Повторить";
 "settingsSubscriptionsRetrying" = "Повтор…";
-"settingsSubscriptionsRoleCrewmateTag" = "ТОЛЬКО КОМАНДА";
-"settingsSubscriptionsRoleCrewmateTagTitle" = "Эта учётная запись используется только командой";
+"settingsSubscriptionsRoleCrewmateTag" = "ТОЛЬКО ЭКИПАЖ";
+"settingsSubscriptionsRoleCrewmateTagTitle" = "Эта учётная запись используется только экипажем";
 "settingsSubscriptionsRoleFirstmateTag" = "ТОЛЬКО СТАРПОМ";
 "settingsSubscriptionsRoleFirstmateTagTitle" = "Эта учётная запись используется только старпомом";
 "settingsSubscriptionsRowActions" = "Действия с аккаунтом %1$@";

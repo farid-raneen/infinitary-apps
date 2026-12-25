@@ -1,4 +1,4 @@
-import type { AccountView } from "@shared/accounts";
+import { accountAllowsRole, type AccountView } from "@shared/accounts";
 import { readerSheetAccount } from "@shared/allowanceReader";
 import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
@@ -148,8 +148,10 @@ export function firstmateAccountChoices(
       const nonEnterpriseAntigravity =
         account.providerId === ANTIGRAVITY_PROVIDER_ID &&
         !antigravityAccountServesFirstmate(account);
+      const roleBlocked = !accountAllowsRole(account.allowedRoles, "firstmate");
       const blocked =
         nonEnterpriseAntigravity ||
+        roleBlocked ||
         view.kind === "paused" ||
         view.kind === "auth" ||
         view.kind === "disconnected" ||
@@ -161,7 +163,9 @@ export function firstmateAccountChoices(
           ? {
               unavailable: nonEnterpriseAntigravity
                 ? m.accountsAntigravityEnterpriseOnly()
-                : view.dotLabel,
+                : roleBlocked
+                  ? m.settingsSubscriptionsRoleCrewmateTagTitle()
+                  : view.dotLabel,
             }
           : {}),
       };
@@ -681,9 +685,7 @@ export function SubscriptionsTab() {
         .setAntigravityEnterprise(account.id, config)
         .then(() => accountsSave.refresh()),
     saveAllowedRoles: (account, roles) =>
-      window.infinitary.accounts
-        .setAllowedRoles(account.id, roles)
-        .then(() => accountsSave.refresh()),
+      editAccount(() => window.infinitary.accounts.setAllowedRoles(account.id, roles)),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;
@@ -737,6 +739,7 @@ export function SubscriptionsTab() {
       account.providerId === ANTIGRAVITY_PROVIDER_ID &&
       account.enabled &&
       account.connected &&
+      accountAllowsRole(account.allowedRoles, "firstmate") &&
       antigravityAccountServesFirstmate(account),
   )
     ? new Set([ANTIGRAVITY_PROVIDER_ID])

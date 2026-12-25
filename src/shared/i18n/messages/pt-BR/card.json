@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} tem cota disponível agora. O trabalho em espera continua lá.",
   "cardAccountSwitchActiveRoom": "{to} tem franquia agora. As tarefas movidas começam uma nova conversa lá.",
   "cardAccountSwitchActiveTitle": "Tornar {to} a conta ativa do {provider}?",
+  "cardAccountSwitchFreshTitle": "Mover o trabalho de {provider} em espera para {to}?",
   "cardAccountSwitchNoneActiveBody": "Nenhuma conta {provider} está ativa, então este trabalho está aguardando:",
   "cardAccountSwitchPausedBody": "{from} está em pausa, então este trabalho está aguardando:",
   "cardAccountSwitchRemovedBody": "A conta ativa do {provider} foi removida, então este trabalho está aguardando:",

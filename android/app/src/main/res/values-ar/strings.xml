@@ -845,6 +845,7 @@
     <string name="cardAccountSwitchActiveResumeRoom">لدى %1$s رصيد متاح الآن. سيستمر العمل المنتظر عليه.</string>
     <string name="cardAccountSwitchActiveRoom">لدى %1$s حصة الآن. تبدأ المهام المنقولة محادثة جديدة هناك.</string>
     <string name="cardAccountSwitchActiveTitle">هل تجعل %2$s حساب %1$s النشط؟</string>
+    <string name="cardAccountSwitchFreshTitle">نقل أعمال %1$s المنتظرة إلى %2$s؟</string>
     <string name="cardAccountSwitchNoneActiveBody">لا يوجد حساب %1$s نشط، لذا فإن هذا العمل بانتظار التفعيل:</string>
     <string name="cardAccountSwitchPausedBody">%1$s متوقف مؤقتًا، لذا هذا العمل في الانتظار:</string>
     <string name="cardAccountSwitchRemovedBody">تمت إزالة حساب %1$s النشط، لذا هذا العمل في الانتظار:</string>
@@ -1968,6 +1969,7 @@
     <string name="crewSummaryRunning">قيد التشغيل</string>
     <string name="crewUnavailableComputer">حاسوب غير متاح</string>
     <string name="crewWorkComputers">حواسيب العمل</string>
+    <string name="crewmateAccountRanOutMovedNewConversation">نفد رصيد %2$s، فانتقلت هذه المهمة تلقائياً إلى %1$s؛ وتبدأ محادثة جديدة هناك.</string>
     <string name="crewmateAccountSwitchFailed">تعذّر تبديل الحساب للمهمة %2$s: %1$s</string>
     <string name="crewmateAccountSwitchedNewConversation">نقلت هذه المهمة إلى %1$s؛ وتبدأ محادثة جديدة هناك.</string>
     <string name="crewmateApp">من التطبيق</string>
@@ -8305,7 +8307,7 @@
     <string name="settingsSubscriptionsMenuCheckModelsDetail">لا يستهلك من الرصيد</string>
     <string name="settingsSubscriptionsMenuCrewmateOnly">لأفراد الطاقم فقط</string>
     <string name="settingsSubscriptionsMenuDisconnect">قطع الاتصال</string>
-    <string name="settingsSubscriptionsMenuFirstmateOnly">للضابط الأول فقط</string>
+    <string name="settingsSubscriptionsMenuFirstmateOnly">لنائب القبطان فقط</string>
     <string name="settingsSubscriptionsMenuKeepGoing">مواصلة العمل على الاعتمادات</string>
     <string name="settingsSubscriptionsMenuKeepGoingDetail">فقط بعد نفاد كل رصيد مضمّن في باقاتك</string>
     <string name="settingsSubscriptionsMenuKeepGoingOffClaude">الاستخدام الإضافي متوقف على %1$s</string>
@@ -8370,8 +8372,8 @@
     <string name="settingsSubscriptionsRetrying">جارٍ إعادة المحاولة...</string>
     <string name="settingsSubscriptionsRoleCrewmateTag">للطاقم فقط</string>
     <string name="settingsSubscriptionsRoleCrewmateTagTitle">يخدم هذا الحساب أفراد الطاقم فقط</string>
-    <string name="settingsSubscriptionsRoleFirstmateTag">للضابط الأول فقط</string>
-    <string name="settingsSubscriptionsRoleFirstmateTagTitle">يخدم هذا الحساب الضابط الأول فقط</string>
+    <string name="settingsSubscriptionsRoleFirstmateTag">لنائب القبطان فقط</string>
+    <string name="settingsSubscriptionsRoleFirstmateTagTitle">يخدم هذا الحساب نائب القبطان فقط</string>
     <string name="settingsSubscriptionsRowActions">إجراءات %1$s</string>
     <plurals name="settingsSubscriptionsSavedResets">
         <item quantity="zero">إعادات تعيين محفوظة: %1$s · استخدم واحدة على %2$s</item>

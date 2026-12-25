@@ -602,6 +602,7 @@
 "cardAccountSwitchActiveResumeRoom" = "%1$@ 当前有可用额度，等待中的工作将在那里继续。";
 "cardAccountSwitchActiveRoom" = "%1$@ 现在有额度。移过去的任务会在那里开始新对话。";
 "cardAccountSwitchActiveTitle" = "要将 %2$@ 设为当前 %1$@ 账户吗？";
+"cardAccountSwitchFreshTitle" = "将等待中的 %1$@ 工作移至 %2$@？";
 "cardAccountSwitchNoneActiveBody" = "当前没有活跃的 %1$@ 账户，因此以下工作正在等待：";
 "cardAccountSwitchPausedBody" = "%1$@ 已暂停，因此这些工作正在等待：";
 "cardAccountSwitchRemovedBody" = "当前的 %1$@ 账户已被移除，因此这些工作正在等待：";
@@ -1421,6 +1422,7 @@
 "crewSummaryRunning" = "运行中";
 "crewUnavailableComputer" = "不可用的电脑";
 "crewWorkComputers" = "工作电脑";
+"crewmateAccountRanOutMovedNewConversation" = "%2$@ 的额度已用尽，因此此任务已自动移至 %1$@；将在那里开始新对话。";
 "crewmateAccountSwitchFailed" = "无法切换 %2$@ 的账户：%1$@";
 "crewmateAccountSwitchedNewConversation" = "你已将此任务移到 %1$@；它会在那里开始新对话。";
 "crewmateApp" = "来自应用";

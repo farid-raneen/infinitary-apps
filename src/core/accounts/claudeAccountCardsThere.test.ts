@@ -1,11 +1,15 @@
 import type { AccountView } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { computerSelectors, computersSaying } from "../../../tests/helpers/accountSelectors";
 import type { TaskRecord } from "../storage/taskRecords";
 import { startClaudeAccountCards } from "./claudeAccountCardsHost";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
 
 /**
  * The Claude account cards for a computer that runs work, from the

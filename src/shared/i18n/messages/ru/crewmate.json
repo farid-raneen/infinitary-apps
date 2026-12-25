@@ -1,4 +1,5 @@
 {
+  "crewmateAccountRanOutMovedNewConversation": "У {from} закончился лимит, поэтому задача автоматически перешла на {account}; там начинается новый разговор.",
   "crewmateAccountSwitchFailed": "Задаче {task} не удалось сменить аккаунт: {detail}",
   "crewmateAccountSwitchedNewConversation": "Вы перенесли эту задачу в аккаунт {account}; там она начнёт новый разговор.",
   "crewmateApp": "От приложения",

@@ -356,11 +356,17 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
       currentModel: "gemini-4-neon",
       turns: [[{ errorStep: "Included quota reached, continuing on PAYG." }]],
     });
+    const agyFalsePositive = program({
+      models: [{ id: "gemini-4-neon", name: "Gemini 4 Neon" }],
+      currentModel: "gemini-4-neon",
+      turns: [[{ say: "I hit my five hour limit." }]],
+    });
     let currentLaunch = agyErrorStep.launch;
+    let usageReadResult: UsageRead = spentReport;
     const home = new AntigravityHome({
       launch: () => currentLaunch(),
       home: agyErrorStep.person,
-      readUsage: async () => spentReport,
+      readUsage: async () => usageReadResult,
     });
     const root = scratchDir("infinitary-agy-limit-");
     const accountsDir = join(root, "accounts");
@@ -482,6 +488,121 @@ describe("Antigravity limit holds, PAYG overage, profileHome precedence, and ADC
     }
     expect(workEvents.map((e) => e.type)).not.toContain("turn_failed");
     expect(vault.cutOff(workId)).toBeUndefined();
+    expect(cutOffs).toEqual([]);
+
+    // 4. Ordinary words looking like a limit never hold the account.
+    currentLaunch = agyFalsePositive.launch;
+    const fpEvents: SessionEvent[] = [];
+    const s4 = await factory.open(
+      codingSpec({
+        binding: await binder.bindAccount(personalId, ANTIGRAVITY_PROVIDER_ID),
+        cwd: agyFalsePositive.cwd,
+        model: { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" },
+        recordDir: join(root, "rec-4"),
+      }),
+    );
+    s4.subscribe((e) => fpEvents.push(e));
+    try {
+      await s4.prompt("Say something.");
+    } finally {
+      s4.dispose();
+      await s4.closed();
+    }
+    expect(fpEvents.map((e) => e.type)).not.toContain("turn_failed");
+
+    // 5. Hold recovery: a reading with room on weekly alone keeps a 5h hold; room on every bucket clears it.
+    vault.noteCutOff(personalId, { class: "no_headroom", resetsAt: fiveHourReset });
+    expect(vault.cutOff(personalId)?.class).toBe("no_headroom");
+    usageReadResult = readOf(
+      usageReport({ weekly: 0.9, fiveHour: 0 }, { weekly: weeklyReset, fiveHour: fiveHourReset }),
+    );
+    await home.press();
+    expect(vault.cutOff(personalId)?.class).toBe("no_headroom");
+    usageReadResult = readOf(
+      usageReport({ weekly: 0.9, fiveHour: 0.8 }, { weekly: weeklyReset, fiveHour: fiveHourReset }),
+    );
+    await home.press();
+    expect(vault.cutOff(personalId)).toBeUndefined();
+  });
+
+  it("checks all enabled Antigravity accounts in spread mode, skips ADC in press/runout polling, and deduplicates per-account onTurn reads", async () => {
+    const root = scratchDir("infinitary-agy-spread-poll-");
+    const accountsDir = join(root, "accounts");
+    mkdirSync(accountsDir, { recursive: true });
+    writeFileSync(
+      join(accountsDir, "registry.json"),
+      JSON.stringify({
+        version: 1,
+        accounts: [
+          {
+            id: "acct_personal",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "Personal",
+            enabled: true,
+            createdAt: 1,
+          },
+          {
+            id: "acct_work",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "Work",
+            enabled: true,
+            createdAt: 2,
+            antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+          },
+          {
+            id: "acct_adc",
+            providerId: ANTIGRAVITY_PROVIDER_ID,
+            kind: "subscription_oauth",
+            label: "First Mate ADC",
+            enabled: true,
+            createdAt: 3,
+            antigravityEnterprise: {
+              authMode: "adc",
+              project: "raneen-agentic-development",
+              credentialsPath: join(root, "adc.json"),
+            },
+          },
+        ],
+        pins: { [ANTIGRAVITY_PROVIDER_ID]: "acct_personal" },
+      }),
+    );
+    const readIds: string[] = [];
+    const agy = program({
+      models: [{ id: "gemini-4-neon", name: "Gemini 4 Neon" }],
+      currentModel: "gemini-4-neon",
+      turns: [],
+    });
+    const home = new AntigravityHome({
+      program: agy.launch,
+      home: agy.person,
+      readUsage: async (account) => {
+        if (account) readIds.push(account.id);
+        return {
+          status: "ok",
+          windows: [{ windowId: "seven_day", status: "allowed", utilization: 0.1, at: Date.now() }],
+        };
+      },
+    });
+    const vault = AccountVault.create({ accountsDir }, { backends: [home.backend] });
+    home.connect(
+      vault,
+      { record: () => {} },
+      { latest: () => undefined, refresh: async () => undefined },
+      (accountId, cutOff) => vault.noteCutOff(accountId, cutOff),
+      { served: { refresh: async () => undefined }, accountsDir },
+    );
+
+    // onPress skips ADC accounts and reads both Personal and Work.
+    await home.press();
+    expect(readIds).toEqual(["acct_personal", "acct_work"]);
+
+    // Spread-mode checkOffers checks every enabled Antigravity account (not only the pinned one).
+    await home.checkOffers();
+    expect(home.offers.heardAt("acct_personal")).toBeDefined();
+    expect(home.offers.heardAt("acct_work")).toBeDefined();
+    expect(home.offers.heardAt("acct_adc")).toBeDefined();
   });
 
   it("gives explicit profileHome precedence over stale antigravity-folder.json and skips OAuth token checks for authMode adc", async () => {
