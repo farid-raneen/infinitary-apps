@@ -674,7 +674,7 @@ export function antigravityAccounts(
       .map((account) => {
         const ent = enterprise?.(account.id);
         const dir =
-          isAntigravityAdcConfig(ent) || Boolean(ent?.profileHome?.trim())
+          isAntigravityAdcConfig(ent) || ent?.profileHome?.trim()
             ? undefined
             : geminiDir?.(account.id);
         const home = dir ? undefined : readHome?.(account.id);

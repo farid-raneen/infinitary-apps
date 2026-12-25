@@ -307,6 +307,11 @@ function buildAntigravityLaunchContext(
 
   if (isAdc) {
     env.AGY_ADC_AUTH = "true";
+    if (!config?.profile) delete env.AGY_PROFILE;
+  } else {
+    // Never let an ambient AGY_ADC_AUTH=true (e.g. from a shell or Mise env)
+    // hijack an OAuth Antigravity account onto ADC.
+    delete env.AGY_ADC_AUTH;
   }
 
   const extraPathDirs: string[] = [];

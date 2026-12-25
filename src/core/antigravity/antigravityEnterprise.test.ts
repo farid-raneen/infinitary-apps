@@ -305,4 +305,48 @@ describe("Antigravity token isolation between personal HOME and Gemini Enterpris
     expect(enterprise.env.HOME).toBe(profileHome);
     expect(enterprise.env.DBUS_SESSION_BUS_ADDRESS).toBe("disabled:");
   });
+
+  it("stays compatible with Mise GOOGLE_APPLICATION_CREDENTIALS / CLOUDSDK_ACTIVE_CONFIG_NAME without env clashes", () => {
+    const root = scratchDir("infinitary-agy-mise-compat-");
+    const userHome = join(root, "home");
+    const miseBaseEnv: NodeJS.ProcessEnv = {
+      HOME: userHome,
+      PATH: "/usr/bin",
+      CLOUDSDK_ACTIVE_CONFIG_NAME: "raneen-cdp",
+      GOOGLE_APPLICATION_CREDENTIALS: join(userHome, ".config", "gcloud", "adc-raneen.json"),
+      GH_CONFIG_DIR: join(userHome, ".config", "gh-work"),
+      AGY_ADC_AUTH: "true",
+      AGY_PROFILE: "personal",
+    };
+
+    // OAuth account clears ambient AGY_ADC_AUTH so agy uses OAuth, while preserving Mise CLI env.
+    const workOauth = resolveAntigravityLaunchContext(
+      miseBaseEnv,
+      {
+        authMode: "oauth",
+        project: "gemini-enterprise-subscription",
+        profileHome: join(userHome, ".gemini-profiles", "raneen"),
+      },
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(workOauth.env.AGY_ADC_AUTH).toBeUndefined();
+    expect(workOauth.env.CLOUDSDK_ACTIVE_CONFIG_NAME).toBe("raneen-cdp");
+    expect(workOauth.env.GH_CONFIG_DIR).toBe(join(userHome, ".config", "gh-work"));
+
+    // ADC account overrides GOOGLE_APPLICATION_CREDENTIALS with its dedicated file and clears ambient AGY_PROFILE.
+    const adcFile = join(userHome, ".config", "gcloud", "adc-raneen-agentic-dev.json");
+    const firstmateAdc = resolveAntigravityLaunchContext(
+      miseBaseEnv,
+      {
+        authMode: "adc",
+        project: "raneen-agentic-development",
+        credentialsPath: adcFile,
+      },
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(firstmateAdc.env.AGY_ADC_AUTH).toBe("true");
+    expect(firstmateAdc.env.GOOGLE_APPLICATION_CREDENTIALS).toBe(adcFile);
+    expect(firstmateAdc.env.GOOGLE_CLOUD_QUOTA_PROJECT).toBe("raneen-agentic-development");
+    expect(firstmateAdc.env.AGY_PROFILE).toBeUndefined();
+  });
 });

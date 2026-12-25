@@ -426,7 +426,7 @@ export class AntigravityHome {
   private folderOf(accountId: string): string | undefined {
     try {
       const enterprise = this.vault?.antigravityEnterprise?.(accountId);
-      if (isAntigravityAdcConfig(enterprise) || Boolean(enterprise?.profileHome?.trim())) {
+      if (isAntigravityAdcConfig(enterprise) || enterprise?.profileHome?.trim()) {
         return undefined;
       }
       const binding = this.vault?.binding(accountId);

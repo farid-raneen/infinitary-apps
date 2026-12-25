@@ -1,15 +1,10 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import {
-  ANTIGRAVITY_PROVIDER_ID,
-  type AntigravityEnterpriseConfig,
-  isConsumerAntigravityTier,
-} from "@shared/antigravity";
+import { type AntigravityEnterpriseConfig, isConsumerAntigravityTier } from "@shared/antigravity";
 import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
-import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
 import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";

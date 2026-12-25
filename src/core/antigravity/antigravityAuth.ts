@@ -508,7 +508,7 @@ export class AntigravityAuthBackend implements AccountBackend {
     enterprise?: AntigravityEnterpriseConfig,
   ): string | undefined {
     if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) return undefined;
-    if (isAntigravityAdcConfig(enterprise) || Boolean(enterprise?.profileHome?.trim())) {
+    if (isAntigravityAdcConfig(enterprise) || enterprise?.profileHome?.trim()) {
       return undefined;
     }
     return readAntigravityFolder(accountDir);
