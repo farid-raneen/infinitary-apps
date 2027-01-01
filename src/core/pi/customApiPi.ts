@@ -67,11 +67,8 @@ export async function readCustomApiWithPi(
   const counts = reportedCounts();
   const presence = new Set<UsageCount>();
   let longWrites = 0;
-import {
-  attachGoogleThoughtSignatures,
-  createGoogleThoughtSignatureCollector,
-  isGoogleOpenAICompatHost,
-} from "./customApiGoogleThoughtSignature";
+  const googleThoughtSignatures =
+    input.protocol === "openai-completions" ? createGoogleThoughtSignatureCollector() : undefined;
   const model = customPiModel(input);
   if (
     input.capabilities?.reasoning &&

@@ -77,6 +77,7 @@ import {
 import { splitIntegrations } from "./integrationSplit";
 import "./integrations.css";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { AgentRegistrySync } from "./AgentRegistrySync";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { DiscordRowDetail, DiscordSetup } from "./DiscordSetup";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
@@ -192,6 +193,7 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
   const slackChip = useRef<HTMLButtonElement>(null);
   const xChip = useRef<HTMLButtonElement>(null);
   const discordChip = useRef<HTMLButtonElement>(null);
+  const agentRegistryChip = useRef<HTMLButtonElement>(null);
   /** What the MCP form opens with - a pick, or a card's server - and whether it connects at once. */
   const [mcpPreset, setMcpPreset] = useState<{ server: IntegrationMcpAdd; go: boolean } | null>(
     null,
@@ -219,6 +221,8 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
   const [xRemoved, setXRemoved] = useState(false);
   /** A web MCP server just removed or signed in again here, whose service may still list Infinitary. */
   const [leftover, setLeftover] = useState<McpLeftover | null>(null);
+  /** Vertex AI Agent Registry discovery and sync panel takes the MCP form's place. */
+  const [agentRegistryOpen, setAgentRegistryOpen] = useState(false);
   /**
    * Where an MCP server's sign-in waits for the browser: the form that
    * connected, by its key and the server's name, or the row signing in
@@ -481,6 +485,7 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
       setXSetup(null);
       setDiscordSetup(null);
       setCloudSetup(null);
+      setAgentRegistryOpen(false);
       setAdding(true);
     },
     [take, setError],
@@ -592,20 +597,33 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
     setAskUseOn(null);
     if (added.several && added.takesUseOn) setUseOnOpen(added.id);
   }, [askUseOn, view.integrations]);
+  const openAgentRegistry = useCallback(() => {
+    setError(null);
+    setSlackSetup(null);
+    setXSetup(null);
+    setDiscordSetup(null);
+    setCloudSetup(null);
+    setAgentRegistryOpen(true);
+    setAdding(true);
+    mcpForm.current += 1;
+  }, [setError]);
   const formCancel = () => {
+    const returnTo = agentRegistryOpen
+      ? agentRegistryChip
+      : slackSetup
+        ? slackChip
+        : xSetup
+          ? xChip
+          : discordSetup
+            ? discordChip
+            : addChip;
     setAdding(false);
+    setAgentRegistryOpen(false);
     if (cloudSetup) {
       document.querySelector<HTMLElement>(`[data-integration-cloud-chip="${cloudSetup}"]`)?.focus();
       return;
     }
-    (slackSetup
-      ? slackChip
-      : xSetup
-        ? xChip
-        : discordSetup
-          ? discordChip
-          : addChip
-    ).current?.focus();
+    returnTo.current?.focus();
   };
 
   // A card's Discord (`settingsItem` "discord") opens Discord's setup; nothing starts before Connect.
@@ -1558,6 +1576,20 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
                     <span>{m.integrationsDiscordChip()}</span>
                   </button>
                 )}
+                {mcpAddable && (
+                  <button
+                    ref={agentRegistryChip}
+                    type="button"
+                    className="fm-connect-chip"
+                    data-integration-agent-registry=""
+                    aria-label={m.integrationsAgentRegistryTitle()}
+                    aria-expanded={adding && agentRegistryOpen}
+                    onClick={openAgentRegistry}
+                  >
+                    {plusIcon}
+                    <span>{m.integrationsAgentRegistryChip()}</span>
+                  </button>
+                )}
               </div>
             )}
             {cloudAddable && (
@@ -1645,18 +1677,36 @@ export function IntegrationsTab({ googleOnly = false }: { googleOnly?: boolean }
                 }}
               />
             )}
-            {adding && !slackSetup && !xSetup && !discordSetup && !cloudSetup && (
-              <McpAddForm
+            {adding && agentRegistryOpen && (
+              <AgentRegistrySync
                 key={mcpForm.current}
-                preset={mcpPreset}
-                attempts={!isView(thisMac) || thisMac.signInAttempts === true}
-                ownApps={!isView(thisMac) || thisMac.mcpOwnApps === true}
-                waiting={formWait}
-                onSigningIn={formSigningIn}
-                onAdded={formAdded}
+                onSynced={(result) => {
+                  take(result.view);
+                  const first = result.added[0];
+                  if (first && result.failed.length === 0) {
+                    setOpen(first.id);
+                  }
+                }}
                 onCancel={formCancel}
               />
             )}
+            {adding &&
+              !slackSetup &&
+              !xSetup &&
+              !discordSetup &&
+              !cloudSetup &&
+              !agentRegistryOpen && (
+                <McpAddForm
+                  key={mcpForm.current}
+                  preset={mcpPreset}
+                  attempts={!isView(thisMac) || thisMac.signInAttempts === true}
+                  ownApps={!isView(thisMac) || thisMac.mcpOwnApps === true}
+                  waiting={formWait}
+                  onSigningIn={formSigningIn}
+                  onAdded={formAdded}
+                  onCancel={formCancel}
+                />
+              )}
             {googleAt.place === null && setupAside}
             {notice && inFoot(notice) && noticeAside}
             {browser && inFoot(browser) && browserAside}

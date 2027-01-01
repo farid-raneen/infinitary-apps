@@ -74,6 +74,15 @@ export function isAddress(line: string): boolean {
 type SignInWays = {
   servers: () => readonly McpSavedServer[];
   serversReadWhole: boolean;
+  googleOAuthFor?: (
+    id: string,
+  ) =>
+    | {
+        scopes?: readonly string[];
+        metadata?: import("@modelcontextprotocol/sdk/shared/auth.js").OAuthMetadata;
+      }
+    | undefined;
+  sharesGoogleGrant?: (signIn: McpSavedSignIn, others: Iterable<McpSavedSignIn>) => boolean;
   nameOf: (id: string) => string;
   networkOf: (id: string) => NonNullable<McpSavedServer["network"]>;
   setHealth: (id: string, health: McpSavedServer["health"]) => void;
@@ -94,6 +103,8 @@ export function mcpSignIns(
   {
     servers,
     serversReadWhole,
+    googleOAuthFor,
+    sharesGoogleGrant,
     nameOf,
     networkOf,
     setHealth,
@@ -471,7 +482,11 @@ export function mcpSignIns(
     const tokens = new Set(given);
     const brought = await renewal?.catch(() => undefined);
     if (brought) tokens.add(brought);
-    if (signIn.revoke) {
+    const sharedGrant = sharesGoogleGrant?.(signIn, [
+      ...signIns,
+      ...[...pendingSignIns.values()].map((pending) => pending.record),
+    ]);
+    if (signIn.revoke && !sharedGrant) {
       for (const token of signIn.clientAuth === "none" ? tokens : [])
         await guardedSignInFetch(
           network,
@@ -588,6 +603,7 @@ export function mcpSignIns(
       again,
       (signIn, token, form) => exchangeKept(id, name, { signIn, token }, form),
     );
+    const googleOAuth = googleOAuthFor?.(id);
     const issued = await signInToServer({
       name,
       server: reachOf(url),
@@ -595,6 +611,7 @@ export function mcpSignIns(
       challenge,
       signal: handle.signal,
       now,
+      ...(googleOAuth ? { googleOAuth } : {}),
       ...(options.resolve ? { resolve: options.resolve } : {}),
       restrictLoopback: restrict(),
       ...(app ? { app } : {}),

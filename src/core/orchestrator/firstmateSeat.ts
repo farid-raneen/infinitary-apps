@@ -807,7 +807,7 @@ export class FirstmateSeat {
     const flagship = this.options.flagship;
     if (!flagship || this.localSeat) return;
     if (crewOnlyFirstmate(this.options)) {
-      if (this.creating || this.host.running() || this.session.isStreaming()) {
+      if (this.creating || this.host.running() || this.session?.isStreaming()) {
         this.modelChanged = true;
         return;
       }
@@ -816,7 +816,7 @@ export class FirstmateSeat {
       void this.host.drain();
       return;
     }
-    if (this.host.running() || this.session.isStreaming()) return;
+    if (this.host.running() || this.session?.isStreaming()) return;
     const persisted = this.options.settings.getFirstmateAccount();
     if (!persisted || persisted === (this.boundAccountId ?? from)) return;
     if (!flagship.isEligible(persisted)) return;

@@ -62,7 +62,7 @@ export class AntigravityHome {
   readonly backend: AntigravityAuthBackend;
   private allowance: AntigravityAllowance | undefined;
   private pushed:
-    | (Pick<PushedQuotaStore, "record"> & Partial<Pick<PushedQuotaStore, "replace" | "forget">>)
+    | (Pick<PushedQuotaStore, "replace"> & Partial<Pick<PushedQuotaStore, "record" | "forget">>)
     | undefined;
   private quota:
     | {
@@ -74,16 +74,9 @@ export class AntigravityHome {
   private vault:
     | (Pick<
         AccountVault,
-        | "list"
-        | "get"
-        | "cutOff"
-        | "health"
-        | "binding"
-        | "pinnedAccount"
-        | "onCutOffChange"
-        | "modelHolds"
-      >
-      & Partial<Pick<AccountVault, "antigravityEnterprise" | "planSync">>
+        "list" | "get" | "cutOff" | "health" | "binding" | "pinnedAccount" | "onCutOffChange"
+      > &
+        Partial<Pick<AccountVault, "modelHolds" | "antigravityEnterprise" | "planSync">>)
     | undefined;
   private stopCutOffWatch: (() => void) | undefined;
   private served: Pick<ServedModels, "refresh"> | undefined;
@@ -146,7 +139,7 @@ export class AntigravityHome {
       AccountVault,
       "list" | "get" | "cutOff" | "health" | "binding" | "pinnedAccount" | "onCutOffChange"
     > &
-      Partial<Pick<AccountVault, "antigravityEnterprise" | "planSync">>,
+      Partial<Pick<AccountVault, "modelHolds" | "antigravityEnterprise" | "planSync">>,
     accountsDir?: string,
   ): void {
     this.vault = vault;
@@ -162,7 +155,8 @@ export class AntigravityHome {
 
   connect(
     vault: AccountVault,
-    pushed: Pick<PushedQuotaStore, "replace"> & Partial<Pick<PushedQuotaStore, "record" | "forget">>,
+    pushed: Pick<PushedQuotaStore, "replace"> &
+      Partial<Pick<PushedQuotaStore, "record" | "forget">>,
     quota: {
       latest: () => QuotaSnapshotView | undefined;
       refresh: Pick<QuotaService, "refresh">["refresh"];
@@ -210,8 +204,6 @@ export class AntigravityHome {
         (accountId) => this.planOf(accountId),
       ),
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
-      keepsGoingOnCredits: (accountId) => vault.keepsGoingOnCredits(accountId),
-      ...(pushed.forget ? { forget: (accountId) => pushed.forget?.(accountId) } : {}),
       record: (accountId, windows) => pushed.replace(accountId, windows),
       onReading: (accountId, windows, groups) => {
         // Every limit counts, the five-hour one the meter does not show
@@ -318,7 +310,7 @@ export class AntigravityHome {
         if (this.offers.noteLevels(accountId, modelId, capabilities))
           void served.refresh(accountId);
       },
-      onTurn: (running) => this.allowance?.onTurn(running),
+      onTurn: (running, accountId) => this.allowance?.onTurn(running, accountId),
       spentUntil: async (accountId, model) => {
         const held = await this.allowance?.spentUntil(accountId, model);
         if (held?.limit) this.holdGroup(accountId, model, held);
@@ -346,7 +338,7 @@ export class AntigravityHome {
     if (!group) return;
     for (const offered of this.offers.models(accountId)) {
       if (offered.id === model?.id || groupOf(offered, groups) !== group) continue;
-      vault.modelHolds.hold(accountId, offered.id, { resetsAt: held.resetsAt, limit: held.limit });
+      vault.modelHolds?.hold(accountId, offered.id, { resetsAt: held.resetsAt, limit: held.limit });
     }
   }
 
@@ -359,13 +351,13 @@ export class AntigravityHome {
     const vault = this.vault;
     if (!vault) return;
     const ended: string[] = [];
-    for (const hold of vault.modelHolds.standing(accountId)) {
+    for (const hold of vault.modelHolds?.standing(accountId) ?? []) {
       if (!hold.limit) continue;
       const group = groups.find((each) => each.name === hold.limit);
       if (group && group.limits.length > 0 && group.limits.every((limit) => limit.leftPercent > 0))
         ended.push(hold.model);
     }
-    if (ended.length > 0) vault.modelHolds.end(accountId, ended);
+    if (ended.length > 0) vault.modelHolds?.end(accountId, ended);
   }
 
   /**

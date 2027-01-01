@@ -1,5 +1,12 @@
-import type { AccountView } from "./accounts";
+import type { AccountRole, AccountView } from "./accounts";
+import type {
+  AgentRegistryDiscoverInput,
+  AgentRegistryDiscoverResult,
+  AgentRegistrySyncInput,
+  AgentRegistrySyncResult,
+} from "./agentRegistry";
 import type { AllowanceReaderCheck } from "./allowanceReader";
+import type { AntigravityEnterpriseConfig } from "./antigravity";
 import type { AccountBudget } from "./budget";
 import type { SetupClient } from "./clientSetup";
 import type { IntegrationCloudRequest } from "./cloudSandboxes";
@@ -138,6 +145,17 @@ export type SignInsApi = {
      * spending budget").
      */
     setBudget: (accountId: string, budget: AccountBudget | null) => Promise<{ ok: true }>;
+    /**
+     * Saves (a config) or removes (null) Gemini Enterprise / Google Cloud
+     * settings on one of the first mate's computer's own Antigravity accounts
+     * (docs/antigravity-client.md).
+     */
+    setAntigravityEnterprise: (
+      accountId: string,
+      config: AntigravityEnterpriseConfig | null,
+    ) => Promise<{ ok: true }>;
+    /** Restricts an account to specific roles, or null for default roles. */
+    setAllowedRoles: (accountId: string, roles: AccountRole[] | null) => Promise<{ ok: true }>;
     /** Check now: runs a reader once on the computer the account is on, saving nothing. */
     checkAllowanceReader: (command: string, deviceId?: string) => Promise<AllowanceReaderCheck>;
     /**
@@ -226,6 +244,12 @@ export type SignInsApi = {
       server: IntegrationMcpAdd,
       how?: IntegrationAddHow,
     ) => Promise<{ id: string; view: IntegrationsView }>;
+    /** Discover MCP servers registered in a Google Cloud Vertex AI Agent Registry. */
+    discoverAgentRegistry: (
+      input: AgentRegistryDiscoverInput,
+    ) => Promise<AgentRegistryDiscoverResult>;
+    /** Sync selected Vertex AI Agent Registry MCP servers into Integrations. */
+    syncAgentRegistry: (input: AgentRegistrySyncInput) => Promise<AgentRegistrySyncResult>;
     /** Sign an MCP server's row in again in the person's browser; Always allow on its actions ends. */
     signInAgain: (id: string) => Promise<IntegrationsView>;
     /** Open the waiting sign-in's page once more; with `attempt`, only that attempt's page. */

@@ -1,8 +1,8 @@
 import { type AccountView, accountAllowsRole } from "@shared/accounts";
 import { readerSheetAccount } from "@shared/allowanceReader";
+import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import { budgetSheetAccount } from "@shared/budget";
 import { FACT_GAP } from "@shared/factGap";
-import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
 import type { AuthNotice, AuthPromptView, ProviderView } from "@shared/providers";
 import { catalogEntry, isOneActiveProvider } from "@shared/providers";
@@ -794,7 +794,9 @@ export function SubscriptionsTab() {
         .setAntigravityEnterprise(account.id, config)
         .then(() => accountsSave.refresh()),
     saveAllowedRoles: (account, roles) =>
-      editAccount(() => window.infinitary.accounts.setAllowedRoles(account.id, roles)),
+      window.infinitary.accounts
+        .setAllowedRoles(account.id, roles)
+        .then(() => accountsSave.refresh()),
     enterprise: (flow) => {
       const provider = providerOf(flow.providerId);
       if (!provider || flow.ended || accountOf(flow.accountId)) return undefined;

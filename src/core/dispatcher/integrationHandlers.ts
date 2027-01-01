@@ -1,5 +1,8 @@
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
 import type { CoreServices } from "../coreServices";
+import { hostEnv } from "../hostEnv";
+import { discoverAgentRegistryServers } from "../integrations/providers/mcp/agentRegistry";
+import { syncAgentRegistryServers } from "../integrations/providers/mcp/agentRegistrySync";
 import { SIGN_IN_RETURN_WORDS, type SignInReturns } from "../signInReturns";
 
 type IntegrationHandlers = {
@@ -47,6 +50,18 @@ export function integrationHandlers(
       }
       return { view: services.integrations.changed() };
     },
+    "inf:integrations:agent-registry-discover": (input) => {
+      const existingRuns = new Set<string>();
+      for (const row of services.integrations.view().integrations) {
+        if (row.kind === "mcp" && row.runs) existingRuns.add(row.runs);
+      }
+      return discoverAgentRegistryServers(input, {
+        env: () => hostEnv(),
+        existingRuns,
+      });
+    },
+    "inf:integrations:agent-registry-sync": (input) =>
+      syncAgentRegistryServers(input, services.integrations),
     "inf:integrations:sign-in-again": (id) => services.integrations.signInAgain(id),
     "inf:integrations:sign-in-page": (only) => services.integrations.openSignInPage(only?.attempt),
     "inf:integrations:sign-in": async (kind, consent, target) => {

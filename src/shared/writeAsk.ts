@@ -238,6 +238,8 @@ export type IntegrationAsk = {
   connection?: string;
   /** Its name when it was asked, as the card says it. */
   place: string;
+  /** The upstream MCP tool name when it differs from `action` (e.g. Google Chat `send_message`). */
+  placeTool?: string;
   /**
    * Who the connection was signed in as when it was asked, kept only while
    * another connection reached the same service (docs/integrations.md,

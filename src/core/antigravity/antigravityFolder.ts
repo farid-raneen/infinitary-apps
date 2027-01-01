@@ -244,8 +244,19 @@ export function cleanAntigravityOwnSignInSlot(geminiDir: string): void {
     if (!isNotFound(error)) throw error;
   }
   for (const name of AGY_OWN_TOKEN_FILE_NAMES) {
+    rmSync(join(appDataDir, name), { force: true });
+  }
+}
+
+export function linkAgyOwnSignIn(
+  geminiDir: string,
+  env: NodeJS.ProcessEnv,
+  platform: NodeJS.Platform = hostPlatform(),
+): void {
+  cleanAntigravityOwnSignInSlot(geminiDir);
+  const appDataDir = antigravityAppDataDir(geminiDir);
+  for (const name of AGY_OWN_TOKEN_FILE_NAMES) {
     const from = join(appDataDir, name);
-    rmSync(from, { force: true });
     const own = agyOwnTokenFile(env, platform, name);
     try {
       if (!statSync(own).isFile()) continue;

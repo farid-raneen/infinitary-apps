@@ -168,6 +168,8 @@ export const PANEL_OFFERS = contractChange("panel-offers");
 export const PANEL_OFFERS_UNREAD = "panelOffers";
 /** A view that reads Google Chat's client fields (`google-chat.md`), which an older view reads strictly. */
 export const GOOGLE_CHAT = contractChange("google-chat");
+/** What `unreadLook` names for a view without `google-chat`. */
+export const GOOGLE_CHAT_UNREAD = "googleChat";
 
 /** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");
@@ -581,6 +583,33 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
       const known = unread.includes(DISCORD_UNREAD) ? withoutKind(plain, "discord") : plain;
       const read = unread.includes(PANEL_OFFERS_UNREAD) ? withoutKind(known, "panel") : known;
       const listed = unread.includes(GOOGLE_ACCOUNTS_UNREAD) ? firstGoogleOnly(read) : read;
+      const withoutChat = unread.includes(GOOGLE_CHAT_UNREAD)
+        ? {
+            ...listed,
+            integrations: listed.integrations.map((row) => {
+              const record = row as { client?: Record<string, unknown> };
+              if (!record.client) return row;
+              const { withoutChat: _chat, mcp, ...clientRest } = record.client;
+              const rawNextMcp =
+                mcp && typeof mcp === "object" && !Array.isArray(mcp)
+                  ? (without(mcp, ["allOff"]) as Record<string, unknown>)
+                  : undefined;
+              const dropMcp =
+                rawNextMcp !== undefined &&
+                rawNextMcp.refused === "service" &&
+                rawNextMcp.services === undefined &&
+                rawNextMcp.off === undefined;
+              const nextMcp = dropMcp ? undefined : (rawNextMcp ?? mcp);
+              return {
+                ...row,
+                client: {
+                  ...clientRest,
+                  ...(nextMcp !== undefined ? { mcp: nextMcp } : {}),
+                },
+              };
+            }),
+          }
+        : listed;
       const rowFields = [
         "runsRevision",
         "runsAt",
@@ -591,11 +620,11 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         rowFields.length > 0
           ? {
               ...(unread.includes("runsRevision")
-                ? (without(listed, ["refreshPending"]) as object)
-                : listed),
-              integrations: listed.integrations.map((row) => without(row, rowFields)),
+                ? (without(withoutChat, ["refreshPending"]) as object)
+                : withoutChat),
+              integrations: withoutChat.integrations.map((row) => without(row, rowFields)),
             }
-          : listed;
+          : withoutChat;
       const signInFields = [
         ...(unread.includes("signInAttempt") ? ["attempt"] : []),
         ...(unread.includes("signInTokenHost") ? ["tokenHost"] : []),

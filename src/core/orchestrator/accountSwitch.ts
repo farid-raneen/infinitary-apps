@@ -211,7 +211,12 @@ export async function switchTaskAccount(
       ranOut?.disconnect || ranOut?.asked
         ? said("crewmateSwitchDone", { task, account: label })
         : ranOut?.fromLabel
-          ? said("crewmateClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
+          ? freshSession
+            ? said("crewmateAccountRanOutMovedNewConversation", {
+                from: ranOut.fromLabel,
+                account: label,
+              })
+            : said("crewmateClaudeRanOutMoved", { from: ranOut.fromLabel, account: label })
           : freshSession
             ? said("crewmateAccountSwitchedNewConversation", { account: label })
             : said("crewmateClaudeSwitched", { account: label }),
@@ -241,8 +246,7 @@ export async function switchTaskAccount(
       accountId: there?.accountId ?? accountId,
       thinkingLevel: deps.effortFor(record, targetModel, targetSlot),
       providerName: deps.providerName(targetModel.provider),
-    const freshSession = oneActive || targetModel.provider === ANTIGRAVITY_PROVIDER_ID;
-      ...(oneActive ? { fresh: true as const } : {}),
+      ...(freshSession ? { fresh: true as const } : {}),
       ...(told ? { after: told } : {}),
     });
     if (ranOut?.deliver !== false) host.deliverPendingToTask(resumed);

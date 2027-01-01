@@ -77,10 +77,10 @@ export function claudeRunOutTarget(deps: {
     const account = claudeAccountsAt(deps.computers(), computer)?.find((row) => row.id === fromKey);
     if (!account || (!account.spent && cause !== "disconnect")) return undefined;
     const model = deps.servedModel(taskId);
-    if (model?.provider !== account.providerId) return undefined;
+    if (model?.provider !== CLAUDE_PROVIDER_ID) return undefined;
     const selector = deps.selectors().at(computer);
     const to = selector.runOutTarget(
-      account.providerId,
+      CLAUDE_PROVIDER_ID,
       accountId,
       model.id,
       selector.projectOf(taskId),
@@ -180,8 +180,9 @@ export function startClaudeAccountCards(deps: {
   const target = claudeRunOutTarget({ ...deps, computers });
   const kept = new Map<string | null, ClaudeAccountsAt>();
   const open = (computer: string | null): ClaudeAccountsAt => {
-    const spreadAccounts = () => spreadRunoutAccountsAt(computers(), computer) ?? [];
     const cardAccounts = () => cardAccountsAt(computers(), computer) ?? [];
+    const claudeAccounts = () =>
+      cardAccounts().filter((row) => row.providerId === CLAUDE_PROVIDER_ID);
     const account = (key: string) => cardAccounts().find((row) => row.id === key);
     const startedOn = (key: string) =>
       deps.tasks

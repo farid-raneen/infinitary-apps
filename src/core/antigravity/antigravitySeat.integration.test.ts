@@ -123,6 +123,7 @@ function setUpSeat(
     binding: { backend: "antigravity", accountId: "acct_agy_ent" },
     model: GEMINI,
     tools,
+    commands: [],
     instructions: SERVED,
   });
 

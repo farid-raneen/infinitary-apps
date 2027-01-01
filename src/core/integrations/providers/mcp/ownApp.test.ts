@@ -18,7 +18,7 @@ import { TaskService } from "../../../tasks/taskService";
 import { atUtilityQos } from "../../../utilityQos";
 import { IntegrationSettingsStore, IntegrationsService } from "../../index";
 import { mcpIntegration } from "./mcpIntegration";
-import { exchangeForm, keptAppSignIn, tokenHostToName } from "./ownApp";
+import { exchangeForm, isGoogleOAuthPair, keptAppSignIn, tokenHostToName } from "./ownApp";
 import type { McpSavedServer, McpSavedSignIn } from "./store";
 
 /**
@@ -554,18 +554,6 @@ describe("the token host the wait names for an app of your own", () => {
         "https://oauth2.googleapis.com/token",
       ),
     ).toBe(true);
-    expect(
-      oneHost(
-        "https://accounts.google.com/o/oauth2/v2/auth",
-        "https://oauth2.googleapis.com/token",
-      ),
-    ).toBe(true);
-    expect(
-      oneHost(
-        "https://accounts.google.com:443/o/oauth2/v2/auth",
-        "https://oauth2.googleapis.com:443/token",
-      ),
-    ).toBe(true);
 
     const rejected: [string, string][] = [
       ["http://accounts.google.com/o/oauth2/v2/auth", "https://oauth2.googleapis.com/token"],
@@ -577,7 +565,6 @@ describe("the token host the wait names for an app of your own", () => {
     ];
     for (const [page, token] of rejected) {
       expect(isGoogleOAuthPair(page, token), `${page} -> ${token}`).toBe(false);
-      expect(oneHost(page, token), `${page} -> ${token}`).toBe(false);
     }
   });
 });

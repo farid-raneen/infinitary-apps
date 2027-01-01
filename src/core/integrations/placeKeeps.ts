@@ -69,9 +69,10 @@ export class IntegrationPlaceKeeps {
     ref: string,
     action: string,
     reads: Pick<IntegrationSettingsStore, "placeKeeps"> = this.store,
+    tool = action,
   ): IntegrationPlaceKeep | undefined {
     return (reads.placeKeeps()[ref] ?? [])
-      .filter((kept) => kept.action === action && kept.tool === action)
+      .filter((kept) => kept.action === action && kept.tool === tool)
       .reduce<IntegrationPlaceKeep | undefined>(
         (newest, kept) => (!newest || kept.at >= newest.at ? kept : newest),
         undefined,

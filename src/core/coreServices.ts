@@ -1,6 +1,6 @@
 import type { AccountRole } from "@shared/accounts";
-import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { AddedPanelView, AddedUpdateAnswer } from "@shared/addedItems";
+import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { AwakeLine } from "@shared/awake";
 import type { AccountBudget } from "@shared/budget";
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";

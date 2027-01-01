@@ -13,6 +13,21 @@ import type { McpSavedServer, McpSavedSignIn } from "./store";
  * beside the page's (docs/integrations.md, "An app of the person's own").
  * An address that cannot be read is named as written.
  */
+export function isGoogleOAuthPair(page: string, token: string): boolean {
+  try {
+    const pageUrl = new URL(page);
+    const tokenUrl = new URL(token);
+    return (
+      pageUrl.protocol === "https:" &&
+      tokenUrl.protocol === "https:" &&
+      pageUrl.host === "accounts.google.com" &&
+      tokenUrl.host === "oauth2.googleapis.com"
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function tokenHostToName(page: string, token: string): string | undefined {
   let host: string;
   try {

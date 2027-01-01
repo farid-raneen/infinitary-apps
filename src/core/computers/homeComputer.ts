@@ -174,6 +174,7 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
       const claude = account.providerId === CLAUDE_PROVIDER_ID;
       const antigravity = account.providerId === ANTIGRAVITY_PROVIDER_ID;
       const organization = claude ? vault.organizationSync(account.id) : undefined;
+      let onTerminalLogin: boolean | undefined;
       const enterprise = antigravity ? vault.antigravityEnterprise(account.id) : undefined;
       const antigravityExternalAuth =
         isAntigravityAdcConfig(enterprise) || Boolean(enterprise?.profileHome?.trim());

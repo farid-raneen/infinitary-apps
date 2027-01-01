@@ -6,6 +6,7 @@ import {
   isAntigravityAdcConfig,
   isUnmeteredAntigravityAccount,
 } from "@shared/antigravity";
+import { keepsOneAccount } from "@shared/providers";
 import { hostEnv } from "../hostEnv";
 import { killGroup } from "../jobs/jobManager";
 import { windowsJobs } from "../placed/windowsProcesses";
@@ -99,6 +100,7 @@ export type UsageRead =
   /** `groups`: every model group the report names, with its limits of any window (`parseUsageGroups`). */
   | { status: "ok"; windows: PushedWindow[]; groups?: UsageGroup[] }
   | { status: "missing" }
+  | { status: "unmetered" }
   | { status: "unreadable"; detail: string };
 
 const NO_QUOTA_SUMMARY_RE = /no quota summary is available for this account/i;
@@ -386,6 +388,7 @@ export type AntigravityAllowanceDeps = {
   onWorkingRead?: () => void;
   /** Called when a folder account's token file is missing before a usage read starts. */
   onSignedOut?: (accountId: string) => void;
+  forget?: (accountId: string) => void;
   /** Optional stand-in launcher passed to the default `readUsageReport` when `read` is omitted. */
   launch?: AgyUsageLaunch;
   read?: (account?: AntigravityAccount) => Promise<UsageRead>;
@@ -680,7 +683,7 @@ export class AntigravityAllowance {
       this.deps.read ??
       (() =>
         readUsageReport({
-          geminiDir: !isAdc && !hasProfileHome ? account.geminiDir : undefined,
+          geminiDir: account.geminiDir,
           readHome: account.readHome,
           ...(account.enterprise ? { enterprise: account.enterprise } : {}),
           ...(this.deps.launch ? { launch: this.deps.launch } : {}),
@@ -689,6 +692,11 @@ export class AntigravityAllowance {
       // i18n-exempt: a log detail for developers
       (): UsageRead => ({ status: "unreadable", detail: "the read failed" }),
     );
+    if (read.status === "unmetered") {
+      this.deps.forget?.(account.id);
+      this.deps.onWorkingRead?.();
+      return undefined;
+    }
     if (read.status !== "ok") return undefined;
     if (read.groups) this.groups.set(account.id, read.groups);
     this.deps.record(account.id, read.windows);

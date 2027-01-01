@@ -182,6 +182,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     place: call.name,
     ...(call.account !== undefined ? { account: call.account } : {}),
     action: spec.name,
+    ...(spec.placeTool !== undefined ? { placeTool: spec.placeTool } : {}),
     label: spec.label,
     description: spec.description,
     effect: spec.effect,

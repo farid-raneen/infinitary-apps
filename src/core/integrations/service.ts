@@ -1267,7 +1267,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       ...(row.shared ? { several: true as const } : {}),
       actions: row.connection.actions.map((spec) => {
         const enabled = !row.settings.off?.includes(spec.name);
-        const kept = this.keeps.keptFor(row.ref, spec.name, reads);
+        const kept = this.keeps.keptFor(row.ref, spec.name, reads, spec.placeTool ?? spec.name);
         return {
           name: spec.name,
           label: spec.label,

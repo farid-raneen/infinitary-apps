@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { familyOf, groupOf, parseUsageGroups, parseUsageReport, spentHold } from "./usageReport";
+import {
+  familyOf,
+  groupOf,
+  parseUsageGroups,
+  parseUsageReport,
+  spentHold,
+  spentUntil,
+} from "./usageReport";
 
 /**
  * Intent: INF-3776's approved plan and #982's (INF-11388, part 1) - the
@@ -112,7 +119,8 @@ describe("the Antigravity usage report", () => {
       reset_time: "2026-11-12T10:40:00Z",
     });
 
-    const limits = parseGeminiLimits(JSON.stringify(withFiveHour));
+    const groups = parseUsageGroups(JSON.stringify(withFiveHour));
+    const limits = groups?.[0]?.limits ?? [];
     expect(limits).toEqual([
       {
         leftPercent: 50,
@@ -123,8 +131,8 @@ describe("the Antigravity usage report", () => {
         resetsAt: Date.parse("2026-11-12T10:40:00Z"),
       },
     ]);
-    expect(spentUntil(limits ?? [], NOW)).toBe(Date.parse("2026-11-12T10:40:00Z"));
-    expect(spentUntil(limits ?? [], Date.parse("2026-11-12T10:40:01Z"))).toBeUndefined();
+    expect(spentUntil(limits, NOW)).toBe(Date.parse("2026-11-12T10:40:00Z"));
+    expect(spentUntil(limits, Date.parse("2026-11-12T10:40:01Z"))).toBeUndefined();
   });
 });
 

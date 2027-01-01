@@ -358,6 +358,8 @@ const ROW_CHANGES: {
   },
   keepGoingOnCredits: { to: true, signIn: false },
   servedOnCredits: { to: true, signIn: false },
+  allowedRoles: { to: ["crewmate"], signIn: false },
+  antigravityEnterprise: { to: { project: "example-proj" }, signIn: false },
   useSavedResets: { to: true, signIn: false },
   useOn: { to: ["infinitary"], signIn: false },
   goesByAnswers: { to: true, signIn: false },

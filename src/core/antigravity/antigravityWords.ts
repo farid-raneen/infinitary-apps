@@ -26,10 +26,13 @@ export const ANTIGRAVITY_WORDS = {
     });
   },
   get oldSeat() {
-    return m.accountsAntigravityTooOld({ here: HERE.this, version: AGY_SEAT_OLDEST.join(".") });
+    return m.accountsAntigravityTooOld({
+      here: m.placeThisComputer(),
+      version: AGY_SEAT_OLDEST.join("."),
+    });
   },
   get notIsolated() {
-    return m.accountsAntigravitySeatNotIsolated({ here: HERE.this });
+    return m.accountsAntigravitySeatNotIsolated({ here: m.placeThisComputer() });
   },
   get enterpriseOnly() {
     return m.accountsAntigravityEnterpriseOnly();

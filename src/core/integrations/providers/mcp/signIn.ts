@@ -24,8 +24,7 @@ import {
   type McpFetch,
   type McpResolver,
 } from "./guardedFetch";
-import { tokenHostToName } from "./ownApp";
-  const explicitScopes = options.googleOAuth?.scopes?.join(" ");
+import { isGoogleOAuthPair, tokenHostToName } from "./ownApp";
 import type { McpSavedSignIn } from "./store";
 
 /**
@@ -213,6 +212,15 @@ export async function signInToServer(options: {
   const tokenHost = app
     ? tokenHostToName(metadata.authorization_endpoint, metadata.token_endpoint)
     : undefined;
+  if (
+    app &&
+    revoke &&
+    !isGoogleOAuthPair(metadata.authorization_endpoint, revoke) &&
+    new URL(metadata.authorization_endpoint).host !== new URL(revoke).host
+  )
+    throw new McpSignInError(
+      `${name}'s sign-in page (${new URL(metadata.authorization_endpoint).host}) and revocation address (${new URL(revoke).host}) are on different sites, so Infinitary does not send your app's credentials there.`,
+    );
   const explicitScopes = options.googleOAuth?.scopes?.join(" ");
   const named =
     explicitScopes ??
@@ -267,17 +275,14 @@ export async function signInToServer(options: {
     const clientAuth = app
       ? (client.token_endpoint_auth_method as McpSavedSignIn["clientAuth"])
       : clientAuthOf(client, metadata);
-    const { authorizationUrl, codeVerifier } = await startAuthorization(
-      authorizationServerUrl,
-      {
-        metadata,
-        clientInformation: client,
-        redirectUrl: redirectUri,
-        state,
-        ...(scope ? { scope } : {}),
-        ...(resource ? { resource } : {}),
-      },
-    );
+    const { authorizationUrl, codeVerifier } = await startAuthorization(authorizationServerUrl, {
+      metadata,
+      clientInformation: client,
+      redirectUrl: redirectUri,
+      state,
+      ...(scope ? { scope } : {}),
+      ...(resource ? { resource } : {}),
+    });
     if (isGoogleOAuth) {
       authorizationUrl.searchParams.set("access_type", "offline");
       authorizationUrl.searchParams.set("prompt", "consent");

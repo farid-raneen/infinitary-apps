@@ -460,7 +460,11 @@ export function mcpIntegration(
       } else await link.client.connect(made);
     } catch (error) {
       await link.client.close().catch(() => undefined);
-      throw (id ? (signedOutBy(id, error, turn) ?? googleAuth.refusedError(id, nameOf(id), error)) : undefined) ?? connectError(error, link);
+      throw (
+        (id
+          ? (signedOutBy(id, error, turn) ?? googleAuth.refusedError(id, nameOf(id), error))
+          : undefined) ?? connectError(error, link)
+      );
     }
     return link;
   };
@@ -500,6 +504,15 @@ export function mcpIntegration(
   } = mcpSignIns(options, {
     servers: () => servers,
     serversReadWhole: launched !== undefined,
+    googleOAuthFor: (id) => {
+      const gAuth = googleAuth.of(id);
+      if (gAuth?.mode !== "google-oauth") return undefined;
+      return {
+        ...(gAuth.scopes ? { scopes: gAuth.scopes } : {}),
+        ...(options.googleOAuthMetadata ? { metadata: options.googleOAuthMetadata } : {}),
+      };
+    },
+    sharesGoogleGrant: (signIn, others) => googleAuth.sharesGoogleGrant(signIn, others),
     nameOf,
     networkOf,
     setHealth,
@@ -728,7 +741,11 @@ export function mcpIntegration(
   const refresh = async (id: string, link: Link) => {
     const active = links.get(id);
     if ((await active) !== link || links.get(id) !== active) return;
-      throw (id ? (signedOutBy(id, error, turn) ?? googleAuth.refusedError(id, nameOf(id), error)) : undefined) ?? connectError(error, link);
+    const lists = await listed(link.client).catch((error) => {
+      throw googleAuth.refusedError(id, nameOf(id), error) ?? error;
+    });
+    if (links.get(id) === active)
+      update(id, { ...takeLists(link, lists, serverOf(id)), health: "ok" });
   };
 
   /** Ask the server to tell about every resource it listed, once for each start. */
@@ -863,9 +880,8 @@ export function mcpIntegration(
       return googleAuth.redact(out);
     },
 
-const mcpAddInputSchema = integrationMcpAddSchema.extend({
-  googleAuth: mcpGoogleAuthInputSchema.optional(),
-});
+    add: async (input, claim, signIn, key) => {
+      const { name, runs: typed, googleAuth: gAuthInput } = mcpAddInputSchema.parse(input);
       // The id is held before anything waits, so an overlapping addition takes another.
       const id = freeId(name, servers, claim);
       let network: McpSavedServer["network"];
@@ -885,6 +901,8 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
             Object.keys(parsed.env).some((name) => !STAYS_ON_LINE.has(name)))
         )
           throw new McpConnectError(m.integrationsMcpEditUnavailable());
+        if (gAuthInput && parsed.kind !== "address")
+          throw new McpConnectError("Google authentication applies only to a remote MCP address.");
         // Before its keys are kept or anything is reached.
         const refused = policyRefusal(typed);
         if (refused) throw new McpConnectError(refused);
@@ -927,39 +945,71 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
         let link: Link;
         let discovered: Awaited<ReturnType<typeof listed>>;
         let challenge: McpChallenge | undefined;
-        try {
-          link = await connect(
-            { id, name, runs, network },
-            address
-              ? (heard) => {
-                  challenge = heard;
-                }
-              : undefined,
-          );
-          // Listed under the same ear: a server may answer the handshake
-          // without a key and ask for one only when its tools are listed.
-          try {
-            discovered = await listed(link.client);
-          } catch (error) {
-            await link.client.close().catch(() => undefined);
-            if (challenge && address) throw error;
-            throw connectError(error, link);
-          }
-        } catch (error) {
-          // A server that asks for a sign-in: the person signs in in their browser.
-          if (!challenge || !address) throw error;
-          // Only the first mate's add comes here (Settings passes signIn), so
-          // the words name its passing call with the values it holds: a
-          // refusal carries what passes (docs/principles.md).
+        if (address && gAuthInput?.mode === "google-oauth") {
           if (!signIn)
             throw new McpConnectError(
               `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
             );
-          mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
+          mine = await signInFor(id, name, address, network ?? "public", {}, signIn);
           ({ link, lists: discovered } = await connectSignedIn(
             { id, name, runs, network },
             wordsOf,
           ));
+        } else if (address && gAuthInput?.mode === "gcloud-id-token") {
+          link = await connect({ id, name, runs, network });
+          discovered = await listed(link.client);
+        } else {
+          try {
+            link = await connect(
+              { id, name, runs, network },
+              address
+                ? (heard) => {
+                    challenge = heard;
+                  }
+                : undefined,
+            );
+            // Listed under the same ear: a server may answer the handshake
+            // without a key and ask for one only when its tools are listed.
+            try {
+              discovered = await listed(link.client);
+            } catch (error) {
+              await link.client.close().catch(() => undefined);
+              if (challenge && address) throw error;
+              throw connectError(error, link);
+            }
+            // If the person supplied an app of their own and unauthenticated
+            // initialize/list succeeded, still run the OAuth flow proactively.
+            if (address && signIn?.app && "clientId" in signIn.app) {
+              await link.client.close().catch(() => undefined);
+              mine = await signInFor(
+                id,
+                name,
+                address,
+                network ?? "public",
+                challenge ?? {},
+                signIn,
+              );
+              ({ link, lists: discovered } = await connectSignedIn(
+                { id, name, runs, network },
+                wordsOf,
+              ));
+            }
+          } catch (error) {
+            // A server that asks for a sign-in: the person signs in in their browser.
+            if (!challenge || !address) throw error;
+            // Only the first mate's add comes here (Settings passes signIn), so
+            // the words name its passing call with the values it holds: a
+            // refusal carries what passes (docs/principles.md).
+            if (!signIn)
+              throw new McpConnectError(
+                `${name} asks for a sign-in, which the captain makes in their browser. Offer it with ${seatTool("app_change")} integration-add, value ${JSON.stringify({ kind: "mcp", name, runs: address })}: its card opens the ${INTEGRATION_KIND_NAMES.mcp} form filled in.`,
+              );
+            mine = await signInFor(id, name, address, network ?? "public", challenge, signIn);
+            ({ link, lists: discovered } = await connectSignedIn(
+              { id, name, runs, network },
+              wordsOf,
+            ));
+          }
         }
         try {
           const lists = takeLists(link, discovered);
@@ -967,7 +1017,8 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
           // A sign-in its wait ended (cancelled, replaced or past its time
           // limit) while the server answered is never saved.
           if (pendingSignIns.has(id)) signIn?.signal.throwIfAborted();
-          takeFirst(id, () =>
+          takeFirst(id, () => {
+            googleAuth.commitPending(id);
             save([
               ...servers,
               {
@@ -978,8 +1029,8 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
                 health: "ok",
                 ...lists,
               },
-            ]),
-          );
+            ]);
+          });
         } catch (error) {
           await link.client.close().catch(() => undefined);
           throw connectError(error, link);
@@ -993,6 +1044,7 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
         );
         throw error;
       } finally {
+        googleAuth.clearPending(id);
         await dropPending(id, mine);
         adding.delete(id);
         if (!servers.some((entry) => entry.id === id)) challenges.delete(id);
@@ -1119,6 +1171,7 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
     remove: async (id) => {
       editing.delete(id);
       credits.forget(id);
+      googleAuth.remove(id);
       challenges.delete(id);
       const removed = servers.find((entry) => entry.id === id);
       void stop(id);
@@ -1129,7 +1182,10 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
       if (ended) await forgetSignIn(ended.signIn, ended.tokens, ended.renewal);
       // Its keys go with it, unless another line names them.
       const keys = options.keys;
-      if (launched !== undefined) await givenApps.sweep(servers, now());
+      if (launched !== undefined) {
+        if (adding.size === 0) googleAuth.pruneOrphans(new Set(servers.map((server) => server.id)));
+        await givenApps.sweep(servers, now());
+      }
       if (!removed || !keys) return;
       // A line this build cannot read names none it can be sure of.
       const named = namedRefs([removed]);
@@ -1195,7 +1251,7 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
         const refusedUnrun = thrown instanceof HeadersRefusedError;
         const error = refusedUnrun ? thrown.cause : thrown;
         // A key the server refused, or one that could not be renewed, never reached the tool.
-      throw (id ? (signedOutBy(id, error, turn) ?? googleAuth.refusedError(id, nameOf(id), error)) : undefined) ?? connectError(error, link);
+        const out = signedOutBy(id, error, turn) ?? googleAuth.refusedError(id, nameOf(id), error);
         if (out) throw out;
         if (error instanceof McpConnectError) throw error;
         // Slack or X refused the call for its rate: the tool did not run, and waits out its Retry-After.
@@ -1268,7 +1324,10 @@ const mcpAddInputSchema = integrationMcpAddSchema.extend({
     moveKeys: async () => {
       // Side by side: a server slow to answer about a sign-in holds no other server's keys back.
       await Promise.all([endLeft(), moveKeys()]);
-      if (launched !== undefined) await givenApps.sweep(servers, now());
+      if (launched !== undefined) {
+        if (adding.size === 0) googleAuth.pruneOrphans(new Set(servers.map((server) => server.id)));
+        await givenApps.sweep(servers, now());
+      }
     },
 
     /** The policy changed: a server it now holds stops at once, and every row says where it stands. */

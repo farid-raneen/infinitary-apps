@@ -1,8 +1,5 @@
 import type { AddedPanelView, AddedUpdateAnswer } from "./addedItems";
 import type { AdminOffer, AdminResult, AdminSource } from "./adminStep";
-import type { AccountRole, AccountView } from "./accounts";
-import type { AllowanceReaderCheck } from "./allowanceReader";
-import type { AntigravityEnterpriseConfig } from "./antigravity";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
 import type { ChosenFile, DroppedPath, SentPictureOwner, SentPictureRead } from "./attachments";
 import type {
@@ -1451,115 +1448,6 @@ export type FirstmateApi = SignInsApi & {
     /** The call on now and its device (docs/live-voice/a-call-on-another-device.md). */
     callNow: () => Promise<CallNow>;
     onCallNow: (listener: (now: CallNow) => void) => () => void;
-  };
-  auth: {
-    providers: () => Promise<ProviderView[]>;
-    replyPrompt: (
-      promptId: string,
-      value: string | null,
-      signInId?: string,
-    ) => Promise<{ ok: true }>;
-    cancel: (signInId?: string) => Promise<{ ok: true }>;
-    onPrompt: (listener: (prompt: AuthPromptView) => void) => () => void;
-    onNotice: (listener: (notice: AuthNotice) => void) => () => void;
-  };
-  accounts: {
-    custom: {
-      profiles: (deviceId?: string) => Promise<CustomCapabilityProfile[]>;
-      review: (
-        baseUrl: string,
-        mode: CustomApiInput["mode"],
-        pem?: string,
-        deviceId?: string,
-      ) => Promise<CustomApiReview>;
-      address: (baseUrl: string, deviceId?: string) => Promise<CustomApiAddress>;
-      connect: (input: CustomApiConnectInput, deviceId?: string) => Promise<CustomApiConnectResult>;
-      prepare: (input: CustomApiInput) => Promise<CustomApiView>;
-      check: (draftId: string, modelId: string, deviceId?: string) => Promise<CustomApiView>;
-      discover: (draftId: string, deviceId?: string) => Promise<CustomListedModel[]>;
-      cancel: (draftId: string, deviceId?: string) => Promise<{ ok: true }>;
-      save: (draftId: string, paused: boolean, deviceId?: string) => Promise<CustomApiView>;
-      /** A saved connection's one fresh check; a failure comes back on its model. */
-      recheck: (accountId: string, deviceId?: string) => Promise<CustomApiView>;
-      list: () => Promise<CustomApiView[]>;
-      /** The connection file this computer reads, as last read. */
-      file: () => Promise<CustomApiFileView>;
-      /** Chooses it by its full path, or none, and reads it at once. */
-      setFile: (path: string | null) => Promise<CustomApiFileView>;
-    };
-    list: () => Promise<AccountView[]>;
-    /** Add an account: runs the provider's own sign-in into a fresh store (or on `deviceId`). */
-    add: {
-      (
-        providerId: string,
-        type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string },
-      ): Promise<AccountView>;
-      (
-        providerId: string,
-        type: "oauth" | "api_key",
-        options: { enterpriseHost?: string; deviceId: string },
-      ): Promise<{ signInId: string }>;
-      (
-        providerId: string,
-        type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string; deviceId?: string },
-      ): Promise<AccountView | { signInId: string }>;
-    };
-    /**
-     * Sign an existing account in again, into its own store; nothing else
-     * moves. `another` signs in with another account of the provider's;
-     * `deviceId` starts the sign-in on that computer that runs work.
-     */
-    signIn: {
-      (accountId: string, options?: { another?: true }): Promise<AccountView>;
-      (
-        accountId: string,
-        options: { another?: true; deviceId: string },
-      ): Promise<{
-        signInId: string;
-      }>;
-      (
-        accountId: string,
-        options?: { another?: true; deviceId?: string },
-      ): Promise<AccountView | { signInId: string }>;
-    };
-    remove: (accountId: string, deviceId?: string) => Promise<{ ok: true }>;
-    /** With `deviceId`, rename, pause and prefer act on that computer that runs work's own account. */
-    rename: (accountId: string, label: string, deviceId?: string) => Promise<{ ok: true }>;
-    setEnabled: (accountId: string, enabled: boolean, deviceId?: string) => Promise<{ ok: true }>;
-    pin: (providerId: string, accountId: string | null, deviceId?: string) => Promise<{ ok: true }>;
-    /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
-    /** With `deviceId`, the account is that computer that runs work's own. */
-    keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;
-    /** Saves (a command) or removes (null) an account's allowance reader (docs/quota.md, "An allowance reader"). */
-    setAllowanceReader: (
-      accountId: string,
-      command: string | null,
-      deviceId?: string,
-    ) => Promise<{ ok: true }>;
-    /**
-     * Saves (a budget) or removes (null) a spending budget on one of the
-     * first mate's computer's own pay-per-use accounts (docs/quota.md, "A
-     * spending budget").
-     */
-    setBudget: (accountId: string, budget: AccountBudget | null) => Promise<{ ok: true }>;
-    /**
-     * Saves (a config) or removes (null) Gemini Enterprise / Google Cloud
-     * settings on one of the first mate's computer's own Antigravity accounts
-     * (docs/antigravity-client.md).
-     */
-    setAntigravityEnterprise: (
-      accountId: string,
-      config: AntigravityEnterpriseConfig | null,
-    ) => Promise<{ ok: true }>;
-    /**
-     * Restricts an account to specific roles (`["firstmate"]` or `["crewmate"]`),
-     * or null to allow both roles.
-     */
-    setAllowedRoles: (accountId: string, roles: AccountRole[] | null) => Promise<{ ok: true }>;
-    /** Check now: runs a reader once on the computer the account is on, saving nothing. */
-    checkAllowanceReader: (command: string, deviceId?: string) => Promise<AllowanceReaderCheck>;
     /**
      * One call in every page of this program (docs/live-voice/one-call-in-every-page.md): the call
      * another page holds, its changes, and what this page asks of it; the holder tells how its

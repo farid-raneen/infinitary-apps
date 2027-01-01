@@ -1,7 +1,12 @@
 import { randomUUID } from "node:crypto";
+import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { chmod, lstat, mkdir, readdir, rename, rm } from "../plainFs";
+import { hostPlatform } from "../platform";
+import type { SessionSpec } from "../session/session";
+import type { AcpToolServer } from "./acpToolServer";
 import { ANTIGRAVITY_APP_DATA_DIR_NAME, ANTIGRAVITY_TOKEN_FILE_NAME } from "./antigravityFolder";
+import { ANTIGRAVITY_WORDS } from "./antigravityWords";
 
 /** The crewmate's own program folder, at the top of its record folder. */
 export const CREW_HOME_NAME = "antigravity";
@@ -113,4 +118,40 @@ export async function clearCrewSignIn(store: string): Promise<void> {
 function isGone(error: unknown): boolean {
   const code = (error as NodeJS.ErrnoException | undefined)?.code;
   return code === "ENOENT" || code === "ENOTDIR";
+}
+
+/** The custom agent the first mate's seat runs as, inside the seat's own folder. */
+export const ANTIGRAVITY_SEAT_AGENT = "infinitary-firstmate";
+
+export async function writeAntigravitySeatHome(
+  home: string | undefined,
+  toolServer: AcpToolServer,
+  spec: SessionSpec,
+): Promise<string> {
+  if (!home) throw new Error(ANTIGRAVITY_WORDS.noOneShot);
+  const address = await toolServer.start();
+  toolServer.takeListed();
+  // The app's tools run only inside a turn of an admitted seat (`prompt`).
+  toolServer.hold(true);
+  const agentDir = join(home, "config", "agents", ANTIGRAVITY_SEAT_AGENT);
+  await mkdir(agentDir, { recursive: true, mode: 0o700 });
+  if (hostPlatform() !== "win32") await chmod(home, 0o700);
+  // i18n-exempt: the program's agent file, read by the program
+  const agent = `---\nname: ${ANTIGRAVITY_SEAT_AGENT}\ndescription: Infinitary's first mate.\nexcludeDefaultComponents: true\ninheritCustomizations: false\ninheritMcp: true\n---\n${spec.instructions.base}\n`;
+  await writeFile(join(agentDir, "agent.md"), agent, { mode: 0o600 });
+  const config = join(home, "config", "mcp_config.json");
+  const server = {
+    serverUrl: address.url,
+    headers: Object.fromEntries(address.headers.map((header) => [header.name, header.value])),
+    tools: Object.fromEntries(spec.tools.map((tool) => [tool.name, { eager: true }])),
+  };
+  await writeFile(
+    config,
+    `${JSON.stringify({ mcpServers: { [address.name]: server } }, null, 2)}\n`,
+    {
+      mode: 0o600,
+    },
+  );
+  if (hostPlatform() !== "win32") await chmod(config, 0o600);
+  return home;
 }

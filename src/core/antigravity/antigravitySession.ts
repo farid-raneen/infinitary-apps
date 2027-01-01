@@ -66,7 +66,7 @@ import {
   writeAntigravitySeatHome,
 } from "./antigravityHomes";
 import { antigravityInstructionsText } from "./antigravityInstructions";
-import { addedUsage, currentModelOf, promptBlocks, updatedModelChoice } from "./antigravityPrompts";
+import { currentModelOf, promptBlocks, updatedModelChoice } from "./antigravityPrompts";
 import { AntigravityRecord } from "./antigravityRecord";
 import { tierOf } from "./antigravitySignInCheck";
 import { AGY_OLDEST_SERVED, AGY_SEAT_OLDEST, ANTIGRAVITY_WORDS } from "./antigravityWords";
@@ -90,12 +90,12 @@ export { AGY_OLDEST_SERVED, AGY_SEAT_OLDEST, ANTIGRAVITY_WORDS } from "./antigra
  * asking before every call so the action gate answers each question, and the
  * app's tools served over a loopback MCP server named in `session/new`.
  *
- * The program runs as Google ships it: its default agent, with its own
- * tools and its own system prompt, never a custom agent of the app's and
- * never a word added to that prompt (docs/antigravity-client.md, "Google's
- * terms"). Antigravity serves crewmates only; the first mate, which needs
- * no tool but the app's, never runs on it, so a spec with no built-in tools
- * is refused.
+ * The first mate's seat (`builtins: "none"`) runs only on Gemini Enterprise /
+ * Google Cloud-backed Antigravity setups: as a custom agent in an app-owned
+ * `--gemini-dir` that leaves out `agy`'s coding tools and personal
+ * customizations and loads only Infinitary's First Mate MCP tools. Personal
+ * consumer Antigravity sign-ins remain crewmates-only (`docs/antigravity-client.md`,
+ * "Google's terms").
  *
  * What it can honestly deliver (`ANTIGRAVITY_CONTROL_PROFILE`): a steer
  * waits for the next turn; a turn is stopped with `session/cancel`;
@@ -166,6 +166,8 @@ const PROGRAM_ERROR_STEP = "\n\u26a0 ";
 /** JSON-RPC's internal error, which the program answers a failed prompt with, carrying its message. */
 const ACP_INTERNAL_ERROR = -32603;
 
+const CHARS_PER_OUTPUT_TOKEN = 4;
+
 /** The Agent Client Protocol version the client speaks. */
 const ACP_PROTOCOL_VERSION = 1;
 const CANCEL_GRACE_MS = 10_000;
@@ -226,7 +228,7 @@ export type AntigravitySessionDeps = {
    */
   /** The plan tier `session/new` named, when it named one. */
   onTier?: (accountId: string, tier: string) => void;
-  onTurn?: (running: boolean) => void;
+  onTurn?: (running: boolean, accountId?: string) => void;
   /** Opening the conversation met a typed cut-off, such as a signed-out program. */
   onCutOff?: (accountId: string, cutOff: CutOff) => void;
   /**
@@ -1206,7 +1208,6 @@ export class AntigravitySession implements ModelSession {
     let live: Live;
     try {
       live = await this.attach();
-      if (this.turn === turn && !turn.cancel) await this.turnThinking(live);
     } catch (caught) {
       this.fail(turn, caught);
       return;
