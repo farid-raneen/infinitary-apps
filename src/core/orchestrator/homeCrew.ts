@@ -504,8 +504,13 @@ export function startHomeCrew({
           .filter((account) => account.enabled)
           .map((account) => vault.cutOff(account.id)?.gateway)
           .find((refusal) => refusal !== undefined),
-      allowsTask: (accountId, taskId) =>
-        limits.allows(accountId, selectors.at(null).projectOf(taskId)),
+      allowsTask: (accountId, taskId) => {
+        const { deviceId: computer, accountId: localId } = accountOnKey(accountId);
+        return (
+          limits.allows(accountId, selectors.at(null).projectOf(taskId)) &&
+          selectors.at(computer).allowsCrewRole(localId)
+        );
+      },
       activateOneActive: (toAccountKey, fromAccountKey) =>
         activateOneActiveAndMoveTasks({
           toAccountKey,

@@ -638,4 +638,36 @@ describe("AccountSelector keeps to each account's Use on", () => {
     enabled = false;
     expect(await accounts.reselectForResume("task-other", "seat")).not.toHaveProperty("leftOut");
   });
+
+  it("excludes firstmate-only accounts from servesProject and crewAccount when no crewmate account exists", () => {
+    const db = openInMemoryDatabase();
+    const decisions = new DecisionStore(db);
+    const pool = {
+      list: (providerId?: string) =>
+        !providerId || providerId === "google-antigravity"
+          ? [
+              {
+                id: "payg",
+                providerId: "google-antigravity",
+                label: "First Mate PAYG",
+                enabled: true,
+                allowedRoles: ["firstmate" as const],
+              },
+            ]
+          : [],
+      pinnedAccount: () => undefined,
+      connectedSync: () => true,
+      withheldReason: () => undefined,
+      markSelected: () => {},
+      allowedRolesSync: (id: string) => (id === "payg" ? (["firstmate"] as const) : undefined),
+    };
+    const accounts = new AccountSelector({
+      pool,
+      quota: { latest: () => undefined },
+      flagshipAccountId: () => "payg",
+      decisions,
+    });
+    expect(accounts.servesProject("google-antigravity")).toBe(false);
+    expect(accounts.crewAccount("google-antigravity", "gemini-4-neon")).toBeUndefined();
+  });
 });

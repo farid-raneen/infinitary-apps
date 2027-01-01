@@ -358,3 +358,62 @@ describe("selectAccount keeps to each account's Use on", () => {
     expect(decision.accountId).toBeUndefined();
   });
 });
+
+// INA-21 settled strict role isolation: an account restricted to firstmate
+// never serves crewmates, even if it is pinned or has more headroom.
+describe("selectAccount enforces strict allowedRoles", () => {
+  it("excludes firstmate-only accounts from crew selection and picks a crewmate-allowed sibling", () => {
+    const decision = selectAccount({
+      providerId: "google-antigravity",
+      candidates: [
+        candidate({
+          accountId: "payg",
+          label: "First Mate PAYG",
+          allowedRoles: ["firstmate"],
+          effectivePercentRemaining: 100,
+        }),
+        candidate({
+          accountId: "work",
+          label: "Work GE",
+          allowedRoles: ["crewmate"],
+          effectivePercentRemaining: 40,
+        }),
+      ],
+      pinnedAccountId: "payg",
+    });
+    expect(decision.accountId).toBe("work");
+    expect(decision.reasons).toContain("skipped First Mate PAYG: restricted to first mate");
+    expect(decision.candidates.find((row) => row.accountId === "payg")?.status).toBe(
+      "skipped: first mate only",
+    );
+  });
+
+  it("picks an onCredits crewmate account rather than spilling over onto a firstmate-only account", () => {
+    const decision = selectAccount({
+      providerId: "google-antigravity",
+      candidates: [
+        candidate({
+          accountId: "payg",
+          label: "First Mate PAYG",
+          allowedRoles: ["firstmate"],
+          effectivePercentRemaining: 100,
+        }),
+        candidate({
+          accountId: "personal",
+          label: "Personal Ultra",
+          allowedRoles: ["crewmate"],
+          effectivePercentRemaining: 0,
+        }),
+        candidate({
+          accountId: "work",
+          label: "Work GE",
+          allowedRoles: ["crewmate"],
+          effectivePercentRemaining: 0,
+          onCredits: true,
+        }),
+      ],
+      pinnedAccountId: "personal",
+    });
+    expect(decision.accountId).toBe("work");
+  });
+});

@@ -1,7 +1,14 @@
 import { join } from "node:path";
-import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
+import { accountAllowsRole } from "@shared/accounts";
+import {
+  ANTIGRAVITY_PROVIDER_ID,
+  antigravityAccountServesFirstmate,
+  isAntigravityAdcConfig,
+  isUnmeteredAntigravityAccount,
+} from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { ModelCheck, ModelCheckOutcome } from "@shared/modelCheck";
+import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved } from "@shared/signIns";
 import type { ServedModels } from "../models/servedModels";
@@ -46,13 +53,17 @@ export const OFFERS_FRESH_MS = 10 * 60_000;
  * work runs and on the person's press (`sessions`, `press`, `opened`; "The
  * allowance"). `connect` wires the allowance once the quota service exists.
  * The background offer check (`checkOffers`) asks the program what it
- * offers the active account with no conversation ("The model list").
+ * offers each enabled Antigravity account in `spread` mode (or the active
+ * account alone in `one_active` mode) with no conversation ("The model list").
  */
 export class AntigravityHome {
   readonly offers: AntigravityOffers;
   /** A sign-in check that opened a session hands over its models, as a session does. */
   readonly backend: AntigravityAuthBackend;
   private allowance: AntigravityAllowance | undefined;
+  private pushed:
+    | (Pick<PushedQuotaStore, "record"> & Partial<Pick<PushedQuotaStore, "replace" | "forget">>)
+    | undefined;
   private quota:
     | {
         latest: () => QuotaSnapshotView | undefined;
@@ -151,7 +162,7 @@ export class AntigravityHome {
 
   connect(
     vault: AccountVault,
-    pushed: Pick<PushedQuotaStore, "replace">,
+    pushed: Pick<PushedQuotaStore, "replace"> & Partial<Pick<PushedQuotaStore, "record" | "forget">>,
     quota: {
       latest: () => QuotaSnapshotView | undefined;
       refresh: Pick<QuotaService, "refresh">["refresh"];
@@ -160,7 +171,20 @@ export class AntigravityHome {
     offers: { served: Pick<ServedModels, "refresh">; accountsDir: string },
   ): void {
     this.bindVault(vault, offers.accountsDir);
+    this.pushed = pushed;
     this.served = offers.served;
+    // Purge any stale pushed_quota rows left over from before an account moved
+    // to Google Cloud / Gemini Enterprise, where agy /usage returns no summary.
+    for (const account of vault.list(ANTIGRAVITY_PROVIDER_ID)) {
+      if (
+        isUnmeteredAntigravityAccount({
+          antigravityEnterprise: vault.antigravityEnterprise(account.id),
+          plan: this.planOf(account.id),
+        })
+      ) {
+        pushed.forget?.(account.id);
+      }
+    }
     // Before any allowance read or offer check below can start: those wait for it.
     this.settling = settleAntigravityAccounts(vault, offers.accountsDir).catch((caught) => {
       this.log(
@@ -183,8 +207,11 @@ export class AntigravityHome {
         (accountId) =>
           join(offers.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId, ANTIGRAVITY_READ_HOME),
         (accountId) => vault.antigravityEnterprise(accountId),
+        (accountId) => this.planOf(accountId),
       ),
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
+      keepsGoingOnCredits: (accountId) => vault.keepsGoingOnCredits(accountId),
+      ...(pushed.forget ? { forget: (accountId) => pushed.forget?.(accountId) } : {}),
       record: (accountId, windows) => pushed.replace(accountId, windows),
       onReading: (accountId, windows, groups) => {
         // Every limit counts, the five-hour one the meter does not show
@@ -209,7 +236,10 @@ export class AntigravityHome {
     this.stopCutOffWatch = vault.onCutOffChange((accountId) => {
       if (vault.get(accountId)?.providerId !== ANTIGRAVITY_PROVIDER_ID) return;
       if (vault.cutOff(accountId)?.class === "no_headroom") {
-        if (vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID) === accountId) {
+        if (
+          !isOneActiveProvider(ANTIGRAVITY_PROVIDER_ID) ||
+          vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID) === accountId
+        ) {
           void this.allowance?.onActiveRunOut(accountId);
         }
       } else {
@@ -226,6 +256,7 @@ export class AntigravityHome {
   isEnterpriseAccount(accountId: string): boolean {
     const account = this.vault?.get(accountId);
     if (account?.providerId !== ANTIGRAVITY_PROVIDER_ID) return false;
+    if (!accountAllowsRole(account.allowedRoles, "firstmate")) return false;
     const enterprise = this.vault?.antigravityEnterprise?.(accountId);
     const plan =
       this.vault?.planSync?.(accountId) ??
@@ -265,6 +296,15 @@ export class AntigravityHome {
           writeAntigravityTier(dir, tier);
         } catch {
           return;
+        }
+        if (
+          isUnmeteredAntigravityAccount({
+            antigravityEnterprise: this.vault?.antigravityEnterprise?.(accountId),
+            plan: tier,
+          })
+        ) {
+          this.pushed?.forget?.(accountId);
+          void this.quota?.refresh("pushed");
         }
         void this.vault?.health(accountId, { refresh: true }).catch(() => {});
       },
@@ -364,9 +404,9 @@ export class AntigravityHome {
   }
 
   /**
-   * Asks the program what it offers the active Antigravity account, with no
-   * conversation (`AntigravityAuthBackend.checkOffers`). Inactive accounts are
-   * left alone until the person presses Check for new models (`checkAccount`).
+   * Asks the program what it offers each enabled Antigravity account in
+   * `spread` mode (or the active Antigravity account alone in `one_active`
+   * mode), with no conversation (`AntigravityAuthBackend.checkOffers`).
    * A paused account and one a session found signed out are left alone.
    * A changed list re-reads that account's served models; a new plan tier
    * re-reads its row. Any other answer keeps the offers in hand and logs
@@ -423,6 +463,15 @@ export class AntigravityHome {
 
   private async runChecks(staleOnly: boolean): Promise<void> {
     await this.settling;
+    if (!isOneActiveProvider(ANTIGRAVITY_PROVIDER_ID)) {
+      const accounts =
+        this.vault?.list(ANTIGRAVITY_PROVIDER_ID).filter((account) => account.enabled) ?? [];
+      for (const account of accounts) {
+        if (staleOnly && this.fresh(account.id)) continue;
+        await this.checkOne(account.id);
+      }
+      return;
+    }
     const activeId = this.vault?.pinnedAccount(ANTIGRAVITY_PROVIDER_ID);
     if (!activeId) return;
     if (staleOnly && this.fresh(activeId)) return;
@@ -463,8 +512,21 @@ export class AntigravityHome {
     return checked;
   }
 
+  private planOf(accountId: string): string | undefined {
+    return (
+      this.vault?.planSync?.(accountId) ??
+      (this.accountsDir
+        ? readAntigravityTier(join(this.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId))
+        : undefined)
+    );
+  }
+
   private folderOf(accountId: string): string | undefined {
     try {
+      const enterprise = this.vault?.antigravityEnterprise?.(accountId);
+      if (isAntigravityAdcConfig(enterprise) || enterprise?.profileHome?.trim()) {
+        return undefined;
+      }
       const binding = this.vault?.binding(accountId);
       return binding?.via === "antigravity-folder" ? binding.geminiDir : undefined;
     } catch {

@@ -1,10 +1,6 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import {
-  ANTIGRAVITY_PROVIDER_ID,
-  type AntigravityEnterpriseConfig,
-  isConsumerAntigravityTier,
-} from "@shared/antigravity";
+import { type AntigravityEnterpriseConfig, isConsumerAntigravityTier } from "@shared/antigravity";
 import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { FmUsage } from "@shared/events";
@@ -463,7 +459,10 @@ export class AntigravitySession implements ModelSession {
         streamed: 0,
       };
       this.turn = turn;
-      this.deps.onTurn?.(true);
+      this.deps.onTurn?.(
+        true,
+        this.spec.binding.backend === "antigravity" ? this.spec.binding.accountId : undefined,
+      );
       void this.run(turn, text, images);
     });
   }
@@ -584,7 +583,10 @@ export class AntigravitySession implements ModelSession {
         ? { command: resolved.executable, args: ["acp"] }
         : undefined;
     if (!found) throw new Error(ANTIGRAVITY_WORDS.missing);
-    const accountGeminiDir = accountId ? this.deps.accountFolder?.(accountId) : undefined;
+    const accountGeminiDir =
+      accountId && resolved.authMode !== "adc" && !resolved.hasExplicitProfileHome
+        ? this.deps.accountFolder?.(accountId)
+        : undefined;
     let launch = found;
     let launchEnv = resolved.env;
     let ownSignInLink: string | undefined;
@@ -628,15 +630,11 @@ export class AntigravitySession implements ModelSession {
         this.toolServer,
         this.spec,
       );
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
-        if (resolved.skipDefaultTokenLink) {
-          cleanAntigravityOwnSignInSlot(seatHome);
-        } else {
-          linkAgyOwnSignIn(seatHome, resolved.tokenEnv, this.deps.platform);
-          ownSignInLink = seatHome;
-        }
+      if (resolved.skipDefaultTokenLink) {
+        cleanAntigravityOwnSignInSlot(seatHome);
       } else {
-        unlinkAntigravityToken(seatHome, this.deps.platform);
+        linkAgyOwnSignIn(seatHome, resolved.tokenEnv, this.deps.platform);
+        ownSignInLink = seatHome;
       }
       launch = {
         ...found,
@@ -644,17 +642,14 @@ export class AntigravitySession implements ModelSession {
       };
     } else {
       const crewHome = await this.crewHome();
-      // On agy's own sign-in: a link to an account folder from before, or a
-      // token agy's fallback wrote into the task's folder, goes first.
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
-        if (resolved.skipDefaultTokenLink) {
-          cleanAntigravityOwnSignInSlot(crewHome);
-        } else {
-          linkAgyOwnSignIn(crewHome, resolved.tokenEnv, this.deps.platform);
-          ownSignInLink = crewHome;
-        }
+      // On agy's own sign-in (or an Enterprise profileHome without a per-account
+      // folder): a stale link from before goes first, then tokenEnv's file token
+      // (if any) is linked in.
+      if (resolved.skipDefaultTokenLink) {
+        cleanAntigravityOwnSignInSlot(crewHome);
       } else {
-        unlinkAntigravityToken(crewHome, this.deps.platform);
+        linkAgyOwnSignIn(crewHome, resolved.tokenEnv, this.deps.platform);
+        ownSignInLink = crewHome;
       }
       launch = { ...found, args: [...found.args, "--gemini-dir", crewHome] };
     }
@@ -1402,7 +1397,10 @@ export class AntigravitySession implements ModelSession {
     const cut = cutOf(turn);
     const end = cut !== undefined ? { usage: ending.usage, cancelled: true, cut } : ending;
     this.turn = { kind: "idle" };
-    this.deps.onTurn?.(false);
+    this.deps.onTurn?.(
+      false,
+      this.spec.binding.backend === "antigravity" ? this.spec.binding.accountId : undefined,
+    );
     for (const sent of turn.sent)
       if (sent.steer && !sent.steer.read) this.held.push(sent.steer.text);
     for (const steer of turn.queued) this.held.push(steer.text);

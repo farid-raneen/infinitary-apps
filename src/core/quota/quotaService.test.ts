@@ -1,3 +1,4 @@
+import { ANTIGRAVITY_UNMETERED_REASON } from "@shared/antigravity";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { describe, expect, it, vi } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
@@ -313,5 +314,42 @@ describe("mergeStaleProviders", () => {
       ],
     };
     expect(mergeStaleProviders(next, previous, 3000).providers[0]?.windows).toEqual([]);
+  });
+
+  it("does not resurrect stale windows when an Antigravity account is unmetered Google Cloud / Enterprise", () => {
+    const previous: QuotaSnapshotView = {
+      generatedAt: "earlier",
+      fetchedAt: 1000,
+      providers: [
+        {
+          provider: "antigravity",
+          label: "Antigravity",
+          accountId: "acct_work",
+          accountLabel: "Crewmate (Work)",
+          status: "ok",
+          stale: true,
+          windows: [{ id: "seven_day", label: "weekly", percentRemaining: 100, resetsAtMs: 9000 }],
+        },
+      ],
+    };
+    const next: QuotaSnapshotView = {
+      generatedAt: "later",
+      fetchedAt: 2000,
+      providers: [
+        {
+          provider: "antigravity",
+          label: "Antigravity",
+          accountId: "acct_work",
+          accountLabel: "Crewmate (Work)",
+          status: "not_measured",
+          stale: false,
+          windows: [],
+          reason: ANTIGRAVITY_UNMETERED_REASON,
+          detail: "Billed on Google Cloud · quota tracked in Cloud Console.",
+        },
+      ],
+    };
+    const merged = mergeStaleProviders(next, previous, 3000);
+    expect(merged.providers[0]).toEqual(next.providers[0]);
   });
 });

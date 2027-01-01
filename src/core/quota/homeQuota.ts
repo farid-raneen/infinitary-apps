@@ -50,7 +50,7 @@ import { stampSnapshot } from "./creditsSwitch";
 import { createFixtureRefresh } from "./fixture";
 import { createQuotaHttp } from "./http";
 import { panelSignInNames, stampPanelAccountLabels } from "./panelAccountLabels";
-import { PushedQuotaStore, pushedProviderViews } from "./pushedQuota";
+import { antigravityProviderViews, PushedQuotaStore, pushedProviderViews } from "./pushedQuota";
 import { type QuotaRefresh, QuotaService } from "./quotaService";
 import { type CustomTokenConnection, customTokenConnectionsWithoutReader } from "./readerless";
 
@@ -461,6 +461,7 @@ export function startHomeQuota(options: {
               }),
             ...pushedProviderViews(
               vault.list().flatMap((account) => {
+                if (account.providerId === ANTIGRAVITY_PROVIDER_ID) return [];
                 const entry = quotaEntryForPiProvider(account.providerId);
                 if (!entry || entry.sensed) return [];
                 return [
@@ -469,6 +470,24 @@ export function startHomeQuota(options: {
                     accountLabel: account.label,
                     quotaId: entry.quotaId,
                     providerLabel: entry.label,
+                  },
+                ];
+              }),
+              (accountId) => pushedQuota.windowsFor(accountId),
+              now,
+            ),
+            ...antigravityProviderViews(
+              vault.list(ANTIGRAVITY_PROVIDER_ID).flatMap((account) => {
+                const entry = quotaEntryForPiProvider(account.providerId);
+                if (!entry) return [];
+                return [
+                  {
+                    accountId: account.id,
+                    accountLabel: account.label,
+                    quotaId: entry.quotaId,
+                    providerLabel: entry.label,
+                    enterprise: vault.antigravityEnterprise(account.id),
+                    plan: vault.planSync(account.id),
                   },
                 ];
               }),

@@ -1217,6 +1217,10 @@ export function createApi(ipc: BridgeIpc, electron: BridgeElectron): FirstmateAp
         readableRequest("inf:accounts:antigravity-enterprise", () =>
           invoke("inf:accounts:antigravity-enterprise", accountId, config),
         ),
+      setAllowedRoles: (accountId, roles) =>
+        readableRequest("inf:accounts:allowed-roles", () =>
+          invoke("inf:accounts:allowed-roles", accountId, roles),
+        ),
       checkAllowanceReader: (command, deviceId) =>
         readableRequest("inf:accounts:allowance-reader-check", () =>
           deviceId

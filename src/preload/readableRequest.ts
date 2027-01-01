@@ -232,6 +232,7 @@ export const REQUEST_COPY = {
   "inf:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:try-again": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:antigravity-enterprise": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:accounts:allowed-roles": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:set-enabled": {
     fallback: "Could not pause or resume this account. Please try again.",

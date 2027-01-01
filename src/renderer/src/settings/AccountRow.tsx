@@ -1,4 +1,9 @@
-import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/accounts";
+import {
+  ACCOUNT_LABEL_MAX,
+  type AccountRole,
+  type AccountView,
+  standingCutOff,
+} from "@shared/accounts";
 import {
   type AntigravityEnterpriseConfig,
   antigravityAccountServesFirstmate,
@@ -8,7 +13,7 @@ import { isCustomApiProvider } from "@shared/customApi";
 import { hereAs } from "@shared/deviceNames";
 import { FACT_GAP } from "@shared/factGap";
 import * as m from "@shared/i18n/messages.generated";
-import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, isOneActiveProvider, providerServesRole } from "@shared/providers";
 import {
   allowanceProviderOf,
   learnsCredits,
@@ -290,6 +295,7 @@ export function AccountRow({
   reader,
   budget,
   antigravityEnterprise,
+  onSetAllowedRoles,
   off = {},
   arrived = false,
   place,
@@ -369,6 +375,11 @@ export function AccountRow({
    */
   antigravityEnterprise?: (config: AntigravityEnterpriseConfig | null) => Promise<unknown>;
   /**
+   * Restricts this account to first mate or crewmates only, or null for both roles:
+   * absent where the row offers none.
+   */
+  onSetAllowedRoles?: (roles: AccountRole[] | null) => void;
+  /**
    * Why an item is dim while the computer the account is on cannot take it
    * yet, saying so in its place: its sign-in, its own settings (Prefer,
    * Paused, Rename), Keep going on credits, a saved reset's use, Use
@@ -445,10 +456,33 @@ export function AccountRow({
       ? { provider: providerName, ...(seat?.active ? { active: seat.active } : {}) }
       : undefined,
   );
+  const onlyFirstmate =
+    account.allowedRoles?.length === 1 && account.allowedRoles[0] === "firstmate";
+  const onlyCrewmate = account.allowedRoles?.length === 1 && account.allowedRoles[0] === "crewmate";
+  const canServeFirstmate =
+    onlyFirstmate ||
+    providerServesRole(account.providerId, "firstmate") ||
+    antigravityAccountServesFirstmate(account);
   const items: RowMenuItem[] = accountMenu(
     [
       oneAccount ? null : own.prefer,
       useOn ? menuItemForUseOn(account.useOn, () => setUseOnOpen(true), useOn.off) : null,
+      onSetAllowedRoles && canServeFirstmate
+        ? {
+            id: "role-firstmate-only",
+            label: m.settingsSubscriptionsMenuFirstmateOnly(),
+            checked: onlyFirstmate,
+            onSelect: () => onSetAllowedRoles(onlyFirstmate ? null : ["firstmate"]),
+          }
+        : null,
+      onSetAllowedRoles
+        ? {
+            id: "role-crewmate-only",
+            label: m.settingsSubscriptionsMenuCrewmateOnly(),
+            checked: onlyCrewmate,
+            onSelect: () => onSetAllowedRoles(onlyCrewmate ? null : ["crewmate"]),
+          }
+        : null,
       onKeepGoing ? keepGoingItem(account, quotaRow, onKeepGoing, off.keepGoing) : null,
       onUseSavedResets ? autoResetsItem(account, onUseSavedResets, off.autoResets) : null,
       own.paused,
@@ -627,6 +661,24 @@ export function AccountRow({
                       style={TAG_STYLE}
                     >
                       {m.settingsAntigravityEnterpriseTag()}
+                    </AccountMark>
+                  )}
+                  {onlyFirstmate && (
+                    <AccountMark
+                      words={m.settingsSubscriptionsRoleFirstmateTagTitle()}
+                      data-allowed-roles-tag="firstmate"
+                      style={TAG_STYLE}
+                    >
+                      {m.settingsSubscriptionsRoleFirstmateTag()}
+                    </AccountMark>
+                  )}
+                  {onlyCrewmate && (
+                    <AccountMark
+                      words={m.settingsSubscriptionsRoleCrewmateTagTitle()}
+                      data-allowed-roles-tag="crewmate"
+                      style={TAG_STYLE}
+                    >
+                      {m.settingsSubscriptionsRoleCrewmateTag()}
                     </AccountMark>
                   )}
                   {useOn && <UseOnTag useOn={account.useOn} projects={useOn.projects} />}

@@ -1,7 +1,12 @@
 import { usedOn } from "@shared/accountUseOn";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
 import type { QuotaProviderView } from "@shared/quota";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import { Flagship, type FlagshipVaultView } from "../orchestrator/flagship";
 import type { ModelRuntime } from "../pi/types";
 import { openInMemoryDatabase } from "../storage/db";

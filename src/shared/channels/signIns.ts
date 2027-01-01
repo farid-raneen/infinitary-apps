@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ACCOUNT_LABEL_MAX, accountViewSchema } from "../accounts";
+import { ACCOUNT_LABEL_MAX, accountViewSchema, allowedRolesSchema } from "../accounts";
 import { useOnSchema } from "../accountUseOn";
 import {
   allowanceReaderCheckSchema,
@@ -331,6 +331,15 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(256), antigravityEnterpriseSchema.nullable()]),
+    response: okSchema,
+  },
+  // Strict role restriction (`firstmate` and/or `crewmate`) on one of the
+  // first mate's computer's own accounts, or null for both roles.
+  "inf:accounts:allowed-roles": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(256), allowedRolesSchema.nullable()]),
     response: okSchema,
   },
   // Check now in the reader's sheet: runs the command once on the computer

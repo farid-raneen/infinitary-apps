@@ -1,3 +1,4 @@
+import type { AccountRole } from "@shared/accounts";
 import type { AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { AddedPanelView, AddedUpdateAnswer } from "@shared/addedItems";
 import type { AwakeLine } from "@shared/awake";
@@ -545,6 +546,11 @@ export type CoreServices = {
     accountId: string,
     config: AntigravityEnterpriseConfig | null,
   ) => Promise<void>;
+  /**
+   * Strict role restriction (`["firstmate"]` or `["crewmate"]`) on one of this
+   * computer's own accounts, or null to allow both roles.
+   */
+  setAllowedRoles: (accountId: string, roles: AccountRole[] | null) => Promise<void>;
   /**
    * A row's sign-in ended, done or not: a Claude account it left on the
    * Terminal's login is asked for its one sign-in again (`ClaudeAccountCards.signInEnded`).

@@ -1,4 +1,4 @@
-import { type AccountView, standingCutOff } from "@shared/accounts";
+import { type AccountView, accountAllowsRole, standingCutOff } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING, CLIENT_OUTDATED } from "@shared/claudeClient";
 import { backendForProvider } from "@shared/providers";
@@ -112,6 +112,7 @@ export function reportedAccountPool(
         .map((hold) => hold.model),
     markSelected: (accountId) => marks.mark(accountKeyOn(deviceId, accountId)),
     limitedToSync: (accountId) => row(accountId)?.useOn,
+    allowedRolesSync: (accountId) => row(accountId)?.allowedRoles,
     quota: { latest: () => readingNow(facts()?.quota, now()) },
     accountModels: () => {
       // A computer too old to list what it serves lists nothing: every
@@ -160,7 +161,12 @@ export function withheldModelsOf(
 ): { provider: string; id: string; reason: string }[] {
   if (!facts) return [];
   return facts.accounts.flatMap((account) => {
-    if (!account.enabled || backendForProvider(account.providerId) === "pi") return [];
+    if (
+      !account.enabled ||
+      backendForProvider(account.providerId) === "pi" ||
+      !accountAllowsRole(account.allowedRoles, "crewmate")
+    )
+      return [];
     const reason = withheldReasonOf(account, nowMs);
     if (!reason) return [];
     return listed(account).map((model) => ({ provider: model.provider, id: model.id, reason }));
@@ -385,7 +391,8 @@ export function heldBySignIn(
       account.enabled &&
       account.connected &&
       account.needsReauth !== true &&
-      account.detail === undefined,
+      account.detail === undefined &&
+      accountAllowsRole(account.allowedRoles, "crewmate"),
   );
   const cutOffs = open.map((account) => standingCutOff(account, nowMs)?.class);
   if (cutOffs.some((cutOff) => cutOff === undefined || cutOff === "no_headroom")) return undefined;

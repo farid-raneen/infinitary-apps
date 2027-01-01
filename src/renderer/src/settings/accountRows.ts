@@ -1,5 +1,9 @@
 import { type AccountView, asksOwnFolderSignIn, standingCutOff } from "@shared/accounts";
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import {
+  ANTIGRAVITY_PROVIDER_ID,
+  hasAntigravityEnterpriseConfig,
+  isEnterpriseAntigravityTier,
+} from "@shared/antigravity";
 import {
   CLAUDE_ACCESS_LABEL,
   CLAUDE_ACCESS_REASON,
@@ -535,8 +539,16 @@ export function awayNote(
   return `${away}${FACT_GAP}${m.settingsDevicesSignInsAsOf({ time })}`;
 }
 
-/** Whether this account's provider sells credits past its allowance (docs/quota.md). */
+/** Whether this account's provider sells credits or PAYG overage past its allowance (docs/quota.md). */
 export function offersKeepGoing(account: AccountView): boolean {
   const provider = allowanceProviderOf(account.providerId);
-  return provider !== undefined && CREDITS_SWITCH_PROVIDERS.includes(provider);
+  if (provider === undefined || !CREDITS_SWITCH_PROVIDERS.includes(provider)) return false;
+  if (provider === "antigravity") {
+    return Boolean(
+      account.keepGoingOnCredits ||
+        hasAntigravityEnterpriseConfig(account.antigravityEnterprise) ||
+        isEnterpriseAntigravityTier(account.plan),
+    );
+  }
+  return true;
 }

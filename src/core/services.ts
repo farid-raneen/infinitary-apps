@@ -1,4 +1,5 @@
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { isUnmeteredAntigravityAccount } from "@shared/antigravity";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
 import { saidLine } from "@shared/i18n/said";
@@ -1625,10 +1626,26 @@ async function buildServices(
       claudeCards.disconnect(key, (id) => supervisor.moves.noteDisconnect(id)),
     setAntigravityEnterprise: async (accountId, config) => {
       vault.setAntigravityEnterprise(accountId, config ?? undefined);
+      if (
+        isUnmeteredAntigravityAccount({
+          antigravityEnterprise: config ?? undefined,
+          plan: vault.planSync(accountId),
+        })
+      ) {
+        homeQuota.pushed.forget(accountId);
+        homeQuota.quota.forgetAccount(accountId);
+      }
       await vault.status(accountId, { refresh: true }).catch(() => undefined);
       await served.refresh(accountId).catch(() => undefined);
       void antigravity.checkAccount(accountId);
       void antigravity.press();
+      void homeQuota.quota.refresh("account-changed");
+      await firstmate.applyAccountSetting();
+      firstLaunch.reconcile();
+      emit("inf:models:changed", { ok: true });
+    },
+    setAllowedRoles: async (accountId, roles) => {
+      vault.setAllowedRoles(accountId, roles ?? undefined);
       await firstmate.applyAccountSetting();
       firstLaunch.reconcile();
       emit("inf:models:changed", { ok: true });

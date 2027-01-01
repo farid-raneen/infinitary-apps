@@ -17,14 +17,19 @@ export const ANTIGRAVITY_PROVIDER_ID = "google-antigravity";
 export const ANTIGRAVITY_ENTERPRISE_NAME_MAX = 128;
 export const ANTIGRAVITY_ENTERPRISE_PATH_MAX = 4096;
 
+export const antigravityAuthModeSchema = z.enum(["oauth", "adc"]);
+export type AntigravityAuthMode = z.infer<typeof antigravityAuthModeSchema>;
+
 /**
  * Non-secret Gemini Enterprise / Google Cloud settings for an Antigravity
- * account (docs/antigravity-client.md, "Gemini Enterprise"): project and
- * location, optional Application Default Credentials path, optional isolated
- * profile home or wrapper profile name, optional Mise / workspace directory,
- * and optional `agy` executable path. No secret or token value ever lives here.
+ * account (docs/antigravity-client.md, "Gemini Enterprise"): authentication
+ * mode (`oauth` or `adc`), project and location, optional Application Default
+ * Credentials path, optional isolated profile home or wrapper profile name,
+ * optional Mise / workspace directory, and optional `agy` executable path.
+ * No secret or token value ever lives here.
  */
 export const antigravityEnterpriseSchema = z.strictObject({
+  authMode: antigravityAuthModeSchema.optional(),
   project: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
   location: z.string().trim().min(1).max(64).optional(),
   credentialsPath: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
@@ -44,6 +49,8 @@ export function normalizeAntigravityEnterprise(
     const trimmed = value?.trim();
     return trimmed ? trimmed : undefined;
   };
+  const authMode =
+    input.authMode === "adc" || input.authMode === "oauth" ? input.authMode : undefined;
   const project = trim(input.project);
   const location = trim(input.location);
   const credentialsPath = trim(input.credentialsPath);
@@ -52,6 +59,7 @@ export function normalizeAntigravityEnterprise(
   const workDir = trim(input.workDir);
   const command = trim(input.command);
   const normalized: AntigravityEnterpriseConfig = {
+    ...(authMode ? { authMode } : {}),
     ...(project ? { project } : {}),
     ...(location ? { location } : {}),
     ...(credentialsPath ? { credentialsPath } : {}),
@@ -63,10 +71,17 @@ export function normalizeAntigravityEnterprise(
   return Object.keys(normalized).length > 0 ? normalized : undefined;
 }
 
+/** Whether `config` authenticates through Google Cloud Application Default Credentials (`AGY_ADC_AUTH`). */
+export function isAntigravityAdcConfig(
+  config: AntigravityEnterpriseConfig | null | undefined,
+): boolean {
+  return config?.authMode === "adc";
+}
+
 /**
  * Whether `config` names a Gemini Enterprise / Google Cloud setup rather than
- * only a custom `agy` binary path: at least a project, credentials path,
- * profile, profile home or workspace Mise directory must be set.
+ * only a custom `agy` binary path: ADC auth mode, or at least a project,
+ * credentials path, profile, profile home or workspace Mise directory must be set.
  */
 export function hasAntigravityEnterpriseConfig(
   config: AntigravityEnterpriseConfig | null | undefined,
@@ -74,7 +89,8 @@ export function hasAntigravityEnterpriseConfig(
   const normalized = normalizeAntigravityEnterprise(config);
   return Boolean(
     normalized &&
-      (normalized.project ||
+      (normalized.authMode === "adc" ||
+        normalized.project ||
         normalized.credentialsPath ||
         normalized.profile ||
         normalized.profileHome ||
@@ -83,7 +99,15 @@ export function hasAntigravityEnterpriseConfig(
 }
 
 const CONSUMER_TIER_RE = /\b(google ai (pro|ultra|plus)|antigravity starter|free[- ]tier)\b/i;
-const ENTERPRISE_TIER_RE = /\b(gemini.*enterprise|code assist enterprise|google cloud)\b/i;
+const ENTERPRISE_TIER_RE =
+  /\b(gemini.*enterprise|code assist enterprise|google cloud|gcp-ge-[a-z0-9-]+)\b/i;
+
+/**
+ * Quota row reason for Google Cloud / Gemini Enterprise Antigravity accounts
+ * where `agy /usage` exposes no per-model quota summary. Distinct from
+ * `CLAUDE_ACCESS_REASON` so the Claude allowance-reader offer never triggers.
+ */
+export const ANTIGRAVITY_UNMETERED_REASON = "antigravity_gcp_unmetered";
 
 /** Whether a plan tier `agy` reported in `session/new` is a consumer personal plan. */
 export function isConsumerAntigravityTier(tier: string | undefined): boolean {
@@ -93,6 +117,35 @@ export function isConsumerAntigravityTier(tier: string | undefined): boolean {
 /** Whether a plan tier `agy` reported in `session/new` explicitly names Gemini Enterprise. */
 export function isEnterpriseAntigravityTier(tier: string | undefined): boolean {
   return Boolean(tier && ENTERPRISE_TIER_RE.test(tier));
+}
+
+/**
+ * Whether an Antigravity account is backed by Google Cloud / Gemini Enterprise
+ * (Vertex AI ADC or OAuth Gemini Enterprise) where `agy /usage` returns no
+ * per-model quota summary. Consumer personal accounts keep live meters even
+ * when `keepGoingOnCredits` is enabled.
+ */
+export function isUnmeteredAntigravityAccount(account: {
+  antigravityEnterprise?: AntigravityEnterpriseConfig | null | undefined;
+  plan?: string | undefined;
+}): boolean {
+  return (
+    isAntigravityAdcConfig(account.antigravityEnterprise) ||
+    hasAntigravityEnterpriseConfig(account.antigravityEnterprise) ||
+    isEnterpriseAntigravityTier(account.plan)
+  );
+}
+
+/**
+ * Localized billing line shown on the account row for an unmetered Google Cloud
+ * or Gemini Enterprise Antigravity account.
+ */
+export function antigravityUnmeteredDetail(
+  enterprise?: AntigravityEnterpriseConfig | null,
+): string {
+  return isAntigravityAdcConfig(enterprise)
+    ? m.settingsSubscriptionsAntigravityGcpPayg()
+    : m.settingsSubscriptionsAntigravityEnterpriseBilled();
 }
 
 /**

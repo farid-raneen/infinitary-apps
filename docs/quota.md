@@ -160,11 +160,11 @@ The first mate's allowance line lists each group's room for such an account, sin
 
 ## One active account per provider
 
-Each provider's catalog entry in `src/shared/providers.ts` declares `accountMode`: `"spread"` (default) or `"one_active"` (enabled for `google-antigravity`).
+Each provider's catalog entry in `src/shared/providers.ts` declares `accountMode`: `"spread"` (default, including `google-antigravity` in this fork) or `"one_active"` (also returned for `google-antigravity` when `keepsOneAccount` holds or under the test-only `setAntigravityAccountModeForTests("one_active")` override).
 In `one_active` mode, the provider's pin (`registry.pins`, `AccountVault.setPin`) is its one active account: the first account connected becomes active by itself (and a one-time registry migration pins the earliest-created enabled account saved before this mode existed; that is the only time the app picks one), and pausing or removing the active account leaves none active.
 `selectAccount` considers only the active account and binds none when it is spent, paused, withheld or signed out; `AccountSelector.crewAccount` still answers the active account when spent so routing reads its spent allowance; `runOutTarget`, `Flagship.sibling` and `Flagship.deriveForProvider` answer no other account of that provider, and `FirstmateSeat.climbLadder` goes straight to the cross-provider card or waits.
 `src/core/routing/oneActive.property.test.ts` checks this invariant across seeded cases over `selectAccount`, `AccountSelector` and `Flagship`.
-Antigravity keeps one account per computer on the program's own sign-in while its several-account path is off, as in every build (`keepsOneAccount`, docs/antigravity-client.md, "One account on agy's own sign-in"), so its one account is its active one and the rules above meet no second.
+Antigravity keeps one account per computer on the program's own sign-in only when `keepsOneAccount` holds (`runAntigravityMultiAccount(false)`, `docs/antigravity-client.md`, "One account on agy's own sign-in"), in which case `accountModeForProvider` returns `"one_active"`.
 
 ## An allowance reader
 

@@ -3,13 +3,16 @@ import { accessSync, constants, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, posix, win32 } from "node:path";
 import {
+  type AntigravityAuthMode,
   type AntigravityEnterpriseConfig,
   hasAntigravityEnterpriseConfig,
+  isAntigravityAdcConfig,
   normalizeAntigravityEnterprise,
 } from "@shared/antigravity";
 import { settingFrom } from "@shared/envSettings";
 import { hostPlatform } from "../platform";
 import { resolveAgyExecutable } from "./agyExecutable";
+import { ANTIGRAVITY_FILE_TOKEN_ENV, ANTIGRAVITY_FILE_TOKEN_VALUE } from "./antigravityFolder";
 
 /**
  * Resolves the executable, environment, working directory and isolated token
@@ -48,7 +51,11 @@ export function clearAntigravityMiseCache(): void {
 export function readEnvAntigravityEnterprise(
   env: NodeJS.ProcessEnv,
 ): AntigravityEnterpriseConfig | undefined {
+  const rawAuthMode = settingFrom(env, "ANTIGRAVITY_AUTH_MODE");
+  const authMode: AntigravityAuthMode | undefined =
+    rawAuthMode === "adc" || rawAuthMode === "oauth" ? rawAuthMode : undefined;
   return normalizeAntigravityEnterprise({
+    ...(authMode ? { authMode } : {}),
     project: settingFrom(env, "ANTIGRAVITY_PROJECT"),
     location: settingFrom(env, "ANTIGRAVITY_LOCATION"),
     credentialsPath: settingFrom(env, "ANTIGRAVITY_CREDENTIALS"),
@@ -208,6 +215,10 @@ export async function defaultMiseResolverAsync(
 export type AntigravityLaunchContext = {
   /** Effective normalized Enterprise config, if any. */
   config: AntigravityEnterpriseConfig | undefined;
+  /** Effective authentication mode (`"oauth"` by default, or `"adc"` for headless GCP ADC). */
+  authMode: AntigravityAuthMode;
+  /** True when the account explicitly configured `profileHome`, which takes precedence over any stale folder sign-in. */
+  hasExplicitProfileHome: boolean;
   /** Whether this context carries Gemini Enterprise / GCP backing. */
   enterpriseBacked: boolean;
   /** Resolved `agy` executable path, or undefined if missing. */
@@ -259,6 +270,8 @@ function buildAntigravityLaunchContext(
   const userHome = (isWindows ? baseEnv.USERPROFILE : baseEnv.HOME) ?? homedir();
 
   const config = normalizeAntigravityEnterprise(rawConfig) ?? readEnvAntigravityEnterprise(baseEnv);
+  const authMode: AntigravityAuthMode = isAntigravityAdcConfig(config) ? "adc" : "oauth";
+  const isAdc = authMode === "adc";
   const explicitCommand = expandUserPath(config?.command, userHome, platform);
   const explicitProfileHome = expandUserPath(config?.profileHome, userHome, platform);
   const explicitCredentials = expandUserPath(config?.credentialsPath, userHome, platform);
@@ -286,11 +299,21 @@ function buildAntigravityLaunchContext(
   }
 
   const location =
-    config?.location ?? (project ? (miseEnv.GOOGLE_CLOUD_LOCATION ?? "global") : undefined);
+    config?.location ??
+    (project || isAdc ? (miseEnv.GOOGLE_CLOUD_LOCATION ?? "global") : undefined);
   if (location) env.GOOGLE_CLOUD_LOCATION = location;
 
   const credentials = explicitCredentials ?? miseEnv.GOOGLE_APPLICATION_CREDENTIALS;
   if (credentials) env.GOOGLE_APPLICATION_CREDENTIALS = credentials;
+
+  if (isAdc) {
+    env.AGY_ADC_AUTH = "true";
+    if (!config?.profile) delete env.AGY_PROFILE;
+  } else {
+    // Never let an ambient AGY_ADC_AUTH=true (e.g. from a shell or Mise env)
+    // hijack an OAuth Antigravity account onto ADC.
+    delete env.AGY_ADC_AUTH;
+  }
 
   const extraPathDirs: string[] = [];
   if (miseEnv.PATH) {
@@ -330,6 +353,16 @@ function buildAntigravityLaunchContext(
   if (effectiveProfileHome) {
     env.HOME = effectiveProfileHome;
     if (isWindows) env.USERPROFILE = effectiveProfileHome;
+    if (!isAdc) {
+      // Keep explicit profileHome isolated on macOS as well as Linux by forcing file-token storage.
+      env[ANTIGRAVITY_FILE_TOKEN_ENV] = ANTIGRAVITY_FILE_TOKEN_VALUE;
+    }
+  }
+
+  // On Linux, isolate ADC and profileHome runs from the personal desktop D-Bus
+  // keyring so agy reads only its ADC file or isolated profile token.
+  if (platform === "linux" && (isAdc || effectiveProfileHome)) {
+    env.DBUS_SESSION_BUS_ADDRESS = "disabled:";
   }
 
   const tokenHome = effectiveProfileHome ?? userHome;
@@ -338,14 +371,15 @@ function buildAntigravityLaunchContext(
     HOME: tokenHome,
     ...(isWindows ? { USERPROFILE: tokenHome } : {}),
   };
-  // When a named profile was requested (`AGY_PROFILE`) but its separate home
-  // folder was not given or found, never link the personal `$HOME`'s token
-  // into `--gemini-dir`: the wrapper or keyring owns that profile's auth.
-  const skipDefaultTokenLink = Boolean(profile && !effectiveProfileHome);
+  // ADC never uses OAuth file tokens; likewise when a named profile was requested
+  // (`AGY_PROFILE`) without a known separate home folder, never link the personal
+  // `$HOME`'s token into `--gemini-dir`.
+  const skipDefaultTokenLink = isAdc || Boolean(profile && !effectiveProfileHome);
 
   const enterpriseBacked = Boolean(
     hasAntigravityEnterpriseConfig(config) &&
-      (project ||
+      (isAdc ||
+        project ||
         credentials ||
         profile ||
         effectiveProfileHome ||
@@ -354,8 +388,17 @@ function buildAntigravityLaunchContext(
         miseEnv.GOOGLE_GENAI_USE_VERTEXAI),
   );
 
+  // For consumer/non-Enterprise Antigravity accounts, explicitly pin AGY_PROFILE=personal
+  // (when unset) so directory-aware `agy` wrappers never misroute a work-repo cwd onto
+  // an Enterprise profile when Infinitary selected the personal AI Ultra account.
+  if (!enterpriseBacked && !env.AGY_PROFILE) {
+    env.AGY_PROFILE = "personal";
+  }
+
   return {
     config,
+    authMode,
+    hasExplicitProfileHome: Boolean(explicitProfileHome),
     enterpriseBacked,
     executable,
     env,

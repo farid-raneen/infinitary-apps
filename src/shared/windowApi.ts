@@ -1,6 +1,6 @@
 import type { AddedPanelView, AddedUpdateAnswer } from "./addedItems";
 import type { AdminOffer, AdminResult, AdminSource } from "./adminStep";
-import type { AccountView } from "./accounts";
+import type { AccountRole, AccountView } from "./accounts";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { AntigravityEnterpriseConfig } from "./antigravity";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
@@ -1553,6 +1553,11 @@ export type FirstmateApi = SignInsApi & {
       accountId: string,
       config: AntigravityEnterpriseConfig | null,
     ) => Promise<{ ok: true }>;
+    /**
+     * Restricts an account to specific roles (`["firstmate"]` or `["crewmate"]`),
+     * or null to allow both roles.
+     */
+    setAllowedRoles: (accountId: string, roles: AccountRole[] | null) => Promise<{ ok: true }>;
     /** Check now: runs a reader once on the computer the account is on, saving nothing. */
     checkAllowanceReader: (command: string, deviceId?: string) => Promise<AllowanceReaderCheck>;
     /**

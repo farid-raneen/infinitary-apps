@@ -1,8 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { describe, expect, it } from "vitest";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import { appPathsFor } from "../paths";
 import { AccountVault } from "../pi/accountVault";
 import type { AuthInteractionBridge } from "../pi/piAuth";

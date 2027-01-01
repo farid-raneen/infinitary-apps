@@ -1,5 +1,5 @@
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { ANTIGRAVITY_PROVIDER_ID, isAntigravityAdcConfig } from "@shared/antigravity";
 import { isCustomApiProvider } from "@shared/customApi";
 import type {
   CommitIdentity,
@@ -174,7 +174,9 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
       const claude = account.providerId === CLAUDE_PROVIDER_ID;
       const antigravity = account.providerId === ANTIGRAVITY_PROVIDER_ID;
       const organization = claude ? vault.organizationSync(account.id) : undefined;
-      let onTerminalLogin: boolean | undefined;
+      const enterprise = antigravity ? vault.antigravityEnterprise(account.id) : undefined;
+      const antigravityExternalAuth =
+        isAntigravityAdcConfig(enterprise) || Boolean(enterprise?.profileHome?.trim());
       return {
         id: account.id,
         providerId: account.providerId,
@@ -185,9 +187,10 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
         get onTerminalLogin() {
           onTerminalLogin ??=
             (claude && vault.binding(account.id).via === "default-login") ||
-            // With one account there is no folder of its own to move into.
+            // With one account, ADC, or an explicit profileHome there is no own-folder OAuth sign-in to move into.
             (antigravity &&
               !keepsOneAccount(ANTIGRAVITY_PROVIDER_ID) &&
+              !antigravityExternalAuth &&
               vault.binding(account.id).via === "antigravity-login");
           return onTerminalLogin;
         },

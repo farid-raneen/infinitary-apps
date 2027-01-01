@@ -12,6 +12,7 @@ import { familyOf, groupOf, parseUsageGroups, parseUsageReport, spentHold } from
  */
 
 const REPORT = readFileSync("tests/fixtures/antigravity/usage-report.json", "utf8");
+const REPORT_5H = readFileSync("tests/fixtures/antigravity/usage-report-5h.json", "utf8");
 const NOW = Date.parse("2026-11-12T05:40:00Z");
 
 describe("the Antigravity usage report", () => {
@@ -98,6 +99,32 @@ describe("the Antigravity usage report", () => {
       }));
     }
     expect(parseUsageReport(JSON.stringify(unknown), NOW)).toBeUndefined();
+  });
+
+  it("reads every Gemini limit regardless of window name and computes the latest spent reset ahead", () => {
+    const withFiveHour = JSON.parse(REPORT);
+    withFiveHour.command.data.groups[0].buckets[0].remaining_fraction = 0.5;
+    withFiveHour.command.data.groups[0].buckets.push({
+      id: "gemini-five-hour",
+      name: "Five Hour Limit Remaining",
+      window: "five-hour-unseen",
+      remaining_fraction: 0,
+      reset_time: "2026-11-12T10:40:00Z",
+    });
+
+    const limits = parseGeminiLimits(JSON.stringify(withFiveHour));
+    expect(limits).toEqual([
+      {
+        leftPercent: 50,
+        resetsAt: Date.parse("2026-11-19T02:32:13Z"),
+      },
+      {
+        leftPercent: 0,
+        resetsAt: Date.parse("2026-11-12T10:40:00Z"),
+      },
+    ]);
+    expect(spentUntil(limits ?? [], NOW)).toBe(Date.parse("2026-11-12T10:40:00Z"));
+    expect(spentUntil(limits ?? [], Date.parse("2026-11-12T10:40:01Z"))).toBeUndefined();
   });
 });
 

@@ -6,6 +6,7 @@ import {
   hasAntigravityEnterpriseConfig,
   isConsumerAntigravityTier,
   isEnterpriseAntigravityTier,
+  isUnmeteredAntigravityAccount,
   normalizeAntigravityEnterprise,
 } from "@shared/antigravity";
 import { describe, expect, it } from "vitest";
@@ -69,7 +70,25 @@ describe("Antigravity Gemini Enterprise eligibility & ToS boundary", () => {
       }),
     ).toBe(true);
     expect(isEnterpriseAntigravityTier("Gemini Enterprise")).toBe(true);
+    expect(isEnterpriseAntigravityTier("gcp-ge-standard-tier")).toBe(true);
+    expect(isEnterpriseAntigravityTier("gcp-ge-plus-tier")).toBe(true);
+    expect(isEnterpriseAntigravityTier("gcp-ge-payg")).toBe(true);
     expect(isConsumerAntigravityTier("Gemini Enterprise")).toBe(false);
+    expect(isConsumerAntigravityTier("gcp-ge-standard-tier")).toBe(false);
+
+    // Unmetered classification covers ADC, OAuth Enterprise, and gcp-ge-* tiers,
+    // while leaving consumer personal accounts metered.
+    expect(isUnmeteredAntigravityAccount({ antigravityEnterprise: { authMode: "adc" } })).toBe(
+      true,
+    );
+    expect(
+      isUnmeteredAntigravityAccount({
+        antigravityEnterprise: { project: "gemini-enterprise-subscription" },
+      }),
+    ).toBe(true);
+    expect(isUnmeteredAntigravityAccount({ plan: "gcp-ge-standard-tier" })).toBe(true);
+    expect(isUnmeteredAntigravityAccount({ plan: "Google AI Ultra" })).toBe(false);
+    expect(isUnmeteredAntigravityAccount({})).toBe(false);
   });
 
   it("vetoes First Mate eligibility when a live consumer tier is reported despite Enterprise settings", () => {
@@ -243,5 +262,119 @@ describe("Antigravity token isolation between personal HOME and Gemini Enterpris
     );
     expect(wrapperManaged.skipDefaultTokenLink).toBe(true);
     expect(existsSync(antigravityTokenFile(uncreatedProfileDir))).toBe(false);
+  });
+
+  it("sets AGY_ADC_AUTH, GCP env vars, skipDefaultTokenLink, and Linux D-Bus isolation for authMode adc", () => {
+    const root = scratchDir("infinitary-agy-adc-");
+    const userHome = join(root, "home");
+    const adcFile = join(userHome, ".config", "gcloud", "adc-raneen-agentic-dev.json");
+    const realAgy = join(
+      userHome,
+      ".local",
+      "share",
+      "mise",
+      "installs",
+      "antigravity-cli",
+      "latest",
+      "agy",
+    );
+
+    const context = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      {
+        authMode: "adc",
+        project: "raneen-agentic-development",
+        credentialsPath: "~/.config/gcloud/adc-raneen-agentic-dev.json",
+        command: realAgy,
+      },
+      { platform: "linux", isExecutable: (candidate) => candidate === realAgy },
+    );
+
+    expect(context.authMode).toBe("adc");
+    expect(context.enterpriseBacked).toBe(true);
+    expect(context.skipDefaultTokenLink).toBe(true);
+    expect(context.executable).toBe(realAgy);
+    expect(context.env.AGY_ADC_AUTH).toBe("true");
+    expect(context.env.GOOGLE_APPLICATION_CREDENTIALS).toBe(adcFile);
+    expect(context.env.GOOGLE_CLOUD_PROJECT).toBe("raneen-agentic-development");
+    expect(context.env.GOOGLE_CLOUD_QUOTA_PROJECT).toBe("raneen-agentic-development");
+    expect(context.env.GOOGLE_CLOUD_LOCATION).toBe("global");
+    expect(context.env.DBUS_SESSION_BUS_ADDRESS).toBe("disabled:");
+  });
+
+  it("pins AGY_PROFILE=personal for consumer accounts and isolates Linux D-Bus for explicit profileHome", () => {
+    const root = scratchDir("infinitary-agy-consumer-dbus-");
+    const userHome = join(root, "home");
+    const profileHome = join(userHome, ".gemini-profiles", "raneen");
+
+    const consumer = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      undefined,
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(consumer.enterpriseBacked).toBe(false);
+    expect(consumer.env.AGY_PROFILE).toBe("personal");
+
+    const enterprise = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      { project: "gemini-enterprise-subscription", profileHome },
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(enterprise.hasExplicitProfileHome).toBe(true);
+    expect(enterprise.env.HOME).toBe(profileHome);
+    expect(enterprise.env.DBUS_SESSION_BUS_ADDRESS).toBe("disabled:");
+    expect(enterprise.env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE).toBe("1");
+
+    const macEnterprise = resolveAntigravityLaunchContext(
+      { HOME: userHome, PATH: "/usr/bin" },
+      { project: "gemini-enterprise-subscription", profileHome },
+      { platform: "darwin", isExecutable: () => false },
+    );
+    expect(macEnterprise.env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE).toBe("1");
+    expect(macEnterprise.env.DBUS_SESSION_BUS_ADDRESS).toBeUndefined();
+  });
+
+  it("stays compatible with Mise GOOGLE_APPLICATION_CREDENTIALS / CLOUDSDK_ACTIVE_CONFIG_NAME without env clashes", () => {
+    const root = scratchDir("infinitary-agy-mise-compat-");
+    const userHome = join(root, "home");
+    const miseBaseEnv: NodeJS.ProcessEnv = {
+      HOME: userHome,
+      PATH: "/usr/bin",
+      CLOUDSDK_ACTIVE_CONFIG_NAME: "raneen-cdp",
+      GOOGLE_APPLICATION_CREDENTIALS: join(userHome, ".config", "gcloud", "adc-raneen.json"),
+      GH_CONFIG_DIR: join(userHome, ".config", "gh-work"),
+      AGY_ADC_AUTH: "true",
+      AGY_PROFILE: "personal",
+    };
+
+    // OAuth account clears ambient AGY_ADC_AUTH so agy uses OAuth, while preserving Mise CLI env.
+    const workOauth = resolveAntigravityLaunchContext(
+      miseBaseEnv,
+      {
+        authMode: "oauth",
+        project: "gemini-enterprise-subscription",
+        profileHome: join(userHome, ".gemini-profiles", "raneen"),
+      },
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(workOauth.env.AGY_ADC_AUTH).toBeUndefined();
+    expect(workOauth.env.CLOUDSDK_ACTIVE_CONFIG_NAME).toBe("raneen-cdp");
+    expect(workOauth.env.GH_CONFIG_DIR).toBe(join(userHome, ".config", "gh-work"));
+
+    // ADC account overrides GOOGLE_APPLICATION_CREDENTIALS with its dedicated file and clears ambient AGY_PROFILE.
+    const adcFile = join(userHome, ".config", "gcloud", "adc-raneen-agentic-dev.json");
+    const firstmateAdc = resolveAntigravityLaunchContext(
+      miseBaseEnv,
+      {
+        authMode: "adc",
+        project: "raneen-agentic-development",
+        credentialsPath: adcFile,
+      },
+      { platform: "linux", isExecutable: () => false },
+    );
+    expect(firstmateAdc.env.AGY_ADC_AUTH).toBe("true");
+    expect(firstmateAdc.env.GOOGLE_APPLICATION_CREDENTIALS).toBe(adcFile);
+    expect(firstmateAdc.env.GOOGLE_CLOUD_QUOTA_PROJECT).toBe("raneen-agentic-development");
+    expect(firstmateAdc.env.AGY_PROFILE).toBeUndefined();
   });
 });

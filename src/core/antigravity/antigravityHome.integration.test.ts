@@ -19,6 +19,7 @@ import { SessionBinder } from "../session/binding";
 import type { SessionEvent } from "../session/session";
 import { DecisionStore } from "../storage/decisionStore";
 import { SettingsStore } from "../storage/settingsStore";
+import { writeAntigravityFolder } from "./antigravityFolder";
 import { AntigravityHome } from "./antigravityHome";
 import { antigravityAvailableModels } from "./antigravityModels";
 import { ANTIGRAVITY_WORDS } from "./antigravitySession";

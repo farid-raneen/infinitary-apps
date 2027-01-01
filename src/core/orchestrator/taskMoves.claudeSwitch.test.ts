@@ -1,7 +1,11 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
-import { CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { describe, expect, it, vi } from "vitest";
+import { CLAUDE_PROVIDER_ID, setAntigravityAccountModeForTests } from "@shared/providers";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import {
   endTurn,
   fakeCrewmate,
@@ -520,5 +524,44 @@ describe("the Claude switch card's Move", () => {
       expect(inbox.holds.stuck(taskId)).toMatchObject({ crashes: 2 });
       expect(moved.promptCalls).toEqual([]);
     });
+  });
+
+  it("uses fresh: true and provider-neutral new-conversation copy when a spread-mode Antigravity task moves off a spent account", async () => {
+    setAntigravityAccountModeForTests("spread");
+    const gemini = { provider: ANTIGRAVITY_PROVIDER_ID, id: "gemini-4-neon" };
+    const crewmate = fakeCrewmate({ model: gemini });
+    const { supervisor, tasks, specs } = setup(crewmate, {
+      routedModel: gemini,
+      accounts: {
+        selectForSpawn: () => "acct_ag1",
+        reselectForResume: (_taskId, accountId) => ({
+          ...(accountId ? { accountId } : {}),
+          changed: false,
+        }),
+        labelOf: (accountId) => (accountId === "acct_ag2" ? "Work" : "Personal"),
+        providerOf: () => ANTIGRAVITY_PROVIDER_ID,
+        offersModel: () => true,
+      },
+    });
+    const { taskId, started } = await supervisor.intake.commission({
+      title: "Antigravity runout fallback",
+      intent: intentOf("do something"),
+    });
+    await started;
+    await endTurn(crewmate, taskId, "Waiting at turn boundary.");
+    const answer = await supervisor.moves.switchAccount(taskId, "acct_ag2", {
+      fromLabel: "Personal",
+    });
+    expect(answer.ok).toBe(true);
+    await vi.waitFor(() => expect(tasks.get(taskId)?.accountId).toBe("acct_ag2"));
+    // The resumed session opened on Work with fresh: true (no resume token carried from Personal).
+    expect(specs.at(-1)?.resumeToken).toBeUndefined();
+    const moveText = tasks
+      .timeline(taskId)
+      .find((entry) => entry.kind === "note" && entry.text.includes("Work"))?.text;
+    expect(moveText).toBe(
+      m.crewmateAccountRanOutMovedNewConversation({ from: "Personal", account: "Work" }),
+    );
+    expect(moveText).not.toContain("Claude");
   });
 });

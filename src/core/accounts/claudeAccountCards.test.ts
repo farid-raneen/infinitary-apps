@@ -1,7 +1,11 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import * as m from "@shared/i18n/messages.generated";
-import { describe, expect, it } from "vitest";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ClaudeAccountCards } from "./claudeAccountCards";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
 
 type Card = {
   id: string;

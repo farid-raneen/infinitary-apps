@@ -1,3 +1,4 @@
+import { type AccountRole, accountAllowsRole } from "@shared/accounts";
 import { usedOn } from "@shared/accountUseOn";
 import { type AccountMode, accountModeForProvider } from "@shared/providers";
 import {
@@ -84,6 +85,8 @@ export type AccountCandidate = {
   charge?: ChargeFact;
   /** Use on (`src/shared/accountUseOn.ts`): the projects it may serve; absent is All projects. */
   useOn?: readonly string[];
+  /** Strict role restriction (`src/shared/accounts.ts`): absent allows both roles. */
+  allowedRoles?: readonly AccountRole[];
 };
 
 export type AccountSelectionInput = {
@@ -129,6 +132,11 @@ export function leftOut(
   project?: string | null,
 ): boolean {
   return !usedOn(candidate.useOn, project ?? null);
+}
+
+/** An account whose strict `allowedRoles` excludes crewmate work. */
+export function roleExcludedFromCrew(candidate: Pick<AccountCandidate, "allowedRoles">): boolean {
+  return !accountAllowsRole(candidate.allowedRoles, "crewmate");
 }
 
 /** Headroom within this many points counts as a tie for tiebreak purposes. */
@@ -178,6 +186,8 @@ function statusOf(
   if (candidate.connected === false) return "skipped: needs sign in";
   if (candidate.withheld) return `skipped: withheld (${candidate.withheld})`;
   // i18n-exempt: a record word the decision is searched by, never shown as is.
+  if (roleExcludedFromCrew(candidate)) return "skipped: first mate only";
+  // i18n-exempt: a record word the decision is searched by, never shown as is.
   if (leftOut(candidate, input.project)) return "skipped: not used on this project";
   if (isExhausted(candidate)) return "skipped: exhausted";
   if (candidate.accountId === input.protect?.accountId)
@@ -218,6 +228,11 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
       reasons.push(`skipped ${active.label}: withheld (${active.withheld})`);
       return { reasons };
     }
+    if (roleExcludedFromCrew(active)) {
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      reasons.push(`skipped ${active.label}: restricted to first mate`);
+      return { reasons };
+    }
     if (leftOut(active, input.project)) {
       // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
       reasons.push(`skipped ${active.label}: its Use on leaves out this project`);
@@ -244,6 +259,11 @@ function choose(input: AccountSelectionInput): Omit<AccountSelectionDecision, "c
     }
     if (candidate.withheld) {
       reasons.push(`skipped ${candidate.label}: withheld (${candidate.withheld})`);
+      continue;
+    }
+    if (roleExcludedFromCrew(candidate)) {
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      reasons.push(`skipped ${candidate.label}: restricted to first mate`);
       continue;
     }
     if (leftOut(candidate, input.project)) {

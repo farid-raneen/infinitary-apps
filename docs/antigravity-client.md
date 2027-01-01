@@ -48,7 +48,7 @@ A new sign-in starts Gemini 4 Hydrogen, Neon and Carbon in the crewmate levels (
 The Claude and GPT models a plan offers start in no level, so crew work spends that group's limit only once the person places one, and the sign-in says so.
 Unattended work is the added risk to a person's Antigravity access that INF-3776 named; a person who wants Antigravity to run only a model they name takes its models out of every level.
 Each Antigravity account connected must be the person's own Google AI plan, never shared or pooled across users.
-Each computer keeps one Antigravity account, on the sign-in the program keeps for itself ("One account on agy's own sign-in"); its catalog entry stays `accountMode: "one_active"`, so the several-account path, when on, still runs one at a time and moves to another only on the person's Make active.
+In this fork, Antigravity runs with `accountMode: "spread"` and `antigravityMultiAccountRuns = true` so multiple Antigravity accounts serve concurrently (a consumer personal plan for crewmates, a Gemini Enterprise profile for crewmate fallback, and an ADC Google Cloud project for the first mate); tests of the single-account path still exercise `one_active` via `runAntigravityMultiAccount(false)` or `setAntigravityAccountModeForTests("one_active")`.
 
 ## What it may and may not do
 
@@ -170,7 +170,7 @@ Every failure is prose: the program types no reached limit (see "A reached limit
 Background work runs inside the program, out of the host's sight.
 The program cuts a tool answer longer than about 10,000 bytes to its two ends and saves the whole in its own folder, and it has no setting for that limit for an MCP server.
 
-## One account on agy's own sign-in
+## One account on agy's own sign-in (when `keepsOneAccount` holds)
 
 Google asked that the integration use the sign-in the program keeps for itself, and that Infinitary manage no sign-in of its own.
 So each computer keeps one Antigravity account, and every run of the program uses the program's own sign-in, in the system keyring or, on a computer with none, the file the program writes at `~/.gemini/antigravity-cli/antigravity-oauth-token` (agy #1336), which agy 1.6.0 names `antigravity-oauth-token-unified` for a unified sign-in.
@@ -286,8 +286,10 @@ The board's effective level for a level's Auto (`effectiveReasoning`, `modelSlot
 ## The allowance
 
 The program's print-mode usage report, `agy -p /usage --output-format json --print-timeout 20s`, answers without starting a turn, spending any of the plan or leaving a conversation behind (`antigravityUsage.ts`).
-It runs every five minutes for the active account alone while any turn runs on the program, and once when a turn starts more than five minutes after the last reading (`AntigravityAllowance.onTurn`, fed by the session's `onTurn`).
-Other enabled signed-in Antigravity accounts are read only on the person's press—opening Settings → Intelligence (`inf:quota:opened`), pressing Refresh / Recheck allowance, or finishing a sign-in—and once when the active account runs out (`no_headroom`) so the switch card can name one with room, sequentially one `agy` process at a time.
+It runs only for consumer personal Antigravity accounts — Google Cloud ADC and OAuth Gemini Enterprise accounts (`isUnmeteredAntigravityAccount`, including `gcp-ge-*` tiers) are skipped because Google exposes no per-model quota summary for them, and any stale `pushed_quota` rows for them are cleared on `AntigravityHome.connect`, `setAntigravityEnterprise`, or a `"no quota summary is available for this account"` response.
+Unmetered Google Cloud / Gemini Enterprise accounts emit `status: "not_measured"` with `reason: ANTIGRAVITY_UNMETERED_REASON` (`"antigravity_gcp_unmetered"`) and a localized Google Cloud billing line through the shared `antigravityProviderViews` helper on both the home and work computers, exempted in `mergeStaleProviders` so persisted snapshots never resurrect stale windows.
+For consumer accounts, the report runs every five minutes per actively running account while turns run on the program, and once when a turn starts more than five minutes after that account's last reading (`AntigravityAllowance.onTurn`, fed by the session's `onTurn`).
+Other enabled signed-in consumer Antigravity accounts are read on the person's press—opening Settings → Intelligence (`inf:quota:opened`), pressing Refresh / Recheck allowance, or finishing a sign-in—and once when any Antigravity account runs out (`no_headroom`) so fallback and switch cards can name one with room, sequentially one `agy` process at a time.
 It never runs while no turn runs and nobody pressed, or for an account with a `signed_out` cut-off.
 It never reads the program's saved sign-in.
 A read starts nothing of the person's: the program starts every tool server its home's `~/.gemini/config/mcp_config.json` names, leaves them running after it exits, and in print mode opens Google's sign-in in the browser when its sign-in is missing or no longer works (#716, reproduced on `agy` 1.5.25).

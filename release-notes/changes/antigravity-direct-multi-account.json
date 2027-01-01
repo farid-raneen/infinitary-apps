@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "antigravity-direct-multi-account",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Direct multi-account Antigravity routing, ADC sign-in, role locks, and PAYG overage",
+      "body": "Antigravity now runs in spread mode across multiple accounts, adds headless Google Cloud ADC authentication, gives explicit profile homes precedence over stale folders, detects five-hour and weekly plan limits, lets accounts restrict themselves to first mate or crewmates only, keeps Gemini Enterprise PAYG overage accounts eligible when Keep going on credits is on, and automatically moves waiting crew tasks to another Antigravity account with a fresh conversation when a limit is hit.",
+      "noPicture": "Settings UI changes add an authentication mode selector to the Gemini Enterprise sheet, role restriction toggles and tags to account rows, and the Keep going on credits toggle on Antigravity Enterprise rows.",
+      "noDocsSite": "Fork-local multi-account Antigravity routing and Enterprise ADC controls are documented in docs/antigravity-client.md and docs/quota.md; the public docs site describes the upstream single-account crew-only build.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

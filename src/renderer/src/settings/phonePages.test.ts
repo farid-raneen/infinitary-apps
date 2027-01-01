@@ -8,6 +8,7 @@ import {
 } from "@shared/automation";
 import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
+import { setAntigravityAccountModeForTests } from "@shared/providers";
 import { quotaSnapshotViewSchema } from "@shared/quota";
 import { repoViewSchema } from "@shared/repos";
 import { runbookViewSchema } from "@shared/runbooks";
@@ -19,7 +20,11 @@ import {
   type UsageModel,
   type UsageSummary,
 } from "@shared/usage";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import {
   automationPage,
   automationRulePage,

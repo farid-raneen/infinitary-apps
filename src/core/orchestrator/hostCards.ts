@@ -1467,10 +1467,18 @@ export function claudeSwitchCard(input: {
     /** True when every listed task is already bound to `to` (none moves to another account). */
     selfOffer?: boolean;
   };
+  /**
+   * Set for a spread-mode provider whose account switches open a fresh
+   * conversation (e.g. Antigravity in spread mode).
+   */
+  freshConversation?: {
+    providerName: string;
+  };
 }): HostCard {
   const from = input.from.label;
   const to = input.to.label;
   const oneActive = input.oneActive;
+  const fresh = input.freshConversation;
   const intro =
     oneActive?.reason === "paused"
       ? m.cardAccountSwitchPausedBody({ from })
@@ -1483,12 +1491,16 @@ export function claudeSwitchCard(input: {
     ? oneActive.selfOffer
       ? m.cardAccountSwitchActiveResumeRoom({ to })
       : m.cardAccountSwitchActiveRoom({ to })
-    : m.cardClaudeSwitchRoom({ to });
+    : fresh
+      ? m.cardAccountSwitchActiveRoom({ to })
+      : m.cardClaudeSwitchRoom({ to });
   return hostCard({
     id: input.cardId ?? claudeSwitchCardId(input.from.id),
     title: oneActive
       ? m.cardAccountSwitchActiveTitle({ to, provider: oneActive.providerName })
-      : m.cardClaudeSwitchTitle({ to }),
+      : fresh
+        ? m.cardAccountSwitchFreshTitle({ to, provider: fresh.providerName })
+        : m.cardClaudeSwitchTitle({ to }),
     meta: FIRSTMATE_CARD_META,
     body: [
       `<p>${escapeHtml(intro)}</p>`,

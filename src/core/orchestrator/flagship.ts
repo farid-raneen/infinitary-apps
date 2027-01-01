@@ -1,3 +1,4 @@
+import { type AccountRole, accountAllowsRole } from "@shared/accounts";
 import {
   ANTIGRAVITY_PROVIDER_ID,
   type AntigravityEnterpriseConfig,
@@ -88,10 +89,17 @@ export type FlagshipVaultView = {
     providerId: string;
     label: string;
     enabled: boolean;
+    allowedRoles?: readonly AccountRole[];
   }[];
-  get(
-    accountId: string,
-  ): { id: string; providerId: string; label: string; enabled: boolean } | undefined;
+  get(accountId: string):
+    | {
+        id: string;
+        providerId: string;
+        label: string;
+        enabled: boolean;
+        allowedRoles?: readonly AccountRole[];
+      }
+    | undefined;
   /** The provider's active account (pin) for one-active providers (`AccountVault.pinnedAccount`). */
   pinnedAccount?(providerId: string): string | undefined;
   connectedSync(accountId: string): boolean | undefined;
@@ -104,6 +112,8 @@ export type FlagshipVaultView = {
   keepsGoingOnCredits?(accountId: string): boolean;
   /** The projects the account may serve; undefined is All projects (`AccountVault.limitedToSync`). */
   limitedToSync?(accountId: string): readonly string[] | undefined;
+  /** The account's strict role restriction; undefined allows both roles (`AccountVault.allowedRolesSync`). */
+  allowedRolesSync?(accountId: string): readonly AccountRole[] | undefined;
   /** The typed cut-off standing on the account (`AccountVault.noteCutOff`). */
   cutOff(accountId: string):
     | {
@@ -298,7 +308,13 @@ export class Flagship {
     return this.seatable(accountId) && this.options.vault.servesSync(accountId) !== false;
   }
 
-  private accountServesFirstmate(account: { id: string; providerId: string }): boolean {
+  private accountServesFirstmate(account: {
+    id: string;
+    providerId: string;
+    allowedRoles?: readonly AccountRole[];
+  }): boolean {
+    const allowedRoles = this.options.vault.allowedRolesSync?.(account.id) ?? account.allowedRoles;
+    if (!accountAllowsRole(allowedRoles, "firstmate")) return false;
     if (account.providerId === ANTIGRAVITY_PROVIDER_ID) {
       return antigravityAccountServesFirstmate({
         providerId: account.providerId,

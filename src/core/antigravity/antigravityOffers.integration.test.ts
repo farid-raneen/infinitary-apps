@@ -1,8 +1,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { runAntigravityMultiAccount } from "@shared/providers";
-import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
+import { runAntigravityMultiAccount, setAntigravityAccountModeForTests } from "@shared/providers";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
+
+beforeEach(() => setAntigravityAccountModeForTests("one_active"));
+afterEach(() => setAntigravityAccountModeForTests(undefined));
+
 import type { AgyCommandScenario } from "../../../tests/helpers/agyCommandStandIn";
 import type { AgyScenario } from "../../../tests/helpers/agyStandIn";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";

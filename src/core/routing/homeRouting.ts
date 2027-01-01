@@ -1,3 +1,4 @@
+import { accountAllowsRole } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import type { Said } from "@shared/i18n/said";
 import { backendForProvider, CLAUDE_PROVIDER_ID, providerServesRole } from "@shared/providers";
@@ -195,18 +196,29 @@ export function startHomeRouting(options: {
       if (!account || backendForProvider(account.providerId) === "pi") return true;
       return served.read(accountId) !== undefined;
     },
-    servesFirstmate: (providerId) =>
-      providerServesRole(providerId, "firstmate") ||
-      (providerId === ANTIGRAVITY_PROVIDER_ID &&
-        vault.list(providerId).some(
+    servesFirstmate: (providerId) => {
+      if (providerId === ANTIGRAVITY_PROVIDER_ID) {
+        return vault.list(providerId).some(
           (account) =>
             account.enabled &&
+            accountAllowsRole(vault.allowedRolesSync(account.id), "firstmate") &&
             antigravityAccountServesFirstmate({
               providerId,
               antigravityEnterprise: vault.antigravityEnterprise(account.id),
               plan: vault.planSync(account.id),
             }),
-        )),
+        );
+      }
+      if (!providerServesRole(providerId, "firstmate")) return false;
+      const accounts = vault.list(providerId);
+      return (
+        accounts.length === 0 ||
+        accounts.some(
+          (account) =>
+            account.enabled && accountAllowsRole(vault.allowedRolesSync(account.id), "firstmate"),
+        )
+      );
+    },
     now: ticker.now,
   });
   // The served starter list moves the starting levels with no release
@@ -264,13 +276,28 @@ export function startHomeRouting(options: {
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
   const accounts = selectors.at(null);
+  const crewAvailableModels = () => {
+    const seen = new Set<string>();
+    const models: { provider: string; id: string }[] = [];
+    const crewAccountModels = vault
+      .availableModelsByAccount()
+      .filter((row) => accountAllowsRole(vault.allowedRolesSync(row.accountId), "crewmate"))
+      .flatMap((row) => row.models);
+    for (const model of [...crewAccountModels, ...auth.customProviderModels()]) {
+      const key = `${model.provider}/${model.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      models.push(model);
+    }
+    return models;
+  };
   const router = new Router({
     quota,
     placedWork,
     settings,
     decisions: ledger,
     contained: options.contained,
-    availableModels,
+    availableModels: crewAvailableModels,
     poolRead: () => vault.poolRead(),
     layHeld: (rows) => heldReadings(rows, vault.viewsNow(), ticker.now()),
     slots,

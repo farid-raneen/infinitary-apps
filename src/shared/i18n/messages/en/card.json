@@ -3,6 +3,7 @@
   "cardAccountSwitchActiveResumeRoom": "{to} has allowance now. Waiting work carries on there.",
   "cardAccountSwitchActiveRoom": "{to} has allowance now. Moved tasks start a new conversation there.",
   "cardAccountSwitchActiveTitle": "Make {to} the active {provider} account?",
+  "cardAccountSwitchFreshTitle": "Move waiting {provider} work to {to}?",
   "cardAccountSwitchNoneActiveBody": "No {provider} account is active, so this work is waiting:",
   "cardAccountSwitchPausedBody": "{from} is paused, so this work is waiting:",
   "cardAccountSwitchRemovedBody": "The active {provider} account was removed, so this work is waiting:",

@@ -2,6 +2,7 @@ import type { AccountView } from "@shared/accounts";
 import {
   ANTIGRAVITY_ENTERPRISE_NAME_MAX,
   ANTIGRAVITY_ENTERPRISE_PATH_MAX,
+  type AntigravityAuthMode,
   type AntigravityEnterpriseConfig,
   hasAntigravityEnterpriseConfig,
   normalizeAntigravityEnterprise,
@@ -56,6 +57,7 @@ export function AntigravityEnterpriseSheet({
   save: (config: AntigravityEnterpriseConfig | null) => Promise<unknown>;
 }) {
   const initial = account.antigravityEnterprise;
+  const [authMode, setAuthMode] = useState<AntigravityAuthMode>(initial?.authMode ?? "oauth");
   const [project, setProject] = useState(initial?.project ?? "");
   const [location, setLocation] = useState(initial?.location ?? "");
   const [profile, setProfile] = useState(initial?.profile ?? "");
@@ -164,6 +166,7 @@ export function AntigravityEnterpriseSheet({
         onSubmit={(event) => {
           event.preventDefault();
           const normalized = normalizeAntigravityEnterprise({
+            authMode,
             project,
             location,
             profile,
@@ -186,6 +189,39 @@ export function AntigravityEnterpriseSheet({
             gap: 8,
           }}
         >
+          <div
+            data-antigravity-enterprise-field="auth-mode"
+            style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}
+          >
+            <label
+              htmlFor={`${baseId}-auth-mode`}
+              style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}
+            >
+              {m.settingsAntigravityEnterpriseAuthMode()}
+            </label>
+            <select
+              id={`${baseId}-auth-mode`}
+              value={authMode}
+              onChange={(event) => {
+                const next = event.target.value;
+                if (next === "oauth" || next === "adc") setAuthMode(next);
+                setError(null);
+              }}
+              style={{
+                height: 30,
+                paddingInline: 8,
+                fontSize: "var(--text-sm)",
+                fontFamily: "var(--font-sans)",
+                color: "var(--fg-1)",
+                background: "var(--bg-1)",
+                border: "1px solid var(--line-2)",
+                borderRadius: "var(--radius-s)",
+              }}
+            >
+              <option value="oauth">{m.settingsAntigravityEnterpriseAuthOauth()}</option>
+              <option value="adc">{m.settingsAntigravityEnterpriseAuthAdc()}</option>
+            </select>
+          </div>
           {fields.map((field) => {
             const extraProps = {
               id: field.id,

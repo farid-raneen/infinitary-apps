@@ -25,7 +25,7 @@ import { PiAuthService } from "../pi/piAuth";
 import { quotaEntryForPiProvider } from "../quota/auth";
 import { stampSnapshot } from "../quota/creditsSwitch";
 import { createQuotaHttp, type QuotaHttp } from "../quota/http";
-import { PushedQuotaStore, pushedProviderViews } from "../quota/pushedQuota";
+import { antigravityProviderViews, PushedQuotaStore } from "../quota/pushedQuota";
 import { mergeStaleProviders } from "../quota/quotaService";
 import { readStandIns } from "../standIns";
 
@@ -269,7 +269,7 @@ export async function startComputerAccounts(
       overlay: words.overlay,
       refusalEnded: words.refusalEnded,
       pushed: (at) =>
-        pushedProviderViews(
+        antigravityProviderViews(
           vault.list(ANTIGRAVITY_PROVIDER_ID).flatMap((account) => {
             const entry = quotaEntryForPiProvider(account.providerId);
             return entry
@@ -279,6 +279,8 @@ export async function startComputerAccounts(
                     accountLabel: account.label,
                     quotaId: entry.quotaId,
                     providerLabel: entry.label,
+                    enterprise: vault.antigravityEnterprise(account.id),
+                    plan: vault.planSync(account.id),
                   },
                 ]
               : [];

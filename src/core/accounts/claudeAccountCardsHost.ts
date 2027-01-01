@@ -63,7 +63,7 @@ function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
  * only for a task served a Claude model, and only to another Claude
  * account of the same computer that the one run-out rule picks there
  * (`AccountSelector.runOutTarget` on that computer's selector): one whose
- * Use on allows the task's project, with the most room, serving its model.
+ * Use on and allowedRoles allow the task, with the most room, serving its model.
  * The run-out moves and the first mate's cut-off wake read this one rule,
  * so the wake never tells the first mate a task waits that is moving.
  */
@@ -77,10 +77,10 @@ export function claudeRunOutTarget(deps: {
     const account = claudeAccountsAt(deps.computers(), computer)?.find((row) => row.id === fromKey);
     if (!account || (!account.spent && cause !== "disconnect")) return undefined;
     const model = deps.servedModel(taskId);
-    if (model?.provider !== CLAUDE_PROVIDER_ID) return undefined;
+    if (model?.provider !== account.providerId) return undefined;
     const selector = deps.selectors().at(computer);
     const to = selector.runOutTarget(
-      CLAUDE_PROVIDER_ID,
+      account.providerId,
       accountId,
       model.id,
       selector.projectOf(taskId),
@@ -180,7 +180,7 @@ export function startClaudeAccountCards(deps: {
   const target = claudeRunOutTarget({ ...deps, computers });
   const kept = new Map<string | null, ClaudeAccountsAt>();
   const open = (computer: string | null): ClaudeAccountsAt => {
-    const claudeAccounts = () => claudeAccountsAt(computers(), computer) ?? [];
+    const spreadAccounts = () => spreadRunoutAccountsAt(computers(), computer) ?? [];
     const cardAccounts = () => cardAccountsAt(computers(), computer) ?? [];
     const account = (key: string) => cardAccounts().find((row) => row.id === key);
     const startedOn = (key: string) =>

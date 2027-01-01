@@ -366,7 +366,9 @@ export class ClaudeAccountCards {
         ...(where !== undefined ? { where } : {}),
         ...(oneActive && providerId
           ? { oneActive: { providerName: catalogEntry(providerId)?.name ?? providerId, reason } }
-          : {}),
+          : providerId === ANTIGRAVITY_PROVIDER_ID
+            ? { freshConversation: { providerName: catalogEntry(providerId)?.name ?? providerId } }
+            : {}),
       }),
     );
   }

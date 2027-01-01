@@ -470,6 +470,9 @@ export function buildAgyFolderLaunch(input: AgyFolderLaunchInput): AgyFolderLaun
   const baseEnv: NodeJS.ProcessEnv = {
     ...usageEnv(input.env),
     [ANTIGRAVITY_FILE_TOKEN_ENV]: ANTIGRAVITY_FILE_TOKEN_VALUE,
+    // On Linux, isolate own-folder runs from the desktop D-Bus keyring so agy
+    // uses only the folder's file token.
+    ...(platform === "linux" ? { DBUS_SESSION_BUS_ADDRESS: "disabled:" } : {}),
   };
 
   switch (input.kind) {
