@@ -342,6 +342,7 @@
         "!src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
         "!src/core/integrations/providers/mcp/mcpIntegration.signInAgain.bounded.test.ts",
         "!src/core/integrations/providers/mcp/mcpIntegration.signInEnding.bounded.test.ts",
+        "!src/core/integrations/providers/mcp/googleAuth.integration.test.ts",
         "!src/core/integrations/providers/mcp/windowsRuns.integration.test.ts",
         "!src/core/integrations/sameWorkYes.test.ts",
         "!src/core/pi/insideTools.integration.test.ts",

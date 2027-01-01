@@ -30,7 +30,7 @@ export type SignInStandInOptions = {
   /** Seconds an access key lasts. */
   lifetime?: number;
   /** Addresses the sign-in's document names in place of its own, as a hostile or broken one might. */
-  endpoints?: { token?: string };
+  endpoints?: { token?: string; revoke?: string };
   /**
    * The token address on a host of its own, another port on this computer,
    * as X's, Box's and Google's sign-ins put theirs on another host than the
@@ -68,6 +68,8 @@ export type SignInStandInOptions = {
   documentAt?: string;
   /** Characters in each one-time code, as an identity service's that carries its answer inside the code (#2030). */
   codeLength?: number;
+  /** The sign-in omits RFC 8707 `resource` on renewal (as Google OAuth does). */
+  noResource?: boolean;
 };
 
 type Client = { id: string; redirects: string[]; secret?: string; scopes?: readonly string[] };
@@ -236,7 +238,7 @@ export async function serveSignIn<Server extends SignedInServer>(
           issuer,
           authorization_endpoint: `${issuer}/authorize`,
           token_endpoint: options.endpoints?.token ?? tokenAddress,
-          revocation_endpoint: `${issuer}/revoke`,
+          revocation_endpoint: options.endpoints?.revoke ?? `${issuer}/revoke`,
           ...(options.register === false ? {} : { registration_endpoint: `${issuer}/register` }),
           response_types_supported: ["code"],
           grant_types_supported: ["authorization_code", "refresh_token"],
@@ -351,7 +353,8 @@ export async function serveSignIn<Server extends SignedInServer>(
         if (body.get("grant_type") === "refresh_token") {
           const refresh = body.get("refresh_token") ?? "";
           renewalsAsked.push(refresh);
-          if (!lasting.has(refresh) || body.get("resource") !== `${notesOrigin}/mcp`) {
+          const expectedResource = options.noResource ? null : `${notesOrigin}/mcp`;
+          if (!lasting.has(refresh) || body.get("resource") !== expectedResource) {
             json(reply, 400, { error: "invalid_grant" });
             return;
           }

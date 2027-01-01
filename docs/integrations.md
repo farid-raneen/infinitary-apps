@@ -842,6 +842,15 @@ A sign-in whose server a build without sign-ins removed ends at launch the same 
 Answers and event summaries from a server at an address reach agents fenced as data from outside (`mcp-data`, "Data from outside"), kept for no days, so a read ties no conversation or panel to another kind's deletion; a program's stay unfenced.
 An older build reads `mcp.json` as before and still lists the server; its requests are refused until it signs in, which it cannot.
 
+### Google OAuth and Cloud Run OIDC
+
+Remote MCP servers that authenticate with Google OAuth or Cloud Run IAM keep their per-server auth settings in `mcp-google-auth.json`, 0600 beside `mcp.json` (`McpGoogleAuthStore`, `googleAuth.ts`), so older builds continue reading `mcp.json` unchanged.
+
+- **Google OAuth (`google-oauth`):** signs in proactively even when unauthenticated `initialize` answers HTTP 200 (as 3-legged OAuth Cloud Run servers do), sends `access_type=offline` and `prompt=consent`, omits RFC 8707 `resource`, falls back to Google's standard OAuth endpoints when the server publishes no RFC 9728 discovery document, keeps the refresh token and client secret in Secrets via the `mcp-sign-in` broker, and injects an optional `x-goog-user-project` quota project header on every request.
+  Providing own-app credentials for a server whose unauthenticated `initialize` answers HTTP 200 also triggers proactive sign-in.
+- **Cloud Run OIDC (`gcloud-id-token`):** mints an OIDC ID token via `gcloud auth print-identity-token` under `hostEnv()` (passing `--audiences` only when configured), caches it in memory for 45 minutes (`OIDC_TOKEN_TTL_MS`), re-mints on expiry, 401, or Check now, injects an optional `x-goog-user-project` header, and redacts every minted token in `redact()`.
+- Both modes stay kind `mcp` and keep `mcp-data` fencing on every answer and event summary.
+
 ## Slack
 
 Slack's own MCP server, `https://mcp.slack.com/mcp`, lets no app register itself and serves only a workspace's internal apps and Marketplace apps, so each team connects through an app it makes in its own workspace (`src/shared/slack.ts`, `src/core/integrations/providers/mcp/slack.ts`).
