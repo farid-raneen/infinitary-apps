@@ -156,6 +156,8 @@ export type CustomApiTransportOptions = {
   generation?: "check" | "turn";
 };
 export type CustomApiTransport = {
+  /** Approved destination hostname for host-scoped wire compatibility (e.g. Google OpenAI-compat). */
+  readonly hostname?: string;
   /**
    * `context`, the model's documented context in tokens, sizes a generation
    * request's bound (`customApiRequestBytes`); without it a request keeps 1 MiB.
@@ -543,6 +545,7 @@ export function createCustomApiTransport(
   }
 
   return {
+    hostname: destination.hostname,
     request,
     assertSafeOutput: (value) => {
       if (closed) throw new CustomApiError("closed");

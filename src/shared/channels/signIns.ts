@@ -7,6 +7,7 @@ import {
   allowanceReaderOfferStateSchema,
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
+import { antigravityEnterpriseSchema } from "../antigravity";
 import { accountBudgetSchema } from "../budget";
 import { missingClientsSchema, setupClient } from "../clientSetup";
 import { integrationCloudRequestSchema } from "../cloudSandboxes";
@@ -320,6 +321,16 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([z.string().min(1).max(256), accountBudgetSchema.nullable()]),
+    response: okSchema,
+  },
+  // Gemini Enterprise / Google Cloud settings on one of the first mate's
+  // computer's own Antigravity accounts (docs/antigravity-client.md), or null
+  // to turn Gemini Enterprise off and return the account to crewmates only.
+  "inf:accounts:antigravity-enterprise": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string().min(1).max(256), antigravityEnterpriseSchema.nullable()]),
     response: okSchema,
   },
   // Check now in the reader's sheet: runs the command once on the computer

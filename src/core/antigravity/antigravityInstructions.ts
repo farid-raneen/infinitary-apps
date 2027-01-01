@@ -12,6 +12,7 @@ import type { SessionSpec } from "../session/session";
 
 /** What the instructions read from the session they head. */
 export type InstructionsContext = {
+  seat?: boolean;
   spec: SessionSpec;
   instructions: ServedInstructions | undefined;
   fieldGuide: string;

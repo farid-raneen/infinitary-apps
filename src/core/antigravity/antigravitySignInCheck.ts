@@ -10,6 +10,7 @@ import {
 } from "./acpReading";
 import {
   buildAgyFolderLaunch,
+  cleanAntigravityOwnSignInSlot,
   dropAgyOwnSignInLink,
   hasAntigravityTokenFile,
   linkAgyOwnSignIn,
@@ -54,6 +55,12 @@ export type SignInCheckOptions = {
   env: NodeJS.ProcessEnv;
   /** The app-owned folder the program reads as its home; removed after the check unless `keepFolder`. */
   folder: string;
+  /** Optional process working directory for directory-scoped Mise/wrapper resolution; `session/new` still uses `folder`. */
+  cwd?: string;
+  /** Optional isolated profile environment holding the token file to link when `agyOwnSignIn` is true. */
+  tokenEnv?: NodeJS.ProcessEnv;
+  /** When true, skips linking `$HOME/.gemini/...` into `folder` so an external profile wrapper is not clobbered by a personal token. */
+  skipOwnSignInLink?: boolean;
   /** When true, runs against an account's own folder with file-token storage forced and checks the token file first. */
   ownFolder?: boolean;
   /**
@@ -81,7 +88,10 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
   }
   try {
     mkdirSync(folder, { recursive: true, mode: 0o700 });
-    if (options.agyOwnSignIn && !options.ownFolder) linkAgyOwnSignIn(folder, options.env);
+    if (options.agyOwnSignIn && !options.ownFolder) {
+      if (options.skipOwnSignInLink) cleanAntigravityOwnSignInSlot(folder);
+      else linkAgyOwnSignIn(folder, options.tokenEnv ?? options.env);
+    }
   } catch {
     return { signedIn: false, why: "other" };
   }
@@ -100,7 +110,7 @@ export async function checkSignIn(options: SignInCheckOptions): Promise<SignInCh
     {
       command: options.program.command,
       args: launch.args,
-      cwd: folder,
+      cwd: options.cwd ?? folder,
       env: launch.env,
     },
     // The check answers no question the program asks: it runs nothing.
@@ -205,7 +215,7 @@ async function readLevels(
 }
 
 /** The plan tier a `session/new` answer names, as the program 1.5.20 names it. */
-function tierOf(opened: Record<string, unknown>): string | undefined {
+export function tierOf(opened: Record<string, unknown>): string | undefined {
   const meta = isRecord(opened._meta) ? opened._meta : undefined;
   const antigravity = isRecord(meta?.antigravity) ? meta.antigravity : undefined;
   const tier = isRecord(antigravity?.tier) ? antigravity.tier : undefined;

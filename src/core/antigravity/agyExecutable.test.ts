@@ -92,6 +92,81 @@ describe("resolveAgyExecutable on macOS and Linux", () => {
       "/custom/bin/agy",
     ]);
   });
+
+  it("prefers the user's ~/.local/bin/agy wrapper ahead of Mise installs, and Mise installs ahead of Homebrew", () => {
+    const env: NodeJS.ProcessEnv = {
+      HOME: "/home/farid",
+      PATH: "/home/farid/.local/share/mise/installs/antigravity-cli/latest:/usr/bin",
+    };
+    const withWrapper = new Set([
+      "/home/farid/.local/bin/agy",
+      "/home/farid/.local/share/mise/installs/antigravity-cli/latest/agy",
+      "/opt/homebrew/bin/agy",
+    ]);
+    expect(
+      resolveAgyExecutable(env, {
+        platform: "linux",
+        isExecutable: (candidate) => withWrapper.has(candidate),
+      }),
+    ).toBe("/home/farid/.local/bin/agy");
+
+    const miseOnly = new Set([
+      "/home/farid/.local/share/mise/installs/antigravity-cli/latest/agy",
+      "/opt/homebrew/bin/agy",
+      "/usr/local/bin/agy",
+    ]);
+    const probed: string[] = [];
+    expect(
+      resolveAgyExecutable(env, {
+        platform: "linux",
+        isExecutable: (candidate) => {
+          probed.push(candidate);
+          return miseOnly.has(candidate);
+        },
+      }),
+    ).toBe("/home/farid/.local/share/mise/installs/antigravity-cli/latest/agy");
+    expect(probed).toEqual([
+      "/home/farid/.local/bin/agy",
+      "/home/farid/.local/share/mise/installs/antigravity-cli/latest/agy",
+    ]);
+  });
+
+  it("preserves the person's ~/.local/bin wrapper via userHome when HOME is overridden to a Gemini Enterprise profile", () => {
+    const env: NodeJS.ProcessEnv = {
+      HOME: "/home/farid/.gemini-profiles/raneen",
+      PATH: "/usr/bin",
+    };
+    const probed: string[] = [];
+    const found = resolveAgyExecutable(env, {
+      platform: "linux",
+      userHome: "/home/farid",
+      isExecutable: (candidate) => {
+        probed.push(candidate);
+        return candidate === "/home/farid/.local/bin/agy";
+      },
+    });
+    expect(found).toBe("/home/farid/.local/bin/agy");
+    expect(probed[0]).toBe("/home/farid/.local/bin/agy");
+  });
+
+  it("honors an explicit command override and refuses one inside app.asar", () => {
+    const env: NodeJS.ProcessEnv = { HOME: "/home/farid", PATH: "/usr/bin" };
+    expect(
+      resolveAgyExecutable(env, {
+        platform: "linux",
+        command: "/opt/enterprise/bin/agy-custom",
+        isExecutable: (candidate) => candidate === "/opt/enterprise/bin/agy-custom",
+      }),
+    ).toBe("/opt/enterprise/bin/agy-custom");
+
+    expect(
+      resolveAgyExecutable(env, {
+        platform: "linux",
+        command: "/opt/Infinitary/resources/app.asar/bin/agy",
+        isExecutable: () => true,
+      }),
+    ).toBeUndefined();
+  });
 });
 
 /**

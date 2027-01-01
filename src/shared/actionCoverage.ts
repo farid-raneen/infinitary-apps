@@ -83,6 +83,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "Sets the command Infinitary runs every five minutes; only the person's own Save after seeing the whole command sets it, and the first mate may only open the sheet",
   ],
+  "inf:accounts:antigravity-enterprise": [
+    "consent",
+    "Configures Gemini Enterprise / Google Cloud project, credentials, working folder and Antigravity executable paths on an Antigravity account; only the person's own Save in Settings sets it",
+  ],
   "inf:settings:hooks:change": [
     "consent",
     "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the first mate never turns one on",

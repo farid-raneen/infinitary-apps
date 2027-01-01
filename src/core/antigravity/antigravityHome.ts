@@ -1,16 +1,24 @@
 import { join } from "node:path";
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import type { CutOff } from "@shared/authFailure";
 import type { ModelCheck, ModelCheckOutcome } from "@shared/modelCheck";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved } from "@shared/signIns";
 import type { ServedModels } from "../models/servedModels";
+import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import type { PushedQuotaStore } from "../quota/pushedQuota";
 import type { QuotaService } from "../quota/quotaService";
 import type { SessionFactory } from "../session/session";
 import type { OfferedModel } from "./acpReading";
-import { type AgyProgram, AntigravityAuthBackend, type OfferCheck } from "./antigravityAuth";
+import {
+  type AgyProgram,
+  AntigravityAuthBackend,
+  type OfferCheck,
+  readAntigravityTier,
+  writeAntigravityTier,
+} from "./antigravityAuth";
+import { readEnvAntigravityEnterprise } from "./antigravityEnterprise";
 import { ANTIGRAVITY_READ_HOME } from "./antigravityFolder";
 import { AntigravityOffers } from "./antigravityModels";
 import type { AgyLaunch, AntigravitySessionDeps } from "./antigravitySession";
@@ -53,7 +61,7 @@ export class AntigravityHome {
     | undefined;
   private noteCutOff: ((accountId: string, cutOff: CutOff) => void) | undefined;
   private vault:
-    | Pick<
+    | (Pick<
         AccountVault,
         | "list"
         | "get"
@@ -64,6 +72,7 @@ export class AntigravityHome {
         | "onCutOffChange"
         | "modelHolds"
       >
+      & Partial<Pick<AccountVault, "antigravityEnterprise" | "planSync">>
     | undefined;
   private stopCutOffWatch: (() => void) | undefined;
   private served: Pick<ServedModels, "refresh"> | undefined;
@@ -117,6 +126,29 @@ export class AntigravityHome {
     });
   }
 
+  /**
+   * Wires the account vault's Gemini Enterprise lookup as soon as the vault
+   * exists, before `vault.warm()` checks saved accounts at startup.
+   */
+  bindVault(
+    vault: Pick<
+      AccountVault,
+      "list" | "get" | "cutOff" | "health" | "binding" | "pinnedAccount" | "onCutOffChange"
+    > &
+      Partial<Pick<AccountVault, "antigravityEnterprise" | "planSync">>,
+    accountsDir?: string,
+  ): void {
+    this.vault = vault;
+    if (accountsDir) this.accountsDir = accountsDir;
+    this.backend.setEnterpriseLookup((accountId) => {
+      const id =
+        accountId ??
+        vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID) ??
+        vault.list(ANTIGRAVITY_PROVIDER_ID)[0]?.id;
+      return id ? vault.antigravityEnterprise?.(id) : readEnvAntigravityEnterprise(process.env);
+    });
+  }
+
   connect(
     vault: AccountVault,
     pushed: Pick<PushedQuotaStore, "replace">,
@@ -127,9 +159,8 @@ export class AntigravityHome {
     noteCutOff: (accountId: string, cutOff: CutOff) => void,
     offers: { served: Pick<ServedModels, "refresh">; accountsDir: string },
   ): void {
-    this.vault = vault;
+    this.bindVault(vault, offers.accountsDir);
     this.served = offers.served;
-    this.accountsDir = offers.accountsDir;
     // Before any allowance read or offer check below can start: those wait for it.
     this.settling = settleAntigravityAccounts(vault, offers.accountsDir).catch((caught) => {
       this.log(
@@ -151,6 +182,7 @@ export class AntigravityHome {
         (accountId) => this.folderOf(accountId),
         (accountId) =>
           join(offers.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId, ANTIGRAVITY_READ_HOME),
+        (accountId) => vault.antigravityEnterprise(accountId),
       ),
       activeAccountId: () => vault.pinnedAccount(ANTIGRAVITY_PROVIDER_ID),
       record: (accountId, windows) => pushed.replace(accountId, windows),
@@ -187,13 +219,55 @@ export class AntigravityHome {
   }
 
   /**
-   * The crewmates' session factory: a changed offer re-reads that account's
-   * list, and each turn's start and end pace the allowance's working reads.
+   * Whether an Antigravity account is Gemini Enterprise / Google Cloud-backed
+   * and therefore eligible to serve the First Mate seat (`docs/antigravity-client.md`).
+   * Consumer personal Antigravity accounts remain crewmate-only.
    */
-  sessions(clientVersion: string, served: Pick<ServedModels, "refresh">): SessionFactory {
+  isEnterpriseAccount(accountId: string): boolean {
+    const account = this.vault?.get(accountId);
+    if (account?.providerId !== ANTIGRAVITY_PROVIDER_ID) return false;
+    const enterprise = this.vault?.antigravityEnterprise?.(accountId);
+    const plan =
+      this.vault?.planSync?.(accountId) ??
+      (this.accountsDir
+        ? readAntigravityTier(join(this.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId))
+        : undefined);
+    return antigravityAccountServesFirstmate({
+      providerId: account.providerId,
+      antigravityEnterprise: enterprise,
+      plan,
+    });
+  }
+
+  /**
+   * The Antigravity session factory: crewmates on every account, and the
+   * First Mate seat on Gemini Enterprise / Google Cloud accounts when `paths`
+   * provides the home's `firstmateAntigravityDir`. A changed offer re-reads
+   * that account's list, and each turn's start and end pace the allowance's
+   * working reads.
+   */
+  sessions(
+    clientVersion: string,
+    served: Pick<ServedModels, "refresh">,
+    paths?: Pick<AppPaths, "firstmateAntigravityDir">,
+  ): SessionFactory {
     return createAntigravitySessionFactory({
       clientVersion,
+      ...(paths ? { seatHome: paths.firstmateAntigravityDir } : {}),
       accountFolder: (accountId) => this.folderOf(accountId),
+      accountEnterprise: (accountId) => this.vault?.antigravityEnterprise?.(accountId),
+      isEnterpriseAccount: (accountId) => this.isEnterpriseAccount(accountId),
+      onTier: (accountId, tier) => {
+        if (!this.accountsDir) return;
+        const dir = join(this.accountsDir, ANTIGRAVITY_PROVIDER_ID, accountId);
+        if (readAntigravityTier(dir) === tier) return;
+        try {
+          writeAntigravityTier(dir, tier);
+        } catch {
+          return;
+        }
+        void this.vault?.health(accountId, { refresh: true }).catch(() => {});
+      },
       ...(this.standIns.launch ? { launch: this.standIns.launch } : {}),
       ...(this.standIns.home ? { home: this.standIns.home } : {}),
       log: (line) => console.warn(`[antigravity-session] ${line}`),

@@ -136,6 +136,12 @@ export type ModelSlotsOptions = {
    * account may announce.
    */
   canAnnounce?: (accountId: string) => boolean;
+  /**
+   * Whether a provider currently answers the First Mate: defaults to
+   * `providerServesRole(providerId, "firstmate")`, and widens to include
+   * Antigravity when an enabled Gemini Enterprise account is signed in.
+   */
+  servesFirstmate?: (providerId: string) => boolean;
   /** The clock an arrival's "new" mark is stamped and aged on. */
   now?: () => number;
 };
@@ -227,7 +233,10 @@ export class ModelSlots {
    * model could not say why the crew waits.
    */
   firstmateRoutable(available: PiModelRef[]): RoutableLevels {
-    const serving = available.filter((model) => providerServesRole(model.provider, "firstmate"));
+    const serves =
+      this.options.servesFirstmate ??
+      ((providerId: string) => providerServesRole(providerId, "firstmate"));
+    const serving = available.filter((model) => serves(model.provider));
     const levels = this.ladder(serving);
     return levels.rung === "waiting" ? this.fallback(serving) : levels;
   }

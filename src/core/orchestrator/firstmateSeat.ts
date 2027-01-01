@@ -806,7 +806,17 @@ export class FirstmateSeat {
   async applyAccountSetting(from?: string | null): Promise<void> {
     const flagship = this.options.flagship;
     if (!flagship || this.localSeat) return;
-    if (this.host.running() || this.session?.isStreaming()) return;
+    if (crewOnlyFirstmate(this.options)) {
+      if (this.creating || this.host.running() || this.session.isStreaming()) {
+        this.modelChanged = true;
+        return;
+      }
+      this.detach();
+      await this.ensureSession();
+      void this.host.drain();
+      return;
+    }
+    if (this.host.running() || this.session.isStreaming()) return;
     const persisted = this.options.settings.getFirstmateAccount();
     if (!persisted || persisted === (this.boundAccountId ?? from)) return;
     if (!flagship.isEligible(persisted)) return;
@@ -975,9 +985,11 @@ export class FirstmateSeat {
     }
     // The seat has no account to ladder: it stays.
     if (this.localSeat) return session;
-    // A picker change made during the preceding turn becomes one coherent
-    // model/account attachment now, before allowance admission reads it.
-    if (this.modelChanged) {
+    // A picker change made during the preceding turn, or an account that now
+    // serves crewmates only (such as turning Gemini Enterprise off on
+    // Antigravity), becomes one coherent model/account attachment now, before
+    // allowance admission reads it.
+    if (this.modelChanged || crewOnlyFirstmate(this.options)) {
       this.modelChanged = false;
       this.detach();
       const reopened = await this.ensureSession();
@@ -1686,12 +1698,14 @@ export class FirstmateSeat {
           this.options.settings.getFirstmateModel()?.provider,
           account ? flagship?.providerOf(account) : undefined,
         ];
-    // A provider whose catalog roles leave out the first mate, as
-    // Antigravity's do, is never named: signing in again there cannot help.
+    // A provider whose catalog roles leave out the first mate, as consumer
+    // Antigravity's do, is never named unless a seatable account stands on it.
     const provider = candidates.find(
       (id) =>
         id !== undefined &&
-        (isCustomApiProvider(id) || catalogEntry(id)?.roles.includes("firstmate") === true),
+        (isCustomApiProvider(id) ||
+          catalogEntry(id)?.roles.includes("firstmate") === true ||
+          Boolean(flagship?.hasSeatableAccount?.(id))),
     );
     if (provider && isCustomApiProvider(provider)) {
       const label =

@@ -1,6 +1,6 @@
 import type { AccountView } from "@shared/accounts";
 import type { AllowanceReaderCheck } from "@shared/allowanceReader";
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { ANTIGRAVITY_PROVIDER_ID, type AntigravityEnterpriseConfig } from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
 import { takesBudget } from "@shared/budgetProviders";
 import { isCustomApiProvider } from "@shared/customApi";
@@ -80,6 +80,15 @@ export type AccountActions = {
    * accounts only, so absent on a computer that runs work.
    */
   saveBudget?: (account: AccountView, budget: AccountBudget | null) => Promise<unknown>;
+  /**
+   * Saves or, with null, removes Gemini Enterprise / Google Cloud settings on
+   * an Antigravity account (docs/antigravity-client.md): the first mate's
+   * computer's own accounts only, so absent on a computer that runs work.
+   */
+  saveAntigravityEnterprise?: (
+    account: AccountView,
+    config: AntigravityEnterpriseConfig | null,
+  ) => Promise<unknown>;
   /** The Use GitHub Enterprise row of a new Copilot account's code step, where it offers one. */
   enterprise?: (flow: SignInView) => EnterpriseChoice | undefined;
 };
@@ -403,6 +412,14 @@ export function AccountGroup({
                 ? {
                     budget: (budget: AccountBudget | null) =>
                       actions.saveBudget?.(account, budget) ?? Promise.resolve(),
+                  }
+                : {})}
+              {...(actions.saveAntigravityEnterprise &&
+              !place &&
+              account.providerId === ANTIGRAVITY_PROVIDER_ID
+                ? {
+                    antigravityEnterprise: (config: AntigravityEnterpriseConfig | null) =>
+                      actions.saveAntigravityEnterprise?.(account, config) ?? Promise.resolve(),
                   }
                 : {})}
               off={more.keepGoingOff ? { ...off, keepGoing: more.keepGoingOff } : off}

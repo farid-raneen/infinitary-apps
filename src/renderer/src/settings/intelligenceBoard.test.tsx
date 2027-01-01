@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { hideShownPrivate, revealPrivate } from "../app/privateOnScreen";
+import { AntigravityEnterpriseSheet } from "./AntigravityEnterpriseSheet";
 import {
   FirstmateModelRow,
   FirstmateModelSelect,
@@ -93,6 +94,44 @@ describe("Firstmate model options", () => {
     );
     expect(html).toContain('value="cursor/composer"');
     expect(html).toContain("cannot run your first mate");
+  });
+
+  it("excludes consumer Antigravity models and includes Gemini Enterprise Antigravity models when extraProviders allows google-antigravity", () => {
+    const agyModel = { provider: "google-antigravity", id: "gemini-3.1-pro-high" };
+    const codexModel = { provider: "openai-codex", id: "gpt-5.5" };
+    expect(firstmateModelChoices([agyModel, codexModel])).toEqual([codexModel]);
+    expect(firstmateModelChoices([agyModel, codexModel], new Set(["google-antigravity"]))).toEqual([
+      agyModel,
+      codexModel,
+    ]);
+
+    const enterpriseSelect = renderToStaticMarkup(
+      <FirstmateModelSelect
+        chosen={agyModel}
+        available={[agyModel, codexModel]}
+        extraProviders={new Set(["google-antigravity"])}
+        onChange={() => {}}
+      />,
+    );
+    expect(enterpriseSelect).toContain('value="google-antigravity/gemini-3.1-pro-high"');
+    expect(enterpriseSelect).toContain("Antigravity · gemini-3.1-pro-high");
+    expect(enterpriseSelect).not.toContain("cannot run your first mate");
+
+    const sheet = renderToStaticMarkup(
+      <AntigravityEnterpriseSheet
+        account={{
+          id: "acct_agy_1",
+          antigravityEnterprise: {
+            project: "gemini-enterprise-subscription",
+            profile: "raneen",
+          },
+        }}
+        save={async () => {}}
+      />,
+    );
+    expect(sheet).toContain("Gemini Enterprise");
+    expect(sheet).toContain("gemini-enterprise-subscription");
+    expect(sheet).toContain("Turn off Gemini Enterprise");
   });
 });
 

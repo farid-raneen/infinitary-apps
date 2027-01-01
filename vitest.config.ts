@@ -299,6 +299,7 @@ const isolatedUnit = [
   "src/core/pi/customApiUnofferedToolSession.test.ts",
   "src/core/pi/customApiUsageFacts.test.ts",
   "src/core/pi/customApiCompactedThinking.test.ts",
+  "src/core/pi/customApiGoogleThoughtSignatureSession.test.ts",
   "src/core/pi/customApiPolicy.test.ts",
   "src/core/pi/openRouterRefusal.test.ts",
   "src/core/pi/customApiProtocol.test.ts",

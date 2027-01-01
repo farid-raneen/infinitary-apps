@@ -1359,6 +1359,50 @@ describe("a first mate saved on Antigravity", () => {
     const signIn = t.cards().find((card) => card.title === "A provider needs sign in");
     expect(signIn?.body).toBe(FIRSTMATE_NO_PROVIDER_SIGN_IN_WORDS);
   });
+
+  it("runs the First Mate seat on a Gemini Enterprise Antigravity account and moves off if Gemini Enterprise is turned off", async () => {
+    const enterpriseAccount = {
+      id: "acct_agy_ent",
+      providerId: "google-antigravity",
+      label: "Gemini Enterprise",
+      enabled: true,
+      connected: true,
+      antigravityEnterprise: {
+        project: "gemini-enterprise-subscription",
+        profile: "raneen",
+      },
+    };
+    const t = setupWithFlagship({
+      antigravitySeat: true,
+      accounts: [
+        enterpriseAccount,
+        { id: "acct_codex", providerId: "openai-codex", label: "Codex", enabled: true },
+      ],
+      availableModels: [SAVED, CODEX_MODEL],
+    });
+    t.settings.setFirstmateModel(SAVED);
+
+    await t.agent.converse("Morning status on Enterprise");
+    await tick();
+
+    expect(t.settings.getFirstmateModel()).toEqual(SAVED);
+    expect(t.specs[0]?.binding).toEqual({ backend: "antigravity", accountId: "acct_agy_ent" });
+    expect(t.settings.getFirstmateAntigravitySession()).toBe("agy-enterprise-session");
+    expect(t.cards().filter((card) => card.id === "card-fm-crew-only")).toHaveLength(0);
+    (t.sessions[0] as FakeSession).emitTurnEnd("All clear on Enterprise.");
+    (t.sessions[0] as FakeSession).resolveNextPrompt();
+    await tick();
+
+    // Turning Gemini Enterprise off returns the account to consumer crewmate-only, moving First Mate off at the next attach.
+    delete t.account("acct_agy_ent").antigravityEnterprise;
+    await t.agent.applyAccountSetting();
+    await t.agent.converse("Next turn after turning Enterprise off");
+    await tick();
+
+    expect(t.settings.getFirstmateModel()).toEqual(CODEX_MODEL);
+    expect(t.specs[1]?.binding).toMatchObject({ backend: "pi" });
+    expect(t.cards().filter((card) => card.id === "card-fm-crew-only")).toHaveLength(1);
+  });
 });
 
 // The ask: the first mate's automatic pick holds only models of providers the

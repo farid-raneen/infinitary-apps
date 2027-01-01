@@ -511,6 +511,8 @@ The app compares that joined id there, so an earlier call id that comes with a n
 Pi writes a call id the server left out there as a word, `null` or `undefined`, so that reply passes the check.
 A request carries an id twice, so two ids of the largest size fill the 1 MiB every request may use.
 A conversation moved to another model has its earlier ids rewritten by Pi where the new protocol's own rule is narrower.
+
+On Vertex AI and Gemini OpenAI-compatible hosts (`aiplatform.googleapis.com`, `<region>-aiplatform.googleapis.com`, or `generativelanguage.googleapis.com`), `src/core/pi/customApiGoogleThoughtSignature.ts` also keeps a fallback to Google's documented `skip_thought_signature_validator` when an assistant tool turn has no captured signature, and never sends synthetic `extra_content` to non-Google endpoints.
 A tool call the app quit in the middle of reaches the paired-history check already answered as unknown, because the session answers it when the record reopens (`docs/architecture.md`, "Sessions").
 A call to a tool the request did not offer, such as `Read` where the app offers `read`, is passed on beside any other call:
 the session answers it `Tool Read not found` and the turn goes on, so the model can correct itself.

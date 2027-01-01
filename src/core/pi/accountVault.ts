@@ -12,6 +12,12 @@ import { join } from "node:path";
 import type { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import type { AccountView } from "@shared/accounts";
 import { savedUseOn } from "@shared/accountUseOn";
+import {
+  ANTIGRAVITY_PROVIDER_ID,
+  type AntigravityEnterpriseConfig,
+  antigravityEnterpriseSchema,
+  normalizeAntigravityEnterprise,
+} from "@shared/antigravity";
 import { type CutOff, isLapsedRefresh, spentHoldOver } from "@shared/authFailure";
 import { type AccountBudget, accountBudgetSchema } from "@shared/budget";
 import { takesBudget } from "@shared/budgetProviders";
@@ -60,6 +66,10 @@ import {
   type RenewReason,
   servesModels,
 } from "../accounts/credentialHealth";
+import {
+  clearAntigravityMiseCache,
+  readEnvAntigravityEnterprise,
+} from "../antigravity/antigravityEnterprise";
 import type { AppPaths } from "../paths";
 import type { AccountCutOff, AccountRecord, HoldSeen, QuotaWait } from "./accountRecord";
 import { AccountVaultCustom } from "./accountVaultCustom";
@@ -297,6 +307,7 @@ export class AccountVault {
     // Read after the status, so the row says what stands as it is sent.
     const cutOff = this.cutOff(account.id);
     const modelHolds = this.modelHolds.standing(account.id);
+    const antigravityEnterprise = this.antigravityEnterprise(account.id);
     return {
       id: account.id,
       providerId: account.providerId,
@@ -309,6 +320,7 @@ export class AccountVault {
       ...(account.useSavedResets === true ? { useSavedResets: true } : {}),
       ...(account.allowanceReader ? { allowanceReader: account.allowanceReader } : {}),
       ...(this.budget(account.id) ? { budget: this.budget(account.id) } : {}),
+      ...(antigravityEnterprise ? { antigravityEnterprise } : {}),
       ...(account.useOn ? { useOn: [...account.useOn] } : {}),
       createdAt: account.createdAt,
       ...(account.lastConnectedAt ? { lastConnectedAt: account.lastConnectedAt } : {}),
@@ -328,7 +340,10 @@ export class AccountVault {
     providerId: string,
     type: "oauth" | "api_key",
     bridge: AuthInteractionBridge,
-    options: { enterpriseHost?: string } = {},
+    options: {
+      enterpriseHost?: string;
+      antigravityEnterprise?: AntigravityEnterpriseConfig;
+    } = {},
   ): Promise<AccountRecord> {
     if (!isOfferedProvider(providerId)) {
       throw new Error("This provider is not available to connect.");
@@ -339,6 +354,15 @@ export class AccountVault {
         : githubEnterpriseHost(options.enterpriseHost);
     if (options.enterpriseHost !== undefined && !enterpriseHost)
       throw new Error(CODE_STEP_WORDS.badEnterprise);
+    if (options.antigravityEnterprise !== undefined && providerId !== ANTIGRAVITY_PROVIDER_ID) {
+      throw new Error("Only an Antigravity account takes Gemini Enterprise settings.");
+    }
+    const antigravityEnterprise =
+      providerId === ANTIGRAVITY_PROVIDER_ID && options.antigravityEnterprise !== undefined
+        ? normalizeAntigravityEnterprise(
+            antigravityEnterpriseSchema.parse(options.antigravityEnterprise),
+          )
+        : undefined;
     this.machineLogins.refuseSecond(providerId, this.list(providerId).length);
     // Set before any await, so a second click cannot start another login
     // while this one still holds the client. The button's own busy flag
@@ -357,6 +381,7 @@ export class AccountVault {
         type,
         bridge,
         ...(enterpriseHost ? { enterpriseHost } : {}),
+        ...(antigravityEnterprise ? { antigravityEnterprise } : {}),
         ...claudeLoginContext(providerId, id, this.liveAccounts(), (a) => this.refFor(a)),
       });
       const record: AccountRecord = {
@@ -367,6 +392,7 @@ export class AccountVault {
         enabled: true,
         createdAt: Date.now(),
         lastConnectedAt: Date.now(),
+        ...(antigravityEnterprise ? { antigravityEnterprise } : {}),
       };
       const isFirstOfProvider = !this.registry.accounts.some(
         (entry) => entry.providerId === providerId,
@@ -1377,6 +1403,54 @@ export class AccountVault {
     if (!account?.budget || !this.get(accountId)) return undefined;
     const read = accountBudgetSchema.safeParse(account.budget);
     return read.success ? read.data : undefined;
+  }
+
+  /**
+   * Saves or clears Gemini Enterprise / Google Cloud settings on an Antigravity
+   * account (docs/antigravity-client.md, "Gemini Enterprise").
+   */
+  setAntigravityEnterprise(
+    accountId: string,
+    config: AntigravityEnterpriseConfig | undefined,
+  ): void {
+    const account = this.requireRegistryAccount(accountId);
+    if (account.providerId !== ANTIGRAVITY_PROVIDER_ID) {
+      throw new Error("Only an Antigravity account takes Gemini Enterprise settings.");
+    }
+    const normalized =
+      config === undefined
+        ? undefined
+        : normalizeAntigravityEnterprise(antigravityEnterpriseSchema.parse(config));
+    if (normalized) account.antigravityEnterprise = normalized;
+    else delete account.antigravityEnterprise;
+    clearAntigravityMiseCache();
+    this.lastStatus.delete(accountId);
+    this.statusReadAt.delete(accountId);
+    this.lastHealth.delete(accountId);
+    this.healthReadAt.delete(accountId);
+    this.saveRegistry();
+    if (this.cutOff(accountId)?.class === "signed_out") this.clearCutOff(accountId);
+  }
+
+  /**
+   * The Gemini Enterprise / Google Cloud settings active for an Antigravity
+   * account: its saved row, or `INFINITARY_ANTIGRAVITY_*` defaults when unset.
+   */
+  antigravityEnterprise(accountId: string): AntigravityEnterpriseConfig | undefined {
+    const account = this.registry.accounts.find((entry) => entry.id === accountId);
+    if (!account || account.providerId !== ANTIGRAVITY_PROVIDER_ID || !this.get(accountId)) {
+      return undefined;
+    }
+    if (account.antigravityEnterprise !== undefined) {
+      const read = antigravityEnterpriseSchema.safeParse(account.antigravityEnterprise);
+      if (read.success) return normalizeAntigravityEnterprise(read.data);
+    }
+    return readEnvAntigravityEnterprise(process.env);
+  }
+
+  /** Last-known plan tier reported by the account's backend (`AccountStatus.identity.plan`). */
+  planSync(accountId: string): string | undefined {
+    return this.lastStatus.get(accountId)?.identity?.plan;
   }
 
   /** A custom connection's Save changed or removed its allowance reader. */

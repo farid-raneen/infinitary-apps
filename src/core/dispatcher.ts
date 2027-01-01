@@ -1307,7 +1307,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
               )
           : services.flagship.servesFirstmate(model.provider))
       ) {
-        const account = services.vault.list(model.provider)[0];
+        const pinnedId = services.vault.pinnedAccount(model.provider);
+        const account =
+          (pinnedId ? services.vault.get(pinnedId) : undefined) ??
+          services.vault.list(model.provider)[0];
         const name = services.flagship.providerNameOf(model.provider);
         throw new Error(
           account
@@ -1477,7 +1480,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       if (
         accountId !== null &&
         model &&
-        providerServesRole(model.provider, "firstmate") &&
+        (providerServesRole(model.provider, "firstmate") ||
+          services.flagship.servesFirstmate(model.provider)) &&
         provider !== model.provider
       ) {
         const name = services.flagship.providerNameOf(provider ?? "");

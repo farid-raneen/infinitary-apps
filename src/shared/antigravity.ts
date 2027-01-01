@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import * as m from "./i18n/messages.generated.ts";
 import type { SignInWarning } from "./providers.ts";
@@ -12,6 +13,110 @@ import type { SignInWarning } from "./providers.ts";
 
 /** The provider id of a Google AI plan run through the installed Antigravity. */
 export const ANTIGRAVITY_PROVIDER_ID = "google-antigravity";
+
+export const ANTIGRAVITY_ENTERPRISE_NAME_MAX = 128;
+export const ANTIGRAVITY_ENTERPRISE_PATH_MAX = 4096;
+
+/**
+ * Non-secret Gemini Enterprise / Google Cloud settings for an Antigravity
+ * account (docs/antigravity-client.md, "Gemini Enterprise"): project and
+ * location, optional Application Default Credentials path, optional isolated
+ * profile home or wrapper profile name, optional Mise / workspace directory,
+ * and optional `agy` executable path. No secret or token value ever lives here.
+ */
+export const antigravityEnterpriseSchema = z.strictObject({
+  project: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
+  location: z.string().trim().min(1).max(64).optional(),
+  credentialsPath: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+  profileHome: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+  profile: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_NAME_MAX).optional(),
+  workDir: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+  command: z.string().trim().min(1).max(ANTIGRAVITY_ENTERPRISE_PATH_MAX).optional(),
+});
+export type AntigravityEnterpriseConfig = z.infer<typeof antigravityEnterpriseSchema>;
+
+/** Trims every field and drops blank ones; undefined when nothing is set. */
+export function normalizeAntigravityEnterprise(
+  input: AntigravityEnterpriseConfig | null | undefined,
+): AntigravityEnterpriseConfig | undefined {
+  if (!input) return undefined;
+  const trim = (value: string | undefined) => {
+    const trimmed = value?.trim();
+    return trimmed ? trimmed : undefined;
+  };
+  const project = trim(input.project);
+  const location = trim(input.location);
+  const credentialsPath = trim(input.credentialsPath);
+  const profileHome = trim(input.profileHome);
+  const profile = trim(input.profile);
+  const workDir = trim(input.workDir);
+  const command = trim(input.command);
+  const normalized: AntigravityEnterpriseConfig = {
+    ...(project ? { project } : {}),
+    ...(location ? { location } : {}),
+    ...(credentialsPath ? { credentialsPath } : {}),
+    ...(profileHome ? { profileHome } : {}),
+    ...(profile ? { profile } : {}),
+    ...(workDir ? { workDir } : {}),
+    ...(command ? { command } : {}),
+  };
+  return Object.keys(normalized).length > 0 ? normalized : undefined;
+}
+
+/**
+ * Whether `config` names a Gemini Enterprise / Google Cloud setup rather than
+ * only a custom `agy` binary path: at least a project, credentials path,
+ * profile, profile home or workspace Mise directory must be set.
+ */
+export function hasAntigravityEnterpriseConfig(
+  config: AntigravityEnterpriseConfig | null | undefined,
+): boolean {
+  const normalized = normalizeAntigravityEnterprise(config);
+  return Boolean(
+    normalized &&
+      (normalized.project ||
+        normalized.credentialsPath ||
+        normalized.profile ||
+        normalized.profileHome ||
+        normalized.workDir),
+  );
+}
+
+const CONSUMER_TIER_RE = /\b(google ai (pro|ultra|plus)|antigravity starter|free[- ]tier)\b/i;
+const ENTERPRISE_TIER_RE = /\b(gemini.*enterprise|code assist enterprise|google cloud)\b/i;
+
+/** Whether a plan tier `agy` reported in `session/new` is a consumer personal plan. */
+export function isConsumerAntigravityTier(tier: string | undefined): boolean {
+  return Boolean(tier && CONSUMER_TIER_RE.test(tier));
+}
+
+/** Whether a plan tier `agy` reported in `session/new` explicitly names Gemini Enterprise. */
+export function isEnterpriseAntigravityTier(tier: string | undefined): boolean {
+  return Boolean(tier && ENTERPRISE_TIER_RE.test(tier));
+}
+
+/**
+ * Whether an Antigravity account may seat the First Mate (issue #2065):
+ * consumer personal Antigravity sign-ins stay crewmate-only, while Gemini
+ * Enterprise / Google Cloud-backed sign-ins serve both First Mate and crew.
+ * A reported consumer personal tier always vetoes First Mate eligibility.
+ */
+export function antigravityAccountServesFirstmate(
+  account: {
+    providerId: string;
+    antigravityEnterprise?: AntigravityEnterpriseConfig | undefined;
+    plan?: string | undefined;
+  },
+  extraEnterpriseBacking = false,
+): boolean {
+  if (account.providerId !== ANTIGRAVITY_PROVIDER_ID) return false;
+  if (isConsumerAntigravityTier(account.plan)) return false;
+  return (
+    hasAntigravityEnterpriseConfig(account.antigravityEnterprise) ||
+    extraEnterpriseBacking ||
+    isEnterpriseAntigravityTier(account.plan)
+  );
+}
 
 /** Google's terms for Antigravity, which the sign-in links to. */
 export const ANTIGRAVITY_TERMS_URL = "https://antigravity.google/terms";

@@ -1,4 +1,8 @@
 import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/accounts";
+import {
+  type AntigravityEnterpriseConfig,
+  antigravityAccountServesFirstmate,
+} from "@shared/antigravity";
 import type { AccountBudget } from "@shared/budget";
 import { isCustomApiProvider } from "@shared/customApi";
 import { hereAs } from "@shared/deviceNames";
@@ -28,6 +32,11 @@ import {
   readerItem,
   useReaderSheet,
 } from "./AllowanceReaderSheet";
+import {
+  AntigravityEnterpriseSheet,
+  antigravityEnterpriseItem,
+  useAntigravityEnterpriseSheet,
+} from "./AntigravityEnterpriseSheet";
 import { groupRowView } from "./accountRows";
 import { BudgetLine, BudgetSheet, budgetItem, useBudgetSheet } from "./BudgetSheet";
 import type { ModelCheckLine } from "./modelChecks";
@@ -280,6 +289,7 @@ export function AccountRow({
   onAnswerUseOn,
   reader,
   budget,
+  antigravityEnterprise,
   off = {},
   arrived = false,
   place,
@@ -353,6 +363,12 @@ export function AccountRow({
    */
   budget?: (budget: AccountBudget | null) => Promise<unknown>;
   /**
+   * Saves Gemini Enterprise / Google Cloud settings on an Antigravity account
+   * (docs/antigravity-client.md), or turns them off with null: absent where
+   * the row offers none.
+   */
+  antigravityEnterprise?: (config: AntigravityEnterpriseConfig | null) => Promise<unknown>;
+  /**
    * Why an item is dim while the computer the account is on cannot take it
    * yet, saying so in its place: its sign-in, its own settings (Prefer,
    * Paused, Rename), Keep going on credits, a saved reset's use, Use
@@ -388,6 +404,7 @@ export function AccountRow({
   );
   const readerFill = useReaderSheet((state) => state.fill);
   const budgetOpen = useBudgetSheet((state) => state.open === account.id);
+  const enterpriseOpen = useAntigravityEnterpriseSheet((state) => state.open === account.id);
   // On a computer that runs work, its terminal is not the person's: a row
   // there names that computer's sign-in instead (below).
   const view = groupRowView(account, quotaRow, Date.now(), place !== undefined);
@@ -439,6 +456,9 @@ export function AccountRow({
     [
       reader ? readerItem(account.id, off.reader) : null,
       budget ? budgetItem(account.id, account.budget) : null,
+      antigravityEnterprise
+        ? antigravityEnterpriseItem(account.id, account.antigravityEnterprise)
+        : null,
       onUseSavedReset ? savedResetItem(quotaRow, onUseSavedReset, off.savedReset) : null,
       onSignInAnother
         ? {
@@ -592,6 +612,21 @@ export function AccountRow({
                       style={TAG_STYLE}
                     >
                       {m.settingsSubscriptionsReaderTag()}
+                    </AccountMark>
+                  )}
+                  {antigravityAccountServesFirstmate(account) && (
+                    <AccountMark
+                      words={
+                        account.antigravityEnterprise?.project
+                          ? m.settingsAntigravityEnterpriseTagWords({
+                              project: account.antigravityEnterprise.project,
+                            })
+                          : m.settingsAntigravityEnterpriseTagWordsNoProject()
+                      }
+                      data-antigravity-enterprise-tag=""
+                      style={TAG_STYLE}
+                    >
+                      {m.settingsAntigravityEnterpriseTag()}
                     </AccountMark>
                   )}
                   {useOn && <UseOnTag useOn={account.useOn} projects={useOn.projects} />}
@@ -775,6 +810,11 @@ export function AccountRow({
       {budgetOpen && budget && (
         <div className="fm-subs-panel" data-one-active-line={railUnder(seat)}>
           <BudgetSheet account={account} save={budget} />
+        </div>
+      )}
+      {enterpriseOpen && antigravityEnterprise && (
+        <div className="fm-subs-panel" data-one-active-line={railUnder(seat)}>
+          <AntigravityEnterpriseSheet account={account} save={antigravityEnterprise} />
         </div>
       )}
     </>

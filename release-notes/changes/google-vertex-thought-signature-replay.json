@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "google-vertex-thought-signature-replay",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "Google Vertex AI and Gemini custom API connections keep working across tool turns",
+      "body": "A custom API connection using Chat Completions against Google Vertex AI or Gemini now preserves thought signatures on tool calls across Save's check, multi-turn work and reopened sessions. Before, Gemini 3 and Gemini 4 models rejected follow-up tool turns with a missing thought signature error. Connections to other servers see no change.",
+      "noPicture": "No view changes: Save and multi-turn tool calls on Google custom API connections now succeed without changing any screen.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

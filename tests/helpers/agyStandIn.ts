@@ -66,7 +66,7 @@ export type AgyStep =
         | true
         | { name: string; kind: string; rawInput?: unknown; locations?: { path: string }[] };
     }
-  | { wait: "cancel" }
+  | { wait: "cancel" | "steer" }
   | { exit: number }
   /** It answers the prompt with the protocol's sign-in error, as when the sign-in lapsed mid-turn. */
   | { signedOut: true }
@@ -93,6 +93,8 @@ export type AgyStep =
 
 export type AgyScenario = {
   version?: string;
+  /** Whether it asks permission before each MCP tool call, as agy 1.5.20+ does in default mode. */
+  askTools?: boolean;
   /** The customization budget in the program's estimated tokens; 20,000 when unset, as the program's. */
   customizationBudget?: number;
   /** The person's own skills the program loads beside the app's tools, each by its estimated size. */
@@ -172,6 +174,8 @@ export type AgyScenario = {
   watchTurns?: boolean;
   /** The contract runner verifies that its provider processes have exited. */
   recordProcess?: boolean;
+  /** Refuse a mid-turn `session/prompt` even while waiting for a steer. */
+  refuseSteers?: boolean;
   /** Each prompt's steps, in order across every process the log holds. */
   turns: AgyStep[][];
 };
@@ -187,6 +191,7 @@ const flag = (name: string) => {
   return at >= 0 ? rest[at + 1] : undefined;
 };
 const geminiDir = flag("--gemini-dir");
+const agentName = flag("--agent");
 const scenario = JSON.parse(readFileSync(fixturePath, "utf8")) as AgyScenario;
 const models = scenario.models ?? [{ id: "gemini-3-pro", name: "Gemini 3 Pro" }];
 let currentModel = scenario.currentModel ?? models[0]?.id ?? "";
@@ -199,6 +204,40 @@ function log(entry: Record<string, unknown>): void {
 
 if (scenario.recordProcess) log({ pid: process.pid });
 
+function readConfigMcpServers(dir: string | undefined): {
+  servers: Http[];
+  redactedConfig?: Record<string, unknown>;
+} {
+  if (!dir) return { servers: [] };
+  const path = join(dir, "config", "mcp_config.json");
+  if (!existsSync(path)) return { servers: [] };
+  try {
+    const parsed = JSON.parse(readFileSync(path, "utf8")) as {
+      mcpServers?: Record<string, { serverUrl?: string; headers?: Record<string, string> }>;
+    };
+    const entries = Object.entries(parsed.mcpServers ?? {});
+    const servers: Http[] = [];
+    const redactedServers: Record<string, unknown> = {};
+    for (const [name, value] of entries) {
+      if (typeof value?.serverUrl !== "string") continue;
+      const headers = Object.entries(value.headers ?? {}).map(([hName, hVal]) => ({
+        name: hName,
+        value: hVal,
+      }));
+      servers.push({ type: "http", name, url: value.serverUrl, headers });
+      redactedServers[name] = {
+        serverUrl: value.serverUrl,
+        headers: Object.fromEntries(headers.map((h) => [h.name, "(present)"])),
+      };
+    }
+    return { servers, redactedConfig: { mcpServers: redactedServers } };
+  } catch {
+    return { servers: [] };
+  }
+}
+
+const configuredMcp = readConfigMcpServers(geminiDir);
+
 /** What the program found in its own folder when it started. */
 if (geminiDir) {
   const tokenPath = join(geminiDir, "antigravity-cli", "antigravity-oauth-token");
@@ -206,14 +245,38 @@ if (geminiDir) {
   try {
     if (lstatSync(tokenPath).isSymbolicLink()) tokenLink = readlinkSync(tokenPath);
   } catch {}
+  let agentPrompt: string | undefined;
+  if (agentName) {
+    const agentPath = join(geminiDir, "config", "agents", agentName, "agent.md");
+    if (existsSync(agentPath)) agentPrompt = readFileSync(agentPath, "utf8");
+  }
+  const hooksPresent = existsSync(join(geminiDir, "config", "hooks.json"));
   log({
-    started: { geminiDir },
+    started: {
+      geminiDir,
+      ...(agentName ? { agent: agentName } : {}),
+    },
+    ...(agentPrompt !== undefined ? { agentPrompt } : {}),
+    ...(configuredMcp.redactedConfig ? { mcpConfig: configuredMcp.redactedConfig } : {}),
+    hooksPresent,
+    cwd: process.cwd(),
     ...(process.env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE !== undefined
       ? { fileTokenStorage: process.env.AGY_CLI_FORCE_FILE_TOKEN_STORAGE }
       : {}),
     ...(process.env.AGY_CLI_DISABLE_AUTO_UPDATE !== undefined
       ? { autoUpdate: process.env.AGY_CLI_DISABLE_AUTO_UPDATE }
       : {}),
+    ...(process.env.GOOGLE_CLOUD_PROJECT !== undefined
+      ? { googleCloudProject: process.env.GOOGLE_CLOUD_PROJECT }
+      : {}),
+    ...(process.env.GOOGLE_CLOUD_LOCATION !== undefined
+      ? { googleCloudLocation: process.env.GOOGLE_CLOUD_LOCATION }
+      : {}),
+    ...(process.env.GOOGLE_APPLICATION_CREDENTIALS !== undefined
+      ? { googleApplicationCredentials: process.env.GOOGLE_APPLICATION_CREDENTIALS }
+      : {}),
+    ...(process.env.AGY_PROFILE !== undefined ? { agyProfile: process.env.AGY_PROFILE } : {}),
+    ...(process.env.HOME !== undefined ? { home: process.env.HOME } : {}),
     ...(tokenLink ? { tokenLink } : {}),
   });
 }
@@ -280,6 +343,7 @@ const servers = new Map<string, Http[]>();
 /** Each conversation's folder, which its own shell runs commands in. */
 const folders = new Map<string, string>();
 let cancelled: (() => void) | undefined;
+let steered: ((next: { id: number | string; steps: AgyStep[] }) => void) | undefined;
 let promptCount = logged().filter((entry) => entry.method === "session/prompt").length;
 
 function redacted(params: Record<string, unknown> | undefined): unknown {
@@ -309,7 +373,8 @@ async function toolClient(sessionId: string): Promise<Client> {
  * conversation's answer, as 1.5.6 does for one a conversation names.
  */
 async function listWhenOpened(sessionId: string): Promise<void> {
-  if (scenario.mcpHttp !== "unadvertised") return;
+  if (scenario.mcpHttp !== "unadvertised" && !agentName) return;
+  if ((servers.get(sessionId) ?? []).length === 0) return;
   const client = await toolClient(sessionId);
   try {
     const listed = await client.listTools();
@@ -397,6 +462,18 @@ async function runTurn(id: number | string, sessionId: string, steps: AgyStep[])
         rawInput: step.tool.args,
       };
       update(sessionId, toolCall);
+      if (scenario.askTools) {
+        const answer = (await ask("session/request_permission", {
+          sessionId,
+          toolCall,
+          options: [
+            { optionId: "allow", name: "Allow", kind: "allow_once" },
+            { optionId: "deny", name: "Deny", kind: "reject_once" },
+          ],
+        })) as { outcome?: { optionId?: string } };
+        log({ permission: answer });
+        if (answer?.outcome?.optionId !== "allow") continue;
+      }
       const budget = await cutTools(sessionId);
       if (budget.cut.length > 0) log({ cutTools: budget.cut });
       if (budget.cut.includes(step.tool.name)) {
@@ -496,6 +573,33 @@ async function runTurn(id: number | string, sessionId: string, steps: AgyStep[])
       });
       log({ permission: answer });
     } else if ("wait" in step) {
+      if (step.wait === "steer") {
+        const next = await new Promise<{ id: number | string; steps: AgyStep[] } | "cancelled">(
+          (resolve) => {
+            cancelled = () => {
+              steered = undefined;
+              resolve("cancelled");
+            };
+            steered = (incoming) => {
+              cancelled = undefined;
+              resolve(incoming);
+            };
+          },
+        );
+        if (next === "cancelled") {
+          stopReason = "cancelled";
+          break;
+        }
+        send({
+          id: turn.id,
+          result: { ...(stopReason ? { stopReason } : {}), ...(usage ? { usage } : {}) },
+        });
+        turn.id = next.id;
+        turn.steps.push(...next.steps);
+        stopReason = "end_turn";
+        usage = undefined;
+        continue;
+      }
       await new Promise<void>((resolve) => {
         cancelled = resolve;
       });
@@ -603,7 +707,11 @@ async function handle(message: Message): Promise<void> {
         mkdirSync(dirname(store), { recursive: true });
         appendFileSync(store, "");
       }
-      servers.set(id, params.mcpServers as Http[]);
+      const sessionServers =
+        Array.isArray(params.mcpServers) && (params.mcpServers as Http[]).length > 0
+          ? (params.mcpServers as Http[])
+          : configuredMcp.servers;
+      servers.set(id, sessionServers);
       if (typeof params.cwd === "string") folders.set(id, params.cwd);
       await listWhenOpened(id);
       log({ created: id });
@@ -646,7 +754,11 @@ async function handle(message: Message): Promise<void> {
         send({ id: message.id, error: { code: -32002, message: "Session not found" } });
         return;
       }
-      servers.set(sessionId, params.mcpServers as Http[]);
+      const resumedServers =
+        Array.isArray(params.mcpServers) && (params.mcpServers as Http[]).length > 0
+          ? (params.mcpServers as Http[])
+          : configuredMcp.servers;
+      servers.set(sessionId, resumedServers);
       await listWhenOpened(sessionId);
       send({ id: message.id, result: { configOptions: configOptions() } });
       return;
@@ -730,6 +842,12 @@ async function handle(message: Message): Promise<void> {
       const steps = turns[promptCount] ?? [{ say: "Nothing more scripted." }];
       promptCount += 1;
       if (running) {
+        if (steered && !scenario.refuseSteers) {
+          const deliver = steered;
+          steered = undefined;
+          deliver({ id: message.id as number, steps });
+          return;
+        }
         // The app holds a crewmate's steer for its next turn, so a prompt
         // while one runs is the app's fault: refuse it, as the program does.
         log({ refusedSteer: message.id });

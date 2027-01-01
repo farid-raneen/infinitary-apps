@@ -274,6 +274,7 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
     now,
   });
   const { vault } = store;
+  antigravity.bindVault(vault, options.paths.accountsDir);
   const health = new CredentialHealthService({
     host: {
       listEnabled: () =>

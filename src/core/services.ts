@@ -1623,6 +1623,16 @@ async function buildServices(
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     moveBeforeDisconnect: (key) =>
       claudeCards.disconnect(key, (id) => supervisor.moves.noteDisconnect(id)),
+    setAntigravityEnterprise: async (accountId, config) => {
+      vault.setAntigravityEnterprise(accountId, config ?? undefined);
+      await vault.status(accountId, { refresh: true }).catch(() => undefined);
+      await served.refresh(accountId).catch(() => undefined);
+      void antigravity.checkAccount(accountId);
+      void antigravity.press();
+      await firstmate.applyAccountSetting();
+      firstLaunch.reconcile();
+      emit("inf:models:changed", { ok: true });
+    },
     claudeSignInEnded: claudeCards.signInEnded,
     redeemSavedReset: credits.redeemSavedReset,
     setUseSavedResets: credits.setUseSavedResets,

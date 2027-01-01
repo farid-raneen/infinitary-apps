@@ -1,13 +1,14 @@
 # The Antigravity client
 
-Infinitary runs crewmates, never the first mate, on a person's Google AI plan through the Antigravity program they installed (`agy`), in its mode for other apps, `agy acp`.
-The captain granted this exception to the rule that every supported subscription runs through Pi, for crewmates on the program as Google ships it (`docs/principles.md`); Claude and Cursor are the other exceptions, Claude on its own client (`docs/claude-client.md`) and Cursor through Grok Build, crew only.
+Infinitary runs crewmates on a person's Google AI plan through the Antigravity program they installed (`agy`), in its mode for other apps, `agy acp`, and also runs the first mate when the account is backed by Google Cloud / Gemini Enterprise (`antigravityEnterprise`).
+The captain granted this exception to the rule that every supported subscription runs through Pi, for crewmates on the program as Google ships it and for the first mate on Gemini Enterprise (`docs/principles.md`); Claude and Cursor are the other exceptions, Claude on its own client (`docs/claude-client.md`) and Cursor through Grok Build, crew only.
 Every Antigravity touchpoint stays behind `src/core/antigravity/`.
 
-## Crewmates only
+## Crewmates only on personal plans, and Gemini Enterprise for the first mate
 
-Antigravity's catalog roles are crewmates only (`roles: ["crewmate"]`, `src/shared/providers.ts`), and its backend has no first mate seat (`SEAT_BINDINGS`, `flagship.ts`): its chip sits under crew only, and routing never offers its models to the first mate.
-A first mate saved on an Antigravity model moves at the next start to the automatic pick among the other subscriptions, which is saved; one card names the new model and offers Settings (`firstmateCrewOnlyCard`), and the first turn gets the seat-moved wake with the digest of the recent turns (`FirstmateSeat.leaveCrewOnly`).
+Antigravity's catalog roles stay crewmates only by default (`roles: ["crewmate"]`, `src/shared/providers.ts`), so its chip sits under crew only and consumer personal Antigravity sign-ins (such as Google AI Pro, Google AI Ultra and Antigravity Starter Quota) never seat the first mate.
+When an Antigravity account on the home computer is configured for Gemini Enterprise / Google Cloud (`antigravityAccountServesFirstmate`, `SEAT_BINDINGS.antigravity`, `flagship.ts`), its Gemini models join the first mate's routing pool and model picker alongside crewmates.
+A first mate saved on an Antigravity model whose account is a consumer personal plan (or had Gemini Enterprise turned off) moves at the next attach to the automatic pick among the other subscriptions, which is saved; one card names the new model and offers Settings (`firstmateCrewOnlyCard`), and the first turn gets the seat-moved wake with the digest of the recent turns (`FirstmateSeat.leaveCrewOnly`).
 With no other subscription that can run the first mate, the first-launch screen asks for one.
 The saved conversation id (`firstmate-antigravity-session`) stays until Forget removes it with the first mate's other transcripts.
 The folder it kept (`firstmate/antigravity`) goes at the next start,
@@ -16,6 +17,20 @@ since nothing opens it and it may hold words from outside past their days (`remo
 "The Antigravity program's own conversations").
 
 An earlier version turned Antigravity off for every person and asked each saved sign-in to move on a card; that card comes down once Antigravity is on again (`syncComingSoonCards`, docs/architecture.md, "Provider set").
+
+## Gemini Enterprise and Mise directory setups
+
+Google's December 2, 2026 response on `https://github.com/google-antigravity/antigravity-cli/issues/2065` keeps consumer personal Antigravity accounts to unmodified subagent use while explicitly allowing Gemini in an external agent loop under Gemini Enterprise / Google Cloud or API-key auth.
+In Settings → Intelligence, an Antigravity row's menu offers **Gemini Enterprise** (`AntigravityEnterpriseSheet.tsx`, `inf:accounts:antigravity-enterprise`), saving non-secret Enterprise metadata on the account row (`project`, `location`, `profile`, `workDir`, `profileHome`, `credentialsPath`, `command`), with `INFINITARY_ANTIGRAVITY_*` environment defaults when unset (`antigravityEnterprise.ts`).
+`resolveAntigravityLaunchContext` resolves directory-scoped Mise configurations (`mise env --json` and `mise which agy` in `workDir`), preserves the user's real `~/.local/bin/agy` wrapper ahead of Mise install directories and system paths (`agyExecutable.ts`) even when `profileHome` overrides `HOME`, sets `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_QUOTA_PROJECT`, `CLOUDSDK_CORE_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `GOOGLE_APPLICATION_CREDENTIALS` and `AGY_PROFILE`, and runs non-project `agy` spawns with process `cwd` set to `workDir` while keeping `session/new`'s `cwd` on the isolated scratch folder or `firstmateHomeDir`.
+Token linking (`linkAgyOwnSignIn`) reads only from the Enterprise profile's isolated `tokenEnv` (`profileHome` or `~/.gemini-profiles/<profile>`), skipping personal `$HOME/.gemini` token links whenever an Enterprise profile is active so personal and Enterprise tokens never cross-contaminate.
+Even when Gemini Enterprise is configured on the row, `AntigravitySession` checks the live plan tier reported by `session/new` (`isConsumerAntigravityTier`) and refuses the first mate seat (`ANTIGRAVITY_WORDS.enterpriseOnly`) if `agy` is still signed in to a consumer personal plan.
+
+## The first mate's seat
+
+On a Gemini Enterprise Antigravity account, `AntigravitySession` opens the first mate's rolling conversation in `firstmate/antigravity` (`writeAntigravitySeatHome`, `ANTIGRAVITY_SEAT_AGENT = "infinitary-firstmate"`), requiring `agy` 1.5.20 or later (`AGY_SEAT_OLDEST`).
+The custom agent sets `excludeDefaultComponents: true`, `inheritCustomizations: false` and `inheritMcp: true`, writes the byte-stable first mate prompt into `agent.md` and the eager `infinitary` loopback MCP server into `config/mcp_config.json`, holds the tool server closed until a turn runs (`AcpToolServer.hold`), pages tool answers past `ANTIGRAVITY_TOOL_ANSWER_WHOLE` (9,000 bytes), delivers mid-turn native steers (`steer: "native"`), applies per-turn thinking levels, and never installs `crewHooks` or crewmate project/personal instructions.
+If the program asks permission for or emits a built-in coding tool outside the first mate's `infinitary` MCP tools (`seatAllows`), the turn is refused and stopped (`ANTIGRAVITY_WORDS.notIsolated`).
 
 ## Google's terms
 
@@ -207,7 +222,7 @@ The rest of this section and the folder steps in the sections below describe the
 A failed exit's words, below, hold for both too.
 
 
-Antigravity serves crewmates only in the catalog (`google-antigravity`, `src/shared/providers.ts`), backed by `AntigravityAuthBackend` (`antigravityAuth.ts`); its bindings, `antigravity-folder` and `antigravity-login`, seat no first mate (`SEAT_BINDINGS`).
+Antigravity serves crewmates only in the default catalog (`google-antigravity`, `src/shared/providers.ts`), backed by `AntigravityAuthBackend` (`antigravityAuth.ts`); its bindings, `antigravity-folder` and `antigravity-login`, seat the first mate only when the account is Gemini Enterprise / Google Cloud-backed (`SEAT_BINDINGS`, `antigravityAccountServesFirstmate`).
 Each folder account keeps its own agy directory inside its vault directory at `accounts/google-antigravity/<id>/home/.gemini` (mode `0700`), marked by `antigravity-folder.json`, and every `agy` run for it passes `--gemini-dir` (or `HOME` / `USERPROFILE` for the allowance read) and `AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1` (`buildAgyFolderLaunch`, `antigravityFolder.ts`).
 Its chip is off, with "install Antigravity CLI first", on a computer without the program, and a link beside it, "Install Antigravity CLI", opens Google's install page on its CLI tab (`ANTIGRAVITY_CLI_INSTALL_URL`); the chip's reason names the program (`agy`) and says Google's Antigravity app and IDE do not include it.
 On macOS, when `/Applications` or `~/Applications` holds a bundle whose name starts with Antigravity (Google's desktop app or Antigravity IDE) and no `agy` is found, the reason says that app is there without Antigravity CLI instead (`antigravityAppFound`, the backend's `unavailable().appFound`), and a home names the work computer in the same words.
@@ -322,4 +337,4 @@ A crewmate there resumes on the same computer; a signed-out account cannot take 
 Its row's menu offers "Sign in with another Google account" as the home's row does: `inf:accounts:sign-in` with `another` and that computer's `deviceId` reaches it as `inf:sign-ins:start` with `another` (`computer-sign-in-another`), which runs `agy acp --login` into that row's own folder there with no check and forgets the saved tier.
 Its line names that computer and says that computer's terminal Antigravity stays as it is.
 The home refuses it in words for a computer without the change, and a view refuses it in words for a home without it, rather than starting a sign-in that would use the one already there.
-The first mate never runs on Antigravity, and one-shot roles and fenced readers do not use it either.
+On a computer that runs work, the first mate never runs on Antigravity, and one-shot roles and fenced readers do not use it either.

@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { ANTIGRAVITY_PROVIDER_ID, type AntigravityEnterpriseConfig } from "@shared/antigravity";
 import { keepsOneAccount } from "@shared/providers";
 import { hostEnv } from "../hostEnv";
 import { killGroup } from "../jobs/jobManager";
@@ -8,9 +8,11 @@ import { windowsJobs } from "../placed/windowsProcesses";
 import { hostPlatform } from "../platform";
 import type { PushedWindow } from "../quota/pushedQuota";
 import { resolveAgyExecutable } from "./agyExecutable";
+import { type MiseResolver, resolveAntigravityLaunchContextAsync } from "./antigravityEnterprise";
 import {
   agyOwnHome,
   buildAgyFolderLaunch,
+  cleanAntigravityOwnSignInSlot,
   dropAgyOwnSignInLink,
   hasAntigravityTokenFile,
   linkAgyOwnSignIn,
@@ -102,6 +104,10 @@ export type UsageRead =
 export async function readUsageReport(options: {
   launch?: AgyUsageLaunch;
   env?: NodeJS.ProcessEnv;
+  /** Optional Gemini Enterprise / Mise configuration for this account. */
+  enterprise?: AntigravityEnterpriseConfig;
+  /** Optional Mise resolver override for tests. */
+  mise?: MiseResolver;
   /** The folder account's `.gemini` directory (`<account>/home/.gemini`); sets HOME/USERPROFILE and file-token storage. */
   geminiDir?: string;
   /** A Terminal-sign-in account's read home (`<account>/usage-home`), made afresh for the read and removed after it. */
@@ -112,7 +118,15 @@ export async function readUsageReport(options: {
 }): Promise<UsageRead> {
   const baseEnv = options.env ?? hostEnv();
   const platform = options.platform ?? hostPlatform();
-  const program = (options.launch ?? defaultAgyUsageLaunch)(baseEnv);
+  const resolved = await resolveAntigravityLaunchContextAsync(baseEnv, options.enterprise, {
+    platform,
+    ...(options.mise ? { mise: options.mise } : {}),
+  });
+  const program = options.launch
+    ? options.launch(resolved.env)
+    : resolved.executable
+      ? { command: resolved.executable, args: [] }
+      : undefined;
   if (!program) return { status: "missing" };
   let env: NodeJS.ProcessEnv;
   if (options.geminiDir) {
@@ -120,21 +134,24 @@ export async function readUsageReport(options: {
       kind: "usage",
       baseArgs: [],
       geminiDir: options.geminiDir,
-      env: baseEnv,
+      env: resolved.env,
       platform,
     }).env;
   } else if (options.readHome) {
     try {
       prepareAntigravityReadHome(options.readHome, agyOwnHome(baseEnv, platform), platform);
       // On agy's own sign-in, a sign-in agy keeps as a file is linked in, never read.
-      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID))
-        linkAgyOwnSignIn(join(options.readHome, ".gemini"), baseEnv, platform);
+      if (keepsOneAccount(ANTIGRAVITY_PROVIDER_ID)) {
+        const readGeminiDir = join(options.readHome, ".gemini");
+        if (resolved.skipDefaultTokenLink) cleanAntigravityOwnSignInSlot(readGeminiDir);
+        else linkAgyOwnSignIn(readGeminiDir, resolved.tokenEnv, platform);
+      }
     } catch (caught) {
       // i18n-exempt: a log detail for developers
       return { status: "unreadable", detail: `read home: ${(caught as Error).message}` };
     }
     env = {
-      ...usageEnv(baseEnv),
+      ...usageEnv(resolved.env),
       HOME: options.readHome,
       ...(platform === "win32" ? { USERPROFILE: options.readHome } : {}),
     };
@@ -148,6 +165,7 @@ export async function readUsageReport(options: {
       [...program.args, ...USAGE_CHECK_ARGS],
       env,
       CHECK_WAIT_MS,
+      resolved.processCwd,
     );
     if (checked instanceof Error) return { status: "unreadable", detail: checked.message };
     if (checked.code !== 0) {
@@ -159,6 +177,7 @@ export async function readUsageReport(options: {
       [...program.args, ...USAGE_REPORT_ARGS],
       env,
       options.waitMs ?? REPORT_WAIT_MS,
+      resolved.processCwd,
     );
     if (output instanceof Error) return { status: "unreadable", detail: output.message };
     // i18n-exempt: a log detail for developers
@@ -192,6 +211,7 @@ function runAgy(
   args: string[],
   env: NodeJS.ProcessEnv,
   waitMs: number,
+  cwd?: string,
 ): Promise<{ code: number | null; stdout: string } | Error> {
   const windows = hostPlatform() === "win32";
   return new Promise((resolve) => {
@@ -199,6 +219,7 @@ function runAgy(
     try {
       child = spawn(command, args, {
         env,
+        ...(cwd ? { cwd } : {}),
         stdio: ["ignore", "pipe", "ignore"],
         detached: !windows,
         windowsHide: true,
@@ -305,6 +326,7 @@ export type AntigravityAccount = {
   signedOut: boolean;
   geminiDir?: string;
   readHome?: string;
+  enterprise?: AntigravityEnterpriseConfig;
 };
 
 export type AntigravityAllowanceDeps = {
@@ -572,6 +594,7 @@ export class AntigravityAllowance {
         readUsageReport({
           geminiDir: account.geminiDir,
           readHome: account.readHome,
+          ...(account.enterprise ? { enterprise: account.enterprise } : {}),
           ...(this.deps.launch ? { launch: this.deps.launch } : {}),
         }))
     )(account).catch(
@@ -592,6 +615,7 @@ export function antigravityAccounts(
   signedOut: (accountId: string) => boolean,
   geminiDir?: (accountId: string) => string | undefined,
   readHome?: (accountId: string) => string | undefined,
+  enterprise?: (accountId: string) => AntigravityEnterpriseConfig | undefined,
 ): () => AntigravityAccount[] {
   return () =>
     list()
@@ -599,12 +623,14 @@ export function antigravityAccounts(
       .map((account) => {
         const dir = geminiDir?.(account.id);
         const home = dir ? undefined : readHome?.(account.id);
+        const ent = enterprise?.(account.id);
         return {
           id: account.id,
           enabled: account.enabled,
           signedOut: signedOut(account.id),
           ...(dir ? { geminiDir: dir } : {}),
           ...(home ? { readHome: home } : {}),
+          ...(ent ? { enterprise: ent } : {}),
         };
       });
 }

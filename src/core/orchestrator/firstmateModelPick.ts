@@ -81,6 +81,16 @@ function savedPick(options: ModelPickOptions): ModelRef | undefined {
   return neverTheirs ? undefined : saved;
 }
 
+function providerCanSeatFirstmate(
+  providerId: string,
+  flagship: ModelPickOptions["flagship"],
+): boolean {
+  if (providerServesRole(providerId, "firstmate")) return true;
+  return Boolean(
+    flagship?.servesFirstmate(providerId) || flagship?.hasSeatableAccount?.(providerId),
+  );
+}
+
 /**
  * The fixed orchestrator model (captain decision Q2): the persisted
  * choice, or a subscription-derived default picked once and persisted so
@@ -99,13 +109,13 @@ export function resolveModel(
   // Leftover Anthropic sessions stay on disk; they are not offered until
   // API-key support lands, so pick a new default rather than crashing.
   // A pin onto a provider this build no longer offers (Cursor), has off for
-  // now, or runs crewmates only on (Antigravity) is the same as a leftover
-  // Anthropic pin: derive a default instead of opening a session that
-  // cannot run.
+  // now, or runs crewmates only on (consumer Antigravity) is the same as a
+  // leftover Anthropic pin: derive a default instead of opening a session
+  // that cannot run.
   if (
     chosen &&
     chosen.provider !== "anthropic" &&
-    providerServesRole(chosen.provider, "firstmate")
+    providerCanSeatFirstmate(chosen.provider, options.flagship)
   ) {
     return chosen;
   }
@@ -129,7 +139,7 @@ export function crewOnlyFirstmate(options: ModelPickOptions): ModelRef | undefin
   if (!chosen || !catalogEntry(chosen.provider) || !isOfferedProvider(chosen.provider)) {
     return undefined;
   }
-  return providerServesRole(chosen.provider, "firstmate") ? undefined : chosen;
+  return providerCanSeatFirstmate(chosen.provider, options.flagship) ? undefined : chosen;
 }
 
 /**
@@ -181,12 +191,7 @@ function firstmateCandidates(options: ModelPickOptions): ModelRef[] {
   };
   return options
     .availableModels()
-    .filter(
-      (model) =>
-        model.provider !== "anthropic" &&
-        providerServesRole(model.provider, "firstmate") &&
-        servesFirstmate(model.provider),
-    );
+    .filter((model) => model.provider !== "anthropic" && servesFirstmate(model.provider));
 }
 
 /**

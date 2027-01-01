@@ -1,6 +1,6 @@
-import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { ANTIGRAVITY_PROVIDER_ID, antigravityAccountServesFirstmate } from "@shared/antigravity";
 import type { Said } from "@shared/i18n/said";
-import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
+import { backendForProvider, CLAUDE_PROVIDER_ID, providerServesRole } from "@shared/providers";
 import { servedProviderOf } from "@shared/quota";
 import type { RunsIn } from "@shared/runsIn";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
@@ -195,6 +195,18 @@ export function startHomeRouting(options: {
       if (!account || backendForProvider(account.providerId) === "pi") return true;
       return served.read(accountId) !== undefined;
     },
+    servesFirstmate: (providerId) =>
+      providerServesRole(providerId, "firstmate") ||
+      (providerId === ANTIGRAVITY_PROVIDER_ID &&
+        vault.list(providerId).some(
+          (account) =>
+            account.enabled &&
+            antigravityAccountServesFirstmate({
+              providerId,
+              antigravityEnterprise: vault.antigravityEnterprise(account.id),
+              plan: vault.planSync(account.id),
+            }),
+        )),
     now: ticker.now,
   });
   // The served starter list moves the starting levels with no release

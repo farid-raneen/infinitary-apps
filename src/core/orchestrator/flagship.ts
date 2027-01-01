@@ -1,3 +1,8 @@
+import {
+  ANTIGRAVITY_PROVIDER_ID,
+  type AntigravityEnterpriseConfig,
+  antigravityAccountServesFirstmate,
+} from "@shared/antigravity";
 import type { CutOffClass } from "@shared/authFailure";
 import { type AccountBudget, budgetPeriod } from "@shared/budget";
 import {
@@ -53,11 +58,14 @@ import {
  *
  * Which accounts are eligible is asserted three ways, so no single edit can
  * quietly widen it: the provider's catalog entry must list the firstmate
- * role, its backend must have a seat (`SEAT_BINDINGS`), and the vault
- * binding it produces must be one that seat stands on - `pi-runtime`
- * for Pi, an account's `own-folder` or the terminal's `default-login` for
- * Claude (W1, 2026-09-26; docs/claude-client.md). Antigravity has no seat:
- * it runs crewmates only (docs/antigravity-client.md). A
+ * role (or, for Antigravity, the account must be Gemini Enterprise / Google
+ * Cloud-backed rather than a consumer personal sign-in), its backend must
+ * have a seat (`SEAT_BINDINGS`), and the vault binding it produces must be
+ * one that seat stands on - `pi-runtime` for Pi, an account's `own-folder`
+ * or the terminal's `default-login` for Claude (W1, 2026-09-26;
+ * docs/claude-client.md), and `antigravity-folder` or `antigravity-login`
+ * for Gemini Enterprise Antigravity (docs/antigravity-client.md). Consumer
+ * Antigravity accounts remain crewmates only. A
  * single vendor cutting the seat off is a designed path, not a reason to
  * refuse it: a typed cut-off pauses the seat and asks (`pause`, and the
  * agent's ladder).
@@ -71,6 +79,7 @@ import {
 export const SEAT_BINDINGS: Readonly<Partial<Record<BackendId, readonly string[]>>> = {
   pi: ["pi-runtime"],
   claude: ["own-folder", "default-login"],
+  antigravity: ["antigravity-folder", "antigravity-login"],
 };
 
 export type FlagshipVaultView = {
@@ -117,6 +126,10 @@ export type FlagshipVaultView = {
   accessSync?(accountId: string): ClaudeAccessSource | undefined;
   /** Who the account's own client last said is signed in, when it says. */
   identitySync?(accountId: string): string | undefined;
+  /** Gemini Enterprise / Google Cloud settings on an Antigravity account (`AccountVault.antigravityEnterprise`). */
+  antigravityEnterprise?(accountId: string): AntigravityEnterpriseConfig | undefined;
+  /** Last-known plan tier reported by the account's backend (`AccountVault.planSync`). */
+  planSync?(accountId: string): string | undefined;
   runtimeFor(accountId: string): Promise<ModelRuntime>;
   binding(accountId: string): { via: string };
 };
@@ -285,16 +298,37 @@ export class Flagship {
     return this.seatable(accountId) && this.options.vault.servesSync(accountId) !== false;
   }
 
+  private accountServesFirstmate(account: { id: string; providerId: string }): boolean {
+    if (account.providerId === ANTIGRAVITY_PROVIDER_ID) {
+      return antigravityAccountServesFirstmate({
+        providerId: account.providerId,
+        antigravityEnterprise: this.options.vault.antigravityEnterprise?.(account.id),
+        plan: this.options.vault.planSync?.(account.id),
+      });
+    }
+    return providerServesRole(account.providerId, "firstmate");
+  }
+
   /**
-   * The rules that are not facts about serving: enabled, the catalog role,
-   * a backend with a seat, and the vault binding that seat stands on.
+   * Whether the provider currently has at least one enabled account whose role,
+   * backend and binding allow it to seat the Firstmate (including while paused
+   * by a typed cut-off).
+   */
+  hasSeatableAccount(providerId: string): boolean {
+    return this.options.vault.list(providerId).some((account) => this.seatable(account.id));
+  }
+
+  /**
+   * The rules that are not facts about serving: enabled, the catalog role
+   * (or Gemini Enterprise on Antigravity), a backend with a seat, and the
+   * vault binding that seat stands on.
    */
   seatable(accountId: string): boolean {
     const account = this.options.vault.get(accountId);
     if (!account?.enabled) return false;
     if (!isOfferedProvider(account.providerId) && !isCustomApiProvider(account.providerId))
       return false;
-    if (!providerServesRole(account.providerId, "firstmate")) return false;
+    if (!this.accountServesFirstmate(account)) return false;
     const seat = SEAT_BINDINGS[backendForProvider(account.providerId)];
     if (!seat) return false;
     try {
@@ -306,12 +340,16 @@ export class Flagship {
 
   /**
    * Whether a provider's models can answer a Firstmate turn now: its
-   * catalog role, and - where it has accounts - one the seat can stand on.
+   * catalog role (or Gemini Enterprise on Antigravity), and - where it has
+   * accounts - one the seat can stand on.
    * A provider with no accounts is a custom one the base runtime serves,
    * which only a Pi provider can be. What an automatic model pick and the
    * first-run gate count (`resolveModel`, `FirstRunService`).
    */
   servesFirstmate(providerId: string): boolean {
+    if (providerId === ANTIGRAVITY_PROVIDER_ID) {
+      return this.options.vault.list(providerId).some((account) => this.isEligible(account.id));
+    }
     if (!providerServesRole(providerId, "firstmate")) return false;
     if (isCustomApiProvider(providerId)) {
       const selected = this.options.settings.getFirstmateModel?.();
@@ -351,7 +389,7 @@ export class Flagship {
   ineligibilityReason(accountId: string): string | undefined {
     const account = this.options.vault.get(accountId);
     if (!account) return "That account no longer exists.";
-    if (!providerServesRole(account.providerId, "firstmate")) {
+    if (!this.accountServesFirstmate(account)) {
       return `${this.providerNameOf(account.providerId)} accounts cannot run your first mate.`;
     }
     if (!account.enabled) return `${account.label} is paused.`;
@@ -697,7 +735,9 @@ export class Flagship {
     for (const entry of PROVIDER_CATALOG) {
       if (entry.id === excludeProviderId) continue;
       // A rung the Firstmate cannot actually stand on is not a rung.
-      if (!providerServesRole(entry.id, "firstmate")) continue;
+      if (!providerServesRole(entry.id, "firstmate") && entry.id !== ANTIGRAVITY_PROVIDER_ID) {
+        continue;
+      }
       const hasHeadroom = this.options.vault.list(entry.id).some((account) => {
         if (!this.isEligible(account.id) || !this.onAllProjects(account.id)) return false;
         const headroom = this.headroom(account.id);
