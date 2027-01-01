@@ -716,7 +716,7 @@ that no store keeps a due word and none goes without one.
 
 ## Words from outside
 
-What an integration hands an agent from a kind that fences its words, Google's Gmail, Calendar, Drive, Docs and Sheets today (`google-data`, [Integrations](integrations.md#data-from-outside)), stays in saved conversations only for the days that kind declares (`IntegrationBinding.kept`).
+What an integration hands an agent from a kind that fences its words, Google's Gmail, Calendar, Drive, Docs, Sheets and Chat today (`google-data`, [Integrations](integrations.md#data-from-outside)), stays in saved conversations only for the days that kind declares (`IntegrationBinding.kept`).
 Google keeps 30, the same as the Claude client's own sweep (`GOOGLE_DATA_KEPT`, the captain's INF-952 answer).
 Once they pass, a note, `[Google content deleted]`, takes the place of each passage (`[Gmail and Calendar content deleted]` in a passage an earlier version replaced), and the conversation stays (the captain's INF-952 answer: "Yes, replace the passage and keep the conversation").
 Delete Google content, in Settings → Integrations' Data section, does the same at once for Google's words read so far, and only Google's (`inf:retention:delete-outside` with the kind's label), and the captain can ask the first mate to delete one kind's, Google's or X's, or every kind's (`delete-outside` with its `kind`, or none for every kind); a home without the `x-integration` change offers one row that deletes every kind's.

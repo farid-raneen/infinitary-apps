@@ -23,6 +23,19 @@ export const GMAIL_SCOPE = "https://www.googleapis.com/auth/gmail.modify";
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive";
 
 /**
+ * Google Chat: read and send messages, list spaces and memberships, and update
+ * read state. Asked in the same sign-in as Gmail, Calendar and Drive, and
+ * optional like Drive so existing sign-ins keep working until the person signs
+ * in again.
+ */
+export const CHAT_SCOPES: readonly string[] = [
+  "https://www.googleapis.com/auth/chat.messages",
+  "https://www.googleapis.com/auth/chat.spaces.readonly",
+  "https://www.googleapis.com/auth/chat.memberships.readonly",
+  "https://www.googleapis.com/auth/chat.users.readstate",
+];
+
+/**
  * The permissions a sign-in must grant to be kept: Gmail's and Calendar's.
  * Drive is asked in the same sign-in but may be left unticked (the
  * captain's answer 2a on INF-6447): the sign-in keeps Gmail and Calendar,
@@ -46,7 +59,11 @@ export const GOOGLE_REQUIRED_SCOPES: readonly string[] = [
  * of `calendar.readonly`; a sign-in that granted `calendar.readonly` keeps
  * working, since Google accepts it for both calls.
  */
-export const GOOGLE_SCOPES: readonly string[] = [...GOOGLE_REQUIRED_SCOPES, DRIVE_SCOPE];
+export const GOOGLE_SCOPES: readonly string[] = [
+  ...GOOGLE_REQUIRED_SCOPES,
+  DRIVE_SCOPE,
+  ...CHAT_SCOPES,
+];
 
 export type GoogleEndpoints = {
   /** The consent page the person's browser opens. */
@@ -69,6 +86,8 @@ export type GoogleEndpoints = {
   docsMcp: string;
   /** Google Sheets' MCP server, where a sheet is read and its cells change. */
   sheetsMcp: string;
+  /** Google Chat's MCP server, where spaces, memberships and messages are read and sent. */
+  chatMcp: string;
 };
 
 const GOOGLE_ENDPOINTS: GoogleEndpoints = {
@@ -81,6 +100,7 @@ const GOOGLE_ENDPOINTS: GoogleEndpoints = {
   driveMcp: "https://drivemcp.googleapis.com/mcp/v1",
   docsMcp: "https://docsmcp.googleapis.com/mcp/v1",
   sheetsMcp: "https://sheetsmcp.googleapis.com/mcp/v1",
+  chatMcp: "https://chatmcp.googleapis.com/mcp/v1",
 };
 
 /**
@@ -115,6 +135,7 @@ export function googleSetup(options: { packaged: boolean; env?: NodeJS.ProcessEn
       driveMcp: `${root}/drivemcp/mcp/v1`,
       docsMcp: `${root}/docsmcp/mcp/v1`,
       sheetsMcp: `${root}/sheetsmcp/mcp/v1`,
+      chatMcp: `${root}/chatmcp/mcp/v1`,
     },
   };
 }

@@ -25,6 +25,7 @@ import { Readable } from "node:stream";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 
 import { calendarStandIn } from "./calendarStandIn";
+import { chatMcpServer, type StandInChatMessage, type StandInChatSpace } from "./chatMcpStandIn";
 import { docsMcpServer, sheetsMcpServer } from "./docsSheetsMcpStandIn";
 import { driveMcpServer, type StandInDriveFile } from "./driveMcpStandIn";
 import {
@@ -39,6 +40,7 @@ import {
   type StoredDraft,
 } from "./googleMcpStandIn";
 
+export type { StandInChatMessage, StandInChatSpace } from "./chatMcpStandIn";
 export type { StandInDriveFile } from "./driveMcpStandIn";
 export type { Outgoing, StandInMail, StoredDraft } from "./googleMcpStandIn";
 
@@ -78,10 +80,14 @@ const SCOPES = [
   "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
   "https://www.googleapis.com/auth/calendar.events.freebusy",
   "https://www.googleapis.com/auth/drive",
+  "https://www.googleapis.com/auth/chat.messages",
+  "https://www.googleapis.com/auth/chat.spaces.readonly",
+  "https://www.googleapis.com/auth/chat.memberships.readonly",
+  "https://www.googleapis.com/auth/chat.users.readstate",
 ];
 
 /** The Google services the stand-in serves an MCP server for. */
-type StandInService = GoogleMcpService | "drive" | "docs" | "sheets";
+type StandInService = GoogleMcpService | "drive" | "docs" | "sheets" | "chat";
 
 const MCP_PATHS: Record<string, StandInService> = {
   "/gmailmcp/mcp/v1": "gmail",
@@ -89,6 +95,7 @@ const MCP_PATHS: Record<string, StandInService> = {
   "/drivemcp/mcp/v1": "drive",
   "/docsmcp/mcp/v1": "docs",
   "/sheetsmcp/mcp/v1": "sheets",
+  "/chatmcp/mcp/v1": "chat",
 };
 
 const SERVICE_NAMES: Record<StandInService, string> = {
@@ -97,6 +104,7 @@ const SERVICE_NAMES: Record<StandInService, string> = {
   drive: "Drive",
   docs: "Docs",
   sheets: "Sheets",
+  chat: "Chat",
 };
 
 function googleError(code: number, message: string, reason: string, status: string) {
@@ -274,6 +282,8 @@ export async function startGoogleStandIn() {
     quotesReplies: false,
     /** Runs as Gmail stores a draft, for a test to change what its server wrote. */
     onStored: undefined as ((draft: StoredDraft) => void) | undefined,
+    /** Chat mark_as_read reports every requested conversation/thread as failed. */
+    failChatMarkRead: false,
     /** The stand-in's clock, for Calendar's default window and an event's `updated`. */
     now: () => Date.now(),
   };
@@ -303,6 +313,11 @@ export async function startGoogleStandIn() {
   const calendar = calendarStandIn(() => knobs.now());
   /** The person's Drive, by file id. */
   const files = new Map<string, StandInDriveFile>();
+  /** The person's Google Chat spaces, messages, sent messages and marked-read state. */
+  const chatSpaces = new Map<string, StandInChatSpace>();
+  const chatMessages: StandInChatMessage[] = [];
+  const chatSent: { conversationId: string; threadId?: string; messageText: string }[] = [];
+  const chatMarkedRead: { conversationIds: string[]; threadIds: string[] }[] = [];
   const answers: GoogleMcpWorld["answers"] = [];
 
   const issue = (refresh: string) => {
@@ -357,6 +372,24 @@ export async function startGoogleStandIn() {
         sheetsMcpServer({
           files,
           granted: () => context.authInfo?.scopes ?? [],
+          asks: { knobs, answers },
+        }),
+      { legacy: "reject" },
+    ),
+    chat: createMcpHandler(
+      (context) =>
+        chatMcpServer({
+          spaces: chatSpaces,
+          messages: chatMessages,
+          sent: chatSent,
+          markedRead: chatMarkedRead,
+          failMarkRead: () => knobs.failChatMarkRead,
+          owner: () => knobs.account,
+          now: () => knobs.now(),
+          granted: () => context.authInfo?.scopes ?? [],
+          took: () => {
+            taken += 1;
+          },
           asks: { knobs, answers },
         }),
       { legacy: "reject" },
@@ -630,6 +663,13 @@ export async function startGoogleStandIn() {
     mail,
     /** The person's Drive: a test puts files in it by id. */
     files,
+    /** The person's Google Chat spaces, messages, sent messages and read-state updates. */
+    chat: {
+      spaces: chatSpaces,
+      messages: chatMessages,
+      sent: chatSent,
+      markedRead: chatMarkedRead,
+    },
     /** Each answer the person gave Google's question, by tool. */
     answers,
     knobs,
@@ -708,6 +748,7 @@ export async function startGoogleStandIn() {
           handlers.drive.close(),
           handlers.docs.close(),
           handlers.sheets.close(),
+          handlers.chat.close(),
         ]).finally(() => {
           server.close(() => resolve());
           server.closeAllConnections();

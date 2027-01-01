@@ -179,7 +179,7 @@ export const integrationLines = {
       provider: cloudProviderSchema.optional(),
     }),
     waitsOnPerson: true,
-    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs and Sheets, discord for a bot of the captain's own, cloud-sandboxes with provider e2b, boat or agent37 for an account whose cloud sandboxes run tasks, inbox for the Infinitary command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp and X's https://api.x.com/mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's, X's, Discord's or the provider's setup, or at the MCP form filled in. The sign-in, a bot's token and a provider's key are always theirs.",
+    line: "Connect an integration when asked (kind: github, gitlab, github-enterprise, google for Gmail, Calendar, Drive, Docs, Sheets and Chat, discord for a bot of the captain's own, cloud-sandboxes with provider e2b, boat or agent37 for an account whose cloud sandboxes run tasks, inbox for the Infinitary command, or mcp with name and runs for a server that asks for a sign-in, Slack's being https://mcp.slack.com/mcp and X's https://api.x.com/mcp; optional host): app_change puts up the captain's card, and their click opens Settings → Integrations with the sign-in started, at the command's switch, at Slack's, X's, Discord's or the provider's setup, or at the MCP form filled in. The sign-in, a bot's token and a provider's key are always theirs.",
     alwaysTrail: true,
     offer: (v, current) => {
       const kind = v.kind as keyof typeof INTEGRATION_KIND_NAMES;

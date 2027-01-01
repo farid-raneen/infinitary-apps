@@ -18,7 +18,7 @@ import { writeAskStrip } from "./requestStrips";
  * The card for a place's own question about one call (docs/integrations.md,
  * "Google"): Google stopped a call Infinitary let run, to ask the captain
  * first. Its title names the service that asks (Gmail, Google Calendar,
- * Google Drive, Google Docs, Google Sheets) and the action, or, for a read
+ * Google Drive, Google Docs, Google Sheets, Google Chat) and the action, or, for a read
  * the action needs first (`step`), that read as a step of the action, with
  * a line saying the click answers only it; its body shows Google's words and
  * question line as sent, which only the captain's screens are given
@@ -31,7 +31,7 @@ import { writeAskStrip } from "./requestStrips";
  * captain's language each time it is drawn.
  *
  * A question about the very call a sending action is named for (Gmail's
- * send_message) reads the captain's rule for that action (INF-9048, the
+ * send_message or Google Chat's send_chat_message) reads the captain's rule for that action (INF-9048, the
  * captain's answer "Always allow this tool: one question per send after one
  * click"): while it is Asks you, Infinitary's own card comes before every
  * send, so Google's Always allow this tool is the default and its line says
@@ -61,7 +61,7 @@ export function integrationConfirmCard(
   const always = choices.some((choice) => isPlaceAlwaysChoice(choice.value));
   // A question kept before it named its call (`tool`) is never taken for the send itself.
   const ownSend =
-    ask.effect === "sends" && step === undefined && ask.confirm.tool === ask.action && always;
+    ask.effect === "sends" && step === undefined && ask.confirm.tool !== undefined && always;
   // A send a standing yes or job let run with no card of the app's own would
   // go with no question at all after an Always choice.
   const sendAsks = ownSend && options.actionRule === "ask" && !ask.confirm.unasked;

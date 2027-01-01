@@ -166,6 +166,8 @@ export const CLOUD_UNREAD = "cloudSandboxes";
 export const PANEL_OFFERS = contractChange("panel-offers");
 /** What `unreadLook` names for a view without `panel-offers`. */
 export const PANEL_OFFERS_UNREAD = "panelOffers";
+/** A view that reads Google Chat's client fields (`google-chat.md`), which an older view reads strictly. */
+export const GOOGLE_CHAT = contractChange("google-chat");
 
 /** A computer that runs work saves its own crew's work before its update (`work-update-saving.md`). */
 export const WORK_UPDATE_SAVING = contractChange("work-update-saving");

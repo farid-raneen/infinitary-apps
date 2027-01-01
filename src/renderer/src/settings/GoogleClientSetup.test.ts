@@ -102,4 +102,25 @@ describe("the Google row's client state", () => {
       )?.words,
     ).toBe("Turn on Calendar");
   });
+
+  it("names Google Chat when chatmcp is off or when the sign-in leaves Chat out", () => {
+    const link = "https://console.cloud.google.com/flows/enableapi?apiid=chatmcp.googleapis.com";
+    expect(
+      googleClientState({ kept: true, mcp: { refused: "service", allOff: ["chat"], link } }, "ok"),
+    ).toEqual({
+      words: "Turn on Chat",
+      tone: "warn",
+      detail:
+        "Gmail, Calendar, Drive, Docs and Sheets work. Chat is switched off in your Google Cloud project. Press Turn on in Google Cloud, then Next and Enable on Google's page. Infinitary checks again when you come back.",
+      next: "turn-on",
+      link,
+      off: { count: 1, services: "Chat" },
+    });
+    expect(googleClientState({ kept: true, withoutChat: true }, "ok")).toEqual({
+      words: m.integrationsGoogleWithoutChat(),
+      tone: "quiet",
+      detail: m.integrationsGoogleWithoutChatDetail(),
+      next: "sign-in-again",
+    });
+  });
 });
